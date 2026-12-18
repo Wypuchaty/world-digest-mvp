@@ -1,0 +1,66 @@
+[
+  {
+    "id": "bbc_world",
+    "name": "BBC News (World)",
+    "role": "FAKT",
+    "language": "en",
+    "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "fallback_note": "Reuters / AP News"
+  },
+  {
+    "id": "dw_world",
+    "name": "Deutsche Welle (DW)",
+    "role": "FAKT",
+    "language": "en",
+    "rss_url": "https://rss.dw.com/xml/rss-en-world",
+    "fallback_note": "DW PL: https://rss.dw.com/xml/rss-pl-all"
+  },
+  {
+    "id": "osw",
+    "name": "Ośrodek Studiów Wschodnich (OSW)",
+    "role": "FAKT",
+    "language": "pl",
+    "rss_url": "https://www.osw.waw.pl/rss.xml",
+    "fallback_note": "PAP / Reuters (World)"
+  },
+  {
+    "id": "demagog",
+    "name": "Demagog",
+    "role": "FAKT",
+    "language": "pl",
+    "rss_url": "https://demagog.org.pl/feed/",
+    "fallback_note": "PAP / AP News"
+  },
+  {
+    "id": "krytyka_polityczna",
+    "name": "Krytyka Polityczna",
+    "role": "PERSPEKTYWA",
+    "language": "pl",
+    "rss_url": "https://krytykapolityczna.pl/feed/",
+    "fallback_note": "Le Monde diplomatique (PL) / Tygodnik Przegląd"
+  },
+  {
+    "id": "oko_press",
+    "name": "OKO.press",
+    "role": "PERSPEKTYWA",
+    "language": "pl",
+    "rss_url": "https://oko.press/feed",
+    "fallback_note": "Tygodnik Przegląd / Krytyka Polityczna"
+  },
+  {
+    "id": "guardian_world",
+    "name": "The Guardian (World)",
+    "role": "PERSPEKTYWA",
+    "language": "en",
+    "rss_url": "https://www.theguardian.com/world/rss",
+    "fallback_note": "Democracy Now!"
+  },
+  {
+    "id": "jacobin",
+    "name": "Jacobin",
+    "role": "PERSPEKTYWA",
+    "language": "en",
+    "rss_url": "https://jacobin.com/feed",
+    "fallback_note": "Democracy Now! / Novara Media"
+  }
+]

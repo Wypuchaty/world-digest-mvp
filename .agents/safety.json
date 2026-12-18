@@ -1,0 +1,10 @@
+{
+  "protectedPaths": [
+    ".env",
+    "config/sources.json"
+  ],
+  "backupEnabled": true,
+  "maxBackupFileMB": 10,
+  "maxBackupCount": 100,
+  "extraAskPatterns": []
+}
