@@ -1,0 +1,114 @@
+from __future__ import annotations
+
+from datetime import datetime
+from typing import Literal, Optional
+
+from pydantic import BaseModel, Field
+
+Role = Literal["FAKT", "PERSPEKTYWA"]
+CoverageStatus = Literal["FULL_TEXT", "SNIPPET_ONLY"]
+FeedCoverageStatus = Literal["FULL_TEXT", "SNIPPET_ONLY", "ERROR"]
+
+
+class SourceConfig(BaseModel):
+    id: str
+    name: str
+    role: Role
+    language: str
+    rss_url: str
+    fallback_note: Optional[str] = None
+
+
+class Article(BaseModel):
+    source_id: str
+    source_name: str
+    role: Role
+    title: str
+    url: str
+    normalized_url: str
+    published_utc: Optional[datetime] = None
+    is_recent_24h: bool
+    text: str
+    char_len: int
+    coverage_status: CoverageStatus
+
+
+class FeedStatus(BaseModel):
+    id: str
+    name: str
+    role: Role
+    rss_url: str
+    http_status: Optional[int] = None
+    total_entries: int = 0
+    last_24h: int = 0
+    avg_chars: int = 0
+    coverage_status: FeedCoverageStatus = "ERROR"
+    error: Optional[str] = None
+
+
+class CitedPoint(BaseModel):
+    text: str
+    source_url: str
+    source_name: str
+
+
+class TopicSynthesis(BaseModel):
+    topic_headline_pl: str = Field(..., description="Neutralny tytuł bez clickbaitu po polsku")
+    summary_pl: str = Field(
+        default="",
+        description="Zwięzły, konkretny lead 2–3 zdania po polsku: co się stało i jakie są główne ustalenia",
+    )
+    context_pl: Optional[str] = Field(
+        default=None,
+        description="Krótkie tło lub znaczenie społeczno-polityczne (1–2 zdania), wyłącznie na podstawie przekazanych źródeł",
+    )
+    facts: list[CitedPoint]
+    left_perspective: Optional[list[CitedPoint]] = None
+    coverage_status: CoverageStatus
+
+
+class DigestOutput(BaseModel):
+    topics: list[TopicSynthesis]
+
+
+class ValidationIssue(BaseModel):
+    severity: Literal["error", "warning"]
+    code: str
+    message: str
+    topic_index: Optional[int] = None
+
+
+class ValidationResult(BaseModel):
+    digest: DigestOutput
+    issues: list[ValidationIssue]
+    is_valid: bool
+
+
+class TopicCluster(BaseModel):
+    working_title_pl: str = Field(..., description="Roboczy neutralny tytuł wątku po polsku")
+    rationale_pl: str = Field(
+        ...,
+        description="Krótkie uzasadnienie wagi społeczno-politycznej lub regulacyjnej",
+    )
+    article_urls: list[str] = Field(
+        default_factory=list,
+        description="Dokładne adresy URL artykułów w wątku",
+    )
+
+
+class Stage1Selection(BaseModel):
+    clusters: list[TopicCluster] = Field(default_factory=list)
+
+
+class DigestArtifact(BaseModel):
+    schema_version: str = "1.0"
+    generated_at_utc: datetime
+    window_hours: int = 24
+    stage1_model: str
+    stage2_model: str
+    input_article_count: int
+    selected_cluster_count: int
+    is_valid: bool
+    issues: list[ValidationIssue] = Field(default_factory=list)
+    feed_statuses: list[FeedStatus] = Field(default_factory=list)
+    digest: DigestOutput

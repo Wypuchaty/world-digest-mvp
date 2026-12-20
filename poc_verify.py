@@ -169,7 +169,7 @@ def run_llm_poc(articles: list[dict]) -> dict:
     if not api_key or api_key == "your_gemini_api_key_here":
         raise RuntimeError("Brak poprawnego GEMINI_API_KEY w środowisku / pliku .env.")
 
-    stage2_model = os.getenv("GEMINI_STAGE2_MODEL", "gemini-2.5-flash")
+    stage2_model = os.getenv("GEMINI_STAGE2_MODEL", "gemini-3.8-flash")
     client = genai.Client(api_key=api_key)
 
     # Test deterministyczny: wybierz maksymalnie 2 artykuły WYŁĄCZNIE z roli FAKT

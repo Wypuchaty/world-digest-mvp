@@ -1,0 +1,369 @@
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from types import SimpleNamespace
+from typing import Any
+
+import pytest
+
+from src.fetcher import normalize_url
+from src.llm_pipeline import (
+    DEFAULT_STAGE1_MODEL,
+    DEFAULT_STAGE2_MODEL,
+    load_pipeline_config,
+    run_pipeline,
+    save_digest_json,
+    select_and_group_topics,
+)
+from src.models import (
+    Article,
+    CitedPoint,
+    DigestArtifact,
+    DigestOutput,
+    Stage1Selection,
+    TopicCluster,
+    TopicSynthesis,
+)
+
+FIXED_NOW = datetime(2026, 12, 20, 8, 30, 0, tzinfo=timezone.utc)
+
+
+def _article(
+    url: str,
+    *,
+    title: str = "Artykuł testowy",
+    role: str = "FAKT",
+    coverage: str = "FULL_TEXT",
+    source_name: str = "BBC News (World)",
+    text: str = "Pełna treść artykułu testowego o polityce publicznej i regulacjach.",
+) -> Article:
+    return Article(
+        source_id=source_name.lower().replace(" ", "_"),
+        source_name=source_name,
+        role=role,  # type: ignore[arg-type]
+        title=title,
+        url=url,
+        normalized_url=normalize_url(url),
+        published_utc=FIXED_NOW,
+        is_recent_24h=True,
+        text=text,
+        char_len=len(text),
+        coverage_status=coverage,  # type: ignore[arg-type]
+    )
+
+
+class FakeInteractionsAPI:
+    def __init__(self, responses: list[str]) -> None:
+        self._responses = list(responses)
+        self.calls: list[dict[str, Any]] = []
+
+    def create(self, **kwargs: Any) -> SimpleNamespace:
+        self.calls.append(kwargs)
+        if not self._responses:
+            raise AssertionError("Nieoczekiwane dodatkowe wywołanie interactions.create")
+        return SimpleNamespace(output_text=self._responses.pop(0))
+
+
+class FakeGeminiClient:
+    def __init__(self, responses: list[str]) -> None:
+        self.interactions = FakeInteractionsAPI(responses)
+
+
+def test_run_pipeline_happy_path_two_stages_and_models(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("GEMINI_STAGE1_MODEL", "gemini-3.5-flash-lite")
+    monkeypatch.setenv("GEMINI_STAGE2_MODEL", "gemini-3.8-flash")
+
+    art_fact = _article(
+        "https://bbc.test/ai-regulation",
+        title="EU advances AI workplace regulation",
+        role="FAKT",
+        coverage="FULL_TEXT",
+        source_name="BBC News (World)",
+    )
+    art_persp = _article(
+        "https://guardian.test/ai-workers",
+        title="Unions warn about algorithmic management",
+        role="PERSPEKTYWA",
+        coverage="FULL_TEXT",
+        source_name="The Guardian (World)",
+    )
+    art_noise = _article(
+        "https://tech.test/new-model-launch",
+        title="Startup releases faster AI model benchmark",
+        role="FAKT",
+        coverage="SNIPPET_ONLY",
+        source_name="DW",
+    )
+
+    stage1_resp = Stage1Selection(
+        clusters=[
+            TopicCluster(
+                working_title_pl="Regulacje sztucznej inteligencji w miejscu pracy",
+                rationale_pl="Istotny wpływ na prawo pracy i ochronę pracowników.",
+                article_urls=[art_fact.url, art_persp.url],
+            )
+        ]
+    ).model_dump_json()
+
+    stage2_resp = DigestOutput(
+        topics=[
+            TopicSynthesis(
+                topic_headline_pl="Nowe regulacje dotyczące AI w miejscu pracy",
+                facts=[
+                    CitedPoint(
+                        text="Unia Europejska proceduje przepisy regulujące użycie algorytmów w pracy.",
+                        source_url=art_fact.url,
+                        source_name=art_fact.source_name,
+                    )
+                ],
+                left_perspective=[
+                    CitedPoint(
+                        text="Związki zawodowe zwracają uwagę na ryzyko nadmiernego nadzoru nad pracownikami.",
+                        source_url=art_persp.url,
+                        source_name=art_persp.source_name,
+                    )
+                ],
+                coverage_status="FULL_TEXT",
+            )
+        ]
+    ).model_dump_json()
+
+    client = FakeGeminiClient([stage1_resp, stage2_resp])
+    artifact = run_pipeline(
+        [art_fact, art_persp, art_noise],
+        client=client,
+        now_utc=FIXED_NOW,
+    )
+
+    assert len(client.interactions.calls) == 2
+    call1, call2 = client.interactions.calls
+
+    assert call1["model"] == "gemini-3.5-flash-lite"
+    assert call1["store"] is False
+    assert call1["response_format"]["mime_type"] == "application/json"
+    assert "clusters" in call1["response_format"]["schema"]["properties"]
+
+    assert call2["model"] == "gemini-3.8-flash"
+    assert call2["store"] is False
+    assert call2["response_format"]["mime_type"] == "application/json"
+    assert "topics" in call2["response_format"]["schema"]["properties"]
+    assert "new-model-launch" not in call2["input"]
+
+    assert artifact.is_valid is True
+    assert artifact.issues == []
+    assert artifact.input_article_count == 3
+    assert artifact.selected_cluster_count == 1
+    assert artifact.stage1_model == "gemini-3.5-flash-lite"
+    assert artifact.stage2_model == "gemini-3.8-flash"
+    assert artifact.generated_at_utc == FIXED_NOW
+    assert len(artifact.digest.topics) == 1
+    assert artifact.digest.topics[0].left_perspective is not None
+
+
+def test_stage1_sanitizes_unknown_urls_duplicates_and_max_topics() -> None:
+    a1 = _article("https://bbc.test/story-1")
+    a2 = _article("https://dw.test/story-2")
+    a3 = _article("https://osw.test/story-3")
+
+    stage1_resp = Stage1Selection(
+        clusters=[
+            TopicCluster(
+                working_title_pl="Pusty po filtracji",
+                rationale_pl="Nieznany link",
+                article_urls=["https://evil.test/hallucinated"],
+            ),
+            TopicCluster(
+                working_title_pl="Wątek 1",
+                rationale_pl="Kluczowy",
+                article_urls=[
+                    "https://bbc.test/story-1/?utm_source=rss",
+                    "https://bbc.test/story-1",
+                    "https://evil.test/unknown",
+                ],
+            ),
+            TopicCluster(
+                working_title_pl="Wątek 2",
+                rationale_pl="Kluczowy",
+                article_urls=[a2.url],
+            ),
+            TopicCluster(
+                working_title_pl="Wątek 3 ponad limit",
+                rationale_pl="Kluczowy",
+                article_urls=[a3.url],
+            ),
+        ]
+    ).model_dump_json()
+
+    client = FakeGeminiClient([stage1_resp])
+    selection = select_and_group_topics([a1, a2, a3], client=client, max_topics=2)
+
+    assert len(selection.clusters) == 2
+    assert selection.clusters[0].working_title_pl == "Wątek 1"
+    assert selection.clusters[0].article_urls == [a1.url]
+    assert selection.clusters[1].working_title_pl == "Wątek 2"
+    assert selection.clusters[1].article_urls == [a2.url]
+
+
+def test_run_pipeline_enforces_deterministic_validator_after_stage2() -> None:
+    art_fact = _article(
+        "https://bbc.test/snippet-only",
+        role="FAKT",
+        coverage="SNIPPET_ONLY",
+        text="Krótki fragment RSS.",
+    )
+
+    stage1_resp = Stage1Selection(
+        clusters=[
+            TopicCluster(
+                working_title_pl="Wątek tylko z krótkiego RSS",
+                rationale_pl="Sprawdzenie walidatora",
+                article_urls=[art_fact.url],
+            )
+        ]
+    ).model_dump_json()
+
+    stage2_resp = DigestOutput(
+        topics=[
+            TopicSynthesis(
+                topic_headline_pl="Nagłówek neutralny",
+                facts=[
+                    CitedPoint(
+                        text="Poprawny fakt ze źródła.",
+                        source_url=art_fact.url,
+                        source_name=art_fact.source_name,
+                    ),
+                    CitedPoint(
+                        text="Halucynowany fakt.",
+                        source_url="https://fake.test/invented",
+                        source_name="Fake",
+                    ),
+                ],
+                left_perspective=[
+                    CitedPoint(
+                        text="Niedozwolony komentarz bez źródła PERSPEKTYWA.",
+                        source_url=art_fact.url,
+                        source_name=art_fact.source_name,
+                    )
+                ],
+                coverage_status="FULL_TEXT",
+            )
+        ]
+    ).model_dump_json()
+
+    client = FakeGeminiClient([stage1_resp, stage2_resp])
+    artifact = run_pipeline([art_fact], client=client, now_utc=FIXED_NOW)
+
+    assert artifact.is_valid is False
+    codes = {issue.code for issue in artifact.issues}
+    assert "UNKNOWN_SOURCE_URL" in codes
+    assert "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE" in codes
+    assert "LEFT_PERSPECTIVE_MUST_BE_NULL" in codes
+    assert "COVERAGE_STATUS_OVERSTATED" in codes
+
+    topic = artifact.digest.topics[0]
+    assert len(topic.facts) == 1
+    assert topic.facts[0].source_url == art_fact.url
+    assert topic.left_perspective is None
+    assert topic.coverage_status == "SNIPPET_ONLY"
+
+
+def test_run_pipeline_empty_articles_or_empty_clusters_skips_llm() -> None:
+    client_empty = FakeGeminiClient([])
+    artifact_empty = run_pipeline([], client=client_empty, now_utc=FIXED_NOW)
+    assert client_empty.interactions.calls == []
+    assert artifact_empty.is_valid is True
+    assert artifact_empty.input_article_count == 0
+    assert artifact_empty.selected_cluster_count == 0
+    assert artifact_empty.digest.topics == []
+
+    art = _article("https://bbc.test/only-noise")
+    client_no_clusters = FakeGeminiClient([Stage1Selection(clusters=[]).model_dump_json()])
+    artifact_no_clusters = run_pipeline(
+        [art],
+        client=client_no_clusters,
+        now_utc=FIXED_NOW,
+    )
+    assert len(client_no_clusters.interactions.calls) == 1
+    assert artifact_no_clusters.is_valid is True
+    assert artifact_no_clusters.input_article_count == 1
+    assert artifact_no_clusters.selected_cluster_count == 0
+    assert artifact_no_clusters.digest.topics == []
+
+
+def test_load_pipeline_config_env_and_missing_key(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    missing_env = tmp_path / "missing.env"
+
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_STAGE1_MODEL", raising=False)
+    monkeypatch.delenv("GEMINI_STAGE2_MODEL", raising=False)
+
+    with pytest.raises(RuntimeError, match="GEMINI_API_KEY"):
+        load_pipeline_config(env_path=missing_env, require_api_key=True)
+
+    monkeypatch.setenv("GEMINI_API_KEY", "your_gemini_api_key_here")
+    with pytest.raises(RuntimeError, match="GEMINI_API_KEY"):
+        load_pipeline_config(env_path=missing_env, require_api_key=True)
+
+    cfg_defaults = load_pipeline_config(env_path=missing_env, require_api_key=False)
+    assert cfg_defaults.stage1_model == DEFAULT_STAGE1_MODEL
+    assert cfg_defaults.stage2_model == DEFAULT_STAGE2_MODEL
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-secret-value")
+    monkeypatch.setenv("GEMINI_STAGE1_MODEL", "custom-stage1")
+    monkeypatch.setenv("GEMINI_STAGE2_MODEL", "custom-stage2")
+    cfg_custom = load_pipeline_config(env_path=missing_env, require_api_key=True)
+    assert cfg_custom.api_key == "test-secret-value"
+    assert cfg_custom.stage1_model == "custom-stage1"
+    assert cfg_custom.stage2_model == "custom-stage2"
+
+
+def test_save_digest_json_writes_clean_utf8_without_bom(tmp_path: Path) -> None:
+    artifact = DigestArtifact(
+        generated_at_utc=FIXED_NOW,
+        window_hours=24,
+        stage1_model=DEFAULT_STAGE1_MODEL,
+        stage2_model=DEFAULT_STAGE2_MODEL,
+        input_article_count=2,
+        selected_cluster_count=1,
+        is_valid=True,
+        issues=[],
+        digest=DigestOutput(
+            topics=[
+                TopicSynthesis(
+                    topic_headline_pl="Zmiany podatkowe w państwach Unii Europejskiej",
+                    facts=[
+                        CitedPoint(
+                            text="Przyjęto założenia nowej dyrektywy żółtej księgi.",
+                            source_url="https://bbc.test/tax",
+                            source_name="BBC News (World)",
+                        )
+                    ],
+                    left_perspective=None,
+                    coverage_status="SNIPPET_ONLY",
+                )
+            ]
+        ),
+    )
+
+    out_path = save_digest_json(artifact, output_dir=tmp_path)
+    assert out_path == tmp_path / "digest_2026-12-20.json"
+
+    raw_bytes = out_path.read_bytes()
+    assert not raw_bytes.startswith(b"\xef\xbb\xbf")
+
+    text = raw_bytes.decode("utf-8")
+    assert "Zmiany podatkowe w państwach Unii Europejskiej" in text
+    assert "żółtej księgi" in text
+
+    parsed_json = json.loads(text)
+    assert parsed_json["schema_version"] == "1.0"
+
+    restored = DigestArtifact.model_validate_json(text)
+    assert restored == artifact
