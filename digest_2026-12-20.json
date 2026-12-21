@@ -1,0 +1,354 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-20T14:32:16.654828Z",
+  "window_hours": 24,
+  "stage1_model": "gemini-3.5-flash-lite",
+  "stage2_model": "gemini-3.5-flash-lite",
+  "input_article_count": 66,
+  "selected_cluster_count": 7,
+  "is_valid": false,
+  "issues": [
+    {
+      "severity": "error",
+      "code": "UNKNOWN_SOURCE_URL",
+      "message": "Wątek 1: nieznany source_url w left_perspective: https://oko.press/na-zywo/na-zywo-relacja/nyt-wywiad-podejrzewa-rosyjska-gru-o-zorganizowanie-wybuchow-w-fabryce-w-serbii",
+      "topic_index": 1
+    },
+    {
+      "severity": "error",
+      "code": "UNKNOWN_SOURCE_URL",
+      "message": "Wątek 1: nieznany source_url w left_perspective: https://oko.press/na-zywo/na-zywo-relacja/nyt-wywiad-podejrzewa-rosyjska-gru-o-zorganizowanie-wybuchow-w-fabryce-w-serbii",
+      "topic_index": 1
+    },
+    {
+      "severity": "error",
+      "code": "LEFT_PERSPECTIVE_MUST_BE_NULL",
+      "message": "Wątek 1: brak poprawnych źródeł PERSPEKTYWA — nadpisano left_perspective na null.",
+      "topic_index": 1
+    },
+    {
+      "severity": "error",
+      "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE",
+      "message": "Wątek 3: źródło https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.",
+      "topic_index": 3
+    },
+    {
+      "severity": "error",
+      "code": "LEFT_PERSPECTIVE_MUST_BE_NULL",
+      "message": "Wątek 3: brak poprawnych źródeł PERSPEKTYWA — nadpisano left_perspective na null.",
+      "topic_index": 3
+    },
+    {
+      "severity": "error",
+      "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE",
+      "message": "Wątek 4: źródło https://www.bbc.co.uk/news/articles/cqy7r713k6m4o?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.",
+      "topic_index": 4
+    },
+    {
+      "severity": "error",
+      "code": "LEFT_PERSPECTIVE_MUST_BE_NULL",
+      "message": "Wątek 4: brak poprawnych źródeł PERSPEKTYWA — nadpisano left_perspective na null.",
+      "topic_index": 4
+    },
+    {
+      "severity": "error",
+      "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE",
+      "message": "Wątek 5: źródło https://www.bbc.co.uk/news/articles/cm62p2r1109wo?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.",
+      "topic_index": 5
+    },
+    {
+      "severity": "error",
+      "code": "LEFT_PERSPECTIVE_MUST_BE_NULL",
+      "message": "Wątek 5: brak poprawnych źródeł PERSPEKTYWA — nadpisano left_perspective na null.",
+      "topic_index": 5
+    }
+  ],
+  "feed_statuses": [
+    {
+      "id": "bbc_world",
+      "name": "BBC News (World)",
+      "role": "FAKT",
+      "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "http_status": 200,
+      "total_entries": 23,
+      "last_24h": 17,
+      "avg_chars": 116,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "dw_world",
+      "name": "Deutsche Welle (DW)",
+      "role": "FAKT",
+      "rss_url": "https://rss.dw.com/xml/rss-en-world",
+      "http_status": 200,
+      "total_entries": 12,
+      "last_24h": 4,
+      "avg_chars": 196,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "osw",
+      "name": "Ośrodek Studiów Wschodnich (OSW)",
+      "role": "FAKT",
+      "rss_url": "https://www.osw.waw.pl/rss.xml",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 0,
+      "avg_chars": 441,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "demagog",
+      "name": "Demagog",
+      "role": "FAKT",
+      "rss_url": "https://demagog.org.pl/feed/",
+      "http_status": 200,
+      "total_entries": 30,
+      "last_24h": 0,
+      "avg_chars": 3933,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "krytyka_polityczna",
+      "name": "Krytyka Polityczna",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://krytykapolityczna.pl/feed/",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 0,
+      "avg_chars": 312,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "oko_press",
+      "name": "OKO.press",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://oko.press/feed",
+      "http_status": 200,
+      "total_entries": 109,
+      "last_24h": 12,
+      "avg_chars": 324,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "guardian_world",
+      "name": "The Guardian (World)",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://www.theguardian.com/world/rss",
+      "http_status": 200,
+      "total_entries": 45,
+      "last_24h": 27,
+      "avg_chars": 668,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "jacobin",
+      "name": "Jacobin",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://jacobin.com/feed",
+      "http_status": 200,
+      "total_entries": 20,
+      "last_24h": 6,
+      "avg_chars": 13530,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    }
+  ],
+  "digest": {
+    "topics": [
+      {
+        "topic_headline_pl": "Protesty i zamieszki w Tel Awiwie po powołaniu nowego rządu Izraela",
+        "summary_pl": "W Tel Awiwie doszło do masowych i brutalnych protestów zwolenników byłego premiera Benjamina Netanjahu przeciwko nowemu rządowi premiera Gadiego Eizenkota. W wyniku starć rannych zostało 43 policjantów oraz 34 osoby trafiły do szpitala, a policja dokonała 45 zatrzymań.",
+        "context_pl": "Napięcia polityczne w Izraelu nasiliły się po tym, jak gabinet Eizenkota powstał przy wsparciu partii arabskich, co wywołało ostry sprzeciw prawicowej opozycji i obawy o stabilność wewnętrzną kraju.",
+        "facts": [
+          {
+            "text": "Policja poinformowała o 43 rannych funkcjonariuszach i 45 zatrzymanych osobach w trakcie nocnych zamieszek w Tel Awiwie.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "The Times of Israel określił sobotnie zgromadzenie jako największą i najbardziej brutalną demonstrację przeciwko Eizenkotowi od objęcia przez niego władzy.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/w-tel-awiwie-tysiace-zwolennikow-netanjahu-wyszlo-na-ulice-protestuja-przeciwko-nowemu-rzadowi",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "34 osoby, w tym 13 policjantów, zostały przewiezione do szpitali na leczenie.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Nowy minister bezpieczeństwa wewnętrznego Jair Golan oskarżył Benjamina Netanjahu o podżeganie do nienawiści, chaosu i próbę wciągnięcia Izraela w wojnę domową.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/w-tel-awiwie-tysiace-zwolennikow-netanjahu-wyszlo-na-ulice-protestuja-przeciwko-nowemu-rzadowi",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Organizacje pozarządowe i świadkowie zgłaszali przypadki napaści na arabskich obywateli, podczas których napastnicy niszczyli pojazdy i wygłaszali rasistowskie hasła.",
+            "source_url": "https://www.theguardian.com/world/live/2026/dec/20/israel-benjamin-netanyahu-protests-gadi-eisenkot-tel-aviv-yair-golan-police-injured-latest-news-updates",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Śledztwo w sprawie wybuchu w serbskiej fabryce i doniesienia o udziale rosyjskiego wywiadu",
+        "summary_pl": "Władze Serbii zadeklarowały chęć przeprowadzenia międzynarodowego śledztwa w sprawie tragicznego wybuchu w fabryce materiałów wybuchowych w Bariču, w którym zginęło 16 osób, a ponad 1700 zostało rannych. Amerykańskie media podały, że wywiad USA podejrzewa o organizację sabotażu rosyjską GRU, czemu Moskwa kategorycznie zaprzeczyła.",
+        "context_pl": "Katastrofa w zakładach produkujących trotyl i amunicję mocno uderzyła w serbski sektor obronny oraz wywołała pytania o bezpieczeństwo europejskich dostaw dla Ukrainy realizowanych przez pośredników.",
+        "facts": [
+          {
+            "text": "Wybuch w fabryce Prva Iskra w Bariču z 12 grudnia spowodował śmierć 16 osób i obrażenia u ponad 1700 ludzi, a 6000 osób zostało wysiedlonych.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c8r4g4v691xgo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Serbski p.o. prezydenta Aleksander Čupić zapowiedział zaangażowanie międzynarodowych ekspertów oraz prokuratorskie śledztwo na miejscu zniszczonego obiektu.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c8r4g4v691xgo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Rzeczniczka rosyjskiego MSZ Maria Zacharowa określiła doniesienia o udziale Rosji w eksplozji jako bezpodstawne spekulacje i wulgarne insynuacje.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c8r4g4v691xgo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Kolejny atak dronów na Most Krymski i eskalacja ostrzałów w Ukrainie",
+        "summary_pl": "Rosyjskie władze okupacyjne Krymu poinformowały o zablokowaniu ruchu na Moście Krymskim w wyniku zmasowanego ataku ponad 200 dronów i rakiet. Jednocześnie masowe rosyjskie uderzenia na terytorium Ukrainy uszkodziły infrastrukturę energetyczną i kolejową, pozostawiając dziesiątki tysięcy rodzin bez prądu.",
+        "context_pl": "Intensyfikacja ataków na strategiczny Most Krymski oraz zmasowana kampania powietrzna Rosji odzwierciedlają trwającą eskalację konfliktu wykraczającą daleko poza linie frontu.",
+        "facts": [
+          {
+            "text": "Rosyjski namiestnik Siergiej Aksjonow przekazał, że w kierunku Mostu Krymskiego wystrzelono ponad 200 dronów i rakiet, co wstrzymało ruch transportowy.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/ukraina-znowu-uderzyla-w-most-krymski",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "W nocy z 19 na 20 grudnia siły rosyjskie wystrzelono 311 dronów na Ukrainę, z czego obrona przeciwlotnicza zneutralizowała 230 z nich.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/ukraina-znowu-uderzyla-w-most-krymski",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "W Zaporożu uszkodzono podstację energetyczną, przez co ponad 40 tysięcy rodzin zostało pozbawionych prądu.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/ukraina-znowu-uderzyla-w-most-krymski",
+            "source_name": "OKO.press"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Prezydent Wołodymyr Zełenski skrytykował opóźnienia w zatwierdzaniu międzynarodowych pakietów obronnych i antybalistycznych przez USA, które mogłyby skuteczniej chronić ukraińską ludność i infrastrukturę.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/ukraina-znowu-uderzyla-w-most-krymski",
+            "source_name": "OKO.press"
+          }
+        ],
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Fala cyberataków uderza w australijską administrację rządową i sektor handlowy",
+        "summary_pl": "Australijski Departament Spraw Wewnętrznych wyłączył część internetowych formularzy i portali po wykryciu incydentu cyfrowego. Ataki dotknęły w ostatnich tygodniach kluczowe sieci rządowe oraz duże sieci handlowe i banki.",
+        "context_pl": "Nasilenie incydentów hakerskich wspomaganych przez sztuczną inteligencję wywołało obawy o bezpieczeństwo krytycznej infrastruktury oraz stabilność dostaw detalicznych w okresie świątecznym.",
+        "facts": [
+          {
+            "text": "Departament Spraw Wewnętrznych Australii potwierdził, że odpowiada na incydent cyfrowy wpływający na ograniczoną liczbę nadrzędnych usług online.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Minister ds. cyberbezpieczeństwa Tony Burke oświadczył, że organizacje rządowe i biznesowe zmagają się z cyberatakami na skalę dotychczas niespotykaną.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "W wyniku wcześniejszych ataków sieć handlowa Woolworths musiała zawiesić usługi online aż do nowego roku, co wywołało zakłócenia w łańcuchach dostaw.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Sprzeciw w Kongresie USA wobec planowanej sprzedaży uzbrojenia do Izraela",
+        "summary_pl": "Administracja USA powiadomiła Kongres o planach sprzedaży broni o wartości 7,8 miliarda dolarów do czterech krajów, w tym pakietu o wartości miliardów dolarów przeznaczonego dla Izraela. Decyzja ta spotkała się z ostrą krytyką ze strony czołowych polityków Partii Demokratycznej.",
+        "context_pl": "Wykorzystanie okresu świątecznego do ominięcia tradycyjnych mechanizmów kontroli parlamentarnej ożywiło debatę w USA na temat odpowiedzialności za dostawy ofensywnego uzbrojenia w rejon konfliktów.",
+        "facts": [
+          {
+            "text": "Departament Stanu USA potwierdził sprzedaż uzbrojenia wartą 7,8 miliarda dolarów dla Izraela, Zjednoczonych Emiratów Arabskich, El Salvadoru i Gruzji.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqy7r713k6m4o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Pakiet dla Izraela ma zawierać m.in. 40 000 bomb o wadze 2000 funtów każda oraz 20 000 głowic przeciwbunkrowych.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqy7r713k6m4o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Senator Jeanne Shaheen i kongresman Gregory Meeks publicznie potępili ominięcie przeglądu parlamentarnego i brak transparentności ze strony administracji.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqy7r713k6m4o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Ukraińskie służby identyfikują podejrzanego o zamach bombowy w Kijowie",
+        "summary_pl": "Służba Bezpieczeństwa Ukrainy (SBU) poinformowała o zidentyfikowaniu podejrzanego o zorganizowanie zamachu samochodowego w Kijowie, w którym zginęło trzech wysokiej rangi wojskowych oraz kierowca. Według śledczych sprawca to 66-letni obywatel powiązany z rosyjskimi służbami wywiadowczymi, który zbiegł za granicę.",
+        "context_pl": "Eliminacja dowódców wojskowych za pomocą zaawansowanych metod sabotażowych wpisuje się w serię operacji dywersyjnych wymierzonych w ukraińskie struktury obronne.",
+        "facts": [
+          {
+            "text": "W wybuchu samochodu z 11 grudnia zginęli generał brygady Serhij Sirczenko, podpułkownik Bohdan Kaliniuk, major Wiktor Romaniuk oraz kierowca pojazdu.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm62p2r1109wo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "SBU podaje, że podejrzany to 66-letni mężczyzna pochodzący z Rosji, który przed eksplozją zarejestrował pojazd w Ukrainie, a następnie uciekł do Polski i Białorusi.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm62p2r1109wo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Pojazd użyty w zamachu został wyposażony w urządzenie do monitoringu audio oraz moduł GSM umożliwiający zdalną detonację przez rosyjskich mocodawców.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm62p2r1109wo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Kontrowersje wokół uprawnień lekarzy i zgody FDA na badania kliniczne z wybielaczem",
+        "summary_pl": "Amerykańska Agencja Żywności i Leków (FDA) zatwierdziła badanie kliniczne zakładające wstrzykiwanie roztworu dwutlenku chloru pacjentom onkologicznym. Decyzja ta wywołała powszechne oburzenie ekspertów medycznych w kontekście promowania niesprawdzonych i niebezpiecznych metod leczenia.",
+        "context_pl": "Zjawisko propagowania toksycznych substancji jako rzekomych leków na choroby nowotworowe i wirusowe wywołuje kryzys zaufania do instytucji regulacyjnych i standardów opieki medycznej.",
+        "facts": [
+          {
+            "text": "FDA wydała zgodę na przeprowadzenie badania klinicznego z udziałem do 100 pacjentów z zaawansowanym nowotworem.",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/20/canada-doctor-florida",
+            "source_name": "The Guardian (World)"
+          },
+          {
+            "text": "Badanie ma nadzorować Xuewu Liu, niezależny wynalazca wyszkolony w dziedzinie nauk o atmosferze, który nie posiada licencji lekarza.",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/20/canada-doctor-florida",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Krytycy i środowiska medyczne ostro skrytykowali decyzję agencji, wskazując na zagrożenia płynące z testowania przemysłowych środków odkażających na chorych oraz powiązania niektórych promotorów tych metod z odwołanymi w innych krajach lekarzami.",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/20/canada-doctor-florida",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "coverage_status": "FULL_TEXT"
+      }
+    ]
+  }
+}
