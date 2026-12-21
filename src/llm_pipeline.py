@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 import os
+import sys
+import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -18,6 +20,7 @@ from src.models import (
     FeedStatus,
     Stage1Selection,
     TopicCluster,
+    TopicSynthesis,
 )
 from src.validator import validate_digest
 
@@ -224,6 +227,8 @@ def synthesize_digest(
     *,
     client: Any,
     model: str = DEFAULT_STAGE2_MODEL,
+    max_retries_per_cluster: int = 1,
+    retry_delay_sec: float = 1.5,
 ) -> DigestOutput:
     if not selection.clusters:
         return DigestOutput(topics=[])
@@ -267,19 +272,46 @@ def synthesize_digest(
     if not payload_clusters:
         return DigestOutput(topics=[])
 
-    user_input = (
-        "WYBRANE WĄTKI DO SYNTEZY (JSON):\n"
-        f"{json.dumps(payload_clusters, ensure_ascii=False, indent=2)}"
-    )
+    topics: list[TopicSynthesis] = []
+    last_error: Optional[Exception] = None
+    attempts = max(1, 1 + max_retries_per_cluster)
 
-    return _call_structured_interaction(
-        client,
-        model=model,
-        system_instruction=STAGE2_SYSTEM_INSTRUCTION,
-        user_input=user_input,
-        response_model=DigestOutput,
-        temperature=0.1,
-    )
+    for cluster_payload in payload_clusters:
+        user_input = (
+            "WĄTEK DO SYNTEZY (JSON):\n"
+            f"{json.dumps(cluster_payload, ensure_ascii=False, indent=2)}"
+        )
+        cluster_error: Optional[Exception] = None
+        for attempt in range(attempts):
+            try:
+                topic = _call_structured_interaction(
+                    client,
+                    model=model,
+                    system_instruction=STAGE2_SYSTEM_INSTRUCTION,
+                    user_input=user_input,
+                    response_model=TopicSynthesis,
+                    temperature=0.1,
+                )
+                topics.append(topic)
+                cluster_error = None
+                break
+            except Exception as exc:
+                cluster_error = exc
+                if attempt + 1 < attempts and retry_delay_sec > 0:
+                    time.sleep(retry_delay_sec)
+
+        if cluster_error is not None:
+            last_error = cluster_error
+            title = cluster_payload.get("working_title_pl", "")
+            print(
+                f"Ostrzeżenie Etapu 2: pominięto wątek '{title}' po błędzie: {cluster_error}",
+                file=sys.stderr,
+            )
+
+    if not topics and last_error is not None:
+        raise last_error
+
+    return DigestOutput(topics=topics)
 
 
 def run_pipeline(

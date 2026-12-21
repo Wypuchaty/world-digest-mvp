@@ -16,6 +16,7 @@ from src.llm_pipeline import (
     run_pipeline,
     save_digest_json,
     select_and_group_topics,
+    synthesize_digest,
 )
 from src.models import (
     Article,
@@ -55,7 +56,7 @@ def _article(
 
 
 class FakeInteractionsAPI:
-    def __init__(self, responses: list[str]) -> None:
+    def __init__(self, responses: list[str | Exception]) -> None:
         self._responses = list(responses)
         self.calls: list[dict[str, Any]] = []
 
@@ -63,11 +64,14 @@ class FakeInteractionsAPI:
         self.calls.append(kwargs)
         if not self._responses:
             raise AssertionError("Nieoczekiwane dodatkowe wywołanie interactions.create")
-        return SimpleNamespace(output_text=self._responses.pop(0))
+        item = self._responses.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        return SimpleNamespace(output_text=item)
 
 
 class FakeGeminiClient:
-    def __init__(self, responses: list[str]) -> None:
+    def __init__(self, responses: list[str | Exception]) -> None:
         self.interactions = FakeInteractionsAPI(responses)
 
 
@@ -109,27 +113,23 @@ def test_run_pipeline_happy_path_two_stages_and_models(
         ]
     ).model_dump_json()
 
-    stage2_resp = DigestOutput(
-        topics=[
-            TopicSynthesis(
-                topic_headline_pl="Nowe regulacje dotyczące AI w miejscu pracy",
-                facts=[
-                    CitedPoint(
-                        text="Unia Europejska proceduje przepisy regulujące użycie algorytmów w pracy.",
-                        source_url=art_fact.url,
-                        source_name=art_fact.source_name,
-                    )
-                ],
-                left_perspective=[
-                    CitedPoint(
-                        text="Związki zawodowe zwracają uwagę na ryzyko nadmiernego nadzoru nad pracownikami.",
-                        source_url=art_persp.url,
-                        source_name=art_persp.source_name,
-                    )
-                ],
-                coverage_status="FULL_TEXT",
+    stage2_resp = TopicSynthesis(
+        topic_headline_pl="Nowe regulacje dotyczące AI w miejscu pracy",
+        facts=[
+            CitedPoint(
+                text="Unia Europejska proceduje przepisy regulujące użycie algorytmów w pracy.",
+                source_url=art_fact.url,
+                source_name=art_fact.source_name,
             )
-        ]
+        ],
+        left_perspective=[
+            CitedPoint(
+                text="Związki zawodowe zwracają uwagę na ryzyko nadmiernego nadzoru nad pracownikami.",
+                source_url=art_persp.url,
+                source_name=art_persp.source_name,
+            )
+        ],
+        coverage_status="FULL_TEXT",
     ).model_dump_json()
 
     client = FakeGeminiClient([stage1_resp, stage2_resp])
@@ -150,7 +150,7 @@ def test_run_pipeline_happy_path_two_stages_and_models(
     assert call2["model"] == "gemini-3.8-flash"
     assert call2["store"] is False
     assert call2["response_format"]["mime_type"] == "application/json"
-    assert "topics" in call2["response_format"]["schema"]["properties"]
+    assert "topic_headline_pl" in call2["response_format"]["schema"]["properties"]
     assert "new-model-launch" not in call2["input"]
 
     assert artifact.is_valid is True
@@ -226,32 +226,28 @@ def test_run_pipeline_enforces_deterministic_validator_after_stage2() -> None:
         ]
     ).model_dump_json()
 
-    stage2_resp = DigestOutput(
-        topics=[
-            TopicSynthesis(
-                topic_headline_pl="Nagłówek neutralny",
-                facts=[
-                    CitedPoint(
-                        text="Poprawny fakt ze źródła.",
-                        source_url=art_fact.url,
-                        source_name=art_fact.source_name,
-                    ),
-                    CitedPoint(
-                        text="Halucynowany fakt.",
-                        source_url="https://fake.test/invented",
-                        source_name="Fake",
-                    ),
-                ],
-                left_perspective=[
-                    CitedPoint(
-                        text="Niedozwolony komentarz bez źródła PERSPEKTYWA.",
-                        source_url=art_fact.url,
-                        source_name=art_fact.source_name,
-                    )
-                ],
-                coverage_status="FULL_TEXT",
+    stage2_resp = TopicSynthesis(
+        topic_headline_pl="Nagłówek neutralny",
+        facts=[
+            CitedPoint(
+                text="Poprawny fakt ze źródła.",
+                source_url=art_fact.url,
+                source_name=art_fact.source_name,
+            ),
+            CitedPoint(
+                text="Halucynowany fakt.",
+                source_url="https://fake.test/invented",
+                source_name="Fake",
+            ),
+        ],
+        left_perspective=[
+            CitedPoint(
+                text="Niedozwolony komentarz bez źródła PERSPEKTYWA.",
+                source_url=art_fact.url,
+                source_name=art_fact.source_name,
             )
-        ]
+        ],
+        coverage_status="FULL_TEXT",
     ).model_dump_json()
 
     client = FakeGeminiClient([stage1_resp, stage2_resp])
@@ -367,3 +363,71 @@ def test_save_digest_json_writes_clean_utf8_without_bom(tmp_path: Path) -> None:
 
     restored = DigestArtifact.model_validate_json(text)
     assert restored == artifact
+
+
+def test_stage2_synthesizes_per_cluster_and_tolerates_single_cluster_failure() -> None:
+    a1 = _article("https://bbc.test/topic-1", title="Temat 1")
+    a2 = _article("https://dw.test/topic-2", title="Temat 2")
+    selection = Stage1Selection(
+        clusters=[
+            TopicCluster(
+                working_title_pl="Klaster 1",
+                rationale_pl="Pierwszy",
+                article_urls=[a1.url],
+            ),
+            TopicCluster(
+                working_title_pl="Klaster 2",
+                rationale_pl="Drugi",
+                article_urls=[a2.url],
+            ),
+        ]
+    )
+    topic2_json = TopicSynthesis(
+        topic_headline_pl="Poprawny wątek 2",
+        facts=[
+            CitedPoint(
+                text="Fakt z drugiego klastra.",
+                source_url=a2.url,
+                source_name=a2.source_name,
+            )
+        ],
+        left_perspective=None,
+        coverage_status="FULL_TEXT",
+    ).model_dump_json()
+
+    # Klaster 1 zawodzi dwukrotnie (pierwsza próba + retry), klaster 2 przechodzi
+    client_partial = FakeGeminiClient(
+        [
+            RuntimeError("transient disconnect 1"),
+            RuntimeError("transient disconnect 2"),
+            topic2_json,
+        ]
+    )
+    result = synthesize_digest(
+        selection,
+        [a1, a2],
+        client=client_partial,
+        max_retries_per_cluster=1,
+        retry_delay_sec=0.0,
+    )
+    assert len(client_partial.interactions.calls) == 3
+    assert len(result.topics) == 1
+    assert result.topics[0].topic_headline_pl == "Poprawny wątek 2"
+
+    # Gdy wszystkie klastry zawodzą, wyjątek jest propagowany
+    client_all_fail = FakeGeminiClient(
+        [
+            RuntimeError("fail 1a"),
+            RuntimeError("fail 1b"),
+            RuntimeError("fail 2a"),
+            RuntimeError("fail 2b"),
+        ]
+    )
+    with pytest.raises(RuntimeError, match="fail 2b"):
+        synthesize_digest(
+            selection,
+            [a1, a2],
+            client=client_all_fail,
+            max_retries_per_cluster=1,
+            retry_delay_sec=0.0,
+        )
