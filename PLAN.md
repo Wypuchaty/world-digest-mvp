@@ -50,6 +50,13 @@ Dotychczasowe fazy zostały w pełni zrealizowane i zatwierdzone w commicie `c78
   - Testy jednostkowe `pytest` (w tym dla wielu dat w katalogu tymczasowym).
   - Render offline i sprawdzenie linków w `output/index.html`.
 
+### [x] Etap 4.4 — Aplikacja PWA + GitHub Pages + Automat poranny (`06:30` CET)
+- **Pliki:** `templates/pwa/*`, `templates/digest.html`, `templates/index.html`, `src/renderer.py`, `.github/workflows/daily-digest.yml`, `tests/test_renderer.py`.
+- **Zakres:**
+  - Zasoby PWA (`manifest.webmanifest`, `sw.js`, `icon.svg`, `icon-192.png`, `icon-512.png`, `.nojekyll`) w palecie AuDHD (`#FAF7F2` / `#36526A`).
+  - Rejestracja Service Workera (wyłącznie `http:`/`https:`), automatyczne kopiowanie zasobów przy generowaniu archiwum.
+  - Publikacja na GitHub Pages (gałąź `gh-pages`) przez GitHub Actions (`cron: "30 5 * * *"` + `workflow_dispatch`).
+
 ## 4. Opcje dodatkowe (Backlog — do wyboru po zakończeniu Fazy 4)
 
 - [ ] **B1. Ciągłość wątków („Co się zmieniło od wczoraj”)** *(Techmeme / Kagi News)* — porównanie z wydaniami z ostatnich 3–5 dni, dyskretny znacznik „Kontynuacja” i 1 zdanie o nowościach.
