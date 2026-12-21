@@ -17,7 +17,14 @@ from src.models import (
     TopicSynthesis,
     ValidationIssue,
 )
-from src.renderer import render_digest_html, render_from_json_file, sanitize_url
+from src.renderer import (
+    render_digest_html,
+    render_from_json_file,
+    sanitize_url,
+    save_digest_html,
+    scan_digest_issues,
+    sync_archive_and_navigation,
+)
 
 FIXED_NOW = datetime(2026, 12, 20, 8, 30, 0, tzinfo=timezone.utc)
 
@@ -109,7 +116,7 @@ def test_render_digest_and_roundtrip_from_json(tmp_path: Path) -> None:
     assert "Regulacje czasu pracy i algorytmów w UE" in content
     assert "Parlament Europejski zakończył pierwszy etap prac" in content
     assert "Zmiany wpisują się w unijny pakiet regulacji" in content
-    assert '<article class="story">' in content
+    assert '<article class="story" id="story-1" data-story-id="story-1">' in content
     assert "https://bbc.test/eu-ai-work" in content
     assert "https://guardian.test/unions-ai" in content
 
@@ -263,3 +270,425 @@ def test_run_cli_full_flow_mocked(monkeypatch: pytest.MonkeyPatch, tmp_path: Pat
     assert exit_code == 0
     assert (tmp_path / "digest_2026-12-20.json").exists()
     assert (tmp_path / "digest_2026-12-20.html").exists()
+
+
+def test_source_coverage_balanced_and_deduplicated() -> None:
+    feed_statuses = [
+        FeedStatus(
+            id="bbc",
+            name="BBC News (World)",
+            role="FAKT",
+            rss_url="https://bbc.test/rss",
+            http_status=200,
+            coverage_status="FULL_TEXT",
+        ),
+        FeedStatus(
+            id="oko",
+            name="OKO.press",
+            role="PERSPEKTYWA",
+            rss_url="https://oko.test/rss",
+            http_status=200,
+            coverage_status="FULL_TEXT",
+        ),
+        FeedStatus(
+            id="guardian",
+            name="The Guardian (World)",
+            role="PERSPEKTYWA",
+            rss_url="https://guardian.test/rss",
+            http_status=200,
+            coverage_status="FULL_TEXT",
+        ),
+    ]
+    topic = TopicSynthesis(
+        topic_headline_pl="Wątek ze źródłami z obu koszyków",
+        facts=[
+            CitedPoint(
+                text="Punkt pierwszy BBC.",
+                source_url="https://bbc.test/a",
+                source_name="BBC News (World)",
+            ),
+            CitedPoint(
+                text="Punkt drugi BBC.",
+                source_url="https://bbc.test/b",
+                source_name="BBC News (World)",
+            ),
+            CitedPoint(
+                text="Punkt faktograficzny z OKO.press.",
+                source_url="https://oko.test/a",
+                source_name="OKO.press",
+            ),
+        ],
+        left_perspective=[
+            CitedPoint(
+                text="Komentarz OKO.press.",
+                source_url="https://oko.test/a",
+                source_name="OKO.press",
+            ),
+            CitedPoint(
+                text="Komentarz The Guardian.",
+                source_url="https://guardian.test/a",
+                source_name="The Guardian (World)",
+            ),
+        ],
+        coverage_status="FULL_TEXT",
+    )
+    rendered = render_digest_html(_sample_artifact(topics=[topic], feed_statuses=feed_statuses))
+
+    assert "class=\"coverage-segment coverage-segment--fact\"" in rendered
+    assert "class=\"coverage-segment coverage-segment--perspective\"" in rendered
+    assert "Fakt: 1" in rendered
+    assert "Perspektywa: 2" in rendered
+    assert 'class="badge-blindspot"' not in rendered
+    assert "Martwe pole" not in rendered
+
+
+def test_source_coverage_blindspot_missing_perspective() -> None:
+    topic = TopicSynthesis(
+        topic_headline_pl="Wątek wyłącznie z koszyka Fakt",
+        facts=[
+            CitedPoint(
+                text="Jedyny punkt faktograficzny.",
+                source_url="https://bbc.test/only-fact",
+                source_name="BBC News (World)",
+            )
+        ],
+        left_perspective=None,
+        coverage_status="FULL_TEXT",
+    )
+    rendered = render_digest_html(_sample_artifact(topics=[topic]))
+
+    assert "Fakt: 1" in rendered
+    assert "Perspektywa: 0" in rendered
+    assert "class=\"coverage-segment coverage-segment--fact\"" in rendered
+    assert "class=\"coverage-segment coverage-segment--perspective\"" not in rendered
+    assert "Martwe pole: tylko koszyk Fakt (brak źródeł Perspektywa)" in rendered
+
+
+def test_source_coverage_blindspot_missing_fact() -> None:
+    feed_statuses = [
+        FeedStatus(
+            id="oko",
+            name="OKO.press",
+            role="PERSPEKTYWA",
+            rss_url="https://oko.test/rss",
+            http_status=200,
+            coverage_status="FULL_TEXT",
+        )
+    ]
+    topic = TopicSynthesis(
+        topic_headline_pl="Wątek wyłącznie z koszyka Perspektywa",
+        facts=[
+            CitedPoint(
+                text="Fakt opisany w źródle Perspektywa.",
+                source_url="https://oko.test/only-perspective",
+                source_name="OKO.press",
+            )
+        ],
+        left_perspective=[
+            CitedPoint(
+                text="Komentarz z tego samego źródła.",
+                source_url="https://oko.test/only-perspective",
+                source_name="OKO.press",
+            )
+        ],
+        coverage_status="FULL_TEXT",
+    )
+    rendered = render_digest_html(_sample_artifact(topics=[topic], feed_statuses=feed_statuses))
+
+    assert "Fakt: 0" in rendered
+    assert "Perspektywa: 1" in rendered
+    assert "class=\"coverage-segment coverage-segment--perspective\"" in rendered
+    assert "class=\"coverage-segment coverage-segment--fact\"" not in rendered
+    assert "Martwe pole: tylko koszyk Perspektywa (brak źródeł Fakt)" in rendered
+
+
+def test_source_coverage_empty_sources() -> None:
+    topic = TopicSynthesis(
+        topic_headline_pl="Wątek bez źródeł",
+        facts=[],
+        left_perspective=None,
+        coverage_status="FULL_TEXT",
+    )
+    rendered = render_digest_html(_sample_artifact(topics=[topic]))
+
+    assert 'class="coverage-bar"' not in rendered
+    assert 'class="badge-blindspot"' not in rendered
+    assert "Martwe pole" not in rendered
+
+
+def test_density_switch_and_scan_mode_markup() -> None:
+    rendered = render_digest_html(_sample_artifact())
+    css = _extract_style_block(rendered)
+
+    assert 'data-density="full"' in rendered
+    assert 'data-density-choice="full"' in rendered
+    assert 'data-density-choice="scan"' in rendered
+    assert "Pełne wydanie" in rendered
+    assert "Szybki skan" in rendered
+    assert "wd_density" in rendered
+    assert 'html[data-density="scan"]' in css
+    assert ".story-details" in css
+    assert ".story-coverage" in css
+
+
+def test_per_story_reading_time_calculation() -> None:
+    short_topic = TopicSynthesis(
+        topic_headline_pl="Krótki wątek",
+        summary_pl="Krótkie streszczenie.",
+        facts=[
+            CitedPoint(
+                text="Jeden krótki fakt.",
+                source_url="https://bbc.test/short",
+                source_name="BBC News (World)",
+            )
+        ],
+        left_perspective=None,
+        coverage_status="FULL_TEXT",
+    )
+    long_text = " ".join(["słowo"] * 360)
+    long_topic = TopicSynthesis(
+        topic_headline_pl="Długi wątek",
+        summary_pl=long_text,
+        facts=[],
+        left_perspective=None,
+        coverage_status="FULL_TEXT",
+    )
+
+    rendered = render_digest_html(_sample_artifact(topics=[short_topic, long_topic]))
+    assert '<span class="story-read-time">ok. 1 min czytania</span>' in rendered
+    assert '<span class="story-read-time">ok. 2 min czytania</span>' in rendered
+
+
+def test_read_toggle_and_copy_markdown_markup_and_payload() -> None:
+    topic_with_persp = TopicSynthesis(
+        topic_headline_pl="Temat pierwszy",
+        summary_pl="Lead pierwszego tematu.",
+        context_pl="Kontekst pierwszego tematu.",
+        facts=[
+            CitedPoint(
+                text="Fakt pierwszy.",
+                source_url="https://bbc.test/one",
+                source_name="BBC News (World)",
+            )
+        ],
+        left_perspective=[
+            CitedPoint(
+                text="Perspektywa pierwsza.",
+                source_url="https://guardian.test/one",
+                source_name="The Guardian (World)",
+            )
+        ],
+        coverage_status="FULL_TEXT",
+    )
+    topic_without_persp = TopicSynthesis(
+        topic_headline_pl="Temat bez perspektywy",
+        facts=[
+            CitedPoint(
+                text="Fakt z podejrzanym URL.",
+                source_url="javascript:alert(1)",
+                source_name="Niepewne źródło",
+            )
+        ],
+        left_perspective=None,
+        coverage_status="FULL_TEXT",
+    )
+
+    rendered = render_digest_html(
+        _sample_artifact(topics=[topic_with_persp, topic_without_persp])
+    )
+
+    assert 'data-action="toggle-read"' in rendered
+    assert 'aria-pressed="false"' in rendered
+    assert "Przeczytane" in rendered
+    assert 'data-action="copy-markdown"' in rendered
+    assert 'command="--copy-markdown"' in rendered
+    assert 'commandfor="story-1"' in rendered
+    assert "Kopiuj jako Markdown" in rendered
+    assert '<span class="copy-status" role="status"></span>' in rendered
+    assert "wd_read_" in rendered
+
+    md_match = re.search(
+        r'<script id="digest-markdown" type="application/json">(.*?)</script>',
+        rendered,
+        flags=re.DOTALL,
+    )
+    assert md_match is not None
+    md_map = json.loads(md_match.group(1))
+    assert set(md_map.keys()) == {"story-1", "story-2"}
+
+    md1 = md_map["story-1"]
+    assert "## Temat pierwszy" in md1
+    assert "Lead pierwszego tematu." in md1
+    assert "### Kontekst\nKontekst pierwszego tematu." in md1
+    assert "- Fakt pierwszy. ([BBC News (World)](https://bbc.test/one))" in md1
+    assert "- Perspektywa pierwsza. ([The Guardian (World)](https://guardian.test/one))" in md1
+
+    md2 = md_map["story-2"]
+    assert "## Temat bez perspektywy" in md2
+    assert "- Fakt z podejrzanym URL. (Niepewne źródło)" in md2
+    assert "javascript:" not in md2
+    assert "Brak źródeł z koszyka Perspektywa dla tego wątku w ostatnich 24 godzinach." in md2
+
+
+def _artifact_for_date(date_iso: str, topic_count: int) -> DigestArtifact:
+    year, month, day = (int(part) for part in date_iso.split("-"))
+    dt = datetime(year, month, day, 8, 30, 0, tzinfo=timezone.utc)
+    topics = [
+        TopicSynthesis(
+            topic_headline_pl=f"Wątek {idx} z dnia {date_iso}",
+            summary_pl=" ".join(["słowo"] * (180 if idx == 1 else 20)),
+            facts=[
+                CitedPoint(
+                    text="Fakt testowy.",
+                    source_url=f"https://bbc.test/{date_iso}/{idx}",
+                    source_name="BBC News (World)",
+                )
+            ],
+            left_perspective=None,
+            coverage_status="FULL_TEXT",
+        )
+        for idx in range(1, topic_count + 1)
+    ]
+    return DigestArtifact(
+        generated_at_utc=dt,
+        window_hours=24,
+        stage1_model="gemini-3.5-flash-lite",
+        stage2_model="gemini-3.8-flash",
+        input_article_count=max(1, topic_count),
+        selected_cluster_count=topic_count,
+        is_valid=True,
+        issues=[],
+        feed_statuses=[
+            FeedStatus(
+                id="bbc",
+                name="BBC News (World)",
+                role="FAKT",
+                rss_url="https://bbc.test/rss",
+                http_status=200,
+                total_entries=10,
+                last_24h=4,
+                avg_chars=1200,
+                coverage_status="FULL_TEXT",
+            )
+        ],
+        digest=DigestOutput(topics=topics),
+    )
+
+
+def test_time_travel_navigation_and_archive_multiple_dates(tmp_path: Path) -> None:
+    # Pliki niebędące poprawnymi wydaniami powinny zostać zignorowane
+    (tmp_path / "poc_llm_test.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "digest_not-a-date.html").write_text("<html></html>", encoding="utf-8")
+    (tmp_path / "digest_2026-99-99.html").write_text("<html></html>", encoding="utf-8")
+
+    save_digest_html(_artifact_for_date("2026-12-18", 1), output_dir=tmp_path)
+    save_digest_html(_artifact_for_date("2026-12-20", 3), output_dir=tmp_path)
+    save_digest_html(_artifact_for_date("2026-12-19", 2), output_dir=tmp_path)
+
+    issues = scan_digest_issues(tmp_path)
+    assert [item.date_iso for item in issues] == ["2026-12-18", "2026-12-19", "2026-12-20"]
+
+    html_18 = (tmp_path / "digest_2026-12-18.html").read_text(encoding="utf-8")
+    html_19 = (tmp_path / "digest_2026-12-19.html").read_text(encoding="utf-8")
+    html_20 = (tmp_path / "digest_2026-12-20.html").read_text(encoding="utf-8")
+
+    # 2026-12-18: brak Poprzednie, jest Następne -> 2026-12-19
+    assert html_18.count('aria-label="Wydania — góra"') == 1
+    assert html_18.count('aria-label="Wydania — dół"') == 1
+    assert html_18.count('href="index.html"') == 2
+    assert 'rel="prev"' not in html_18
+    assert html_18.count('href="digest_2026-12-19.html" rel="next"') == 2
+
+    # 2026-12-19: oba linki sąsiednie aktywne
+    assert html_19.count('href="digest_2026-12-18.html" rel="prev"') == 2
+    assert html_19.count('href="digest_2026-12-20.html" rel="next"') == 2
+    assert html_19.count('href="index.html"') == 2
+
+    # 2026-12-20: jest Poprzednie -> 2026-12-19, brak Następne
+    assert html_20.count('href="digest_2026-12-19.html" rel="prev"') == 2
+    assert 'rel="next"' not in html_20
+    assert html_20.count('href="index.html"') == 2
+
+    # Archiwum index.html: najnowsze pierwsze + liczba wątków + czas czytania
+    index_html = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "Zapisane wydania: 3" in index_html
+    assert "digest_not-a-date.html" not in index_html
+    assert "digest_2026-99-99.html" not in index_html
+
+    pos_20 = index_html.index('class="archive-link" href="digest_2026-12-20.html"')
+    pos_19 = index_html.index('class="archive-link" href="digest_2026-12-19.html"')
+    pos_18 = index_html.index('class="archive-link" href="digest_2026-12-18.html"')
+    assert pos_20 < pos_19 < pos_18
+
+    assert "Wybrane wątki: 3" in index_html
+    assert "Wybrane wątki: 2" in index_html
+    assert "Wybrane wątki: 1" in index_html
+    assert "min czytania" in index_html
+
+
+def test_time_travel_auto_refreshes_neighbor_links(tmp_path: Path) -> None:
+    save_digest_html(_artifact_for_date("2026-12-18", 1), output_dir=tmp_path)
+    html_18 = (tmp_path / "digest_2026-12-18.html").read_text(encoding="utf-8")
+    assert 'rel="next"' not in html_18
+
+    save_digest_html(_artifact_for_date("2026-12-20", 1), output_dir=tmp_path)
+    html_18 = (tmp_path / "digest_2026-12-18.html").read_text(encoding="utf-8")
+    html_20 = (tmp_path / "digest_2026-12-20.html").read_text(encoding="utf-8")
+    assert 'href="digest_2026-12-20.html" rel="next"' in html_18
+    assert 'href="digest_2026-12-18.html" rel="prev"' in html_20
+
+    save_digest_html(_artifact_for_date("2026-12-19", 1), output_dir=tmp_path)
+    html_18 = (tmp_path / "digest_2026-12-18.html").read_text(encoding="utf-8")
+    html_20 = (tmp_path / "digest_2026-12-20.html").read_text(encoding="utf-8")
+    assert 'href="digest_2026-12-19.html" rel="next"' in html_18
+    assert 'href="digest_2026-12-19.html" rel="prev"' in html_20
+
+
+def test_archive_index_audhd_invariants_and_empty_state(tmp_path: Path) -> None:
+    index_path = sync_archive_and_navigation(tmp_path)
+    assert index_path == tmp_path / "index.html"
+    content = index_path.read_text(encoding="utf-8")
+    css = _extract_style_block(content)
+
+    assert "#FAF7F2" in css
+    assert "#1F2428" in css
+    for theme in ("light-soft", "light-high", "dark-soft", "dark-high"):
+        assert f'data-theme="{theme}"' in css
+
+    assert re.search(r"#(?:fff(?:fff)?|000(?:000)?)\b", css, flags=re.IGNORECASE) is None
+    assert re.search(r"font-style\s*:\s*italic", css, flags=re.IGNORECASE) is None
+    assert "prefers-reduced-motion" in css
+    assert "line-height: 1.6" in css
+
+    visible_text = _extract_visible_body_text(content)
+    assert "!" not in visible_text
+    assert "Brak zapisanych wydań w tym katalogu." in content
+    assert "Zapisane wydania: 0" in content
+
+
+def test_pwa_assets_and_manifest_linked_in_output(tmp_path: Path) -> None:
+    html_path = save_digest_html(_artifact_for_date("2026-12-21", 2), output_dir=tmp_path)
+    index_path = tmp_path / "index.html"
+
+    for asset in (
+        "manifest.webmanifest",
+        "sw.js",
+        "icon.svg",
+        "icon-192.png",
+        "icon-512.png",
+        ".nojekyll",
+    ):
+        assert (tmp_path / asset).is_file(), f"Brak pliku PWA: {asset}"
+
+    manifest = json.loads((tmp_path / "manifest.webmanifest").read_text(encoding="utf-8"))
+    assert manifest["display"] == "standalone"
+    assert manifest["start_url"] == "./index.html"
+    assert manifest["background_color"] == "#FAF7F2"
+    icon_srcs = {icon["src"] for icon in manifest["icons"]}
+    assert {"./icon-192.png", "./icon-512.png", "./icon.svg"} <= icon_srcs
+
+    for page_path in (html_path, index_path):
+        page_html = page_path.read_text(encoding="utf-8")
+        assert '<link rel="manifest" href="manifest.webmanifest">' in page_html
+        assert '<link rel="apple-touch-icon" href="icon-192.png">' in page_html
+        assert 'navigator.serviceWorker.register("./sw.js")' in page_html

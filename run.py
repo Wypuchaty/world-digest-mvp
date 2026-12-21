@@ -80,6 +80,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             json_path = Path(args.from_json)
             html_path = render_from_json_file(json_path, output_dir=output_dir)
             print(f"Wyrenderowano plik HTML z JSON: {html_path}")
+            print(f"Zaktualizowano archiwum: {html_path.parent / 'index.html'}")
             if not args.no_open:
                 webbrowser.open(html_path.resolve().as_uri())
             return 0
@@ -108,6 +109,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         )
         print(f"Zapisano JSON: {json_path}")
         print(f"Zapisano HTML: {html_path}")
+        print(f"Zaktualizowano archiwum: {html_path.parent / 'index.html'}")
 
         if not args.no_open:
             webbrowser.open(html_path.resolve().as_uri())

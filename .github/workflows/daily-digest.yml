@@ -1,0 +1,70 @@
+name: World Digest Daily
+
+on:
+  schedule:
+    # 06:30 czasu polskiego (CET, UTC+1); w czasie letnim CEST będzie to 07:30.
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: world-digest-pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore existing gh-pages archive
+        shell: bash
+        run: |
+          mkdir -p output
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git clone --depth 1 --branch gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" _gh_pages
+            shopt -s nullglob
+            for f in _gh_pages/digest_*.html _gh_pages/digest_*.json; do
+              cp "$f" output/
+            done
+          else
+            mkdir -p _gh_pages
+            git -C _gh_pages init -b gh-pages
+            git -C _gh_pages remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          fi
+
+      - name: Generate daily digest
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python run.py --no-open
+
+      - name: Sync output and publish to gh-pages
+        shell: bash
+        run: |
+          shopt -s nullglob
+          cp -f output/index.html output/manifest.webmanifest output/sw.js output/icon.svg output/icon-192.png output/icon-512.png output/.nojekyll _gh_pages/
+          for f in output/digest_*.html output/digest_*.json; do
+            cp -f "$f" _gh_pages/
+          done
+          cd _gh_pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Brak zmian do publikacji."
+          else
+            git commit -m "chore: publish digest $(date -u +%Y-%m-%d)"
+            git push origin gh-pages
+          fi
