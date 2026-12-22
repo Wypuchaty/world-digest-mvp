@@ -1,0 +1,1423 @@
+<!doctype html>
+<html lang="pl" data-theme="light-soft" data-density="full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var VALID = ["light-soft", "light-high", "dark-soft", "dark-high"];
+      var META_BG = {
+        "light-soft": "#FAF7F2",
+        "light-high": "#F7F4EE",
+        "dark-soft": "#1A1E22",
+        "dark-high": "#121518"
+      };
+      var theme = "light-soft";
+      try {
+        var stored = localStorage.getItem("wd_theme");
+        if (stored && VALID.indexOf(stored) !== -1) {
+          theme = stored;
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          theme = "dark-soft";
+        }
+      } catch (e) {
+        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          theme = "dark-soft";
+        }
+      }
+      var isDark = theme.indexOf("dark") === 0;
+      document.documentElement.dataset.theme = theme;
+      var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+      if (schemeMeta) schemeMeta.content = isDark ? "dark" : "light";
+      var colorMeta = document.querySelector('meta[name="theme-color"]');
+      if (colorMeta) colorMeta.content = META_BG[theme];
+
+      var density = "full";
+      try {
+        var storedDensity = localStorage.getItem("wd_density");
+        if (storedDensity === "full" || storedDensity === "scan") {
+          density = storedDensity;
+        }
+      } catch (e) {}
+      document.documentElement.dataset.density = density;
+    })();
+  </script>
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FAF7F2'/%3E%3Crect x='5' y='7' width='22' height='4' rx='2' fill='%233D5A73'/%3E%3Crect x='5' y='14' width='16' height='3' rx='1.5' fill='%233D5A73' opacity='0.75'/%3E%3Crect x='5' y='20' width='19' height='3' rx='1.5' fill='%233D5A73' opacity='0.55'/%3E%3C/svg%3E">
+  <title>World Digest — 2026-12-22</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+      --bg: #FAF7F2;
+      --surface: #F2EDE4;
+      --surface-soft: #F5F1EA;
+      --surface-elevated: #EAE3D7;
+      --text: #1F2428;
+      --text-secondary: #394047;
+      --text-muted: #555D66;
+      --border: #DDD5C7;
+      --border-strong: #C9BFAE;
+      --accent-slate: #36526A;
+      --accent-slate-bg: #EBF0F4;
+      --accent-amber: #825E1D;
+      --accent-amber-bg: #F4EDE0;
+      --focus: #2D5A7B;
+      --link: #294D6B;
+      --btn-bg: #EFE9DE;
+      --btn-hover: #E5DDCE;
+      --btn-active-bg: #36526A;
+      --btn-active-text: #FAF7F2;
+    }
+
+    html[data-theme="light-soft"] {
+      color-scheme: light;
+      --bg: #FAF7F2;
+      --surface: #F2EDE4;
+      --surface-soft: #F5F1EA;
+      --surface-elevated: #EAE3D7;
+      --text: #1F2428;
+      --text-secondary: #394047;
+      --text-muted: #555D66;
+      --border: #DDD5C7;
+      --border-strong: #C9BFAE;
+      --accent-slate: #36526A;
+      --accent-slate-bg: #EBF0F4;
+      --accent-amber: #825E1D;
+      --accent-amber-bg: #F4EDE0;
+      --focus: #2D5A7B;
+      --link: #294D6B;
+      --btn-bg: #EFE9DE;
+      --btn-hover: #E5DDCE;
+      --btn-active-bg: #36526A;
+      --btn-active-text: #FAF7F2;
+    }
+
+    html[data-theme="light-high"] {
+      color-scheme: light;
+      --bg: #F7F4EE;
+      --surface: #EDE7DC;
+      --surface-soft: #F1ECE3;
+      --surface-elevated: #E3DBCD;
+      --text: #14181B;
+      --text-secondary: #242A2F;
+      --text-muted: #3A4249;
+      --border: #8B8376;
+      --border-strong: #635D52;
+      --accent-slate: #1E3B54;
+      --accent-slate-bg: #E1E9F0;
+      --accent-amber: #684910;
+      --accent-amber-bg: #EFE5D0;
+      --focus: #1B3B54;
+      --link: #1D3D59;
+      --btn-bg: #E3DBCD;
+      --btn-hover: #D6CCB9;
+      --btn-active-bg: #1E3B54;
+      --btn-active-text: #F7F4EE;
+    }
+
+    html[data-theme="dark-soft"] {
+      color-scheme: dark;
+      --bg: #1A1E22;
+      --surface: #22282E;
+      --surface-soft: #1F242A;
+      --surface-elevated: #2A3138;
+      --text: #E6E2D8;
+      --text-secondary: #CEC9BE;
+      --text-muted: #ACA79C;
+      --border: #333B44;
+      --border-strong: #46505B;
+      --accent-slate: #8FB2D1;
+      --accent-slate-bg: #222E3A;
+      --accent-amber: #D4AE6A;
+      --accent-amber-bg: #30291D;
+      --focus: #9CC0DF;
+      --link: #9CC0DF;
+      --btn-bg: #262D34;
+      --btn-hover: #303841;
+      --btn-active-bg: #8FB2D1;
+      --btn-active-text: #1A1E22;
+    }
+
+    html[data-theme="dark-high"] {
+      color-scheme: dark;
+      --bg: #121518;
+      --surface: #1A1F24;
+      --surface-soft: #161A1E;
+      --surface-elevated: #22282F;
+      --text: #F2EFE9;
+      --text-secondary: #DEDAD0;
+      --text-muted: #C2BEB4;
+      --border: #687079;
+      --border-strong: #8B939C;
+      --accent-slate: #A8CBEB;
+      --accent-slate-bg: #1C2936;
+      --accent-amber: #E2BE78;
+      --accent-amber-bg: #2C2416;
+      --focus: #B8D8F5;
+      --link: #B8D8F5;
+      --btn-bg: #22282F;
+      --btn-hover: #2E363F;
+      --btn-active-bg: #A8CBEB;
+      --btn-active-text: #121518;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      text-rendering: optimizeLegibility;
+    }
+
+    em, i, cite, address, dfn, var {
+      font-style: normal;
+    }
+
+    p {
+      margin-block: 0 2em;
+    }
+
+    p:last-child {
+      margin-block-end: 0;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    :where(a, button, summary, input):focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-inline-start: -9999px;
+      inset-block-start: 0.5rem;
+      padding: 0.75rem 1rem;
+      background-color: var(--surface-elevated);
+      color: var(--text);
+      border: 2px solid var(--focus);
+      border-radius: 6px;
+      z-index: 100;
+    }
+
+    .skip-link:focus-visible {
+      inset-inline-start: 0.75rem;
+    }
+
+    .page-shell {
+      max-inline-size: 52rem;
+      margin-inline: auto;
+      padding: 1.5rem 1.125rem 4rem;
+    }
+
+    /* Masthead */
+    .masthead {
+      padding-block-end: 1.75rem;
+      margin-block-end: 0.5rem;
+      border-block-end: 2px solid var(--border-strong);
+    }
+
+    .masthead-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-block-end: 1.25rem;
+    }
+
+    .masthead-date {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .masthead h1 {
+      font-size: 2rem;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-block: 0 0.625rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .masthead-subtitle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.625rem;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+      margin: 0;
+    }
+
+    .meta-dot {
+      color: var(--border-strong);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+    }
+
+    /* Buttons */
+    button {
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      line-height: 1.4;
+      color: var(--text);
+      background-color: var(--btn-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5625rem 0.9375rem;
+      min-block-size: 44px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: var(--btn-hover);
+    }
+
+    button[aria-pressed="true"] {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--btn-active-bg);
+      font-weight: 600;
+    }
+
+    /* Compact masthead controls */
+    .masthead-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .density-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.1875rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+    }
+
+    .density-switch button {
+      min-block-size: 44px;
+      padding: 0.375rem 0.8125rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .density-switch button:hover {
+      background-color: var(--btn-hover);
+    }
+
+    .density-switch button[aria-pressed="true"] {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--btn-active-bg);
+    }
+
+    /* Compact theme switcher pill */
+    .theme-panel {
+      position: relative;
+    }
+
+    .theme-panel > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.875rem;
+      min-block-size: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .theme-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .theme-panel > summary::before {
+      content: "";
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+    }
+
+    .theme-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .theme-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-block-start: 0.625rem;
+      padding: 0.75rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      summary::before {
+        transition: transform 0.16s ease;
+      }
+    }
+
+    /* Toolbar */
+    .section-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-block: 1rem 0.5rem;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .toggle-all-btn {
+      font-size: 0.875rem;
+      padding: 0.5rem 0.875rem;
+      background-color: transparent;
+      border: 1px solid var(--border);
+    }
+
+    .toggle-all-btn:hover {
+      background-color: var(--surface-soft);
+    }
+
+    .toggle-all-btn[aria-expanded="true"] .label-expand,
+    .toggle-all-btn[aria-expanded="false"] .label-collapse {
+      display: none;
+    }
+
+    /* Editorial story flow */
+    .stories-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story {
+      padding-block: 2rem;
+      border-block-end: 1px solid var(--border);
+      overflow-wrap: break-word;
+    }
+
+    .story:last-child {
+      border-block-end: none;
+    }
+
+    .story-eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+      margin-block-end: 0.75rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .story-number {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-slate);
+      font-size: 0.875rem;
+    }
+
+    .badge-slate {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 4px;
+      background-color: var(--accent-slate-bg);
+      color: var(--accent-slate);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .story-sources {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    .story-read-time {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .story-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+      margin-block: 0 1.125rem;
+    }
+
+    .story-action-btn {
+      font-size: 0.875rem;
+      padding: 0.4375rem 0.8125rem;
+      min-block-size: 44px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .story-action-btn:hover {
+      background-color: var(--surface);
+    }
+
+    .story-action-btn[aria-pressed="true"] {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--btn-active-bg);
+    }
+
+    .copy-control {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .copy-status {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent-slate);
+      opacity: 0;
+    }
+
+    .story-action-btn[data-copied] + .copy-status {
+      color: var(--accent-slate);
+      opacity: 1;
+    }
+
+    .story-action-btn[data-failed] + .copy-status {
+      color: var(--accent-amber);
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .copy-status {
+        transition: opacity 0.16s ease;
+      }
+    }
+
+    .story[data-read="true"] .story-eyebrow {
+      opacity: 0.75;
+    }
+
+    .story[data-read="true"] .story-headline,
+    .story[data-read="true"] .story-lead,
+    .story[data-read="true"] .story-coverage,
+    .story[data-read="true"] .story-details {
+      opacity: 0.62;
+    }
+
+    .story[data-read="true"] .story-actions {
+      opacity: 1;
+    }
+
+    html[data-density="scan"] .story {
+      padding-block: 1.375rem;
+    }
+
+    html[data-density="scan"] .story-coverage,
+    html[data-density="scan"] .story-details,
+    html[data-density="scan"] .toggle-all-btn {
+      display: none;
+    }
+
+    .story-headline {
+      font-size: 1.4375rem;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      font-weight: 700;
+      color: var(--text);
+      margin-block: 0 0.875rem;
+      max-inline-size: 42rem;
+    }
+
+    .story-lead {
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin-block: 0 1.25rem;
+      max-inline-size: 44rem;
+    }
+
+    /* Source coverage bar and blindspot badge */
+    .story-coverage {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.875rem;
+      margin-block: 0 1.125rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .coverage-bar {
+      display: inline-flex;
+      gap: 2px;
+      inline-size: 6.5rem;
+      block-size: 0.5rem;
+      border-radius: 999px;
+      overflow: hidden;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .coverage-segment {
+      flex-basis: 0;
+      min-inline-size: 0.375rem;
+    }
+
+    .coverage-segment--fact {
+      background-color: var(--accent-slate);
+    }
+
+    .coverage-segment--perspective {
+      background-color: var(--accent-amber);
+    }
+
+    .coverage-counts {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.375rem 0.75rem;
+    }
+
+    .coverage-label {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .coverage-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    .coverage-dot {
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .coverage-dot--fact {
+      background-color: var(--accent-slate);
+    }
+
+    .coverage-dot--perspective {
+      background-color: var(--accent-amber);
+    }
+
+    .badge-blindspot {
+      display: inline-block;
+      padding: 0.1875rem 0.625rem;
+      border-radius: 0 4px 4px 0;
+      background-color: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      border-inline-start: 3px solid var(--accent-amber);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    /* Inline progressive disclosure */
+    .story-details > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      min-block-size: 44px;
+      padding: 0.5rem 0.875rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+      color: var(--accent-slate);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .story-details > summary:hover {
+      background-color: var(--surface);
+    }
+
+    .story-details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .story-details > summary::before {
+      content: "";
+      flex-shrink: 0;
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+    }
+
+    .story-details[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .story-expanded {
+      margin-block-start: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .story-context {
+      padding: 0.875rem 1.125rem;
+      background-color: var(--surface-soft);
+      border-inline-start: 3px solid var(--border-strong);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .story-context-label {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-block: 0 0.375rem;
+    }
+
+    .story-context p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.96875rem;
+      line-height: 1.6;
+    }
+
+    .story-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .story-col {
+      padding: 1.125rem 1.25rem;
+      border-radius: 8px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .story-col--perspective {
+      background-color: var(--accent-slate-bg);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent-slate);
+    }
+
+    .story-col h3 {
+      font-size: 0.9375rem;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--text);
+      margin-block: 0 0.875rem;
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .story-col--perspective h3 {
+      color: var(--accent-slate);
+    }
+
+    .point-list {
+      margin: 0;
+      padding-inline-start: 1.125rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+      color: var(--text-secondary);
+      font-size: 0.96875rem;
+      line-height: 1.6;
+    }
+
+    .point-source {
+      display: block;
+      margin-block-start: 0.25rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .perspective-empty {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* Calm notices */
+    .notice-slate,
+    .notice-amber {
+      border-radius: 6px;
+      padding: 0.875rem 1.125rem;
+    }
+
+    .notice-slate {
+      background-color: var(--accent-slate-bg);
+      border-inline-start: 4px solid var(--accent-slate);
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+    }
+
+    .notice-amber {
+      background-color: var(--accent-amber-bg);
+      border-inline-start: 4px solid var(--accent-amber);
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+    }
+
+    /* Status panel */
+    .status-panel {
+      margin-block-start: 2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+      padding: 0;
+    }
+
+    .status-panel.notice-slate {
+      border-inline-start: 4px solid var(--accent-slate);
+    }
+
+    .status-panel.notice-amber {
+      border-inline-start: 4px solid var(--accent-amber);
+    }
+
+    .status-panel > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1.125rem;
+      min-block-size: 44px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .status-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .status-panel > summary::before {
+      content: "";
+      flex-shrink: 0;
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+    }
+
+    .status-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .status-summary-text {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+      align-items: baseline;
+    }
+
+    .status-summary-meta {
+      font-weight: 400;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .status-body {
+      padding: 0.75rem 1.125rem 1.25rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .status-body h3 {
+      font-size: 0.9375rem;
+      margin-block: 0 0.625rem;
+      font-weight: 700;
+    }
+
+    .status-block {
+      margin-block-start: 1.25rem;
+    }
+
+    .status-list {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.9375rem;
+    }
+
+    .status-meta {
+      margin-block-start: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    /* Closure ritual */
+    .closure-footer {
+      margin-block-start: 2.5rem;
+      padding: 1.75rem 1.25rem;
+      border-block-start: 2px solid var(--border-strong);
+      background-color: var(--surface-soft);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .closure-footer h2 {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      margin-block: 0 0.5rem;
+    }
+
+    .closure-footer p {
+      color: var(--text-secondary);
+      margin-block: 0 1.25rem;
+    }
+
+    .closure-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .closure-done-panel {
+      margin-block-start: 1rem;
+      padding: 1rem 1.125rem;
+      background-color: var(--accent-slate-bg);
+      border-inline-start: 4px solid var(--accent-slate);
+      border-radius: 6px;
+    }
+
+    .closure-done-panel p {
+      margin-block: 0 0.875rem;
+    }
+
+    /* Time Travel navigation */
+    .issue-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+    }
+
+    .issue-nav--header {
+      margin-block-start: 1.25rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .issue-nav--footer {
+      margin-block-start: 1.5rem;
+      padding-block-start: 1.25rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .issue-nav-link,
+    .issue-nav-disabled {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      min-block-size: 44px;
+      padding: 0.4375rem 0.875rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .issue-nav-link {
+      color: var(--link);
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .issue-nav-link:hover {
+      background-color: var(--surface);
+      border-color: var(--border-strong);
+      text-decoration: underline;
+    }
+
+    .issue-nav-link--archive {
+      color: var(--accent-slate);
+      background-color: var(--accent-slate-bg);
+      border-color: var(--border);
+    }
+
+    .issue-nav-disabled {
+      color: var(--text-muted);
+      background-color: transparent;
+      border: 1px dashed var(--border);
+      opacity: 0.72;
+      cursor: default;
+    }
+
+    .issue-nav-date {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    [hidden] {
+      display: none;
+    }
+
+    @media (min-width: 720px) {
+      .page-shell {
+        padding: 2.25rem 2rem 5rem;
+      }
+
+      .masthead h1 {
+        font-size: 2.5rem;
+      }
+
+      .story {
+        padding-block: 2.25rem;
+      }
+
+      .story-headline {
+        font-size: 1.625rem;
+      }
+
+      .story-columns {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+      }
+
+      .theme-options {
+        position: absolute;
+        inset-inline-end: 0;
+        inset-block-start: calc(100% + 0.25rem);
+        min-inline-size: 18rem;
+        z-index: 20;
+        flex-direction: column;
+        margin-block-start: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Przejdź do treści przeglądu</a>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead-topbar"><span class="masthead-date">Wydanie 2026-12-22 • 14:19 UTC</span><div class="masthead-controls"><div class="density-switch" role="group" aria-label="Tryb czytania"><button type="button" data-density-choice="full" aria-pressed="true">Pełne wydanie</button><button type="button" data-density-choice="scan" aria-pressed="false">Szybki skan</button></div><details class="theme-panel"><summary>Wygląd</summary><div class="theme-options" role="group" aria-label="Wybór motywu kontrastu"><button type="button" data-theme-choice="light-soft" aria-pressed="false">Jasny miękki</button><button type="button" data-theme-choice="light-high" aria-pressed="false">Jasny wysoki kontrast</button><button type="button" data-theme-choice="dark-soft" aria-pressed="false">Ciemny miękki</button><button type="button" data-theme-choice="dark-high" aria-pressed="false">Ciemny wysoki kontrast</button></div></details></div></div><h1>World Digest</h1><p class="masthead-subtitle"><span>Przegląd dnia 2026-12-22</span><span class="meta-dot" aria-hidden="true">•</span><span>Wybrane wątki: 3</span><span class="meta-dot" aria-hidden="true">•</span><span>ok. 3 min czytania</span><span class="meta-dot" aria-hidden="true">•</span><span>ostatnie 24 godzin</span></p><!-- WD_NAV_HEADER_START --><nav class="issue-nav issue-nav--header" aria-label="Wydania — góra"><a class="issue-nav-link issue-nav-link--prev" href="digest_2026-12-20.html" rel="prev"><span aria-hidden="true">←</span> Poprzednie <span class="issue-nav-date">(2026-12-20)</span></a><a class="issue-nav-link issue-nav-link--archive" href="index.html">Archiwum</a><span class="issue-nav-disabled issue-nav-link--next">Następne <span aria-hidden="true">→</span></span></nav><!-- WD_NAV_HEADER_END -->
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="topics-section" aria-label="Wybrane wątki"><div class="section-toolbar"><span class="section-label">Najważniejsze wydarzenia</span><button type="button" class="toggle-all-btn" data-action="toggle-all-topics" aria-expanded="false"><span class="label-expand">Rozwiń wszystkie</span><span class="label-collapse">Zwiń wszystkie</span></button></div><div class="stories-list"><article class="story" id="story-1" data-story-id="story-1"><div class="story-eyebrow"><span class="story-number">01</span><span class="badge-slate">Pełny tekst</span><span class="story-read-time">ok. 1 min czytania</span><span class="story-sources">BBC News (World) • Jacobin</span></div><h2 class="story-headline">Wybuch w zakładach amunicyjnych w Serbii oraz jego kontekst polityczny</h2><p class="story-lead">Liczba ofiar śmiertelnych grudniowego wybuchu w fabryce amunicji Prva Iskra w Bariču wzrosła do dwudziestu, a ponad 2200 budynków zostało uszkodzonych. Władze serbskie nie wykluczają sabotażu, podczas gdy amerykańskie służby wywiadowcze wiążą z incydentem rosyjski wywiad wojskowy GRU, co Kreml zdecydowanie odrzuca. Wydarzenia te nakładają się na kryzys polityczny w kraju, w którym po październikowym zwycięstwie ruchu studenckiego władzę sprawuje gabinet tymczasowy.</p><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--fact" style="flex-grow: 1"></span><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 1</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 1</span></span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-1" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" command="--copy-markdown" commandfor="story-1" data-action="copy-markdown" data-story-id="story-1">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (2)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Międzynarodowi komentatorzy i zachodni eksperci skupiają się na wątkach nacjonalistycznych i polityce zagranicznej nowego ruchu studenckiego, który odsunął od władzy prezydenta Aleksandara Vučicia. Krytycy wskazują jednak, że zagraniczna debata często redukuje znaczenie antykorupcyjnego ruchu do interesów geopolitycznych, pomijając jego oddolny i zróżnicowany ideowo charakter.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>Liczba ofiar śmiertelnych eksplozji w fabryce amunicji w Bariču wzrosła do dwudziestu, a ponad 2200 budynków uległo uszkodzeniu lub zniszczeniu.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Rzecznik Kremla Dmitrij Pieskov kategorycznie zaprzeczył doniesieniom o udziale rosyjskiego wywiadu GRU w wybuchu, nazywając te oskarżenia bezpodstawnymi.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Do Serbii przybyła grupa europejskich śledczych i prokuratorów, aby pomóc w ustaleniu przyczyn katastrofy w zakładach produkujących trotyl.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Międzynarodowa klasa ekspercka redukuje znaczenie serbskiego ruchu studenckiego wyłącznie do jego użyteczności dla zachodnich interesów kapitalistycznych, wyolbrzymiając kwestie polityki zagranicznej kosztem sprawiedliwości społecznej i praworządności.<span class="point-source"><a href="https://jacobin.com/2026/12/student-list-foreign-policy-nationalist" target="_blank" rel="noopener noreferrer">Jacobin</a></span></li><li>Ruch studencki opiera się na szerokiej, zróżnicowanej ideowo koalicji łączącej ludzi o poglądach lewicowych i prawicowych, którzy zjednoczyli się wokół demokracji uczestniczącej oraz zasad państwa prawa ponad podziałami.<span class="point-source"><a href="https://jacobin.com/2026/12/student-list-foreign-policy-nationalist" target="_blank" rel="noopener noreferrer">Jacobin</a></span></li></ul></div></div></div></details></article><article class="story" id="story-2" data-story-id="story-2"><div class="story-eyebrow"><span class="story-number">02</span><span class="badge-slate">Pełny tekst</span><span class="story-read-time">ok. 1 min czytania</span><span class="story-sources">BBC News (World)</span></div><h2 class="story-headline">USA przyjmują restrykcje eksportowe na chipy AI, Chiny i UE zapowiadają reakcję</h2><p class="story-lead">Parlament USA przyjął ustawę zaostrzającą kontrolę eksportu zaawansowanych chipów AI i nakazującą firmom śledzenie produktów, aby zapobiec ich przzemytowi do krajów objętych sankcjami. Decyzja zapadła po skandalu związanym z firmą Nvidia i obawami o nielegalny przepływ technologiczny do Chin. Chiny określiły te przepisy jako rażące i zapowiedziały środki odwetowe, podczas gdy Unia Europejska ostrzegła przed negatywnym wpływem na europejski przemysł i globalne łańcuchy dostaw.</p><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--fact" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 1</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 0</span></span><span class="badge-blindspot">Martwe pole: tylko koszyk Fakt (brak źródeł Perspektywa)</span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-2" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" command="--copy-markdown" commandfor="story-2" data-action="copy-markdown" data-story-id="story-2">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (1)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Nowe regulacje wynikają z obaw Waszyngtonu o utrzymanie przewagi technologicznej nad Chinami oraz skandalu wokół szefa Nvidii i jego relacji z domniemaną chińską agentką. Ustawa grozi zaostrzeniem napięć handlowych z sojusznikami, takimi jak Unia Europejska, ze względu na wymóg ograniczenia eksportu maszyn do produkcji półprzewodników.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>Izba Reprezentantów uchwaliła ustawę stosunkiem głosów 331 do 0, dzień po jednomyślnym przyjęciu pakietu przez Senat.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Nowe przepisy wymagają od przedsiębiorstw śledzenia chipów oraz nakładają na sojuszników USA obowiązek ograniczenia sprzedaży sprzętu do produkcji półprzewodników do Chin.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Unia Europejska wskazała na negatywny wpływ przepisów na europejskie firmy, w tym producenta maszyn litograficznych ASML.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><p class="perspective-empty">Brak źródeł z koszyka Perspektywa dla tego wątku w ostatnich 24 godzinach.</p></div></div></div></details></article><article class="story" id="story-3" data-story-id="story-3"><div class="story-eyebrow"><span class="story-number">03</span><span class="badge-slate">Pełny tekst</span><span class="story-read-time">ok. 1 min czytania</span><span class="story-sources">OKO.press</span></div><h2 class="story-headline">Prezydent Karol Nawrocki zawetował ustawę sankcyjną oraz nowelizację Kodeksu wyborczego</h2><p class="story-lead">Prezydent Karol Nawrocki podjął decyzję o zawetowaniu nowelizacji Kodeksu wyborczego oraz tzw. ustawy sankcyjnej. Premier Donald Tusk skrytykował te decyzje, oceniając je jako osłabienie bezpieczeństwa państwa i mechanizmów demokratycznych. Zawetowana ustawa sankcyjna miała m.in. przeciwdziałać omijaniu restrykcji nałożonych na Rosję i Białoruś oraz zwalczać dezinformację.</p><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 0</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 1</span></span><span class="badge-blindspot">Martwe pole: tylko koszyk Perspektywa (brak źródeł Fakt)</span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-3" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" command="--copy-markdown" commandfor="story-3" data-action="copy-markdown" data-story-id="story-3">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (1)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Spór dotyczy kompetencji organów państwowych w zakresie wdrażania międzynarodowych sankcji oraz konstytucyjnej zasady równości głosów w wyborach parlamentarnych, która według krytyków jest naruszana przez brak aktualizacji liczby mandatów w okręgach.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>Prezydent Karol Nawrocki zawetował nowelizację Kodeksu wyborczego oraz ustawę sankcyjną.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>Zawetowana ustawa sankcyjna zakładała m.in., że o wpisie na listę sankcyjną decydowałby jednoosobowo minister spraw wewnętrznych i administracji.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>Informacja o wecie prezydenta do ustawy sankcyjnej została natychmiast podana przez rosyjską agencję TASS.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Decyzja o wecie do ustawy sankcyjnej została uznana za osłabienie państwa w obliczu zagrożeń ze strony agresywnych państw oraz uniemożliwienie skutecznej walki z rosyjską dezinformacją i propagandą.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>Wstrzymanie nowelizacji Kodeksu wyborczego utrzymuje stan, w którym zasada równości wyborów nie jest realizowana z powodu braku aktualizacji liczby mandatów przypadających na poszczególne okręgi.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div></div></div></details></article></div></section><details class="status-panel notice-slate"><summary><span class="status-summary-text"><span>Status źródeł i walidacji</span><span class="status-summary-meta">Kanały: 8 aktywnych, 0 z błędem</span></span></summary><div class="status-body"><h3>Kanały RSS</h3><ul class="status-list"><li><strong>BBC News (World)</strong> (Fakt): Tylko skrót RSS, wpisy z okna: 23</li><li><strong>Deutsche Welle (DW)</strong> (Fakt): Tylko skrót RSS, wpisy z okna: 1</li><li><strong>Ośrodek Studiów Wschodnich (OSW)</strong> (Fakt): Tylko skrót RSS, wpisy z okna: 1</li><li><strong>Demagog</strong> (Fakt): Pełny tekst, wpisy z okna: 2</li><li><strong>Krytyka Polityczna</strong> (Perspektywa): Tylko skrót RSS, wpisy z okna: 4</li><li><strong>OKO.press</strong> (Perspektywa): Tylko skrót RSS, wpisy z okna: 16</li><li><strong>The Guardian (World)</strong> (Perspektywa): Tylko skrót RSS, wpisy z okna: 30</li><li><strong>Jacobin</strong> (Perspektywa): Pełny tekst, wpisy z okna: 4</li></ul><div class="status-block"><h3>Uwagi walidacji</h3><p>Brak uwag walidacji dla tego przeglądu.</p></div><p class="status-meta mono">Artykuły wejściowe: 81 | Klastry: 6 | Etap 1: gemini-3.5-flash-lite | Etap 2: gemini-3.8-flash</p></div></details>
+    </main>
+
+    <footer class="closure-footer" id="closure-ritual" data-digest-date="2026-12-22">
+      <div data-closure-container data-date="2026-12-22"><h2>Koniec dzisiejszego przeglądu</h2><p>Koniec dzisiejszego przeglądu. To wszystkie wybrane wątki z ostatnich 24 godzin.</p><div class="closure-actions"><button type="button" data-action="complete-digest">Zakończ przegląd na dziś</button></div><div class="closure-done-panel" id="closure-done-panel" hidden><p>Przegląd został zamknięty na dziś. Możesz zamknąć tę kartę.</p><button type="button" data-action="undo-complete">Cofnij</button></div></div><!-- WD_NAV_FOOTER_START --><nav class="issue-nav issue-nav--footer" aria-label="Wydania — dół"><a class="issue-nav-link issue-nav-link--prev" href="digest_2026-12-20.html" rel="prev"><span aria-hidden="true">←</span> Poprzednie <span class="issue-nav-date">(2026-12-20)</span></a><a class="issue-nav-link issue-nav-link--archive" href="index.html">Archiwum</a><span class="issue-nav-disabled issue-nav-link--next">Następne <span aria-hidden="true">→</span></span></nav><!-- WD_NAV_FOOTER_END -->
+    </footer>
+  </div>
+
+  <script id="digest-data" type="application/json">{"schema_version": "1.0", "generated_at_utc": "2026-12-22T14:19:15.502254Z", "window_hours": 24, "stage1_model": "gemini-3.5-flash-lite", "stage2_model": "gemini-3.8-flash", "input_article_count": 81, "selected_cluster_count": 6, "is_valid": true, "issues": [], "feed_statuses": [{"id": "bbc_world", "name": "BBC News (World)", "role": "FAKT", "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml", "http_status": 200, "total_entries": 31, "last_24h": 23, "avg_chars": 114, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "dw_world", "name": "Deutsche Welle (DW)", "role": "FAKT", "rss_url": "https://rss.dw.com/xml/rss-en-world", "http_status": 200, "total_entries": 12, "last_24h": 1, "avg_chars": 185, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "osw", "name": "Ośrodek Studiów Wschodnich (OSW)", "role": "FAKT", "rss_url": "https://www.osw.waw.pl/rss.xml", "http_status": 200, "total_entries": 10, "last_24h": 1, "avg_chars": 452, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "demagog", "name": "Demagog", "role": "FAKT", "rss_url": "https://demagog.org.pl/feed/", "http_status": 200, "total_entries": 30, "last_24h": 2, "avg_chars": 3452, "coverage_status": "FULL_TEXT", "error": null}, {"id": "krytyka_polityczna", "name": "Krytyka Polityczna", "role": "PERSPEKTYWA", "rss_url": "https://krytykapolityczna.pl/feed/", "http_status": 200, "total_entries": 10, "last_24h": 4, "avg_chars": 298, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "oko_press", "name": "OKO.press", "role": "PERSPEKTYWA", "rss_url": "https://oko.press/feed", "http_status": 200, "total_entries": 110, "last_24h": 16, "avg_chars": 332, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "guardian_world", "name": "The Guardian (World)", "role": "PERSPEKTYWA", "rss_url": "https://www.theguardian.com/world/rss", "http_status": 200, "total_entries": 45, "last_24h": 30, "avg_chars": 669, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "jacobin", "name": "Jacobin", "role": "PERSPEKTYWA", "rss_url": "https://jacobin.com/feed", "http_status": 200, "total_entries": 20, "last_24h": 4, "avg_chars": 14468, "coverage_status": "FULL_TEXT", "error": null}], "digest": {"topics": [{"topic_headline_pl": "Wybuch w zakładach amunicyjnych w Serbii oraz jego kontekst polityczny", "summary_pl": "Liczba ofiar śmiertelnych grudniowego wybuchu w fabryce amunicji Prva Iskra w Bariču wzrosła do dwudziestu, a ponad 2200 budynków zostało uszkodzonych. Władze serbskie nie wykluczają sabotażu, podczas gdy amerykańskie służby wywiadowcze wiążą z incydentem rosyjski wywiad wojskowy GRU, co Kreml zdecydowanie odrzuca. Wydarzenia te nakładają się na kryzys polityczny w kraju, w którym po październikowym zwycięstwie ruchu studenckiego władzę sprawuje gabinet tymczasowy.", "context_pl": "Międzynarodowi komentatorzy i zachodni eksperci skupiają się na wątkach nacjonalistycznych i polityce zagranicznej nowego ruchu studenckiego, który odsunął od władzy prezydenta Aleksandara Vučicia. Krytycy wskazują jednak, że zagraniczna debata często redukuje znaczenie antykorupcyjnego ruchu do interesów geopolitycznych, pomijając jego oddolny i zróżnicowany ideowo charakter.", "facts": [{"text": "Liczba ofiar śmiertelnych eksplozji w fabryce amunicji w Bariču wzrosła do dwudziestu, a ponad 2200 budynków uległo uszkodzeniu lub zniszczeniu.", "source_url": "https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Rzecznik Kremla Dmitrij Pieskov kategorycznie zaprzeczył doniesieniom o udziale rosyjskiego wywiadu GRU w wybuchu, nazywając te oskarżenia bezpodstawnymi.", "source_url": "https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Do Serbii przybyła grupa europejskich śledczych i prokuratorów, aby pomóc w ustaleniu przyczyn katastrofy w zakładach produkujących trotyl.", "source_url": "https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}], "left_perspective": [{"text": "Międzynarodowa klasa ekspercka redukuje znaczenie serbskiego ruchu studenckiego wyłącznie do jego użyteczności dla zachodnich interesów kapitalistycznych, wyolbrzymiając kwestie polityki zagranicznej kosztem sprawiedliwości społecznej i praworządności.", "source_url": "https://jacobin.com/2026/12/student-list-foreign-policy-nationalist", "source_name": "Jacobin"}, {"text": "Ruch studencki opiera się na szerokiej, zróżnicowanej ideowo koalicji łączącej ludzi o poglądach lewicowych i prawicowych, którzy zjednoczyli się wokół demokracji uczestniczącej oraz zasad państwa prawa ponad podziałami.", "source_url": "https://jacobin.com/2026/12/student-list-foreign-policy-nationalist", "source_name": "Jacobin"}], "coverage_status": "FULL_TEXT"}, {"topic_headline_pl": "USA przyjmują restrykcje eksportowe na chipy AI, Chiny i UE zapowiadają reakcję", "summary_pl": "Parlament USA przyjął ustawę zaostrzającą kontrolę eksportu zaawansowanych chipów AI i nakazującą firmom śledzenie produktów, aby zapobiec ich przzemytowi do krajów objętych sankcjami. Decyzja zapadła po skandalu związanym z firmą Nvidia i obawami o nielegalny przepływ technologiczny do Chin. Chiny określiły te przepisy jako rażące i zapowiedziały środki odwetowe, podczas gdy Unia Europejska ostrzegła przed negatywnym wpływem na europejski przemysł i globalne łańcuchy dostaw.", "context_pl": "Nowe regulacje wynikają z obaw Waszyngtonu o utrzymanie przewagi technologicznej nad Chinami oraz skandalu wokół szefa Nvidii i jego relacji z domniemaną chińską agentką. Ustawa grozi zaostrzeniem napięć handlowych z sojusznikami, takimi jak Unia Europejska, ze względu na wymóg ograniczenia eksportu maszyn do produkcji półprzewodników.", "facts": [{"text": "Izba Reprezentantów uchwaliła ustawę stosunkiem głosów 331 do 0, dzień po jednomyślnym przyjęciu pakietu przez Senat.", "source_url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Nowe przepisy wymagają od przedsiębiorstw śledzenia chipów oraz nakładają na sojuszników USA obowiązek ograniczenia sprzedaży sprzętu do produkcji półprzewodników do Chin.", "source_url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Unia Europejska wskazała na negatywny wpływ przepisów na europejskie firmy, w tym producenta maszyn litograficznych ASML.", "source_url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}], "left_perspective": null, "coverage_status": "FULL_TEXT"}, {"topic_headline_pl": "Prezydent Karol Nawrocki zawetował ustawę sankcyjną oraz nowelizację Kodeksu wyborczego", "summary_pl": "Prezydent Karol Nawrocki podjął decyzję o zawetowaniu nowelizacji Kodeksu wyborczego oraz tzw. ustawy sankcyjnej. Premier Donald Tusk skrytykował te decyzje, oceniając je jako osłabienie bezpieczeństwa państwa i mechanizmów demokratycznych. Zawetowana ustawa sankcyjna miała m.in. przeciwdziałać omijaniu restrykcji nałożonych na Rosję i Białoruś oraz zwalczać dezinformację.", "context_pl": "Spór dotyczy kompetencji organów państwowych w zakresie wdrażania międzynarodowych sankcji oraz konstytucyjnej zasady równości głosów w wyborach parlamentarnych, która według krytyków jest naruszana przez brak aktualizacji liczby mandatów w okręgach.", "facts": [{"text": "Prezydent Karol Nawrocki zawetował nowelizację Kodeksu wyborczego oraz ustawę sankcyjną.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej", "source_name": "OKO.press"}, {"text": "Zawetowana ustawa sankcyjna zakładała m.in., że o wpisie na listę sankcyjną decydowałby jednoosobowo minister spraw wewnętrznych i administracji.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej", "source_name": "OKO.press"}, {"text": "Informacja o wecie prezydenta do ustawy sankcyjnej została natychmiast podana przez rosyjską agencję TASS.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej", "source_name": "OKO.press"}], "left_perspective": [{"text": "Decyzja o wecie do ustawy sankcyjnej została uznana za osłabienie państwa w obliczu zagrożeń ze strony agresywnych państw oraz uniemożliwienie skutecznej walki z rosyjską dezinformacją i propagandą.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej", "source_name": "OKO.press"}, {"text": "Wstrzymanie nowelizacji Kodeksu wyborczego utrzymuje stan, w którym zasada równości wyborów nie jest realizowana z powodu braku aktualizacji liczby mandatów przypadających na poszczególne okręgi.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej", "source_name": "OKO.press"}], "coverage_status": "FULL_TEXT"}]}}</script>
+  <script id="digest-markdown" type="application/json">{"story-1": "## Wybuch w zakładach amunicyjnych w Serbii oraz jego kontekst polityczny\n\nLiczba ofiar śmiertelnych grudniowego wybuchu w fabryce amunicji Prva Iskra w Bariču wzrosła do dwudziestu, a ponad 2200 budynków zostało uszkodzonych. Władze serbskie nie wykluczają sabotażu, podczas gdy amerykańskie służby wywiadowcze wiążą z incydentem rosyjski wywiad wojskowy GRU, co Kreml zdecydowanie odrzuca. Wydarzenia te nakładają się na kryzys polityczny w kraju, w którym po październikowym zwycięstwie ruchu studenckiego władzę sprawuje gabinet tymczasowy.\n\n### Kontekst\nMiędzynarodowi komentatorzy i zachodni eksperci skupiają się na wątkach nacjonalistycznych i polityce zagranicznej nowego ruchu studenckiego, który odsunął od władzy prezydenta Aleksandara Vučicia. Krytycy wskazują jednak, że zagraniczna debata często redukuje znaczenie antykorupcyjnego ruchu do interesów geopolitycznych, pomijając jego oddolny i zróżnicowany ideowo charakter.\n\n### Fakty\n- Liczba ofiar śmiertelnych eksplozji w fabryce amunicji w Bariču wzrosła do dwudziestu, a ponad 2200 budynków uległo uszkodzeniu lub zniszczeniu. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&at_campaign=rss))\n- Rzecznik Kremla Dmitrij Pieskov kategorycznie zaprzeczył doniesieniom o udziale rosyjskiego wywiadu GRU w wybuchu, nazywając te oskarżenia bezpodstawnymi. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&at_campaign=rss))\n- Do Serbii przybyła grupa europejskich śledczych i prokuratorów, aby pomóc w ustaleniu przyczyn katastrofy w zakładach produkujących trotyl. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&at_campaign=rss))\n\n### Perspektywa progresywna\n- Międzynarodowa klasa ekspercka redukuje znaczenie serbskiego ruchu studenckiego wyłącznie do jego użyteczności dla zachodnich interesów kapitalistycznych, wyolbrzymiając kwestie polityki zagranicznej kosztem sprawiedliwości społecznej i praworządności. ([Jacobin](https://jacobin.com/2026/12/student-list-foreign-policy-nationalist))\n- Ruch studencki opiera się na szerokiej, zróżnicowanej ideowo koalicji łączącej ludzi o poglądach lewicowych i prawicowych, którzy zjednoczyli się wokół demokracji uczestniczącej oraz zasad państwa prawa ponad podziałami. ([Jacobin](https://jacobin.com/2026/12/student-list-foreign-policy-nationalist))", "story-2": "## USA przyjmują restrykcje eksportowe na chipy AI, Chiny i UE zapowiadają reakcję\n\nParlament USA przyjął ustawę zaostrzającą kontrolę eksportu zaawansowanych chipów AI i nakazującą firmom śledzenie produktów, aby zapobiec ich przzemytowi do krajów objętych sankcjami. Decyzja zapadła po skandalu związanym z firmą Nvidia i obawami o nielegalny przepływ technologiczny do Chin. Chiny określiły te przepisy jako rażące i zapowiedziały środki odwetowe, podczas gdy Unia Europejska ostrzegła przed negatywnym wpływem na europejski przemysł i globalne łańcuchy dostaw.\n\n### Kontekst\nNowe regulacje wynikają z obaw Waszyngtonu o utrzymanie przewagi technologicznej nad Chinami oraz skandalu wokół szefa Nvidii i jego relacji z domniemaną chińską agentką. Ustawa grozi zaostrzeniem napięć handlowych z sojusznikami, takimi jak Unia Europejska, ze względu na wymóg ograniczenia eksportu maszyn do produkcji półprzewodników.\n\n### Fakty\n- Izba Reprezentantów uchwaliła ustawę stosunkiem głosów 331 do 0, dzień po jednomyślnym przyjęciu pakietu przez Senat. ([BBC News (World)](https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss))\n- Nowe przepisy wymagają od przedsiębiorstw śledzenia chipów oraz nakładają na sojuszników USA obowiązek ograniczenia sprzedaży sprzętu do produkcji półprzewodników do Chin. ([BBC News (World)](https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss))\n- Unia Europejska wskazała na negatywny wpływ przepisów na europejskie firmy, w tym producenta maszyn litograficznych ASML. ([BBC News (World)](https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss))\n\n### Perspektywa progresywna\nBrak źródeł z koszyka Perspektywa dla tego wątku w ostatnich 24 godzinach.", "story-3": "## Prezydent Karol Nawrocki zawetował ustawę sankcyjną oraz nowelizację Kodeksu wyborczego\n\nPrezydent Karol Nawrocki podjął decyzję o zawetowaniu nowelizacji Kodeksu wyborczego oraz tzw. ustawy sankcyjnej. Premier Donald Tusk skrytykował te decyzje, oceniając je jako osłabienie bezpieczeństwa państwa i mechanizmów demokratycznych. Zawetowana ustawa sankcyjna miała m.in. przeciwdziałać omijaniu restrykcji nałożonych na Rosję i Białoruś oraz zwalczać dezinformację.\n\n### Kontekst\nSpór dotyczy kompetencji organów państwowych w zakresie wdrażania międzynarodowych sankcji oraz konstytucyjnej zasady równości głosów w wyborach parlamentarnych, która według krytyków jest naruszana przez brak aktualizacji liczby mandatów w okręgach.\n\n### Fakty\n- Prezydent Karol Nawrocki zawetował nowelizację Kodeksu wyborczego oraz ustawę sankcyjną. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej))\n- Zawetowana ustawa sankcyjna zakładała m.in., że o wpisie na listę sankcyjną decydowałby jednoosobowo minister spraw wewnętrznych i administracji. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej))\n- Informacja o wecie prezydenta do ustawy sankcyjnej została natychmiast podana przez rosyjską agencję TASS. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej))\n\n### Perspektywa progresywna\n- Decyzja o wecie do ustawy sankcyjnej została uznana za osłabienie państwa w obliczu zagrożeń ze strony agresywnych państw oraz uniemożliwienie skutecznej walki z rosyjską dezinformacją i propagandą. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej))\n- Wstrzymanie nowelizacji Kodeksu wyborczego utrzymuje stan, w którym zasada równości wyborów nie jest realizowana z powodu braku aktualizacji liczby mandatów przypadających na poszczególne okręgi. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej))"}</script>
+  <script>
+    (function () {
+      var VALID_THEMES = ["light-soft", "light-high", "dark-soft", "dark-high"];
+      var META_BG = {
+        "light-soft": "#FAF7F2",
+        "light-high": "#F7F4EE",
+        "dark-soft": "#1A1E22",
+        "dark-high": "#121518"
+      };
+
+      function applyTheme(theme, persist) {
+        if (VALID_THEMES.indexOf(theme) === -1) return;
+        document.documentElement.dataset.theme = theme;
+        var isDark = theme.indexOf("dark") === 0;
+        var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+        if (schemeMeta) schemeMeta.content = isDark ? "dark" : "light";
+        var colorMeta = document.querySelector('meta[name="theme-color"]');
+        if (colorMeta) colorMeta.content = META_BG[theme];
+
+        var buttons = document.querySelectorAll("[data-theme-choice]");
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].setAttribute(
+            "aria-pressed",
+            buttons[i].getAttribute("data-theme-choice") === theme ? "true" : "false"
+          );
+        }
+
+        if (persist) {
+          try {
+            localStorage.setItem("wd_theme", theme);
+          } catch (e) {}
+        }
+      }
+
+      var initialTheme = document.documentElement.dataset.theme || "light-soft";
+      applyTheme(initialTheme, false);
+
+      var themeButtons = document.querySelectorAll("[data-theme-choice]");
+      for (var i = 0; i < themeButtons.length; i++) {
+        themeButtons[i].addEventListener("click", function () {
+          applyTheme(this.getAttribute("data-theme-choice"), true);
+        });
+      }
+
+      window.addEventListener("storage", function (event) {
+        if (event.key === "wd_theme" && event.newValue) {
+          applyTheme(event.newValue, false);
+        }
+        if (event.key === "wd_density" && event.newValue) {
+          applyDensity(event.newValue, false);
+        }
+        if (readStorageKey && event.key === readStorageKey) {
+          syncReadFromStorage();
+        }
+      });
+
+      var VALID_DENSITIES = ["full", "scan"];
+      function applyDensity(density, persist) {
+        if (VALID_DENSITIES.indexOf(density) === -1) return;
+        document.documentElement.dataset.density = density;
+        var buttons = document.querySelectorAll("[data-density-choice]");
+        for (var d = 0; d < buttons.length; d++) {
+          buttons[d].setAttribute(
+            "aria-pressed",
+            buttons[d].getAttribute("data-density-choice") === density ? "true" : "false"
+          );
+        }
+        if (persist) {
+          try {
+            localStorage.setItem("wd_density", density);
+          } catch (e) {}
+        }
+      }
+
+      var initialDensity = document.documentElement.dataset.density || "full";
+      applyDensity(initialDensity, false);
+
+      var densityButtons = document.querySelectorAll("[data-density-choice]");
+      for (var d = 0; d < densityButtons.length; d++) {
+        densityButtons[d].addEventListener("click", function () {
+          applyDensity(this.getAttribute("data-density-choice"), true);
+        });
+      }
+
+      var toggleAllBtn = document.querySelector('[data-action="toggle-all-topics"]');
+      function syncToggleAllState() {
+        if (!toggleAllBtn) return;
+        var cards = document.querySelectorAll(".topic-card");
+        if (!cards.length) return;
+        var allOpen = true;
+        for (var j = 0; j < cards.length; j++) {
+          if (!cards[j].open) {
+            allOpen = false;
+            break;
+          }
+        }
+        toggleAllBtn.setAttribute("aria-expanded", allOpen ? "true" : "false");
+      }
+
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener("click", function () {
+          var expand = toggleAllBtn.getAttribute("aria-expanded") !== "true";
+          var cards = document.querySelectorAll(".topic-card");
+          for (var j = 0; j < cards.length; j++) {
+            cards[j].open = expand;
+          }
+          syncToggleAllState();
+        });
+      }
+
+      document.addEventListener(
+        "toggle",
+        function (event) {
+          if (event.target && event.target.classList && event.target.classList.contains("topic-card")) {
+            syncToggleAllState();
+          }
+        },
+        true
+      );
+
+      var footer = document.getElementById("closure-ritual");
+      var completeBtn = document.querySelector('[data-action="complete-digest"]');
+      var undoBtn = document.querySelector('[data-action="undo-complete"]');
+      var donePanel = document.getElementById("closure-done-panel");
+      var digestDate = footer ? footer.getAttribute("data-digest-date") : "";
+      var storageKey = digestDate ? "wd_closed_" + digestDate : "";
+      var readStorageKey = digestDate ? "wd_read_" + digestDate : "";
+
+      function loadReadSet() {
+        var set = {};
+        if (!readStorageKey) return set;
+        try {
+          var raw = localStorage.getItem(readStorageKey);
+          if (!raw) return set;
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            for (var r = 0; r < parsed.length; r++) {
+              if (typeof parsed[r] === "string") set[parsed[r]] = true;
+            }
+          }
+        } catch (e) {}
+        return set;
+      }
+
+      function saveReadSet(set) {
+        if (!readStorageKey) return;
+        try {
+          localStorage.setItem(readStorageKey, JSON.stringify(Object.keys(set)));
+        } catch (e) {}
+      }
+
+      function setStoryRead(storyId, isRead, persist) {
+        if (!storyId) return;
+        var article = document.getElementById(storyId);
+        if (article) {
+          if (isRead) {
+            article.setAttribute("data-read", "true");
+          } else {
+            article.removeAttribute("data-read");
+          }
+        }
+        var btn = document.querySelector('[data-action="toggle-read"][data-story-id="' + storyId + '"]');
+        if (btn) {
+          btn.setAttribute("aria-pressed", isRead ? "true" : "false");
+        }
+        if (persist) {
+          var readSet = loadReadSet();
+          if (isRead) {
+            readSet[storyId] = true;
+          } else {
+            delete readSet[storyId];
+          }
+          saveReadSet(readSet);
+        }
+      }
+
+      function syncReadFromStorage() {
+        var readSet = loadReadSet();
+        var buttons = document.querySelectorAll('[data-action="toggle-read"]');
+        for (var r = 0; r < buttons.length; r++) {
+          var sid = buttons[r].getAttribute("data-story-id");
+          setStoryRead(sid, Boolean(sid && readSet[sid]), false);
+        }
+      }
+
+      syncReadFromStorage();
+
+      var readButtons = document.querySelectorAll('[data-action="toggle-read"]');
+      for (var r = 0; r < readButtons.length; r++) {
+        readButtons[r].addEventListener("click", function () {
+          var sid = this.getAttribute("data-story-id");
+          var nextState = this.getAttribute("aria-pressed") !== "true";
+          setStoryRead(sid, nextState, true);
+        });
+      }
+
+      var markdownMap = {};
+      var markdownEl = document.getElementById("digest-markdown");
+      if (markdownEl && markdownEl.textContent) {
+        try {
+          markdownMap = JSON.parse(markdownEl.textContent);
+        } catch (e) {
+          markdownMap = {};
+        }
+      }
+
+      var copyTimers = new WeakMap();
+      var lastCopyMessage = "";
+
+      function legacyCopy(text) {
+        var previousFocus = document.activeElement;
+        var field = document.createElement("textarea");
+        field.value = text;
+        field.setAttribute("readonly", "");
+        field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+        document.body.appendChild(field);
+        field.select();
+        try {
+          return document.execCommand("copy");
+        } finally {
+          field.remove();
+          if (previousFocus && typeof previousFocus.focus === "function") {
+            previousFocus.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      function reportCopy(button, ok) {
+        var statusEl = button.nextElementSibling;
+        if (!statusEl) return;
+        clearTimeout(copyTimers.get(button));
+        button.removeAttribute("data-copied");
+        button.removeAttribute("data-failed");
+        var message = ok ? "Skopiowano jako Markdown" : "Nie udało się skopiować";
+        if (message === lastCopyMessage) {
+          message += "\u00A0";
+        }
+        lastCopyMessage = message;
+        statusEl.textContent = "";
+        button.setAttribute(ok ? "data-copied" : "data-failed", "");
+        requestAnimationFrame(function () {
+          statusEl.textContent = message;
+        });
+        copyTimers.set(
+          button,
+          setTimeout(function () {
+            button.removeAttribute("data-copied");
+            button.removeAttribute("data-failed");
+            statusEl.textContent = "";
+          }, 2500)
+        );
+      }
+
+      function copyMarkdown(button, storyId) {
+        var text = storyId && markdownMap[storyId] ? markdownMap[storyId] : "";
+        if (!text) {
+          reportCopy(button, false);
+          return;
+        }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(
+            function () {
+              reportCopy(button, true);
+            },
+            function () {
+              reportCopy(button, legacyCopy(text));
+            }
+          );
+          return;
+        }
+        reportCopy(button, legacyCopy(text));
+      }
+
+      if ("CommandEvent" in window) {
+        document.addEventListener(
+          "command",
+          function (event) {
+            if (event.command === "--copy-markdown" && event.source) {
+              var sid = event.source.getAttribute("data-story-id") || (event.target ? event.target.id : "");
+              copyMarkdown(event.source, sid);
+            }
+          },
+          true
+        );
+      } else {
+        document.addEventListener("click", function (event) {
+          if (event.defaultPrevented) return;
+          var btn = event.target.closest('button[command="--copy-markdown"]');
+          if (!btn) return;
+          var sid = btn.getAttribute("data-story-id") || btn.getAttribute("commandfor") || "";
+          copyMarkdown(btn, sid);
+        });
+      }
+
+      function setClosedState(isClosed, persist) {
+        if (completeBtn) completeBtn.hidden = isClosed;
+        if (donePanel) donePanel.hidden = !isClosed;
+        if (isClosed) {
+          var cards = document.querySelectorAll(".topic-card");
+          for (var k = 0; k < cards.length; k++) {
+            cards[k].open = false;
+          }
+          syncToggleAllState();
+        }
+        if (persist && storageKey) {
+          try {
+            if (isClosed) {
+              localStorage.setItem(storageKey, "1");
+            } else {
+              localStorage.removeItem(storageKey);
+            }
+          } catch (e) {}
+        }
+      }
+
+      if (storageKey) {
+        try {
+          if (localStorage.getItem(storageKey) === "1") {
+            setClosedState(true, false);
+          }
+        } catch (e) {}
+      }
+
+      if (completeBtn) {
+        completeBtn.addEventListener("click", function () {
+          setClosedState(true, true);
+        });
+      }
+
+      if (undoBtn) {
+        undoBtn.addEventListener("click", function () {
+          setClosedState(false, true);
+        });
+      }
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-22T14:19:15.502254Z",
+  "window_hours": 24,
+  "stage1_model": "gemini-3.5-flash-lite",
+  "stage2_model": "gemini-3.8-flash",
+  "input_article_count": 81,
+  "selected_cluster_count": 6,
+  "is_valid": true,
+  "issues": [],
+  "feed_statuses": [
+    {
+      "id": "bbc_world",
+      "name": "BBC News (World)",
+      "role": "FAKT",
+      "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "http_status": 200,
+      "total_entries": 31,
+      "last_24h": 23,
+      "avg_chars": 114,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "dw_world",
+      "name": "Deutsche Welle (DW)",
+      "role": "FAKT",
+      "rss_url": "https://rss.dw.com/xml/rss-en-world",
+      "http_status": 200,
+      "total_entries": 12,
+      "last_24h": 1,
+      "avg_chars": 185,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "osw",
+      "name": "Ośrodek Studiów Wschodnich (OSW)",
+      "role": "FAKT",
+      "rss_url": "https://www.osw.waw.pl/rss.xml",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 1,
+      "avg_chars": 452,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "demagog",
+      "name": "Demagog",
+      "role": "FAKT",
+      "rss_url": "https://demagog.org.pl/feed/",
+      "http_status": 200,
+      "total_entries": 30,
+      "last_24h": 2,
+      "avg_chars": 3452,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "krytyka_polityczna",
+      "name": "Krytyka Polityczna",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://krytykapolityczna.pl/feed/",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 4,
+      "avg_chars": 298,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "oko_press",
+      "name": "OKO.press",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://oko.press/feed",
+      "http_status": 200,
+      "total_entries": 110,
+      "last_24h": 16,
+      "avg_chars": 332,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "guardian_world",
+      "name": "The Guardian (World)",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://www.theguardian.com/world/rss",
+      "http_status": 200,
+      "total_entries": 45,
+      "last_24h": 30,
+      "avg_chars": 669,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "jacobin",
+      "name": "Jacobin",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://jacobin.com/feed",
+      "http_status": 200,
+      "total_entries": 20,
+      "last_24h": 4,
+      "avg_chars": 14468,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    }
+  ],
+  "digest": {
+    "topics": [
+      {
+        "topic_headline_pl": "Wybuch w zakładach amunicyjnych w Serbii oraz jego kontekst polityczny",
+        "summary_pl": "Liczba ofiar śmiertelnych grudniowego wybuchu w fabryce amunicji Prva Iskra w Bariču wzrosła do dwudziestu, a ponad 2200 budynków zostało uszkodzonych. Władze serbskie nie wykluczają sabotażu, podczas gdy amerykańskie służby wywiadowcze wiążą z incydentem rosyjski wywiad wojskowy GRU, co Kreml zdecydowanie odrzuca. Wydarzenia te nakładają się na kryzys polityczny w kraju, w którym po październikowym zwycięstwie ruchu studenckiego władzę sprawuje gabinet tymczasowy.",
+        "context_pl": "Międzynarodowi komentatorzy i zachodni eksperci skupiają się na wątkach nacjonalistycznych i polityce zagranicznej nowego ruchu studenckiego, który odsunął od władzy prezydenta Aleksandara Vučicia. Krytycy wskazują jednak, że zagraniczna debata często redukuje znaczenie antykorupcyjnego ruchu do interesów geopolitycznych, pomijając jego oddolny i zróżnicowany ideowo charakter.",
+        "facts": [
+          {
+            "text": "Liczba ofiar śmiertelnych eksplozji w fabryce amunicji w Bariču wzrosła do dwudziestu, a ponad 2200 budynków uległo uszkodzeniu lub zniszczeniu.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Rzecznik Kremla Dmitrij Pieskov kategorycznie zaprzeczył doniesieniom o udziale rosyjskiego wywiadu GRU w wybuchu, nazywając te oskarżenia bezpodstawnymi.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Do Serbii przybyła grupa europejskich śledczych i prokuratorów, aby pomóc w ustaleniu przyczyn katastrofy w zakładach produkujących trotyl.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Międzynarodowa klasa ekspercka redukuje znaczenie serbskiego ruchu studenckiego wyłącznie do jego użyteczności dla zachodnich interesów kapitalistycznych, wyolbrzymiając kwestie polityki zagranicznej kosztem sprawiedliwości społecznej i praworządności.",
+            "source_url": "https://jacobin.com/2026/12/student-list-foreign-policy-nationalist",
+            "source_name": "Jacobin"
+          },
+          {
+            "text": "Ruch studencki opiera się na szerokiej, zróżnicowanej ideowo koalicji łączącej ludzi o poglądach lewicowych i prawicowych, którzy zjednoczyli się wokół demokracji uczestniczącej oraz zasad państwa prawa ponad podziałami.",
+            "source_url": "https://jacobin.com/2026/12/student-list-foreign-policy-nationalist",
+            "source_name": "Jacobin"
+          }
+        ],
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "USA przyjmują restrykcje eksportowe na chipy AI, Chiny i UE zapowiadają reakcję",
+        "summary_pl": "Parlament USA przyjął ustawę zaostrzającą kontrolę eksportu zaawansowanych chipów AI i nakazującą firmom śledzenie produktów, aby zapobiec ich przzemytowi do krajów objętych sankcjami. Decyzja zapadła po skandalu związanym z firmą Nvidia i obawami o nielegalny przepływ technologiczny do Chin. Chiny określiły te przepisy jako rażące i zapowiedziały środki odwetowe, podczas gdy Unia Europejska ostrzegła przed negatywnym wpływem na europejski przemysł i globalne łańcuchy dostaw.",
+        "context_pl": "Nowe regulacje wynikają z obaw Waszyngtonu o utrzymanie przewagi technologicznej nad Chinami oraz skandalu wokół szefa Nvidii i jego relacji z domniemaną chińską agentką. Ustawa grozi zaostrzeniem napięć handlowych z sojusznikami, takimi jak Unia Europejska, ze względu na wymóg ograniczenia eksportu maszyn do produkcji półprzewodników.",
+        "facts": [
+          {
+            "text": "Izba Reprezentantów uchwaliła ustawę stosunkiem głosów 331 do 0, dzień po jednomyślnym przyjęciu pakietu przez Senat.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Nowe przepisy wymagają od przedsiębiorstw śledzenia chipów oraz nakładają na sojuszników USA obowiązek ograniczenia sprzedaży sprzętu do produkcji półprzewodników do Chin.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Unia Europejska wskazała na negatywny wpływ przepisów na europejskie firmy, w tym producenta maszyn litograficznych ASML.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Prezydent Karol Nawrocki zawetował ustawę sankcyjną oraz nowelizację Kodeksu wyborczego",
+        "summary_pl": "Prezydent Karol Nawrocki podjął decyzję o zawetowaniu nowelizacji Kodeksu wyborczego oraz tzw. ustawy sankcyjnej. Premier Donald Tusk skrytykował te decyzje, oceniając je jako osłabienie bezpieczeństwa państwa i mechanizmów demokratycznych. Zawetowana ustawa sankcyjna miała m.in. przeciwdziałać omijaniu restrykcji nałożonych na Rosję i Białoruś oraz zwalczać dezinformację.",
+        "context_pl": "Spór dotyczy kompetencji organów państwowych w zakresie wdrażania międzynarodowych sankcji oraz konstytucyjnej zasady równości głosów w wyborach parlamentarnych, która według krytyków jest naruszana przez brak aktualizacji liczby mandatów w okręgach.",
+        "facts": [
+          {
+            "text": "Prezydent Karol Nawrocki zawetował nowelizację Kodeksu wyborczego oraz ustawę sankcyjną.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Zawetowana ustawa sankcyjna zakładała m.in., że o wpisie na listę sankcyjną decydowałby jednoosobowo minister spraw wewnętrznych i administracji.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Informacja o wecie prezydenta do ustawy sankcyjnej została natychmiast podana przez rosyjską agencję TASS.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej",
+            "source_name": "OKO.press"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Decyzja o wecie do ustawy sankcyjnej została uznana za osłabienie państwa w obliczu zagrożeń ze strony agresywnych państw oraz uniemożliwienie skutecznej walki z rosyjską dezinformacją i propagandą.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Wstrzymanie nowelizacji Kodeksu wyborczego utrzymuje stan, w którym zasada równości wyborów nie jest realizowana z powodu braku aktualizacji liczby mandatów przypadających na poszczególne okręgi.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej",
+            "source_name": "OKO.press"
+          }
+        ],
+        "coverage_status": "FULL_TEXT"
+      }
+    ]
+  }
+}
