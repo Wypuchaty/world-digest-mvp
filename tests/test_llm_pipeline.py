@@ -609,3 +609,56 @@ def test_run_pipeline_passes_recent_context_to_stage2(tmp_path: Path) -> None:
     assert result.digest.topics[0].whats_new_pl == (
         "Strony uzgodniły harmonogram konsultacji na kolejny miesiąc."
     )
+
+
+def test_stage2_timeout_triggers_sticky_fallback() -> None:
+    import time as _time
+
+    a1 = _article("https://bbc.test/topic-timeout", title="Temat timeout")
+    selection = Stage1Selection(
+        clusters=[
+            TopicCluster(
+                working_title_pl="Klaster timeout",
+                rationale_pl="Test twardego limitu czasu",
+                article_urls=[a1.url],
+            )
+        ]
+    )
+    fallback_json = TopicSynthesis(
+        topic_headline_pl="Wątek z fallbacku po timeout",
+        facts=[
+            CitedPoint(
+                text="Fakt.",
+                source_url=a1.url,
+                source_name=a1.source_name,
+            )
+        ],
+        coverage_status="FULL_TEXT",
+    ).model_dump_json()
+
+    class SlowThenFastInteractions:
+        def __init__(self) -> None:
+            self.calls: list[dict[str, Any]] = []
+
+        def create(self, **kwargs: Any) -> SimpleNamespace:
+            self.calls.append(kwargs)
+            if len(self.calls) == 1:
+                _time.sleep(0.4)
+                raise AssertionError("Pierwsze wywołanie powinno zostać przerwane timeoutem")
+            return SimpleNamespace(output_text=fallback_json)
+
+    client = SimpleNamespace(interactions=SlowThenFastInteractions())
+    result = synthesize_digest(
+        selection,
+        [a1],
+        client=client,
+        model="gemini-3.8-flash",
+        fallback_model="gemini-3.5-flash-lite",
+        call_timeout_sec=0.1,
+        max_retries_per_cluster=0,
+        retry_delay_sec=0.0,
+    )
+    assert len(client.interactions.calls) == 2
+    assert client.interactions.calls[0]["model"] == "gemini-3.8-flash"
+    assert client.interactions.calls[1]["model"] == "gemini-3.5-flash-lite"
+    assert result.topics[0].topic_headline_pl == "Wątek z fallbacku po timeout"

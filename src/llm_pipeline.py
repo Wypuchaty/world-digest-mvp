@@ -5,6 +5,7 @@ import os
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -155,19 +156,37 @@ def _call_structured_interaction(
     user_input: str,
     response_model: type[T],
     temperature: float = 0.1,
+    call_timeout_sec: Optional[float] = None,
 ) -> T:
-    interaction = client.interactions.create(
-        model=model,
-        system_instruction=system_instruction,
-        input=user_input,
-        response_format={
-            "type": "text",
-            "mime_type": "application/json",
-            "schema": response_model.model_json_schema(),
-        },
-        generation_config={"temperature": temperature},
-        store=False,
-    )
+    def _invoke() -> Any:
+        return client.interactions.create(
+            model=model,
+            system_instruction=system_instruction,
+            input=user_input,
+            response_format={
+                "type": "text",
+                "mime_type": "application/json",
+                "schema": response_model.model_json_schema(),
+            },
+            generation_config={"temperature": temperature},
+            store=False,
+        )
+
+    if call_timeout_sec is not None and call_timeout_sec > 0:
+        executor = ThreadPoolExecutor(max_workers=1)
+        future = executor.submit(_invoke)
+        try:
+            interaction = future.result(timeout=call_timeout_sec)
+        except FuturesTimeoutError as exc:
+            future.cancel()
+            executor.shutdown(wait=False, cancel_futures=True)
+            raise TimeoutError(
+                f"Przekroczono limit czasu ({call_timeout_sec:.0f}s) dla modelu {model}."
+            ) from exc
+        else:
+            executor.shutdown(wait=False)
+    else:
+        interaction = _invoke()
 
     output_text = getattr(interaction, "output_text", None)
     if not isinstance(output_text, str) or not output_text.strip():
@@ -184,6 +203,9 @@ def select_and_group_topics(
     client: Any,
     model: str = DEFAULT_STAGE1_MODEL,
     max_topics: int = DEFAULT_MAX_TOPICS,
+    call_timeout_sec: Optional[float] = 60.0,
+    max_retries: int = 0,
+    retry_delay_sec: float = 3.0,
 ) -> Stage1Selection:
     if not articles or max_topics <= 0:
         return Stage1Selection(clusters=[])
@@ -205,14 +227,35 @@ def select_and_group_topics(
         f"{json.dumps(compact_articles, ensure_ascii=False, indent=2)}"
     )
 
-    raw_selection = _call_structured_interaction(
-        client,
-        model=model,
-        system_instruction=STAGE1_SYSTEM_INSTRUCTION,
-        user_input=user_input,
-        response_model=Stage1Selection,
-        temperature=0.1,
-    )
+    attempts = max(1, 1 + max_retries)
+    raw_selection: Optional[Stage1Selection] = None
+    last_exc: Optional[Exception] = None
+    for attempt in range(attempts):
+        try:
+            raw_selection = _call_structured_interaction(
+                client,
+                model=model,
+                system_instruction=STAGE1_SYSTEM_INSTRUCTION,
+                user_input=user_input,
+                response_model=Stage1Selection,
+                temperature=0.1,
+                call_timeout_sec=call_timeout_sec,
+            )
+            break
+        except Exception as exc:
+            last_exc = exc
+            if attempt + 1 < attempts:
+                print(
+                    f"Ostrzeżenie Etapu 1: próba {attempt + 1}/{attempts} nie powiodła się ({exc}) "
+                    f"— ponawiam za {retry_delay_sec:.0f}s.",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                if retry_delay_sec > 0:
+                    time.sleep(retry_delay_sec)
+    if raw_selection is None:
+        assert last_exc is not None
+        raise last_exc
 
     by_url = _index_articles_by_url(articles)
     sanitized_clusters: list[TopicCluster] = []
@@ -303,6 +346,7 @@ def synthesize_digest(
     fallback_model: Optional[str] = DEFAULT_STAGE1_MODEL,
     max_retries_per_cluster: int = 0,
     retry_delay_sec: float = 1.5,
+    call_timeout_sec: Optional[float] = 60.0,
     previous_context: Optional[list[dict[str, Any]]] = None,
 ) -> DigestOutput:
     if not selection.clusters:
@@ -353,11 +397,19 @@ def synthesize_digest(
     attempts = max(1, 1 + max_retries_per_cluster)
     active_model = model
 
-    for cluster_payload in payload_clusters:
+    total_clusters = len(payload_clusters)
+    for idx, cluster_payload in enumerate(payload_clusters, start=1):
+        title = cluster_payload.get("working_title_pl", "")
         user_input = (
             "WĄTEK DO SYNTEZY (JSON):\n"
             f"{json.dumps(cluster_payload, ensure_ascii=False, indent=2)}"
         )
+        print(
+            f"Etap 2 [{idx}/{total_clusters}]: synteza '{title}' ({active_model})...",
+            file=sys.stderr,
+            flush=True,
+        )
+        started = time.monotonic()
         cluster_error: Optional[Exception] = None
         for attempt in range(attempts):
             try:
@@ -368,9 +420,16 @@ def synthesize_digest(
                     user_input=user_input,
                     response_model=TopicSynthesis,
                     temperature=0.1,
+                    call_timeout_sec=call_timeout_sec,
                 )
                 topics.append(topic)
                 cluster_error = None
+                elapsed = time.monotonic() - started
+                print(
+                    f"Etap 2 [{idx}/{total_clusters}]: gotowe w {elapsed:.1f}s ({active_model}).",
+                    file=sys.stderr,
+                    flush=True,
+                )
                 break
             except Exception as exc:
                 cluster_error = exc
@@ -386,8 +445,10 @@ def synthesize_digest(
                 f"Ostrzeżenie Etapu 2: model '{active_model}' niedostępny ({cluster_error}) "
                 f"— przełączam na fallback '{fallback_model}' dla bieżącego i kolejnych wątków.",
                 file=sys.stderr,
+                flush=True,
             )
             active_model = fallback_model
+            fb_started = time.monotonic()
             try:
                 topic = _call_structured_interaction(
                     client,
@@ -396,18 +457,25 @@ def synthesize_digest(
                     user_input=user_input,
                     response_model=TopicSynthesis,
                     temperature=0.1,
+                    call_timeout_sec=call_timeout_sec,
                 )
                 topics.append(topic)
                 cluster_error = None
+                elapsed = time.monotonic() - fb_started
+                print(
+                    f"Etap 2 [{idx}/{total_clusters}]: gotowe z fallbacku w {elapsed:.1f}s ({active_model}).",
+                    file=sys.stderr,
+                    flush=True,
+                )
             except Exception as exc:
                 cluster_error = exc
 
         if cluster_error is not None:
             last_error = cluster_error
-            title = cluster_payload.get("working_title_pl", "")
             print(
                 f"Ostrzeżenie Etapu 2: pominięto wątek '{title}' po błędzie: {cluster_error}",
                 file=sys.stderr,
+                flush=True,
             )
 
     if not topics and last_error is not None:
@@ -447,6 +515,7 @@ def run_pipeline(
         client=active_client,
         model=resolved_stage1,
         max_topics=max_topics,
+        max_retries=2 if client is None else 0,
     )
     print(
         f"Etap 1 zakończony: wybrano {len(selection.clusters)} klastrów.",
