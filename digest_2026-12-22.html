@@ -46,6 +46,7 @@
   <meta name="theme-color" content="#FAF7F2">
   <meta name="mobile-web-app-capable" content="yes">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="World Digest RSS" href="feed.xml">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FAF7F2'/%3E%3Crect x='5' y='7' width='22' height='4' rx='2' fill='%233D5A73'/%3E%3Crect x='5' y='14' width='16' height='3' rx='1.5' fill='%233D5A73' opacity='0.75'/%3E%3Crect x='5' y='20' width='19' height='3' rx='1.5' fill='%233D5A73' opacity='0.55'/%3E%3C/svg%3E">
   <title>World Digest — 2026-12-22</title>
@@ -188,7 +189,7 @@
       text-rendering: optimizeLegibility;
     }
 
-    em, i, cite, address, dfn, var {
+    em, i, cite, address, dfn, var, blockquote {
       font-style: normal;
     }
 
@@ -211,7 +212,7 @@
       text-decoration-thickness: 2px;
     }
 
-    :where(a, button, summary, input):focus-visible {
+    :where(a, button, summary, input, select):focus-visible {
       outline: 3px solid var(--focus);
       outline-offset: 3px;
       border-radius: 4px;
@@ -443,6 +444,217 @@
       display: none;
     }
 
+    /* Audio briefing bar (B5) */
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.625rem 0.875rem;
+      margin-block: 0.25rem 0.75rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent-slate);
+      border-radius: 8px;
+      background-color: var(--surface-soft);
+    }
+
+    .audio-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--accent-slate);
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .audio-btn {
+      min-block-size: 44px;
+      padding: 0.4375rem 0.875rem;
+      font-size: 0.875rem;
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .audio-rate-label {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-inline-start: 0.25rem;
+    }
+
+    .audio-rate-select {
+      min-block-size: 44px;
+      padding: 0.375rem 0.625rem;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--text);
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+    }
+
+    .audio-status {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .audio-status:empty {
+      display: none;
+    }
+
+    /* Content muting filter (B3) */
+    .mute-panel {
+      margin-block: 0.25rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--surface-soft);
+    }
+
+    .mute-panel > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 44px;
+      padding: 0.5rem 0.9375rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .mute-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .mute-panel > summary::before {
+      content: "";
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+      flex-shrink: 0;
+    }
+
+    .mute-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .mute-count {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--accent-slate);
+    }
+
+    .mute-panel-body {
+      padding: 0.75rem 1rem 1rem;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .mute-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .mute-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .mute-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .mute-input {
+      flex: 1 1 14rem;
+      min-block-size: 44px;
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      color: var(--text);
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+    }
+
+    .mute-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .mute-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      min-block-size: 44px;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background-color: var(--accent-slate-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-slate);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .mute-chip:hover {
+      background-color: var(--surface-elevated);
+    }
+
+    .mute-status {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .mute-status:empty {
+      display: none;
+    }
+
+    .story-mute-shield {
+      margin-block: 0;
+    }
+
+    .story-mute-reveal {
+      inline-size: 100%;
+      text-align: start;
+      min-block-size: 44px;
+      padding: 0.875rem 1.125rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent-slate);
+      background-color: var(--surface-soft);
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .story-mute-reveal:hover {
+      background-color: var(--surface);
+    }
+
+    .mute-match-word {
+      font-weight: 700;
+      color: var(--accent-slate);
+    }
+
+    .story[data-muted="true"] .story-body {
+      display: none;
+    }
+
     /* Editorial story flow */
     .stories-list {
       display: flex;
@@ -457,6 +669,75 @@
 
     .story:last-child {
       border-block-end: none;
+    }
+
+    /* Keyboard navigation active story (B4) */
+    .story[data-active="true"] {
+      outline: 3px solid var(--focus);
+      outline-offset: 6px;
+      border-radius: 8px;
+    }
+
+    .shortcuts-panel {
+      margin-block-start: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--bg);
+    }
+
+    .shortcuts-panel > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 44px;
+      padding: 0.5rem 0.9375rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .shortcuts-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .shortcuts-panel > summary::before {
+      content: "";
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+      flex-shrink: 0;
+    }
+
+    .shortcuts-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .shortcuts-list {
+      list-style: none;
+      margin: 0;
+      padding: 0.75rem 1rem 1rem;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      font-style: normal;
+      padding: 0.125rem 0.4375rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface-soft);
+      color: var(--text);
     }
 
     .story-eyebrow {
@@ -595,6 +876,28 @@
       color: var(--text-secondary);
       margin-block: 0 1.25rem;
       max-inline-size: 44rem;
+    }
+
+    /* Topic continuity (B1) */
+    .badge-continuation {
+      border: 1px solid var(--border-strong);
+    }
+
+    .story-whats-new {
+      margin-block: 0 1.125rem;
+      padding: 0.6875rem 1rem;
+      background-color: var(--accent-slate-bg);
+      border-inline-start: 3px solid var(--accent-slate);
+      border-radius: 0 6px 6px 0;
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      max-inline-size: 44rem;
+    }
+
+    .story-whats-new-label {
+      font-weight: 700;
+      color: var(--accent-slate);
     }
 
     /* Source coverage bar and blindspot badge */
@@ -803,6 +1106,63 @@
       margin: 0;
       color: var(--text-muted);
       font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* Quotes & timeline (B2) */
+    .story-quotes,
+    .story-timeline {
+      padding: 1.125rem 1.25rem;
+      border-radius: 8px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .story-quotes h3,
+    .story-timeline h3 {
+      font-size: 0.9375rem;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--text);
+      margin-block: 0 0.875rem;
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .quotes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    .quote-item {
+      margin: 0;
+      padding: 0.75rem 1rem;
+      border-inline-start: 3px solid var(--accent-slate);
+      background-color: var(--bg);
+      border-radius: 0 6px 6px 0;
+      font-style: normal;
+    }
+
+    .quote-item p {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.96875rem;
+      line-height: 1.6;
+    }
+
+    .quote-attribution {
+      margin-block-start: 0.375rem;
+    }
+
+    .timeline-list {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      color: var(--text-secondary);
+      font-size: 0.96875rem;
       line-height: 1.6;
     }
 
@@ -1065,20 +1425,20 @@
   <a href="#main-content" class="skip-link">Przejdź do treści przeglądu</a>
   <div class="page-shell">
     <header class="masthead">
-      <div class="masthead-topbar"><span class="masthead-date">Wydanie 2026-12-22 • 14:19 UTC</span><div class="masthead-controls"><div class="density-switch" role="group" aria-label="Tryb czytania"><button type="button" data-density-choice="full" aria-pressed="true">Pełne wydanie</button><button type="button" data-density-choice="scan" aria-pressed="false">Szybki skan</button></div><details class="theme-panel"><summary>Wygląd</summary><div class="theme-options" role="group" aria-label="Wybór motywu kontrastu"><button type="button" data-theme-choice="light-soft" aria-pressed="false">Jasny miękki</button><button type="button" data-theme-choice="light-high" aria-pressed="false">Jasny wysoki kontrast</button><button type="button" data-theme-choice="dark-soft" aria-pressed="false">Ciemny miękki</button><button type="button" data-theme-choice="dark-high" aria-pressed="false">Ciemny wysoki kontrast</button></div></details></div></div><h1>World Digest</h1><p class="masthead-subtitle"><span>Przegląd dnia 2026-12-22</span><span class="meta-dot" aria-hidden="true">•</span><span>Wybrane wątki: 3</span><span class="meta-dot" aria-hidden="true">•</span><span>ok. 3 min czytania</span><span class="meta-dot" aria-hidden="true">•</span><span>ostatnie 24 godzin</span></p><!-- WD_NAV_HEADER_START --><nav class="issue-nav issue-nav--header" aria-label="Wydania — góra"><a class="issue-nav-link issue-nav-link--prev" href="digest_2026-12-20.html" rel="prev"><span aria-hidden="true">←</span> Poprzednie <span class="issue-nav-date">(2026-12-20)</span></a><a class="issue-nav-link issue-nav-link--archive" href="index.html">Archiwum</a><span class="issue-nav-disabled issue-nav-link--next">Następne <span aria-hidden="true">→</span></span></nav><!-- WD_NAV_HEADER_END -->
+      <div class="masthead-topbar"><span class="masthead-date">Wydanie 2026-12-22 • 15:15 UTC</span><div class="masthead-controls"><div class="density-switch" role="group" aria-label="Tryb czytania"><button type="button" data-density-choice="full" aria-pressed="true">Pełne wydanie</button><button type="button" data-density-choice="scan" aria-pressed="false">Szybki skan</button></div><details class="theme-panel"><summary>Wygląd</summary><div class="theme-options" role="group" aria-label="Wybór motywu kontrastu"><button type="button" data-theme-choice="light-soft" aria-pressed="false">Jasny miękki</button><button type="button" data-theme-choice="light-high" aria-pressed="false">Jasny wysoki kontrast</button><button type="button" data-theme-choice="dark-soft" aria-pressed="false">Ciemny miękki</button><button type="button" data-theme-choice="dark-high" aria-pressed="false">Ciemny wysoki kontrast</button></div></details></div></div><h1>World Digest</h1><p class="masthead-subtitle"><span>Przegląd dnia 2026-12-22</span><span class="meta-dot" aria-hidden="true">•</span><span>Wybrane wątki: 4</span><span class="meta-dot" aria-hidden="true">•</span><span>ok. 5 min czytania</span><span class="meta-dot" aria-hidden="true">•</span><span>ostatnie 24 godzin</span></p><!-- WD_NAV_HEADER_START --><nav class="issue-nav issue-nav--header" aria-label="Wydania — góra"><a class="issue-nav-link issue-nav-link--prev" href="digest_2026-12-20.html" rel="prev"><span aria-hidden="true">←</span> Poprzednie <span class="issue-nav-date">(2026-12-20)</span></a><a class="issue-nav-link issue-nav-link--archive" href="index.html">Archiwum</a><span class="issue-nav-disabled issue-nav-link--next">Następne <span aria-hidden="true">→</span></span></nav><!-- WD_NAV_HEADER_END -->
     </header>
 
     <main id="main-content" tabindex="-1">
-      <section class="topics-section" aria-label="Wybrane wątki"><div class="section-toolbar"><span class="section-label">Najważniejsze wydarzenia</span><button type="button" class="toggle-all-btn" data-action="toggle-all-topics" aria-expanded="false"><span class="label-expand">Rozwiń wszystkie</span><span class="label-collapse">Zwiń wszystkie</span></button></div><div class="stories-list"><article class="story" id="story-1" data-story-id="story-1"><div class="story-eyebrow"><span class="story-number">01</span><span class="badge-slate">Pełny tekst</span><span class="story-read-time">ok. 1 min czytania</span><span class="story-sources">BBC News (World) • Jacobin</span></div><h2 class="story-headline">Wybuch w zakładach amunicyjnych w Serbii oraz jego kontekst polityczny</h2><p class="story-lead">Liczba ofiar śmiertelnych grudniowego wybuchu w fabryce amunicji Prva Iskra w Bariču wzrosła do dwudziestu, a ponad 2200 budynków zostało uszkodzonych. Władze serbskie nie wykluczają sabotażu, podczas gdy amerykańskie służby wywiadowcze wiążą z incydentem rosyjski wywiad wojskowy GRU, co Kreml zdecydowanie odrzuca. Wydarzenia te nakładają się na kryzys polityczny w kraju, w którym po październikowym zwycięstwie ruchu studenckiego władzę sprawuje gabinet tymczasowy.</p><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--fact" style="flex-grow: 1"></span><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 1</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 1</span></span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-1" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" command="--copy-markdown" commandfor="story-1" data-action="copy-markdown" data-story-id="story-1">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (2)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Międzynarodowi komentatorzy i zachodni eksperci skupiają się na wątkach nacjonalistycznych i polityce zagranicznej nowego ruchu studenckiego, który odsunął od władzy prezydenta Aleksandara Vučicia. Krytycy wskazują jednak, że zagraniczna debata często redukuje znaczenie antykorupcyjnego ruchu do interesów geopolitycznych, pomijając jego oddolny i zróżnicowany ideowo charakter.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>Liczba ofiar śmiertelnych eksplozji w fabryce amunicji w Bariču wzrosła do dwudziestu, a ponad 2200 budynków uległo uszkodzeniu lub zniszczeniu.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Rzecznik Kremla Dmitrij Pieskov kategorycznie zaprzeczył doniesieniom o udziale rosyjskiego wywiadu GRU w wybuchu, nazywając te oskarżenia bezpodstawnymi.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Do Serbii przybyła grupa europejskich śledczych i prokuratorów, aby pomóc w ustaleniu przyczyn katastrofy w zakładach produkujących trotyl.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Międzynarodowa klasa ekspercka redukuje znaczenie serbskiego ruchu studenckiego wyłącznie do jego użyteczności dla zachodnich interesów kapitalistycznych, wyolbrzymiając kwestie polityki zagranicznej kosztem sprawiedliwości społecznej i praworządności.<span class="point-source"><a href="https://jacobin.com/2026/12/student-list-foreign-policy-nationalist" target="_blank" rel="noopener noreferrer">Jacobin</a></span></li><li>Ruch studencki opiera się na szerokiej, zróżnicowanej ideowo koalicji łączącej ludzi o poglądach lewicowych i prawicowych, którzy zjednoczyli się wokół demokracji uczestniczącej oraz zasad państwa prawa ponad podziałami.<span class="point-source"><a href="https://jacobin.com/2026/12/student-list-foreign-policy-nationalist" target="_blank" rel="noopener noreferrer">Jacobin</a></span></li></ul></div></div></div></details></article><article class="story" id="story-2" data-story-id="story-2"><div class="story-eyebrow"><span class="story-number">02</span><span class="badge-slate">Pełny tekst</span><span class="story-read-time">ok. 1 min czytania</span><span class="story-sources">BBC News (World)</span></div><h2 class="story-headline">USA przyjmują restrykcje eksportowe na chipy AI, Chiny i UE zapowiadają reakcję</h2><p class="story-lead">Parlament USA przyjął ustawę zaostrzającą kontrolę eksportu zaawansowanych chipów AI i nakazującą firmom śledzenie produktów, aby zapobiec ich przzemytowi do krajów objętych sankcjami. Decyzja zapadła po skandalu związanym z firmą Nvidia i obawami o nielegalny przepływ technologiczny do Chin. Chiny określiły te przepisy jako rażące i zapowiedziały środki odwetowe, podczas gdy Unia Europejska ostrzegła przed negatywnym wpływem na europejski przemysł i globalne łańcuchy dostaw.</p><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--fact" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 1</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 0</span></span><span class="badge-blindspot">Martwe pole: tylko koszyk Fakt (brak źródeł Perspektywa)</span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-2" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" command="--copy-markdown" commandfor="story-2" data-action="copy-markdown" data-story-id="story-2">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (1)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Nowe regulacje wynikają z obaw Waszyngtonu o utrzymanie przewagi technologicznej nad Chinami oraz skandalu wokół szefa Nvidii i jego relacji z domniemaną chińską agentką. Ustawa grozi zaostrzeniem napięć handlowych z sojusznikami, takimi jak Unia Europejska, ze względu na wymóg ograniczenia eksportu maszyn do produkcji półprzewodników.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>Izba Reprezentantów uchwaliła ustawę stosunkiem głosów 331 do 0, dzień po jednomyślnym przyjęciu pakietu przez Senat.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Nowe przepisy wymagają od przedsiębiorstw śledzenia chipów oraz nakładają na sojuszników USA obowiązek ograniczenia sprzedaży sprzętu do produkcji półprzewodników do Chin.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Unia Europejska wskazała na negatywny wpływ przepisów na europejskie firmy, w tym producenta maszyn litograficznych ASML.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><p class="perspective-empty">Brak źródeł z koszyka Perspektywa dla tego wątku w ostatnich 24 godzinach.</p></div></div></div></details></article><article class="story" id="story-3" data-story-id="story-3"><div class="story-eyebrow"><span class="story-number">03</span><span class="badge-slate">Pełny tekst</span><span class="story-read-time">ok. 1 min czytania</span><span class="story-sources">OKO.press</span></div><h2 class="story-headline">Prezydent Karol Nawrocki zawetował ustawę sankcyjną oraz nowelizację Kodeksu wyborczego</h2><p class="story-lead">Prezydent Karol Nawrocki podjął decyzję o zawetowaniu nowelizacji Kodeksu wyborczego oraz tzw. ustawy sankcyjnej. Premier Donald Tusk skrytykował te decyzje, oceniając je jako osłabienie bezpieczeństwa państwa i mechanizmów demokratycznych. Zawetowana ustawa sankcyjna miała m.in. przeciwdziałać omijaniu restrykcji nałożonych na Rosję i Białoruś oraz zwalczać dezinformację.</p><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 0</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 1</span></span><span class="badge-blindspot">Martwe pole: tylko koszyk Perspektywa (brak źródeł Fakt)</span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-3" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" command="--copy-markdown" commandfor="story-3" data-action="copy-markdown" data-story-id="story-3">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (1)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Spór dotyczy kompetencji organów państwowych w zakresie wdrażania międzynarodowych sankcji oraz konstytucyjnej zasady równości głosów w wyborach parlamentarnych, która według krytyków jest naruszana przez brak aktualizacji liczby mandatów w okręgach.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>Prezydent Karol Nawrocki zawetował nowelizację Kodeksu wyborczego oraz ustawę sankcyjną.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>Zawetowana ustawa sankcyjna zakładała m.in., że o wpisie na listę sankcyjną decydowałby jednoosobowo minister spraw wewnętrznych i administracji.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>Informacja o wecie prezydenta do ustawy sankcyjnej została natychmiast podana przez rosyjską agencję TASS.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Decyzja o wecie do ustawy sankcyjnej została uznana za osłabienie państwa w obliczu zagrożeń ze strony agresywnych państw oraz uniemożliwienie skutecznej walki z rosyjską dezinformacją i propagandą.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>Wstrzymanie nowelizacji Kodeksu wyborczego utrzymuje stan, w którym zasada równości wyborów nie jest realizowana z powodu braku aktualizacji liczby mandatów przypadających na poszczególne okręgi.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div></div></div></details></article></div></section><details class="status-panel notice-slate"><summary><span class="status-summary-text"><span>Status źródeł i walidacji</span><span class="status-summary-meta">Kanały: 8 aktywnych, 0 z błędem</span></span></summary><div class="status-body"><h3>Kanały RSS</h3><ul class="status-list"><li><strong>BBC News (World)</strong> (Fakt): Tylko skrót RSS, wpisy z okna: 23</li><li><strong>Deutsche Welle (DW)</strong> (Fakt): Tylko skrót RSS, wpisy z okna: 1</li><li><strong>Ośrodek Studiów Wschodnich (OSW)</strong> (Fakt): Tylko skrót RSS, wpisy z okna: 1</li><li><strong>Demagog</strong> (Fakt): Pełny tekst, wpisy z okna: 2</li><li><strong>Krytyka Polityczna</strong> (Perspektywa): Tylko skrót RSS, wpisy z okna: 4</li><li><strong>OKO.press</strong> (Perspektywa): Tylko skrót RSS, wpisy z okna: 16</li><li><strong>The Guardian (World)</strong> (Perspektywa): Tylko skrót RSS, wpisy z okna: 30</li><li><strong>Jacobin</strong> (Perspektywa): Pełny tekst, wpisy z okna: 4</li></ul><div class="status-block"><h3>Uwagi walidacji</h3><p>Brak uwag walidacji dla tego przeglądu.</p></div><p class="status-meta mono">Artykuły wejściowe: 81 | Klastry: 6 | Etap 1: gemini-3.5-flash-lite | Etap 2: gemini-3.8-flash</p></div></details>
+      <section class="topics-section" aria-label="Wybrane wątki"><div class="section-toolbar"><span class="section-label">Najważniejsze wydarzenia</span><button type="button" class="toggle-all-btn" data-action="toggle-all-topics" aria-expanded="false"><span class="label-expand">Rozwiń wszystkie</span><span class="label-collapse">Zwiń wszystkie</span></button></div><section class="audio-bar" id="audio-bar" aria-label="Poranny briefing do słuchania" hidden><span class="audio-label">Poranny briefing do słuchania</span><div class="audio-controls"><button type="button" class="audio-btn" data-action="audio-play">Odtwórz</button><button type="button" class="audio-btn" data-action="audio-pause" aria-pressed="false">Pauza</button><button type="button" class="audio-btn" data-action="audio-stop">Stop</button><label class="audio-rate-label" for="audio-rate">Tempo</label><select id="audio-rate" class="audio-rate-select"><option value="0.9">0.9x</option><option value="1.0" selected>1.0x</option><option value="1.2">1.2x</option></select></div><span class="audio-status" id="audio-status" role="status"></span></section><details class="mute-panel" id="mute-panel"><summary>Filtr tematów <span class="mute-count" id="mute-count"></span></summary><div class="mute-panel-body"><form class="mute-form" id="mute-form"><label class="mute-label" for="mute-keyword-input">Wycisz wątki zawierające słowo lub frazę</label><div class="mute-input-row"><input id="mute-keyword-input" class="mute-input" type="text" autocomplete="off" placeholder="np. wybory, cła"><button type="submit" class="mute-submit-btn">Dodaj</button><button type="button" class="mute-undo-btn" data-action="undo-mute" id="mute-undo-btn" hidden>Cofnij</button></div></form><div class="mute-chips" id="mute-chips" aria-label="Wyciszone słowa-klucze"></div><p class="mute-status" id="mute-status" role="status"></p></div></details><div class="stories-list"><article class="story" id="story-1" data-story-id="story-1"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="story-1">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">01</span><span class="badge-slate">Pełny tekst</span><span class="story-read-time">ok. 1 min czytania</span><span class="story-sources">BBC News (World) • The Guardian (World)</span></div><h2 class="story-headline">Restrykcje eksportowe USA na chipy AI spotykają się z krytyką Chin i Unii Europejskiej</h2><p class="story-lead">Amerykański Kongres uchwalił ustawę zaostrzającą kontrolę eksportu zaawansowanych chipów sztucznej inteligencji oraz sprzętu do ich produkcji, co ma zapobiec ich przemytowi do Chin. Decyzja ta wywołała ostrą krytykę ze strony Pekinu oraz Unii Europejskiej, która obawia się negatywnych skutków dla europejskiego przemysłu i gospodarki. Przepisy te zostały przyjęte po skandalu z udziałem firmy Nvidia i podejjrzeniami o szpiegostwo.</p><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--fact" style="flex-grow: 1"></span><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 1</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 1</span></span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-1" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" command="--copy-markdown" commandfor="story-1" data-action="copy-markdown" data-story-id="story-1">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (2)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Nowe przepisy wprowadzają rygorystyczne obowiązki śledzenia produktów oraz naciskają na zagranicznych sojuszników, aby dostosowali własne restrykcje, co stawia pod znakiem zapytania globalne łańcuchy dostaw i relacje handlowe Zachodu.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>Izba Reprezentantów oraz Senat USA uchwaliły ustawę o kontroli eksportu większością głosów określaną jako liczba gwarantująca przełamanie weta.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Ustawa wymaga od przedsiębiorstw śledzenia chipów w celu powstrzymania przemytu do krajów objętych restrykcjami, takich jak Chiny, Kuba, Iran, Rosja i Korea Północna.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Unia Europejska zwróciła szczególną uwagę na tzw. Match Act, który może uderzyć w europejskie firmy takie jak ASML oraz negatywnie wpłynąć na europejską siłę roboczą.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Analitycy zwracają uwagę, że nagłe przyjęcie ustawy o kontroli eksportu przez Kongres w wyniku skandalu wokół Nvidii może wywołać nową erę napięć w relacjach handlowych zarówno z Pekinem, jak i z Unią Europejską.<span class="point-source"><a href="https://www.theguardian.com/us-news/2026/dec/21/congress-china-exports-ai-chips" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></span></li></ul></div></div><div class="story-quotes"><h3>Kluczowe cytaty</h3><div class="quotes-list"><blockquote class="quote-item"><p>„Before the act enters into force, there is a window of opportunity for the EU and the US to find common ground.”</p><footer class="quote-attribution"><span class="point-source"><a href="https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></footer></blockquote></div></div><div class="story-timeline"><h3>Jak do tego doszło</h3><ol class="timeline-list"><li>Szef Nvidii Jensen Huang ujawnił informacje o przemycie chipów i kontaktach z osobą podejrzewaną o szpiegostwo.</li><li>Senat i Izba Reprezentantów USA uchwaliły pakiety ustaw ograniczających eksport zaawansowanych technologii.</li><li>Chiny zapowiedziały środki odwetowe, a Unia Europejska wyraziła gotowość do obrony swoich interesów gospodarczych.</li></ol></div></div></details></div></article><article class="story" id="story-2" data-story-id="story-2"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="story-2">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">02</span><span class="badge-slate">Pełny tekst</span><span class="story-read-time">ok. 1 min czytania</span><span class="story-sources">BBC News (World) • The Guardian (World)</span></div><h2 class="story-headline">Konflikt na Bliskim Wschodzie: ataki i napięcia na linii Iran-USA</h2><p class="story-lead">W wyniku ataku drona na autostradzie w południowym Iraku zginęło trzech obywateli Iranu oraz jeden iracki dowódca powiązany z milicją Kataib Hezbollah. Władze w Teheranie obwiniły Stany Zjednoczone o przeprowadzenie zamachu i zapowiedziały bolesną zemstę, podczas gdy premier Iraku uznał incydent za naruszenie suwerenności kraju. Iran odpowiedział również ostrzałem bazy wojskowej USA w Kuwejcie po wcześniejszym incydencie w rejonie cieśniny Ormuz.</p><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--fact" style="flex-grow: 1"></span><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 1</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 1</span></span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-2" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" command="--copy-markdown" commandfor="story-2" data-action="copy-markdown" data-story-id="story-2">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (2)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Konflikt między Iranem a Stanami Zjednoczonymi eskalował w lutym po wspólnym ataku USA i Izraela, co doprowadziło do regionalnych starć, amerykańskiej blokady morskiej oraz działań wymierzonych w irańską gospodarkę i infrastrukturę wojskową.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>W ataku dronów na samochód na trasie Basra-Baghdad w prowincji Dhi Qar zginęły cztery osoby, w tym trzej obywatele Iranu należący do Korpusu Strażników Rewolucji Islamskiej.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Premier Iraku Ali al-Zaidi potępił atak, określając go jako naruszenie suwerenności kraju.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Iran przeprowadził atak z użyciem pocisków ziemia-ziemia na amerykańską bazę lotniczą Ali Al Salem w Kuwejcie w odpowiedzi na naruszenie przestrzeni powietrznej w rejonie Jask.<span class="point-source"><a href="https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Premier Iraku określił amerykański atak mianem rażącego naruszenia prawa międzynarodowego oraz suwerenności państwowej.<span class="point-source"><a href="https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></span></li></ul></div></div><div class="story-quotes"><h3>Kluczowe cytaty</h3><div class="quotes-list"><blockquote class="quote-item"><p>„heinous attack that violated Iraq&#x27;s sovereignty”</p><footer class="quote-attribution"><span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></footer></blockquote><blockquote class="quote-item"><p>„blatant violation of international law”</p><footer class="quote-attribution"><span class="point-source"><a href="https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></span></footer></blockquote></div></div><div class="story-timeline"><h3>Jak do tego doszło</h3><ol class="timeline-list"><li>W poniedziałek dron uderzył w pojazd na autostradzie Basra-Bagdad w Iraku, zabijając trzech Irańczyków i irackiego dowódcy.</li><li>Iran publicznie obwinił Stany Zjednoczone o przeprowadzenie zamachu i zapowiedział odwet.</li><li>We wtorek Iran ostrzelał pociskami bazę lotniczą USA w Kuwejcie jako odpowiedź na wcześniejsze naruszenie przestrzeni powietrznej.</li></ol></div></div></details></div></article><article class="story" id="story-3" data-story-id="story-3"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="story-3">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">03</span><span class="badge-slate">Pełny tekst</span><span class="story-read-time">ok. 1 min czytania</span><span class="story-sources">OKO.press</span></div><h2 class="story-headline">Prezydent Karol Nawrocki zawetował ustawę sankcyjną oraz nowelizację Kodeksu wyborczego</h2><p class="story-lead">Prezydent Karol Nawrocki podjął decyzję o zawetowaniu nowelizacji Kodeksu wyborczego oraz ustawy sankcyjnej. Premier Donald Tusk skrytykował te decyzje, oceniając, że osłabiają one bezpieczeństwo i demokrację w Polsce. Rosyjska agencja TASS natychmiast poinformowała o zablokowaniu mechanizmu stosowania sankcji UE.</p><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 0</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 1</span></span><span class="badge-blindspot">Martwe pole: tylko koszyk Perspektywa (brak źródeł Fakt)</span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-3" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" command="--copy-markdown" commandfor="story-3" data-action="copy-markdown" data-story-id="story-3">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (1)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Ustawy miały na celu uporządkowanie przepisów sankcyjnych oraz aktualizację liczby mandatów w okręgach wyborczych zgodnie z zasadą równości głosów.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>Prezydent Karol Nawrocki zawetował nowelizację Kodeksu wyborczego oraz tzw. ustawę sankcyjną.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>Ustawa sankcyjna miała usystematyzować penalizację omijania sankcji nakładanych na podmioty współpracujące z Rosją, Białorusią, Koreą Północną i Iranem.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>Nowelizacja Kodeksu wyborczego wprowadzała automatyzm w aktualizowaniu liczby mandatów przypadających na okręg wyborczy przed wyborami do parlamentu.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Premier Donald Tusk określił weta jako nastawione na dewastację Polski i osłabianie państwa w aspektach bezpieczeństwa oraz demokracji.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div></div><div class="story-quotes"><h3>Kluczowe cytaty</h3><div class="quotes-list"><blockquote class="quote-item"><p>„To symboliczne, że przed świętami Bożego Narodzenia prezydent w sposób bezwstydny osłabia państwo polskie w aspektach prawdziwej demokracji i bezpieczeństwa wobec agresywnych państw.”</p><footer class="quote-attribution"><span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej" target="_blank" rel="noopener noreferrer">OKO.press</a></span></footer></blockquote></div></div></div></details></div></article><article class="story" id="story-4" data-story-id="story-4"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="story-4">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">04</span><span class="badge-slate">Pełny tekst</span><span class="story-read-time">ok. 1 min czytania</span><span class="story-sources">OKO.press • The Guardian (World)</span></div><h2 class="story-headline">Wybór tymczasowego sekretarza generalnego ONZ i podziały w Radzie Bezpieczeństwa</h2><p class="story-lead">Rada Bezpieczeństwa ONZ powołała Catherine Pollard na dwumiesięczne stanowisko tymczasowej sekretarz generalnej organizacji. Decyzja zapadła po tym, jak po 11 rundach głosowań nie udało się wyłonić stałego następcy António Guterresa z powodu sprzeciwu mocarstw wobec głównych kandydatur. Pollard jest pierwszą kobietą na tym stanowisku w historii ONZ.</p><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 2"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 0</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 2</span></span><span class="badge-blindspot">Martwe pole: tylko koszyk Perspektywa (brak źródeł Fakt)</span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-4" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" command="--copy-markdown" commandfor="story-4" data-action="copy-markdown" data-story-id="story-4">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (2)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Impas w Radzie Bezpieczeństwa ONZ odzwierciedla głębokie podziały geopolityczne oraz spory dyplomatyczne między stałymi członkami, w tym kontrowersje wokół brytyjskiego weta wobec kandydatury ze Zjednoczonych Emiratów Arabskich.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>Catherine Pollard objęła funkcję tymczasowej sekretarz generalnej ONZ na okres dwóch miesięcy, do końca lutego.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/onz-zmuszone-do-wyboru-tymczasowego-sekretarza-generalnego" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>Wybór tymczasowego szefa ONZ nastąpił po raz pierwszy od 65 lat z powodu braku porozumienia po 11 rundach głosowań.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/onz-zmuszone-do-wyboru-tymczasowego-sekretarza-generalnego" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>Kandydatura Lany Nusseibeh ze Zjednoczonych Emiratów Arabskich została zablokowana przez Wielką Brytanię.<span class="point-source"><a href="https://www.theguardian.com/world/2026/dec/21/un-caretaker-secretary-general-uk-row-uae-lana-nusseibeh" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></span></li><li>Rebeca Grynspan z Kostaryki uzyskała największe poparcie 10 z 15 głosów w radzie, lecz jej wybór został zablokowany przez Stany Zjednoczone i Rosję.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/onz-zmuszone-do-wyboru-tymczasowego-sekretarza-generalnego" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Organizacja Human Rights Watch zwracała uwagę na kontrowersje wokół polityki Zjednoczonych Emiratów Arabskich, przypominając o obronie interwencji w Jemenie pomimo udokumentowanych nalotów na cele cywilne.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/onz-zmuszone-do-wyboru-tymczasowego-sekretarza-generalnego" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>Wielka Brytania argumentowała sprzeciw wobec kandydatury z ZEA oskarżeniami o potajemne dozbrajanie bojówek RSF w Sudanie, powiązanych ze zbrodniami wojennymi.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/onz-zmuszone-do-wyboru-tymczasowego-sekretarza-generalnego" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div></div><div class="story-quotes"><h3>Kluczowe cytaty</h3><div class="quotes-list"><blockquote class="quote-item"><p>„Catherine Pollard takes up role for two months as supporters of blocked Emirati candidate Lana Nusseibeh round on Britain”</p><footer class="quote-attribution"><span class="point-source"><a href="https://www.theguardian.com/world/2026/dec/21/un-caretaker-secretary-general-uk-row-uae-lana-nusseibeh" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></span></footer></blockquote></div></div><div class="story-timeline"><h3>Jak do tego doszło</h3><ol class="timeline-list"><li>przeprowadzono 11 rund głosowań w Radzie Bezpieczeństwa ONZ, które nie przyniosły wyboru stałego sekretarza generalnego</li><li>z powodu weta Wielkiej Brytanii wobec kandydatury ZEA oraz sprzeciwu USA i Rosji wobec kandydatki z Kostaryki utknął proces wyboru</li><li>Rada Bezpieczeństwa ONZ powołała Catherine Pollard na dwumiesięczne stanowisko tymczasowej szefowej organizacji</li></ol></div></div></details></div></article></div></section><details class="status-panel notice-amber"><summary><span class="status-summary-text"><span>Status źródeł i walidacji</span><span class="status-summary-meta">Kanały: 8 aktywnych, 0 z błędem | Uwagi walidacji: 1</span></span></summary><div class="status-body"><h3>Kanały RSS</h3><ul class="status-list"><li><strong>BBC News (World)</strong> (Fakt): Tylko skrót RSS, wpisy z okna: 22</li><li><strong>Deutsche Welle (DW)</strong> (Fakt): Tylko skrót RSS, wpisy z okna: 3</li><li><strong>Ośrodek Studiów Wschodnich (OSW)</strong> (Fakt): Tylko skrót RSS, wpisy z okna: 1</li><li><strong>Demagog</strong> (Fakt): Pełny tekst, wpisy z okna: 4</li><li><strong>Krytyka Polityczna</strong> (Perspektywa): Tylko skrót RSS, wpisy z okna: 4</li><li><strong>OKO.press</strong> (Perspektywa): Tylko skrót RSS, wpisy z okna: 15</li><li><strong>The Guardian (World)</strong> (Perspektywa): Tylko skrót RSS, wpisy z okna: 31</li><li><strong>Jacobin</strong> (Perspektywa): Pełny tekst, wpisy z okna: 4</li></ul><div class="status-block"><h3>Uwagi walidacji</h3><ul class="status-list"><li><strong>Korekta walidacji</strong> (<span class="mono">NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE</span>): Wątek 1: źródło https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&amp;at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.</li></ul></div><p class="status-meta mono">Artykuły wejściowe: 84 | Klastry: 5 | Etap 1: gemini-3.5-flash-lite | Etap 2: gemini-3.8-flash</p></div></details>
     </main>
 
     <footer class="closure-footer" id="closure-ritual" data-digest-date="2026-12-22">
-      <div data-closure-container data-date="2026-12-22"><h2>Koniec dzisiejszego przeglądu</h2><p>Koniec dzisiejszego przeglądu. To wszystkie wybrane wątki z ostatnich 24 godzin.</p><div class="closure-actions"><button type="button" data-action="complete-digest">Zakończ przegląd na dziś</button></div><div class="closure-done-panel" id="closure-done-panel" hidden><p>Przegląd został zamknięty na dziś. Możesz zamknąć tę kartę.</p><button type="button" data-action="undo-complete">Cofnij</button></div></div><!-- WD_NAV_FOOTER_START --><nav class="issue-nav issue-nav--footer" aria-label="Wydania — dół"><a class="issue-nav-link issue-nav-link--prev" href="digest_2026-12-20.html" rel="prev"><span aria-hidden="true">←</span> Poprzednie <span class="issue-nav-date">(2026-12-20)</span></a><a class="issue-nav-link issue-nav-link--archive" href="index.html">Archiwum</a><span class="issue-nav-disabled issue-nav-link--next">Następne <span aria-hidden="true">→</span></span></nav><!-- WD_NAV_FOOTER_END -->
+      <div data-closure-container data-date="2026-12-22"><h2>Koniec dzisiejszego przeglądu</h2><p>Koniec dzisiejszego przeglądu. To wszystkie wybrane wątki z ostatnich 24 godzin.</p><div class="closure-actions"><button type="button" data-action="complete-digest">Zakończ przegląd na dziś</button></div><div class="closure-done-panel" id="closure-done-panel" hidden><p>Przegląd został zamknięty na dziś. Możesz zamknąć tę kartę.</p><button type="button" data-action="undo-complete">Cofnij</button></div></div><details class="shortcuts-panel"><summary>Skróty klawiszowe</summary><ul class="shortcuts-list"><li><kbd>j</kbd> — następny wątek</li><li><kbd>k</kbd> — poprzedni wątek</li><li><kbd>Enter</kbd> — rozwiń lub zwiń szczegóły aktywnego wątku</li><li><kbd>r</kbd> — oznacz aktywny wątek jako przeczytany</li></ul></details><!-- WD_NAV_FOOTER_START --><nav class="issue-nav issue-nav--footer" aria-label="Wydania — dół"><a class="issue-nav-link issue-nav-link--prev" href="digest_2026-12-20.html" rel="prev"><span aria-hidden="true">←</span> Poprzednie <span class="issue-nav-date">(2026-12-20)</span></a><a class="issue-nav-link issue-nav-link--archive" href="index.html">Archiwum</a><span class="issue-nav-disabled issue-nav-link--next">Następne <span aria-hidden="true">→</span></span></nav><!-- WD_NAV_FOOTER_END -->
     </footer>
   </div>
 
-  <script id="digest-data" type="application/json">{"schema_version": "1.0", "generated_at_utc": "2026-12-22T14:19:15.502254Z", "window_hours": 24, "stage1_model": "gemini-3.5-flash-lite", "stage2_model": "gemini-3.8-flash", "input_article_count": 81, "selected_cluster_count": 6, "is_valid": true, "issues": [], "feed_statuses": [{"id": "bbc_world", "name": "BBC News (World)", "role": "FAKT", "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml", "http_status": 200, "total_entries": 31, "last_24h": 23, "avg_chars": 114, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "dw_world", "name": "Deutsche Welle (DW)", "role": "FAKT", "rss_url": "https://rss.dw.com/xml/rss-en-world", "http_status": 200, "total_entries": 12, "last_24h": 1, "avg_chars": 185, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "osw", "name": "Ośrodek Studiów Wschodnich (OSW)", "role": "FAKT", "rss_url": "https://www.osw.waw.pl/rss.xml", "http_status": 200, "total_entries": 10, "last_24h": 1, "avg_chars": 452, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "demagog", "name": "Demagog", "role": "FAKT", "rss_url": "https://demagog.org.pl/feed/", "http_status": 200, "total_entries": 30, "last_24h": 2, "avg_chars": 3452, "coverage_status": "FULL_TEXT", "error": null}, {"id": "krytyka_polityczna", "name": "Krytyka Polityczna", "role": "PERSPEKTYWA", "rss_url": "https://krytykapolityczna.pl/feed/", "http_status": 200, "total_entries": 10, "last_24h": 4, "avg_chars": 298, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "oko_press", "name": "OKO.press", "role": "PERSPEKTYWA", "rss_url": "https://oko.press/feed", "http_status": 200, "total_entries": 110, "last_24h": 16, "avg_chars": 332, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "guardian_world", "name": "The Guardian (World)", "role": "PERSPEKTYWA", "rss_url": "https://www.theguardian.com/world/rss", "http_status": 200, "total_entries": 45, "last_24h": 30, "avg_chars": 669, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "jacobin", "name": "Jacobin", "role": "PERSPEKTYWA", "rss_url": "https://jacobin.com/feed", "http_status": 200, "total_entries": 20, "last_24h": 4, "avg_chars": 14468, "coverage_status": "FULL_TEXT", "error": null}], "digest": {"topics": [{"topic_headline_pl": "Wybuch w zakładach amunicyjnych w Serbii oraz jego kontekst polityczny", "summary_pl": "Liczba ofiar śmiertelnych grudniowego wybuchu w fabryce amunicji Prva Iskra w Bariču wzrosła do dwudziestu, a ponad 2200 budynków zostało uszkodzonych. Władze serbskie nie wykluczają sabotażu, podczas gdy amerykańskie służby wywiadowcze wiążą z incydentem rosyjski wywiad wojskowy GRU, co Kreml zdecydowanie odrzuca. Wydarzenia te nakładają się na kryzys polityczny w kraju, w którym po październikowym zwycięstwie ruchu studenckiego władzę sprawuje gabinet tymczasowy.", "context_pl": "Międzynarodowi komentatorzy i zachodni eksperci skupiają się na wątkach nacjonalistycznych i polityce zagranicznej nowego ruchu studenckiego, który odsunął od władzy prezydenta Aleksandara Vučicia. Krytycy wskazują jednak, że zagraniczna debata często redukuje znaczenie antykorupcyjnego ruchu do interesów geopolitycznych, pomijając jego oddolny i zróżnicowany ideowo charakter.", "facts": [{"text": "Liczba ofiar śmiertelnych eksplozji w fabryce amunicji w Bariču wzrosła do dwudziestu, a ponad 2200 budynków uległo uszkodzeniu lub zniszczeniu.", "source_url": "https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Rzecznik Kremla Dmitrij Pieskov kategorycznie zaprzeczył doniesieniom o udziale rosyjskiego wywiadu GRU w wybuchu, nazywając te oskarżenia bezpodstawnymi.", "source_url": "https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Do Serbii przybyła grupa europejskich śledczych i prokuratorów, aby pomóc w ustaleniu przyczyn katastrofy w zakładach produkujących trotyl.", "source_url": "https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}], "left_perspective": [{"text": "Międzynarodowa klasa ekspercka redukuje znaczenie serbskiego ruchu studenckiego wyłącznie do jego użyteczności dla zachodnich interesów kapitalistycznych, wyolbrzymiając kwestie polityki zagranicznej kosztem sprawiedliwości społecznej i praworządności.", "source_url": "https://jacobin.com/2026/12/student-list-foreign-policy-nationalist", "source_name": "Jacobin"}, {"text": "Ruch studencki opiera się na szerokiej, zróżnicowanej ideowo koalicji łączącej ludzi o poglądach lewicowych i prawicowych, którzy zjednoczyli się wokół demokracji uczestniczącej oraz zasad państwa prawa ponad podziałami.", "source_url": "https://jacobin.com/2026/12/student-list-foreign-policy-nationalist", "source_name": "Jacobin"}], "coverage_status": "FULL_TEXT"}, {"topic_headline_pl": "USA przyjmują restrykcje eksportowe na chipy AI, Chiny i UE zapowiadają reakcję", "summary_pl": "Parlament USA przyjął ustawę zaostrzającą kontrolę eksportu zaawansowanych chipów AI i nakazującą firmom śledzenie produktów, aby zapobiec ich przzemytowi do krajów objętych sankcjami. Decyzja zapadła po skandalu związanym z firmą Nvidia i obawami o nielegalny przepływ technologiczny do Chin. Chiny określiły te przepisy jako rażące i zapowiedziały środki odwetowe, podczas gdy Unia Europejska ostrzegła przed negatywnym wpływem na europejski przemysł i globalne łańcuchy dostaw.", "context_pl": "Nowe regulacje wynikają z obaw Waszyngtonu o utrzymanie przewagi technologicznej nad Chinami oraz skandalu wokół szefa Nvidii i jego relacji z domniemaną chińską agentką. Ustawa grozi zaostrzeniem napięć handlowych z sojusznikami, takimi jak Unia Europejska, ze względu na wymóg ograniczenia eksportu maszyn do produkcji półprzewodników.", "facts": [{"text": "Izba Reprezentantów uchwaliła ustawę stosunkiem głosów 331 do 0, dzień po jednomyślnym przyjęciu pakietu przez Senat.", "source_url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Nowe przepisy wymagają od przedsiębiorstw śledzenia chipów oraz nakładają na sojuszników USA obowiązek ograniczenia sprzedaży sprzętu do produkcji półprzewodników do Chin.", "source_url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Unia Europejska wskazała na negatywny wpływ przepisów na europejskie firmy, w tym producenta maszyn litograficznych ASML.", "source_url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}], "left_perspective": null, "coverage_status": "FULL_TEXT"}, {"topic_headline_pl": "Prezydent Karol Nawrocki zawetował ustawę sankcyjną oraz nowelizację Kodeksu wyborczego", "summary_pl": "Prezydent Karol Nawrocki podjął decyzję o zawetowaniu nowelizacji Kodeksu wyborczego oraz tzw. ustawy sankcyjnej. Premier Donald Tusk skrytykował te decyzje, oceniając je jako osłabienie bezpieczeństwa państwa i mechanizmów demokratycznych. Zawetowana ustawa sankcyjna miała m.in. przeciwdziałać omijaniu restrykcji nałożonych na Rosję i Białoruś oraz zwalczać dezinformację.", "context_pl": "Spór dotyczy kompetencji organów państwowych w zakresie wdrażania międzynarodowych sankcji oraz konstytucyjnej zasady równości głosów w wyborach parlamentarnych, która według krytyków jest naruszana przez brak aktualizacji liczby mandatów w okręgach.", "facts": [{"text": "Prezydent Karol Nawrocki zawetował nowelizację Kodeksu wyborczego oraz ustawę sankcyjną.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej", "source_name": "OKO.press"}, {"text": "Zawetowana ustawa sankcyjna zakładała m.in., że o wpisie na listę sankcyjną decydowałby jednoosobowo minister spraw wewnętrznych i administracji.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej", "source_name": "OKO.press"}, {"text": "Informacja o wecie prezydenta do ustawy sankcyjnej została natychmiast podana przez rosyjską agencję TASS.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej", "source_name": "OKO.press"}], "left_perspective": [{"text": "Decyzja o wecie do ustawy sankcyjnej została uznana za osłabienie państwa w obliczu zagrożeń ze strony agresywnych państw oraz uniemożliwienie skutecznej walki z rosyjską dezinformacją i propagandą.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej", "source_name": "OKO.press"}, {"text": "Wstrzymanie nowelizacji Kodeksu wyborczego utrzymuje stan, w którym zasada równości wyborów nie jest realizowana z powodu braku aktualizacji liczby mandatów przypadających na poszczególne okręgi.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej", "source_name": "OKO.press"}], "coverage_status": "FULL_TEXT"}]}}</script>
-  <script id="digest-markdown" type="application/json">{"story-1": "## Wybuch w zakładach amunicyjnych w Serbii oraz jego kontekst polityczny\n\nLiczba ofiar śmiertelnych grudniowego wybuchu w fabryce amunicji Prva Iskra w Bariču wzrosła do dwudziestu, a ponad 2200 budynków zostało uszkodzonych. Władze serbskie nie wykluczają sabotażu, podczas gdy amerykańskie służby wywiadowcze wiążą z incydentem rosyjski wywiad wojskowy GRU, co Kreml zdecydowanie odrzuca. Wydarzenia te nakładają się na kryzys polityczny w kraju, w którym po październikowym zwycięstwie ruchu studenckiego władzę sprawuje gabinet tymczasowy.\n\n### Kontekst\nMiędzynarodowi komentatorzy i zachodni eksperci skupiają się na wątkach nacjonalistycznych i polityce zagranicznej nowego ruchu studenckiego, który odsunął od władzy prezydenta Aleksandara Vučicia. Krytycy wskazują jednak, że zagraniczna debata często redukuje znaczenie antykorupcyjnego ruchu do interesów geopolitycznych, pomijając jego oddolny i zróżnicowany ideowo charakter.\n\n### Fakty\n- Liczba ofiar śmiertelnych eksplozji w fabryce amunicji w Bariču wzrosła do dwudziestu, a ponad 2200 budynków uległo uszkodzeniu lub zniszczeniu. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&at_campaign=rss))\n- Rzecznik Kremla Dmitrij Pieskov kategorycznie zaprzeczył doniesieniom o udziale rosyjskiego wywiadu GRU w wybuchu, nazywając te oskarżenia bezpodstawnymi. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&at_campaign=rss))\n- Do Serbii przybyła grupa europejskich śledczych i prokuratorów, aby pomóc w ustaleniu przyczyn katastrofy w zakładach produkujących trotyl. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&at_campaign=rss))\n\n### Perspektywa progresywna\n- Międzynarodowa klasa ekspercka redukuje znaczenie serbskiego ruchu studenckiego wyłącznie do jego użyteczności dla zachodnich interesów kapitalistycznych, wyolbrzymiając kwestie polityki zagranicznej kosztem sprawiedliwości społecznej i praworządności. ([Jacobin](https://jacobin.com/2026/12/student-list-foreign-policy-nationalist))\n- Ruch studencki opiera się na szerokiej, zróżnicowanej ideowo koalicji łączącej ludzi o poglądach lewicowych i prawicowych, którzy zjednoczyli się wokół demokracji uczestniczącej oraz zasad państwa prawa ponad podziałami. ([Jacobin](https://jacobin.com/2026/12/student-list-foreign-policy-nationalist))", "story-2": "## USA przyjmują restrykcje eksportowe na chipy AI, Chiny i UE zapowiadają reakcję\n\nParlament USA przyjął ustawę zaostrzającą kontrolę eksportu zaawansowanych chipów AI i nakazującą firmom śledzenie produktów, aby zapobiec ich przzemytowi do krajów objętych sankcjami. Decyzja zapadła po skandalu związanym z firmą Nvidia i obawami o nielegalny przepływ technologiczny do Chin. Chiny określiły te przepisy jako rażące i zapowiedziały środki odwetowe, podczas gdy Unia Europejska ostrzegła przed negatywnym wpływem na europejski przemysł i globalne łańcuchy dostaw.\n\n### Kontekst\nNowe regulacje wynikają z obaw Waszyngtonu o utrzymanie przewagi technologicznej nad Chinami oraz skandalu wokół szefa Nvidii i jego relacji z domniemaną chińską agentką. Ustawa grozi zaostrzeniem napięć handlowych z sojusznikami, takimi jak Unia Europejska, ze względu na wymóg ograniczenia eksportu maszyn do produkcji półprzewodników.\n\n### Fakty\n- Izba Reprezentantów uchwaliła ustawę stosunkiem głosów 331 do 0, dzień po jednomyślnym przyjęciu pakietu przez Senat. ([BBC News (World)](https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss))\n- Nowe przepisy wymagają od przedsiębiorstw śledzenia chipów oraz nakładają na sojuszników USA obowiązek ograniczenia sprzedaży sprzętu do produkcji półprzewodników do Chin. ([BBC News (World)](https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss))\n- Unia Europejska wskazała na negatywny wpływ przepisów na europejskie firmy, w tym producenta maszyn litograficznych ASML. ([BBC News (World)](https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss))\n\n### Perspektywa progresywna\nBrak źródeł z koszyka Perspektywa dla tego wątku w ostatnich 24 godzinach.", "story-3": "## Prezydent Karol Nawrocki zawetował ustawę sankcyjną oraz nowelizację Kodeksu wyborczego\n\nPrezydent Karol Nawrocki podjął decyzję o zawetowaniu nowelizacji Kodeksu wyborczego oraz tzw. ustawy sankcyjnej. Premier Donald Tusk skrytykował te decyzje, oceniając je jako osłabienie bezpieczeństwa państwa i mechanizmów demokratycznych. Zawetowana ustawa sankcyjna miała m.in. przeciwdziałać omijaniu restrykcji nałożonych na Rosję i Białoruś oraz zwalczać dezinformację.\n\n### Kontekst\nSpór dotyczy kompetencji organów państwowych w zakresie wdrażania międzynarodowych sankcji oraz konstytucyjnej zasady równości głosów w wyborach parlamentarnych, która według krytyków jest naruszana przez brak aktualizacji liczby mandatów w okręgach.\n\n### Fakty\n- Prezydent Karol Nawrocki zawetował nowelizację Kodeksu wyborczego oraz ustawę sankcyjną. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej))\n- Zawetowana ustawa sankcyjna zakładała m.in., że o wpisie na listę sankcyjną decydowałby jednoosobowo minister spraw wewnętrznych i administracji. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej))\n- Informacja o wecie prezydenta do ustawy sankcyjnej została natychmiast podana przez rosyjską agencję TASS. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej))\n\n### Perspektywa progresywna\n- Decyzja o wecie do ustawy sankcyjnej została uznana za osłabienie państwa w obliczu zagrożeń ze strony agresywnych państw oraz uniemożliwienie skutecznej walki z rosyjską dezinformacją i propagandą. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej))\n- Wstrzymanie nowelizacji Kodeksu wyborczego utrzymuje stan, w którym zasada równości wyborów nie jest realizowana z powodu braku aktualizacji liczby mandatów przypadających na poszczególne okręgi. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej))"}</script>
+  <script id="digest-data" type="application/json">{"schema_version": "1.0", "generated_at_utc": "2026-12-22T15:15:20.634988Z", "window_hours": 24, "stage1_model": "gemini-3.5-flash-lite", "stage2_model": "gemini-3.8-flash", "input_article_count": 84, "selected_cluster_count": 5, "is_valid": false, "issues": [{"severity": "error", "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE", "message": "Wątek 1: źródło https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.", "topic_index": 1}], "feed_statuses": [{"id": "bbc_world", "name": "BBC News (World)", "role": "FAKT", "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml", "http_status": 200, "total_entries": 28, "last_24h": 22, "avg_chars": 114, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "dw_world", "name": "Deutsche Welle (DW)", "role": "FAKT", "rss_url": "https://rss.dw.com/xml/rss-en-world", "http_status": 200, "total_entries": 13, "last_24h": 3, "avg_chars": 187, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "osw", "name": "Ośrodek Studiów Wschodnich (OSW)", "role": "FAKT", "rss_url": "https://www.osw.waw.pl/rss.xml", "http_status": 200, "total_entries": 10, "last_24h": 1, "avg_chars": 452, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "demagog", "name": "Demagog", "role": "FAKT", "rss_url": "https://demagog.org.pl/feed/", "http_status": 200, "total_entries": 30, "last_24h": 4, "avg_chars": 3760, "coverage_status": "FULL_TEXT", "error": null}, {"id": "krytyka_polityczna", "name": "Krytyka Polityczna", "role": "PERSPEKTYWA", "rss_url": "https://krytykapolityczna.pl/feed/", "http_status": 200, "total_entries": 10, "last_24h": 4, "avg_chars": 298, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "oko_press", "name": "OKO.press", "role": "PERSPEKTYWA", "rss_url": "https://oko.press/feed", "http_status": 200, "total_entries": 110, "last_24h": 15, "avg_chars": 332, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "guardian_world", "name": "The Guardian (World)", "role": "PERSPEKTYWA", "rss_url": "https://www.theguardian.com/world/rss", "http_status": 200, "total_entries": 45, "last_24h": 31, "avg_chars": 673, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "jacobin", "name": "Jacobin", "role": "PERSPEKTYWA", "rss_url": "https://jacobin.com/feed", "http_status": 200, "total_entries": 20, "last_24h": 4, "avg_chars": 14591, "coverage_status": "FULL_TEXT", "error": null}], "digest": {"topics": [{"topic_headline_pl": "Restrykcje eksportowe USA na chipy AI spotykają się z krytyką Chin i Unii Europejskiej", "summary_pl": "Amerykański Kongres uchwalił ustawę zaostrzającą kontrolę eksportu zaawansowanych chipów sztucznej inteligencji oraz sprzętu do ich produkcji, co ma zapobiec ich przemytowi do Chin. Decyzja ta wywołała ostrą krytykę ze strony Pekinu oraz Unii Europejskiej, która obawia się negatywnych skutków dla europejskiego przemysłu i gospodarki. Przepisy te zostały przyjęte po skandalu z udziałem firmy Nvidia i podejjrzeniami o szpiegostwo.", "context_pl": "Nowe przepisy wprowadzają rygorystyczne obowiązki śledzenia produktów oraz naciskają na zagranicznych sojuszników, aby dostosowali własne restrykcje, co stawia pod znakiem zapytania globalne łańcuchy dostaw i relacje handlowe Zachodu.", "facts": [{"text": "Izba Reprezentantów oraz Senat USA uchwaliły ustawę o kontroli eksportu większością głosów określaną jako liczba gwarantująca przełamanie weta.", "source_url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Ustawa wymaga od przedsiębiorstw śledzenia chipów w celu powstrzymania przemytu do krajów objętych restrykcjami, takich jak Chiny, Kuba, Iran, Rosja i Korea Północna.", "source_url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Unia Europejska zwróciła szczególną uwagę na tzw. Match Act, który może uderzyć w europejskie firmy takie jak ASML oraz negatywnie wpłynąć na europejską siłę roboczą.", "source_url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}], "left_perspective": [{"text": "Analitycy zwracają uwagę, że nagłe przyjęcie ustawy o kontroli eksportu przez Kongres w wyniku skandalu wokół Nvidii może wywołać nową erę napięć w relacjach handlowych zarówno z Pekinem, jak i z Unią Europejską.", "source_url": "https://www.theguardian.com/us-news/2026/dec/21/congress-china-exports-ai-chips", "source_name": "The Guardian (World)"}], "quotes": [{"text": "Before the act enters into force, there is a window of opportunity for the EU and the US to find common ground.", "source_url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}], "timeline": ["Szef Nvidii Jensen Huang ujawnił informacje o przemycie chipów i kontaktach z osobą podejrzewaną o szpiegostwo.", "Senat i Izba Reprezentantów USA uchwaliły pakiety ustaw ograniczających eksport zaawansowanych technologii.", "Chiny zapowiedziały środki odwetowe, a Unia Europejska wyraziła gotowość do obrony swoich interesów gospodarczych."], "is_continuation": false, "whats_new_pl": null, "coverage_status": "FULL_TEXT"}, {"topic_headline_pl": "Konflikt na Bliskim Wschodzie: ataki i napięcia na linii Iran-USA", "summary_pl": "W wyniku ataku drona na autostradzie w południowym Iraku zginęło trzech obywateli Iranu oraz jeden iracki dowódca powiązany z milicją Kataib Hezbollah. Władze w Teheranie obwiniły Stany Zjednoczone o przeprowadzenie zamachu i zapowiedziały bolesną zemstę, podczas gdy premier Iraku uznał incydent za naruszenie suwerenności kraju. Iran odpowiedział również ostrzałem bazy wojskowej USA w Kuwejcie po wcześniejszym incydencie w rejonie cieśniny Ormuz.", "context_pl": "Konflikt między Iranem a Stanami Zjednoczonymi eskalował w lutym po wspólnym ataku USA i Izraela, co doprowadziło do regionalnych starć, amerykańskiej blokady morskiej oraz działań wymierzonych w irańską gospodarkę i infrastrukturę wojskową.", "facts": [{"text": "W ataku dronów na samochód na trasie Basra-Baghdad w prowincji Dhi Qar zginęły cztery osoby, w tym trzej obywatele Iranu należący do Korpusu Strażników Rewolucji Islamskiej.", "source_url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Premier Iraku Ali al-Zaidi potępił atak, określając go jako naruszenie suwerenności kraju.", "source_url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Iran przeprowadził atak z użyciem pocisków ziemia-ziemia na amerykańską bazę lotniczą Ali Al Salem w Kuwejcie w odpowiedzi na naruszenie przestrzeni powietrznej w rejonie Jask.", "source_url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq", "source_name": "The Guardian (World)"}], "left_perspective": [{"text": "Premier Iraku określił amerykański atak mianem rażącego naruszenia prawa międzynarodowego oraz suwerenności państwowej.", "source_url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq", "source_name": "The Guardian (World)"}], "quotes": [{"text": "heinous attack that violated Iraq's sovereignty", "source_url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "blatant violation of international law", "source_url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq", "source_name": "The Guardian (World)"}], "timeline": ["W poniedziałek dron uderzył w pojazd na autostradzie Basra-Bagdad w Iraku, zabijając trzech Irańczyków i irackiego dowódcy.", "Iran publicznie obwinił Stany Zjednoczone o przeprowadzenie zamachu i zapowiedział odwet.", "We wtorek Iran ostrzelał pociskami bazę lotniczą USA w Kuwejcie jako odpowiedź na wcześniejsze naruszenie przestrzeni powietrznej."], "is_continuation": false, "whats_new_pl": null, "coverage_status": "FULL_TEXT"}, {"topic_headline_pl": "Prezydent Karol Nawrocki zawetował ustawę sankcyjną oraz nowelizację Kodeksu wyborczego", "summary_pl": "Prezydent Karol Nawrocki podjął decyzję o zawetowaniu nowelizacji Kodeksu wyborczego oraz ustawy sankcyjnej. Premier Donald Tusk skrytykował te decyzje, oceniając, że osłabiają one bezpieczeństwo i demokrację w Polsce. Rosyjska agencja TASS natychmiast poinformowała o zablokowaniu mechanizmu stosowania sankcji UE.", "context_pl": "Ustawy miały na celu uporządkowanie przepisów sankcyjnych oraz aktualizację liczby mandatów w okręgach wyborczych zgodnie z zasadą równości głosów.", "facts": [{"text": "Prezydent Karol Nawrocki zawetował nowelizację Kodeksu wyborczego oraz tzw. ustawę sankcyjną.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej", "source_name": "OKO.press"}, {"text": "Ustawa sankcyjna miała usystematyzować penalizację omijania sankcji nakładanych na podmioty współpracujące z Rosją, Białorusią, Koreą Północną i Iranem.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej", "source_name": "OKO.press"}, {"text": "Nowelizacja Kodeksu wyborczego wprowadzała automatyzm w aktualizowaniu liczby mandatów przypadających na okręg wyborczy przed wyborami do parlamentu.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej", "source_name": "OKO.press"}], "left_perspective": [{"text": "Premier Donald Tusk określił weta jako nastawione na dewastację Polski i osłabianie państwa w aspektach bezpieczeństwa oraz demokracji.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej", "source_name": "OKO.press"}], "quotes": [{"text": "To symboliczne, że przed świętami Bożego Narodzenia prezydent w sposób bezwstydny osłabia państwo polskie w aspektach prawdziwej demokracji i bezpieczeństwa wobec agresywnych państw.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej", "source_name": "OKO.press"}], "timeline": [], "is_continuation": false, "whats_new_pl": null, "coverage_status": "FULL_TEXT"}, {"topic_headline_pl": "Wybór tymczasowego sekretarza generalnego ONZ i podziały w Radzie Bezpieczeństwa", "summary_pl": "Rada Bezpieczeństwa ONZ powołała Catherine Pollard na dwumiesięczne stanowisko tymczasowej sekretarz generalnej organizacji. Decyzja zapadła po tym, jak po 11 rundach głosowań nie udało się wyłonić stałego następcy António Guterresa z powodu sprzeciwu mocarstw wobec głównych kandydatur. Pollard jest pierwszą kobietą na tym stanowisku w historii ONZ.", "context_pl": "Impas w Radzie Bezpieczeństwa ONZ odzwierciedla głębokie podziały geopolityczne oraz spory dyplomatyczne między stałymi członkami, w tym kontrowersje wokół brytyjskiego weta wobec kandydatury ze Zjednoczonych Emiratów Arabskich.", "facts": [{"text": "Catherine Pollard objęła funkcję tymczasowej sekretarz generalnej ONZ na okres dwóch miesięcy, do końca lutego.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/onz-zmuszone-do-wyboru-tymczasowego-sekretarza-generalnego", "source_name": "OKO.press"}, {"text": "Wybór tymczasowego szefa ONZ nastąpił po raz pierwszy od 65 lat z powodu braku porozumienia po 11 rundach głosowań.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/onz-zmuszone-do-wyboru-tymczasowego-sekretarza-generalnego", "source_name": "OKO.press"}, {"text": "Kandydatura Lany Nusseibeh ze Zjednoczonych Emiratów Arabskich została zablokowana przez Wielką Brytanię.", "source_url": "https://www.theguardian.com/world/2026/dec/21/un-caretaker-secretary-general-uk-row-uae-lana-nusseibeh", "source_name": "The Guardian (World)"}, {"text": "Rebeca Grynspan z Kostaryki uzyskała największe poparcie 10 z 15 głosów w radzie, lecz jej wybór został zablokowany przez Stany Zjednoczone i Rosję.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/onz-zmuszone-do-wyboru-tymczasowego-sekretarza-generalnego", "source_name": "OKO.press"}], "left_perspective": [{"text": "Organizacja Human Rights Watch zwracała uwagę na kontrowersje wokół polityki Zjednoczonych Emiratów Arabskich, przypominając o obronie interwencji w Jemenie pomimo udokumentowanych nalotów na cele cywilne.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/onz-zmuszone-do-wyboru-tymczasowego-sekretarza-generalnego", "source_name": "OKO.press"}, {"text": "Wielka Brytania argumentowała sprzeciw wobec kandydatury z ZEA oskarżeniami o potajemne dozbrajanie bojówek RSF w Sudanie, powiązanych ze zbrodniami wojennymi.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/onz-zmuszone-do-wyboru-tymczasowego-sekretarza-generalnego", "source_name": "OKO.press"}], "quotes": [{"text": "Catherine Pollard takes up role for two months as supporters of blocked Emirati candidate Lana Nusseibeh round on Britain", "source_url": "https://www.theguardian.com/world/2026/dec/21/un-caretaker-secretary-general-uk-row-uae-lana-nusseibeh", "source_name": "The Guardian (World)"}], "timeline": ["przeprowadzono 11 rund głosowań w Radzie Bezpieczeństwa ONZ, które nie przyniosły wyboru stałego sekretarza generalnego", "z powodu weta Wielkiej Brytanii wobec kandydatury ZEA oraz sprzeciwu USA i Rosji wobec kandydatki z Kostaryki utknął proces wyboru", "Rada Bezpieczeństwa ONZ powołała Catherine Pollard na dwumiesięczne stanowisko tymczasowej szefowej organizacji"], "is_continuation": false, "whats_new_pl": null, "coverage_status": "FULL_TEXT"}]}}</script>
+  <script id="digest-markdown" type="application/json">{"story-1": "## Restrykcje eksportowe USA na chipy AI spotykają się z krytyką Chin i Unii Europejskiej\n\nAmerykański Kongres uchwalił ustawę zaostrzającą kontrolę eksportu zaawansowanych chipów sztucznej inteligencji oraz sprzętu do ich produkcji, co ma zapobiec ich przemytowi do Chin. Decyzja ta wywołała ostrą krytykę ze strony Pekinu oraz Unii Europejskiej, która obawia się negatywnych skutków dla europejskiego przemysłu i gospodarki. Przepisy te zostały przyjęte po skandalu z udziałem firmy Nvidia i podejjrzeniami o szpiegostwo.\n\n### Kontekst\nNowe przepisy wprowadzają rygorystyczne obowiązki śledzenia produktów oraz naciskają na zagranicznych sojuszników, aby dostosowali własne restrykcje, co stawia pod znakiem zapytania globalne łańcuchy dostaw i relacje handlowe Zachodu.\n\n### Fakty\n- Izba Reprezentantów oraz Senat USA uchwaliły ustawę o kontroli eksportu większością głosów określaną jako liczba gwarantująca przełamanie weta. ([BBC News (World)](https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss))\n- Ustawa wymaga od przedsiębiorstw śledzenia chipów w celu powstrzymania przemytu do krajów objętych restrykcjami, takich jak Chiny, Kuba, Iran, Rosja i Korea Północna. ([BBC News (World)](https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss))\n- Unia Europejska zwróciła szczególną uwagę na tzw. Match Act, który może uderzyć w europejskie firmy takie jak ASML oraz negatywnie wpłynąć na europejską siłę roboczą. ([BBC News (World)](https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss))\n\n### Perspektywa progresywna\n- Analitycy zwracają uwagę, że nagłe przyjęcie ustawy o kontroli eksportu przez Kongres w wyniku skandalu wokół Nvidii może wywołać nową erę napięć w relacjach handlowych zarówno z Pekinem, jak i z Unią Europejską. ([The Guardian (World)](https://www.theguardian.com/us-news/2026/dec/21/congress-china-exports-ai-chips))\n\n### Kluczowe cytaty\n- Before the act enters into force, there is a window of opportunity for the EU and the US to find common ground. ([BBC News (World)](https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss))\n\n### Jak do tego doszło\n1. Szef Nvidii Jensen Huang ujawnił informacje o przemycie chipów i kontaktach z osobą podejrzewaną o szpiegostwo.\n2. Senat i Izba Reprezentantów USA uchwaliły pakiety ustaw ograniczających eksport zaawansowanych technologii.\n3. Chiny zapowiedziały środki odwetowe, a Unia Europejska wyraziła gotowość do obrony swoich interesów gospodarczych.", "story-2": "## Konflikt na Bliskim Wschodzie: ataki i napięcia na linii Iran-USA\n\nW wyniku ataku drona na autostradzie w południowym Iraku zginęło trzech obywateli Iranu oraz jeden iracki dowódca powiązany z milicją Kataib Hezbollah. Władze w Teheranie obwiniły Stany Zjednoczone o przeprowadzenie zamachu i zapowiedziały bolesną zemstę, podczas gdy premier Iraku uznał incydent za naruszenie suwerenności kraju. Iran odpowiedział również ostrzałem bazy wojskowej USA w Kuwejcie po wcześniejszym incydencie w rejonie cieśniny Ormuz.\n\n### Kontekst\nKonflikt między Iranem a Stanami Zjednoczonymi eskalował w lutym po wspólnym ataku USA i Izraela, co doprowadziło do regionalnych starć, amerykańskiej blokady morskiej oraz działań wymierzonych w irańską gospodarkę i infrastrukturę wojskową.\n\n### Fakty\n- W ataku dronów na samochód na trasie Basra-Baghdad w prowincji Dhi Qar zginęły cztery osoby, w tym trzej obywatele Iranu należący do Korpusu Strażników Rewolucji Islamskiej. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss))\n- Premier Iraku Ali al-Zaidi potępił atak, określając go jako naruszenie suwerenności kraju. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss))\n- Iran przeprowadził atak z użyciem pocisków ziemia-ziemia na amerykańską bazę lotniczą Ali Al Salem w Kuwejcie w odpowiedzi na naruszenie przestrzeni powietrznej w rejonie Jask. ([The Guardian (World)](https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq))\n\n### Perspektywa progresywna\n- Premier Iraku określił amerykański atak mianem rażącego naruszenia prawa międzynarodowego oraz suwerenności państwowej. ([The Guardian (World)](https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq))\n\n### Kluczowe cytaty\n- heinous attack that violated Iraq's sovereignty ([BBC News (World)](https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss))\n- blatant violation of international law ([The Guardian (World)](https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq))\n\n### Jak do tego doszło\n1. W poniedziałek dron uderzył w pojazd na autostradzie Basra-Bagdad w Iraku, zabijając trzech Irańczyków i irackiego dowódcy.\n2. Iran publicznie obwinił Stany Zjednoczone o przeprowadzenie zamachu i zapowiedział odwet.\n3. We wtorek Iran ostrzelał pociskami bazę lotniczą USA w Kuwejcie jako odpowiedź na wcześniejsze naruszenie przestrzeni powietrznej.", "story-3": "## Prezydent Karol Nawrocki zawetował ustawę sankcyjną oraz nowelizację Kodeksu wyborczego\n\nPrezydent Karol Nawrocki podjął decyzję o zawetowaniu nowelizacji Kodeksu wyborczego oraz ustawy sankcyjnej. Premier Donald Tusk skrytykował te decyzje, oceniając, że osłabiają one bezpieczeństwo i demokrację w Polsce. Rosyjska agencja TASS natychmiast poinformowała o zablokowaniu mechanizmu stosowania sankcji UE.\n\n### Kontekst\nUstawy miały na celu uporządkowanie przepisów sankcyjnych oraz aktualizację liczby mandatów w okręgach wyborczych zgodnie z zasadą równości głosów.\n\n### Fakty\n- Prezydent Karol Nawrocki zawetował nowelizację Kodeksu wyborczego oraz tzw. ustawę sankcyjną. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej))\n- Ustawa sankcyjna miała usystematyzować penalizację omijania sankcji nakładanych na podmioty współpracujące z Rosją, Białorusią, Koreą Północną i Iranem. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej))\n- Nowelizacja Kodeksu wyborczego wprowadzała automatyzm w aktualizowaniu liczby mandatów przypadających na okręg wyborczy przed wyborami do parlamentu. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej))\n\n### Perspektywa progresywna\n- Premier Donald Tusk określił weta jako nastawione na dewastację Polski i osłabianie państwa w aspektach bezpieczeństwa oraz demokracji. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej))\n\n### Kluczowe cytaty\n- To symboliczne, że przed świętami Bożego Narodzenia prezydent w sposób bezwstydny osłabia państwo polskie w aspektach prawdziwej demokracji i bezpieczeństwa wobec agresywnych państw. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej))", "story-4": "## Wybór tymczasowego sekretarza generalnego ONZ i podziały w Radzie Bezpieczeństwa\n\nRada Bezpieczeństwa ONZ powołała Catherine Pollard na dwumiesięczne stanowisko tymczasowej sekretarz generalnej organizacji. Decyzja zapadła po tym, jak po 11 rundach głosowań nie udało się wyłonić stałego następcy António Guterresa z powodu sprzeciwu mocarstw wobec głównych kandydatur. Pollard jest pierwszą kobietą na tym stanowisku w historii ONZ.\n\n### Kontekst\nImpas w Radzie Bezpieczeństwa ONZ odzwierciedla głębokie podziały geopolityczne oraz spory dyplomatyczne między stałymi członkami, w tym kontrowersje wokół brytyjskiego weta wobec kandydatury ze Zjednoczonych Emiratów Arabskich.\n\n### Fakty\n- Catherine Pollard objęła funkcję tymczasowej sekretarz generalnej ONZ na okres dwóch miesięcy, do końca lutego. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/onz-zmuszone-do-wyboru-tymczasowego-sekretarza-generalnego))\n- Wybór tymczasowego szefa ONZ nastąpił po raz pierwszy od 65 lat z powodu braku porozumienia po 11 rundach głosowań. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/onz-zmuszone-do-wyboru-tymczasowego-sekretarza-generalnego))\n- Kandydatura Lany Nusseibeh ze Zjednoczonych Emiratów Arabskich została zablokowana przez Wielką Brytanię. ([The Guardian (World)](https://www.theguardian.com/world/2026/dec/21/un-caretaker-secretary-general-uk-row-uae-lana-nusseibeh))\n- Rebeca Grynspan z Kostaryki uzyskała największe poparcie 10 z 15 głosów w radzie, lecz jej wybór został zablokowany przez Stany Zjednoczone i Rosję. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/onz-zmuszone-do-wyboru-tymczasowego-sekretarza-generalnego))\n\n### Perspektywa progresywna\n- Organizacja Human Rights Watch zwracała uwagę na kontrowersje wokół polityki Zjednoczonych Emiratów Arabskich, przypominając o obronie interwencji w Jemenie pomimo udokumentowanych nalotów na cele cywilne. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/onz-zmuszone-do-wyboru-tymczasowego-sekretarza-generalnego))\n- Wielka Brytania argumentowała sprzeciw wobec kandydatury z ZEA oskarżeniami o potajemne dozbrajanie bojówek RSF w Sudanie, powiązanych ze zbrodniami wojennymi. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/onz-zmuszone-do-wyboru-tymczasowego-sekretarza-generalnego))\n\n### Kluczowe cytaty\n- Catherine Pollard takes up role for two months as supporters of blocked Emirati candidate Lana Nusseibeh round on Britain ([The Guardian (World)](https://www.theguardian.com/world/2026/dec/21/un-caretaker-secretary-general-uk-row-uae-lana-nusseibeh))\n\n### Jak do tego doszło\n1. przeprowadzono 11 rund głosowań w Radzie Bezpieczeństwa ONZ, które nie przyniosły wyboru stałego sekretarza generalnego\n2. z powodu weta Wielkiej Brytanii wobec kandydatury ZEA oraz sprzeciwu USA i Rosji wobec kandydatki z Kostaryki utknął proces wyboru\n3. Rada Bezpieczeństwa ONZ powołała Catherine Pollard na dwumiesięczne stanowisko tymczasowej szefowej organizacji"}</script>
   <script>
     (function () {
       var VALID_THEMES = ["light-soft", "light-high", "dark-soft", "dark-high"];
@@ -1132,6 +1492,9 @@
         }
         if (readStorageKey && event.key === readStorageKey) {
           syncReadFromStorage();
+        }
+        if (event.key === "wd_muted_keywords") {
+          applyMuteFilter(loadMutedKeywords(), false);
         }
       });
 
@@ -1411,6 +1774,366 @@
       if (undoBtn) {
         undoBtn.addEventListener("click", function () {
           setClosedState(false, true);
+        });
+      }
+
+      /* Content muting filter (B3) */
+      var MUTE_STORAGE_KEY = "wd_muted_keywords";
+      var muteForm = document.getElementById("mute-form");
+      var muteInput = document.getElementById("mute-keyword-input");
+      var muteChips = document.getElementById("mute-chips");
+      var muteCount = document.getElementById("mute-count");
+      var muteStatus = document.getElementById("mute-status");
+      var muteUndoBtn = document.getElementById("mute-undo-btn");
+      var previousMutedKeywords = null;
+      var revealedMutedStories = {};
+
+      function loadMutedKeywords() {
+        try {
+          var raw = localStorage.getItem(MUTE_STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          var clean = [];
+          for (var m = 0; m < parsed.length; m++) {
+            if (typeof parsed[m] === "string") {
+              var kw = parsed[m].trim().toLowerCase();
+              if (kw && clean.indexOf(kw) === -1) clean.push(kw);
+            }
+          }
+          return clean;
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveMutedKeywords(keywords) {
+        try {
+          localStorage.setItem(MUTE_STORAGE_KEY, JSON.stringify(keywords));
+        } catch (e) {}
+      }
+
+      function renderMuteChips(keywords) {
+        if (!muteChips) return;
+        muteChips.innerHTML = "";
+        for (var m = 0; m < keywords.length; m++) {
+          (function (kw) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "mute-chip";
+            btn.setAttribute("data-mute-remove", kw);
+            btn.setAttribute("aria-label", "Usuń wyciszone słowo: " + kw);
+            btn.textContent = kw + " ×";
+            btn.addEventListener("click", function () {
+              var current = loadMutedKeywords();
+              previousMutedKeywords = current.slice();
+              var next = current.filter(function (item) { return item !== kw; });
+              applyMuteFilter(next, true);
+              if (muteStatus) muteStatus.textContent = "Usunięto filtr: " + kw;
+              if (muteUndoBtn) muteUndoBtn.hidden = false;
+            });
+            muteChips.appendChild(btn);
+          })(keywords[m]);
+        }
+        if (muteCount) {
+          muteCount.textContent = keywords.length ? "(" + keywords.length + ")" : "";
+        }
+      }
+
+      function applyMuteFilter(keywords, persist) {
+        if (persist) saveMutedKeywords(keywords);
+        renderMuteChips(keywords);
+
+        var stories = document.querySelectorAll(".story");
+        for (var s = 0; s < stories.length; s++) {
+          var article = stories[s];
+          var sid = article.getAttribute("data-story-id") || article.id;
+          var body = article.querySelector(".story-body");
+          var shield = article.querySelector(".story-mute-shield");
+          var matchSpan = article.querySelector(".mute-match-word");
+          if (!body || !shield) continue;
+
+          var haystack = (body.textContent || "").toLowerCase();
+          var matched = "";
+          for (var k = 0; k < keywords.length; k++) {
+            if (keywords[k] && haystack.indexOf(keywords[k]) !== -1) {
+              matched = keywords[k];
+              break;
+            }
+          }
+
+          if (matched && !revealedMutedStories[sid]) {
+            article.setAttribute("data-muted", "true");
+            shield.hidden = false;
+            if (matchSpan) matchSpan.textContent = matched;
+          } else {
+            article.removeAttribute("data-muted");
+            shield.hidden = true;
+          }
+        }
+      }
+
+      var revealButtons = document.querySelectorAll('[data-action="reveal-muted"]');
+      for (var rv = 0; rv < revealButtons.length; rv++) {
+        revealButtons[rv].addEventListener("click", function () {
+          var sid = this.getAttribute("data-story-id");
+          if (sid) {
+            revealedMutedStories[sid] = true;
+            applyMuteFilter(loadMutedKeywords(), false);
+          }
+        });
+      }
+
+      if (muteForm && muteInput) {
+        muteForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var rawVal = muteInput.value.trim().toLowerCase();
+          if (!rawVal) return;
+          var parts = rawVal.split(",");
+          var current = loadMutedKeywords();
+          var next = current.slice();
+          var added = [];
+          for (var p = 0; p < parts.length; p++) {
+            var kw = parts[p].trim();
+            if (kw && next.indexOf(kw) === -1) {
+              next.push(kw);
+              added.push(kw);
+            }
+          }
+          muteInput.value = "";
+          if (!added.length) {
+            if (muteStatus) muteStatus.textContent = "To słowo jest już na liście.";
+            return;
+          }
+          previousMutedKeywords = current.slice();
+          applyMuteFilter(next, true);
+          if (muteStatus) muteStatus.textContent = "Wyciszono: " + added.join(", ");
+          if (muteUndoBtn) muteUndoBtn.hidden = false;
+        });
+      }
+
+      if (muteUndoBtn) {
+        muteUndoBtn.addEventListener("click", function () {
+          if (previousMutedKeywords === null) return;
+          var restored = previousMutedKeywords.slice();
+          previousMutedKeywords = null;
+          applyMuteFilter(restored, true);
+          muteUndoBtn.hidden = true;
+          if (muteStatus) muteStatus.textContent = "Przywrócono poprzednią listę filtrów.";
+        });
+      }
+
+      applyMuteFilter(loadMutedKeywords(), false);
+
+      /* Keyboard navigation (B4) */
+      var activeStoryIndex = -1;
+      var prefersReducedMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function getAllStories() {
+        return Array.prototype.slice.call(document.querySelectorAll(".story"));
+      }
+
+      function setActiveStory(index) {
+        var stories = getAllStories();
+        if (!stories.length) return;
+        var clamped = Math.max(0, Math.min(stories.length - 1, index));
+        for (var i = 0; i < stories.length; i++) {
+          if (i === clamped) {
+            stories[i].setAttribute("data-active", "true");
+          } else {
+            stories[i].removeAttribute("data-active");
+          }
+        }
+        activeStoryIndex = clamped;
+        if (typeof stories[clamped].scrollIntoView === "function") {
+          stories[clamped].scrollIntoView({
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+            block: "center"
+          });
+        }
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.isComposing) return;
+        var target = event.target;
+        if (target && target.tagName) {
+          var tag = target.tagName.toUpperCase();
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable) {
+            return;
+          }
+        }
+
+        var stories = getAllStories();
+        if (!stories.length) return;
+        var key = event.key;
+
+        if (key === "j" || key === "J") {
+          event.preventDefault();
+          setActiveStory(activeStoryIndex < 0 ? 0 : activeStoryIndex + 1);
+          return;
+        }
+        if (key === "k" || key === "K") {
+          event.preventDefault();
+          setActiveStory(activeStoryIndex < 0 ? 0 : activeStoryIndex - 1);
+          return;
+        }
+        if (key === "r" || key === "R") {
+          if (activeStoryIndex < 0 || !stories[activeStoryIndex]) return;
+          event.preventDefault();
+          var activeEl = stories[activeStoryIndex];
+          var sid = activeEl.getAttribute("data-story-id") || activeEl.id;
+          var isRead = activeEl.getAttribute("data-read") === "true";
+          setStoryRead(sid, !isRead, true);
+          return;
+        }
+        if (key === "Enter") {
+          if (activeStoryIndex < 0 || !stories[activeStoryIndex]) return;
+          if (target && typeof target.closest === "function" && target.closest("a, button, summary, input, select, textarea")) {
+            return;
+          }
+          event.preventDefault();
+          var currentStory = stories[activeStoryIndex];
+          if (currentStory.getAttribute("data-muted") === "true") {
+            var currentId = currentStory.getAttribute("data-story-id") || currentStory.id;
+            revealedMutedStories[currentId] = true;
+            applyMuteFilter(loadMutedKeywords(), false);
+            return;
+          }
+          var details = currentStory.querySelector(".topic-card");
+          if (details) {
+            details.open = !details.open;
+            syncToggleAllState();
+          }
+        }
+      });
+
+      /* Audio briefing via Web Speech API (B5) */
+      var audioBar = document.getElementById("audio-bar");
+      var speechSupported =
+        "speechSynthesis" in window &&
+        window.speechSynthesis &&
+        typeof window.SpeechSynthesisUtterance === "function";
+
+      if (audioBar && speechSupported) {
+        audioBar.hidden = false;
+        var synth = window.speechSynthesis;
+        var playBtn = audioBar.querySelector('[data-action="audio-play"]');
+        var pauseBtn = audioBar.querySelector('[data-action="audio-pause"]');
+        var stopBtn = audioBar.querySelector('[data-action="audio-stop"]');
+        var rateSelect = document.getElementById("audio-rate");
+        var audioStatus = document.getElementById("audio-status");
+        var speechQueue = [];
+        var speechIndex = 0;
+        var isPaused = false;
+        var isPlaying = false;
+
+        function setAudioStatus(text) {
+          if (audioStatus) audioStatus.textContent = text;
+        }
+
+        function buildSpeechQueue() {
+          var queue = [];
+          var stories = document.querySelectorAll(".story");
+          for (var i = 0; i < stories.length; i++) {
+            var article = stories[i];
+            if (article.getAttribute("data-muted") === "true") continue;
+            var headlineEl = article.querySelector(".story-headline");
+            var whatsNewEl = article.querySelector(".story-whats-new");
+            var leadEl = article.querySelector(".story-lead");
+            var parts = [];
+            if (headlineEl && headlineEl.textContent) parts.push(headlineEl.textContent.trim());
+            if (whatsNewEl && whatsNewEl.textContent) parts.push(whatsNewEl.textContent.trim());
+            if (leadEl && leadEl.textContent) parts.push(leadEl.textContent.trim());
+            if (parts.length) {
+              queue.push(parts.join(". "));
+            }
+          }
+          return queue;
+        }
+
+        function resetAudioState(message) {
+          isPlaying = false;
+          isPaused = false;
+          speechQueue = [];
+          speechIndex = 0;
+          if (pauseBtn) pauseBtn.setAttribute("aria-pressed", "false");
+          setAudioStatus(message || "");
+        }
+
+        function speakNext() {
+          if (!isPlaying) return;
+          if (speechIndex >= speechQueue.length) {
+            resetAudioState("Zakończono odsłuch.");
+            return;
+          }
+          var utter = new window.SpeechSynthesisUtterance(speechQueue[speechIndex]);
+          utter.lang = "pl-PL";
+          var parsedRate = rateSelect ? parseFloat(rateSelect.value) : 1.0;
+          utter.rate = isNaN(parsedRate) ? 1.0 : parsedRate;
+          setAudioStatus("Czytanie wątku " + (speechIndex + 1) + " z " + speechQueue.length);
+          utter.onend = function () {
+            if (!isPlaying || isPaused) return;
+            speechIndex += 1;
+            speakNext();
+          };
+          utter.onerror = function () {
+            resetAudioState("Nie udało się odtworzyć dźwięku.");
+          };
+          synth.speak(utter);
+        }
+
+        if (playBtn) {
+          playBtn.addEventListener("click", function () {
+            if (isPaused) {
+              synth.resume();
+              isPaused = false;
+              if (pauseBtn) pauseBtn.setAttribute("aria-pressed", "false");
+              setAudioStatus("Czytanie wątku " + (speechIndex + 1) + " z " + speechQueue.length);
+              return;
+            }
+            synth.cancel();
+            speechQueue = buildSpeechQueue();
+            if (!speechQueue.length) {
+              resetAudioState("Brak widocznych wątków do odsłuchu.");
+              return;
+            }
+            speechIndex = 0;
+            isPlaying = true;
+            isPaused = false;
+            if (pauseBtn) pauseBtn.setAttribute("aria-pressed", "false");
+            speakNext();
+          });
+        }
+
+        if (pauseBtn) {
+          pauseBtn.addEventListener("click", function () {
+            if (!isPlaying) return;
+            if (!isPaused) {
+              synth.pause();
+              isPaused = true;
+              pauseBtn.setAttribute("aria-pressed", "true");
+              setAudioStatus("Wstrzymano.");
+            } else {
+              synth.resume();
+              isPaused = false;
+              pauseBtn.setAttribute("aria-pressed", "false");
+              setAudioStatus("Czytanie wątku " + (speechIndex + 1) + " z " + speechQueue.length);
+            }
+          });
+        }
+
+        if (stopBtn) {
+          stopBtn.addEventListener("click", function () {
+            synth.cancel();
+            resetAudioState("Zatrzymano.");
+          });
+        }
+
+        window.addEventListener("beforeunload", function () {
+          try {
+            synth.cancel();
+          } catch (e) {}
         });
       }
 
