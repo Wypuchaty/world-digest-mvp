@@ -227,7 +227,8 @@ def synthesize_digest(
     *,
     client: Any,
     model: str = DEFAULT_STAGE2_MODEL,
-    max_retries_per_cluster: int = 1,
+    fallback_model: Optional[str] = DEFAULT_STAGE1_MODEL,
+    max_retries_per_cluster: int = 0,
     retry_delay_sec: float = 1.5,
 ) -> DigestOutput:
     if not selection.clusters:
@@ -275,6 +276,7 @@ def synthesize_digest(
     topics: list[TopicSynthesis] = []
     last_error: Optional[Exception] = None
     attempts = max(1, 1 + max_retries_per_cluster)
+    active_model = model
 
     for cluster_payload in payload_clusters:
         user_input = (
@@ -286,7 +288,7 @@ def synthesize_digest(
             try:
                 topic = _call_structured_interaction(
                     client,
-                    model=model,
+                    model=active_model,
                     system_instruction=STAGE2_SYSTEM_INSTRUCTION,
                     user_input=user_input,
                     response_model=TopicSynthesis,
@@ -299,6 +301,31 @@ def synthesize_digest(
                 cluster_error = exc
                 if attempt + 1 < attempts and retry_delay_sec > 0:
                     time.sleep(retry_delay_sec)
+
+        if (
+            cluster_error is not None
+            and fallback_model
+            and active_model != fallback_model
+        ):
+            print(
+                f"Ostrzeżenie Etapu 2: model '{active_model}' niedostępny ({cluster_error}) "
+                f"— przełączam na fallback '{fallback_model}' dla bieżącego i kolejnych wątków.",
+                file=sys.stderr,
+            )
+            active_model = fallback_model
+            try:
+                topic = _call_structured_interaction(
+                    client,
+                    model=active_model,
+                    system_instruction=STAGE2_SYSTEM_INSTRUCTION,
+                    user_input=user_input,
+                    response_model=TopicSynthesis,
+                    temperature=0.1,
+                )
+                topics.append(topic)
+                cluster_error = None
+            except Exception as exc:
+                cluster_error = exc
 
         if cluster_error is not None:
             last_error = cluster_error
@@ -368,6 +395,7 @@ def run_pipeline(
         pipeline_articles,
         client=active_client,
         model=resolved_stage2,
+        fallback_model=resolved_stage1,
     )
     validation = validate_digest(raw_digest, pipeline_articles, max_topics=max_topics)
 

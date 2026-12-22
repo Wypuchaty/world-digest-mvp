@@ -407,6 +407,7 @@ def test_stage2_synthesizes_per_cluster_and_tolerates_single_cluster_failure() -
         selection,
         [a1, a2],
         client=client_partial,
+        fallback_model=None,
         max_retries_per_cluster=1,
         retry_delay_sec=0.0,
     )
@@ -428,6 +429,76 @@ def test_stage2_synthesizes_per_cluster_and_tolerates_single_cluster_failure() -
             selection,
             [a1, a2],
             client=client_all_fail,
+            fallback_model=None,
             max_retries_per_cluster=1,
             retry_delay_sec=0.0,
         )
+
+
+def test_stage2_sticky_fallback_to_stage1_model_on_503() -> None:
+    a1 = _article("https://bbc.test/topic-1", title="Temat 1")
+    a2 = _article("https://dw.test/topic-2", title="Temat 2")
+    selection = Stage1Selection(
+        clusters=[
+            TopicCluster(
+                working_title_pl="Klaster 1",
+                rationale_pl="Pierwszy",
+                article_urls=[a1.url],
+            ),
+            TopicCluster(
+                working_title_pl="Klaster 2",
+                rationale_pl="Drugi",
+                article_urls=[a2.url],
+            ),
+        ]
+    )
+    topic1_json = TopicSynthesis(
+        topic_headline_pl="Wątek 1 z fallbacku",
+        facts=[
+            CitedPoint(
+                text="Fakt z pierwszego klastra.",
+                source_url=a1.url,
+                source_name=a1.source_name,
+            )
+        ],
+        left_perspective=None,
+        coverage_status="FULL_TEXT",
+    ).model_dump_json()
+    topic2_json = TopicSynthesis(
+        topic_headline_pl="Wątek 2 z fallbacku",
+        facts=[
+            CitedPoint(
+                text="Fakt z drugiego klastra.",
+                source_url=a2.url,
+                source_name=a2.source_name,
+            )
+        ],
+        left_perspective=None,
+        coverage_status="FULL_TEXT",
+    ).model_dump_json()
+
+    client = FakeGeminiClient(
+        [
+            RuntimeError("503 service_unavailable"),
+            topic1_json,
+            topic2_json,
+        ]
+    )
+    result = synthesize_digest(
+        selection,
+        [a1, a2],
+        client=client,
+        model="gemini-3.8-flash",
+        fallback_model="gemini-3.5-flash-lite",
+        max_retries_per_cluster=0,
+        retry_delay_sec=0.0,
+    )
+
+    assert len(client.interactions.calls) == 3
+    assert client.interactions.calls[0]["model"] == "gemini-3.8-flash"
+    assert client.interactions.calls[1]["model"] == "gemini-3.5-flash-lite"
+    assert client.interactions.calls[2]["model"] == "gemini-3.5-flash-lite"
+    assert [t.topic_headline_pl for t in result.topics] == [
+        "Wątek 1 z fallbacku",
+        "Wątek 2 z fallbacku",
+    ]
