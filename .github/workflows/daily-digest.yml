@@ -49,6 +49,7 @@ jobs:
       - name: Generate daily digest
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PYTHONUNBUFFERED: "1"
         run: python run.py --no-open
 
       - name: Sync output and publish to gh-pages

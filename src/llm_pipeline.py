@@ -112,8 +112,19 @@ def load_pipeline_config(
 
 def create_gemini_client(api_key: str) -> Any:
     from google import genai
+    from google.genai import types
 
-    return genai.Client(api_key=api_key)
+    return genai.Client(
+        api_key=api_key,
+        http_options=types.HttpOptions(
+            timeout=45_000,
+            retry_options=types.HttpRetryOptions(
+                attempts=2,
+                initial_delay=1.0,
+                max_delay=5.0,
+            ),
+        ),
+    )
 
 
 def _index_articles_by_url(articles: list[Article]) -> dict[str, Article]:
@@ -371,6 +382,11 @@ def run_pipeline(
         model=resolved_stage1,
         max_topics=max_topics,
     )
+    print(
+        f"Etap 1 zakończony: wybrano {len(selection.clusters)} klastrów.",
+        file=sys.stderr,
+        flush=True,
+    )
 
     pipeline_articles = articles
     if enrich_full_text and (client is None or http_client is not None) and selection.clusters:
@@ -389,6 +405,7 @@ def run_pipeline(
         enriched_selected = enrich_articles_full_text(selected_articles, client=http_client)
         enriched_by_url = {a.url: a for a in enriched_selected}
         pipeline_articles = [enriched_by_url.get(a.url, a) for a in articles]
+        print("Full-text enrichment zakończony.", file=sys.stderr, flush=True)
 
     raw_digest = synthesize_digest(
         selection,
@@ -396,6 +413,11 @@ def run_pipeline(
         client=active_client,
         model=resolved_stage2,
         fallback_model=resolved_stage1,
+    )
+    print(
+        f"Etap 2 zakończony: zsyntetyzowano {len(raw_digest.topics)} wątków.",
+        file=sys.stderr,
+        flush=True,
     )
     validation = validate_digest(raw_digest, pipeline_articles, max_topics=max_topics)
 
