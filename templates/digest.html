@@ -46,6 +46,7 @@
   <meta name="theme-color" content="#FAF7F2">
   <meta name="mobile-web-app-capable" content="yes">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="World Digest RSS" href="feed.xml">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FAF7F2'/%3E%3Crect x='5' y='7' width='22' height='4' rx='2' fill='%233D5A73'/%3E%3Crect x='5' y='14' width='16' height='3' rx='1.5' fill='%233D5A73' opacity='0.75'/%3E%3Crect x='5' y='20' width='19' height='3' rx='1.5' fill='%233D5A73' opacity='0.55'/%3E%3C/svg%3E">
   <title>{{PAGE_TITLE}}</title>
@@ -188,7 +189,7 @@
       text-rendering: optimizeLegibility;
     }
 
-    em, i, cite, address, dfn, var {
+    em, i, cite, address, dfn, var, blockquote {
       font-style: normal;
     }
 
@@ -211,7 +212,7 @@
       text-decoration-thickness: 2px;
     }
 
-    :where(a, button, summary, input):focus-visible {
+    :where(a, button, summary, input, select):focus-visible {
       outline: 3px solid var(--focus);
       outline-offset: 3px;
       border-radius: 4px;
@@ -443,6 +444,217 @@
       display: none;
     }
 
+    /* Audio briefing bar (B5) */
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.625rem 0.875rem;
+      margin-block: 0.25rem 0.75rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent-slate);
+      border-radius: 8px;
+      background-color: var(--surface-soft);
+    }
+
+    .audio-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--accent-slate);
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .audio-btn {
+      min-block-size: 44px;
+      padding: 0.4375rem 0.875rem;
+      font-size: 0.875rem;
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .audio-rate-label {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-inline-start: 0.25rem;
+    }
+
+    .audio-rate-select {
+      min-block-size: 44px;
+      padding: 0.375rem 0.625rem;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--text);
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+    }
+
+    .audio-status {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .audio-status:empty {
+      display: none;
+    }
+
+    /* Content muting filter (B3) */
+    .mute-panel {
+      margin-block: 0.25rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--surface-soft);
+    }
+
+    .mute-panel > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 44px;
+      padding: 0.5rem 0.9375rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .mute-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .mute-panel > summary::before {
+      content: "";
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+      flex-shrink: 0;
+    }
+
+    .mute-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .mute-count {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--accent-slate);
+    }
+
+    .mute-panel-body {
+      padding: 0.75rem 1rem 1rem;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .mute-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .mute-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .mute-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .mute-input {
+      flex: 1 1 14rem;
+      min-block-size: 44px;
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      color: var(--text);
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+    }
+
+    .mute-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .mute-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      min-block-size: 44px;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background-color: var(--accent-slate-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-slate);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .mute-chip:hover {
+      background-color: var(--surface-elevated);
+    }
+
+    .mute-status {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .mute-status:empty {
+      display: none;
+    }
+
+    .story-mute-shield {
+      margin-block: 0;
+    }
+
+    .story-mute-reveal {
+      inline-size: 100%;
+      text-align: start;
+      min-block-size: 44px;
+      padding: 0.875rem 1.125rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent-slate);
+      background-color: var(--surface-soft);
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .story-mute-reveal:hover {
+      background-color: var(--surface);
+    }
+
+    .mute-match-word {
+      font-weight: 700;
+      color: var(--accent-slate);
+    }
+
+    .story[data-muted="true"] .story-body {
+      display: none;
+    }
+
     /* Editorial story flow */
     .stories-list {
       display: flex;
@@ -457,6 +669,75 @@
 
     .story:last-child {
       border-block-end: none;
+    }
+
+    /* Keyboard navigation active story (B4) */
+    .story[data-active="true"] {
+      outline: 3px solid var(--focus);
+      outline-offset: 6px;
+      border-radius: 8px;
+    }
+
+    .shortcuts-panel {
+      margin-block-start: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--bg);
+    }
+
+    .shortcuts-panel > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 44px;
+      padding: 0.5rem 0.9375rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .shortcuts-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .shortcuts-panel > summary::before {
+      content: "";
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+      flex-shrink: 0;
+    }
+
+    .shortcuts-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .shortcuts-list {
+      list-style: none;
+      margin: 0;
+      padding: 0.75rem 1rem 1rem;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      font-style: normal;
+      padding: 0.125rem 0.4375rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface-soft);
+      color: var(--text);
     }
 
     .story-eyebrow {
@@ -595,6 +876,28 @@
       color: var(--text-secondary);
       margin-block: 0 1.25rem;
       max-inline-size: 44rem;
+    }
+
+    /* Topic continuity (B1) */
+    .badge-continuation {
+      border: 1px solid var(--border-strong);
+    }
+
+    .story-whats-new {
+      margin-block: 0 1.125rem;
+      padding: 0.6875rem 1rem;
+      background-color: var(--accent-slate-bg);
+      border-inline-start: 3px solid var(--accent-slate);
+      border-radius: 0 6px 6px 0;
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      max-inline-size: 44rem;
+    }
+
+    .story-whats-new-label {
+      font-weight: 700;
+      color: var(--accent-slate);
     }
 
     /* Source coverage bar and blindspot badge */
@@ -803,6 +1106,63 @@
       margin: 0;
       color: var(--text-muted);
       font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* Quotes & timeline (B2) */
+    .story-quotes,
+    .story-timeline {
+      padding: 1.125rem 1.25rem;
+      border-radius: 8px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .story-quotes h3,
+    .story-timeline h3 {
+      font-size: 0.9375rem;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--text);
+      margin-block: 0 0.875rem;
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .quotes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    .quote-item {
+      margin: 0;
+      padding: 0.75rem 1rem;
+      border-inline-start: 3px solid var(--accent-slate);
+      background-color: var(--bg);
+      border-radius: 0 6px 6px 0;
+      font-style: normal;
+    }
+
+    .quote-item p {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.96875rem;
+      line-height: 1.6;
+    }
+
+    .quote-attribution {
+      margin-block-start: 0.375rem;
+    }
+
+    .timeline-list {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      color: var(--text-secondary);
+      font-size: 0.96875rem;
       line-height: 1.6;
     }
 
@@ -1133,6 +1493,9 @@
         if (readStorageKey && event.key === readStorageKey) {
           syncReadFromStorage();
         }
+        if (event.key === "wd_muted_keywords") {
+          applyMuteFilter(loadMutedKeywords(), false);
+        }
       });
 
       var VALID_DENSITIES = ["full", "scan"];
@@ -1411,6 +1774,366 @@
       if (undoBtn) {
         undoBtn.addEventListener("click", function () {
           setClosedState(false, true);
+        });
+      }
+
+      /* Content muting filter (B3) */
+      var MUTE_STORAGE_KEY = "wd_muted_keywords";
+      var muteForm = document.getElementById("mute-form");
+      var muteInput = document.getElementById("mute-keyword-input");
+      var muteChips = document.getElementById("mute-chips");
+      var muteCount = document.getElementById("mute-count");
+      var muteStatus = document.getElementById("mute-status");
+      var muteUndoBtn = document.getElementById("mute-undo-btn");
+      var previousMutedKeywords = null;
+      var revealedMutedStories = {};
+
+      function loadMutedKeywords() {
+        try {
+          var raw = localStorage.getItem(MUTE_STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          var clean = [];
+          for (var m = 0; m < parsed.length; m++) {
+            if (typeof parsed[m] === "string") {
+              var kw = parsed[m].trim().toLowerCase();
+              if (kw && clean.indexOf(kw) === -1) clean.push(kw);
+            }
+          }
+          return clean;
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveMutedKeywords(keywords) {
+        try {
+          localStorage.setItem(MUTE_STORAGE_KEY, JSON.stringify(keywords));
+        } catch (e) {}
+      }
+
+      function renderMuteChips(keywords) {
+        if (!muteChips) return;
+        muteChips.innerHTML = "";
+        for (var m = 0; m < keywords.length; m++) {
+          (function (kw) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "mute-chip";
+            btn.setAttribute("data-mute-remove", kw);
+            btn.setAttribute("aria-label", "Usuń wyciszone słowo: " + kw);
+            btn.textContent = kw + " ×";
+            btn.addEventListener("click", function () {
+              var current = loadMutedKeywords();
+              previousMutedKeywords = current.slice();
+              var next = current.filter(function (item) { return item !== kw; });
+              applyMuteFilter(next, true);
+              if (muteStatus) muteStatus.textContent = "Usunięto filtr: " + kw;
+              if (muteUndoBtn) muteUndoBtn.hidden = false;
+            });
+            muteChips.appendChild(btn);
+          })(keywords[m]);
+        }
+        if (muteCount) {
+          muteCount.textContent = keywords.length ? "(" + keywords.length + ")" : "";
+        }
+      }
+
+      function applyMuteFilter(keywords, persist) {
+        if (persist) saveMutedKeywords(keywords);
+        renderMuteChips(keywords);
+
+        var stories = document.querySelectorAll(".story");
+        for (var s = 0; s < stories.length; s++) {
+          var article = stories[s];
+          var sid = article.getAttribute("data-story-id") || article.id;
+          var body = article.querySelector(".story-body");
+          var shield = article.querySelector(".story-mute-shield");
+          var matchSpan = article.querySelector(".mute-match-word");
+          if (!body || !shield) continue;
+
+          var haystack = (body.textContent || "").toLowerCase();
+          var matched = "";
+          for (var k = 0; k < keywords.length; k++) {
+            if (keywords[k] && haystack.indexOf(keywords[k]) !== -1) {
+              matched = keywords[k];
+              break;
+            }
+          }
+
+          if (matched && !revealedMutedStories[sid]) {
+            article.setAttribute("data-muted", "true");
+            shield.hidden = false;
+            if (matchSpan) matchSpan.textContent = matched;
+          } else {
+            article.removeAttribute("data-muted");
+            shield.hidden = true;
+          }
+        }
+      }
+
+      var revealButtons = document.querySelectorAll('[data-action="reveal-muted"]');
+      for (var rv = 0; rv < revealButtons.length; rv++) {
+        revealButtons[rv].addEventListener("click", function () {
+          var sid = this.getAttribute("data-story-id");
+          if (sid) {
+            revealedMutedStories[sid] = true;
+            applyMuteFilter(loadMutedKeywords(), false);
+          }
+        });
+      }
+
+      if (muteForm && muteInput) {
+        muteForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var rawVal = muteInput.value.trim().toLowerCase();
+          if (!rawVal) return;
+          var parts = rawVal.split(",");
+          var current = loadMutedKeywords();
+          var next = current.slice();
+          var added = [];
+          for (var p = 0; p < parts.length; p++) {
+            var kw = parts[p].trim();
+            if (kw && next.indexOf(kw) === -1) {
+              next.push(kw);
+              added.push(kw);
+            }
+          }
+          muteInput.value = "";
+          if (!added.length) {
+            if (muteStatus) muteStatus.textContent = "To słowo jest już na liście.";
+            return;
+          }
+          previousMutedKeywords = current.slice();
+          applyMuteFilter(next, true);
+          if (muteStatus) muteStatus.textContent = "Wyciszono: " + added.join(", ");
+          if (muteUndoBtn) muteUndoBtn.hidden = false;
+        });
+      }
+
+      if (muteUndoBtn) {
+        muteUndoBtn.addEventListener("click", function () {
+          if (previousMutedKeywords === null) return;
+          var restored = previousMutedKeywords.slice();
+          previousMutedKeywords = null;
+          applyMuteFilter(restored, true);
+          muteUndoBtn.hidden = true;
+          if (muteStatus) muteStatus.textContent = "Przywrócono poprzednią listę filtrów.";
+        });
+      }
+
+      applyMuteFilter(loadMutedKeywords(), false);
+
+      /* Keyboard navigation (B4) */
+      var activeStoryIndex = -1;
+      var prefersReducedMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function getAllStories() {
+        return Array.prototype.slice.call(document.querySelectorAll(".story"));
+      }
+
+      function setActiveStory(index) {
+        var stories = getAllStories();
+        if (!stories.length) return;
+        var clamped = Math.max(0, Math.min(stories.length - 1, index));
+        for (var i = 0; i < stories.length; i++) {
+          if (i === clamped) {
+            stories[i].setAttribute("data-active", "true");
+          } else {
+            stories[i].removeAttribute("data-active");
+          }
+        }
+        activeStoryIndex = clamped;
+        if (typeof stories[clamped].scrollIntoView === "function") {
+          stories[clamped].scrollIntoView({
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+            block: "center"
+          });
+        }
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.isComposing) return;
+        var target = event.target;
+        if (target && target.tagName) {
+          var tag = target.tagName.toUpperCase();
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable) {
+            return;
+          }
+        }
+
+        var stories = getAllStories();
+        if (!stories.length) return;
+        var key = event.key;
+
+        if (key === "j" || key === "J") {
+          event.preventDefault();
+          setActiveStory(activeStoryIndex < 0 ? 0 : activeStoryIndex + 1);
+          return;
+        }
+        if (key === "k" || key === "K") {
+          event.preventDefault();
+          setActiveStory(activeStoryIndex < 0 ? 0 : activeStoryIndex - 1);
+          return;
+        }
+        if (key === "r" || key === "R") {
+          if (activeStoryIndex < 0 || !stories[activeStoryIndex]) return;
+          event.preventDefault();
+          var activeEl = stories[activeStoryIndex];
+          var sid = activeEl.getAttribute("data-story-id") || activeEl.id;
+          var isRead = activeEl.getAttribute("data-read") === "true";
+          setStoryRead(sid, !isRead, true);
+          return;
+        }
+        if (key === "Enter") {
+          if (activeStoryIndex < 0 || !stories[activeStoryIndex]) return;
+          if (target && typeof target.closest === "function" && target.closest("a, button, summary, input, select, textarea")) {
+            return;
+          }
+          event.preventDefault();
+          var currentStory = stories[activeStoryIndex];
+          if (currentStory.getAttribute("data-muted") === "true") {
+            var currentId = currentStory.getAttribute("data-story-id") || currentStory.id;
+            revealedMutedStories[currentId] = true;
+            applyMuteFilter(loadMutedKeywords(), false);
+            return;
+          }
+          var details = currentStory.querySelector(".topic-card");
+          if (details) {
+            details.open = !details.open;
+            syncToggleAllState();
+          }
+        }
+      });
+
+      /* Audio briefing via Web Speech API (B5) */
+      var audioBar = document.getElementById("audio-bar");
+      var speechSupported =
+        "speechSynthesis" in window &&
+        window.speechSynthesis &&
+        typeof window.SpeechSynthesisUtterance === "function";
+
+      if (audioBar && speechSupported) {
+        audioBar.hidden = false;
+        var synth = window.speechSynthesis;
+        var playBtn = audioBar.querySelector('[data-action="audio-play"]');
+        var pauseBtn = audioBar.querySelector('[data-action="audio-pause"]');
+        var stopBtn = audioBar.querySelector('[data-action="audio-stop"]');
+        var rateSelect = document.getElementById("audio-rate");
+        var audioStatus = document.getElementById("audio-status");
+        var speechQueue = [];
+        var speechIndex = 0;
+        var isPaused = false;
+        var isPlaying = false;
+
+        function setAudioStatus(text) {
+          if (audioStatus) audioStatus.textContent = text;
+        }
+
+        function buildSpeechQueue() {
+          var queue = [];
+          var stories = document.querySelectorAll(".story");
+          for (var i = 0; i < stories.length; i++) {
+            var article = stories[i];
+            if (article.getAttribute("data-muted") === "true") continue;
+            var headlineEl = article.querySelector(".story-headline");
+            var whatsNewEl = article.querySelector(".story-whats-new");
+            var leadEl = article.querySelector(".story-lead");
+            var parts = [];
+            if (headlineEl && headlineEl.textContent) parts.push(headlineEl.textContent.trim());
+            if (whatsNewEl && whatsNewEl.textContent) parts.push(whatsNewEl.textContent.trim());
+            if (leadEl && leadEl.textContent) parts.push(leadEl.textContent.trim());
+            if (parts.length) {
+              queue.push(parts.join(". "));
+            }
+          }
+          return queue;
+        }
+
+        function resetAudioState(message) {
+          isPlaying = false;
+          isPaused = false;
+          speechQueue = [];
+          speechIndex = 0;
+          if (pauseBtn) pauseBtn.setAttribute("aria-pressed", "false");
+          setAudioStatus(message || "");
+        }
+
+        function speakNext() {
+          if (!isPlaying) return;
+          if (speechIndex >= speechQueue.length) {
+            resetAudioState("Zakończono odsłuch.");
+            return;
+          }
+          var utter = new window.SpeechSynthesisUtterance(speechQueue[speechIndex]);
+          utter.lang = "pl-PL";
+          var parsedRate = rateSelect ? parseFloat(rateSelect.value) : 1.0;
+          utter.rate = isNaN(parsedRate) ? 1.0 : parsedRate;
+          setAudioStatus("Czytanie wątku " + (speechIndex + 1) + " z " + speechQueue.length);
+          utter.onend = function () {
+            if (!isPlaying || isPaused) return;
+            speechIndex += 1;
+            speakNext();
+          };
+          utter.onerror = function () {
+            resetAudioState("Nie udało się odtworzyć dźwięku.");
+          };
+          synth.speak(utter);
+        }
+
+        if (playBtn) {
+          playBtn.addEventListener("click", function () {
+            if (isPaused) {
+              synth.resume();
+              isPaused = false;
+              if (pauseBtn) pauseBtn.setAttribute("aria-pressed", "false");
+              setAudioStatus("Czytanie wątku " + (speechIndex + 1) + " z " + speechQueue.length);
+              return;
+            }
+            synth.cancel();
+            speechQueue = buildSpeechQueue();
+            if (!speechQueue.length) {
+              resetAudioState("Brak widocznych wątków do odsłuchu.");
+              return;
+            }
+            speechIndex = 0;
+            isPlaying = true;
+            isPaused = false;
+            if (pauseBtn) pauseBtn.setAttribute("aria-pressed", "false");
+            speakNext();
+          });
+        }
+
+        if (pauseBtn) {
+          pauseBtn.addEventListener("click", function () {
+            if (!isPlaying) return;
+            if (!isPaused) {
+              synth.pause();
+              isPaused = true;
+              pauseBtn.setAttribute("aria-pressed", "true");
+              setAudioStatus("Wstrzymano.");
+            } else {
+              synth.resume();
+              isPaused = false;
+              pauseBtn.setAttribute("aria-pressed", "false");
+              setAudioStatus("Czytanie wątku " + (speechIndex + 1) + " z " + speechQueue.length);
+            }
+          });
+        }
+
+        if (stopBtn) {
+          stopBtn.addEventListener("click", function () {
+            synth.cancel();
+            resetAudioState("Zatrzymano.");
+          });
+        }
+
+        window.addEventListener("beforeunload", function () {
+          try {
+            synth.cancel();
+          } catch (e) {}
         });
       }
 

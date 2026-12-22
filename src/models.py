@@ -64,6 +64,22 @@ class TopicSynthesis(BaseModel):
     )
     facts: list[CitedPoint]
     left_perspective: Optional[list[CitedPoint]] = None
+    quotes: list[CitedPoint] = Field(
+        default_factory=list,
+        description="1–2 dosłowne cytaty wypowiedzi z tekstów źródłowych z dokładnym source_url i source_name",
+    )
+    timeline: list[str] = Field(
+        default_factory=list,
+        description="2–3 krótkie chronologiczne punkty „Jak do tego doszło” wyłącznie na podstawie źródeł",
+    )
+    is_continuation: bool = Field(
+        default=False,
+        description="Czy wątek jest kontynuacją tematu z ostatnich 3–5 wydań",
+    )
+    whats_new_pl: Optional[str] = Field(
+        default=None,
+        description="Jedno spokojne zdanie po polsku opisujące, co się zmieniło od poprzedniego wydania (lub null)",
+    )
     coverage_status: CoverageStatus
 
 

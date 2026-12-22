@@ -2,10 +2,11 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import time
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Optional, TypeVar
 
@@ -32,6 +33,7 @@ DEFAULT_MAX_TOPICS = 7
 STAGE1_SNIPPET_CHARS = 400
 STAGE2_MAX_ARTICLE_CHARS = 6000
 _PLACEHOLDER_API_KEY = "your_gemini_api_key_here"
+_DIGEST_JSON_RE = re.compile(r"^digest_(\d{4}-\d{2}-\d{2})\.json$")
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -71,8 +73,18 @@ STAGE2_SYSTEM_INSTRUCTION = (
     "społecznej/politycznej, krytyce lub perspektywie praw pracowniczych/obywatelskich ze źródeł "
     "PERSPEKTYWA (zamiast powtarzać same suche fakty). Gdy has_perspective_source wynosi false, "
     "left_perspective MUSI mieć wartość null. Zakaz dopisywania opinii lub komentarza z pamięci.\n"
-    "- Każdy source_url i source_name w facts oraz left_perspective musi dokładnie "
+    "- Każdy source_url i source_name w facts, left_perspective oraz quotes musi dokładnie "
     "pochodzić z artykułów przypisanych do danego wątku.\n"
+    "- Pole quotes: 1–2 krótkie, dosłowne cytaty wypowiedzi (wypowiedzi osób, instytucji lub "
+    "fragmenty dokumentów) z przekazanych tekstów źródłowych wraz z dokładnym source_url i "
+    "source_name. Jeśli artykuły nie zawierają cytatów, ustaw pustą listę [] — nie zmyślaj.\n"
+    "- Pole timeline: 2–3 krótkie, chronologiczne punkty „Jak do tego doszło” opisujące "
+    "kolejność zdarzeń wyłącznie na podstawie przekazanych źródeł (bez wykrzykników i ALL CAPS). "
+    "Jeśli teksty nie podają przebiegu zdarzeń w czasie, ustaw pustą listę [].\n"
+    "- Ciągłość wątków (is_continuation, whats_new_pl): jeśli w danych wejściowych obecne jest "
+    "pole recent_digests_context i obecny wątek jest wyraźną kontynuacją wcześniejszego tematu, "
+    "ustaw is_continuation na true oraz whats_new_pl na 1 spokojne zdanie opisujące, co się zmieniło "
+    "(bez alarmizmu, bez wykrzykników). W przeciwnym razie ustaw is_continuation: false i whats_new_pl: null.\n"
     "- Jeśli artykuł ma coverage_status równy SNIPPET_ONLY, zakaz zgadywania brakujących "
     "faktów — opisuj wyłącznie informacje zawarte w przekazanym tekście. Jeśli wszystkie "
     "artykuły w wątku mają SNIPPET_ONLY, ustaw coverage_status wątku na SNIPPET_ONLY."
@@ -232,6 +244,56 @@ def select_and_group_topics(
     return Stage1Selection(clusters=sanitized_clusters)
 
 
+def load_recent_digest_context(
+    output_dir: Path,
+    *,
+    before_date: date,
+    max_days: int = 5,
+) -> list[dict[str, Any]]:
+    if not output_dir.is_dir() or max_days <= 0:
+        return []
+
+    candidates: list[tuple[date, Path]] = []
+    for path in output_dir.iterdir():
+        if not path.is_file():
+            continue
+        match = _DIGEST_JSON_RE.match(path.name)
+        if match is None:
+            continue
+        try:
+            file_date = date.fromisoformat(match.group(1))
+        except ValueError:
+            continue
+        if file_date >= before_date:
+            continue
+        candidates.append((file_date, path))
+
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    context: list[dict[str, Any]] = []
+    for file_date, path in candidates:
+        if len(context) >= max_days:
+            break
+        try:
+            artifact = DigestArtifact.model_validate_json(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not artifact.digest.topics:
+            continue
+        context.append(
+            {
+                "date": file_date.isoformat(),
+                "topics": [
+                    {
+                        "headline": topic.topic_headline_pl,
+                        "summary": topic.summary_pl[:240],
+                    }
+                    for topic in artifact.digest.topics
+                ],
+            }
+        )
+    return context
+
+
 def synthesize_digest(
     selection: Stage1Selection,
     articles: list[Article],
@@ -241,6 +303,7 @@ def synthesize_digest(
     fallback_model: Optional[str] = DEFAULT_STAGE1_MODEL,
     max_retries_per_cluster: int = 0,
     retry_delay_sec: float = 1.5,
+    previous_context: Optional[list[dict[str, Any]]] = None,
 ) -> DigestOutput:
     if not selection.clusters:
         return DigestOutput(topics=[])
@@ -260,26 +323,27 @@ def synthesize_digest(
         if not matched_articles:
             continue
 
-        payload_clusters.append(
-            {
-                "working_title_pl": cluster.working_title_pl,
-                "rationale_pl": cluster.rationale_pl,
-                "has_perspective_source": any(
-                    a.role == "PERSPEKTYWA" for a in matched_articles
-                ),
-                "articles": [
-                    {
-                        "source_name": a.source_name,
-                        "role": a.role,
-                        "title": a.title,
-                        "url": a.url,
-                        "coverage_status": a.coverage_status,
-                        "text": a.text[:STAGE2_MAX_ARTICLE_CHARS],
-                    }
-                    for a in matched_articles
-                ],
-            }
-        )
+        cluster_payload: dict[str, Any] = {
+            "working_title_pl": cluster.working_title_pl,
+            "rationale_pl": cluster.rationale_pl,
+            "has_perspective_source": any(
+                a.role == "PERSPEKTYWA" for a in matched_articles
+            ),
+            "articles": [
+                {
+                    "source_name": a.source_name,
+                    "role": a.role,
+                    "title": a.title,
+                    "url": a.url,
+                    "coverage_status": a.coverage_status,
+                    "text": a.text[:STAGE2_MAX_ARTICLE_CHARS],
+                }
+                for a in matched_articles
+            ],
+        }
+        if previous_context:
+            cluster_payload["recent_digests_context"] = previous_context
+        payload_clusters.append(cluster_payload)
 
     if not payload_clusters:
         return DigestOutput(topics=[])
@@ -364,6 +428,8 @@ def run_pipeline(
     now_utc: Optional[datetime] = None,
     enrich_full_text: bool = True,
     http_client: Optional[Any] = None,
+    output_dir: Optional[Path] = None,
+    previous_context: Optional[list[dict[str, Any]]] = None,
 ) -> DigestArtifact:
     if client is None:
         cfg = load_pipeline_config(require_api_key=True)
@@ -407,12 +473,20 @@ def run_pipeline(
         pipeline_articles = [enriched_by_url.get(a.url, a) for a in articles]
         print("Full-text enrichment zakończony.", file=sys.stderr, flush=True)
 
+    resolved_previous_context = previous_context
+    if resolved_previous_context is None and output_dir is not None:
+        resolved_previous_context = load_recent_digest_context(
+            output_dir,
+            before_date=generated_at.date(),
+        )
+
     raw_digest = synthesize_digest(
         selection,
         pipeline_articles,
         client=active_client,
         model=resolved_stage2,
         fallback_model=resolved_stage1,
+        previous_context=resolved_previous_context,
     )
     print(
         f"Etap 2 zakończony: zsyntetyzowano {len(raw_digest.topics)} wątków.",

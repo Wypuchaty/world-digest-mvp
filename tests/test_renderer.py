@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -20,6 +21,7 @@ from src.models import (
 from src.renderer import (
     render_digest_html,
     render_from_json_file,
+    render_newsletter_html,
     sanitize_url,
     save_digest_html,
     scan_digest_issues,
@@ -93,7 +95,7 @@ def _extract_style_block(html_text: str) -> str:
 
 
 def _extract_visible_body_text(html_text: str) -> str:
-    body_match = re.search(r"<body>(.*?)</body>", html_text, flags=re.DOTALL | re.IGNORECASE)
+    body_match = re.search(r"<body\b[^>]*>(.*?)</body>", html_text, flags=re.DOTALL | re.IGNORECASE)
     assert body_match is not None
     body = body_match.group(1)
     body = re.sub(r"<script.*?</script>", "", body, flags=re.DOTALL | re.IGNORECASE)
@@ -692,3 +694,190 @@ def test_pwa_assets_and_manifest_linked_in_output(tmp_path: Path) -> None:
         assert '<link rel="manifest" href="manifest.webmanifest">' in page_html
         assert '<link rel="apple-touch-icon" href="icon-192.png">' in page_html
         assert 'navigator.serviceWorker.register("./sw.js")' in page_html
+
+
+def test_quotes_and_timeline_rendered_in_html_and_markdown() -> None:
+    topic = TopicSynthesis(
+        topic_headline_pl="Wątek z cytatem i osią czasu",
+        summary_pl="Zwięzłe podsumowanie.",
+        facts=[
+            CitedPoint(
+                text="Fakt pierwszy.",
+                source_url="https://bbc.test/fact",
+                source_name="BBC News (World)",
+            )
+        ],
+        quotes=[
+            CitedPoint(
+                text="Potrzebujemy przejrzystych zasad nadzoru.",
+                source_url="https://bbc.test/fact",
+                source_name="BBC News (World)",
+            ),
+            CitedPoint(
+                text="„To zmienia warunki pracy w całym sektorze.”",
+                source_url="javascript:alert(1)",
+                source_name="Niebezpieczne źródło",
+            ),
+        ],
+        timeline=[
+            "Projekt ustawy wpłynął do komisji.",
+            "Przeprowadzono wysłuchanie publiczne.",
+        ],
+        coverage_status="FULL_TEXT",
+    )
+    rendered = render_digest_html(_sample_artifact(topics=[topic]))
+    assert "Kluczowe cytaty" in rendered
+    assert "„Potrzebujemy przejrzystych zasad nadzoru.”" in rendered
+    assert "„„" not in rendered
+    assert 'href="javascript:' not in rendered
+    assert "Jak do tego doszło" in rendered
+    assert "Projekt ustawy wpłynął do komisji." in rendered
+    assert "Przeprowadzono wysłuchanie publiczne." in rendered
+
+    md_match = re.search(
+        r'<script id="digest-markdown" type="application/json">(.*?)</script>',
+        rendered,
+        flags=re.DOTALL,
+    )
+    assert md_match is not None
+    md = json.loads(md_match.group(1))["story-1"]
+    assert "### Kluczowe cytaty" in md
+    assert "### Jak do tego doszło" in md
+    assert "1. Projekt ustawy wpłynął do komisji." in md
+    assert "javascript:" not in md
+
+
+def test_continuation_badge_and_whats_new_rendered() -> None:
+    topic = TopicSynthesis(
+        topic_headline_pl="Dalszy ciąg rozmów budżetowych",
+        summary_pl="Komisja wznowiła obrady nad poprawkami.",
+        is_continuation=True,
+        whats_new_pl="Dodano poprawkę dotyczącą finansowania transportu lokalnego.",
+        facts=[
+            CitedPoint(
+                text="Wniosek przyjęto większością głosów.",
+                source_url="https://bbc.test/budget",
+                source_name="BBC News (World)",
+            )
+        ],
+        coverage_status="FULL_TEXT",
+    )
+    rendered = render_digest_html(_sample_artifact(topics=[topic]))
+    assert "badge-continuation" in rendered
+    assert "Kontynuacja" in rendered
+    assert "Co się zmieniło:" in rendered
+    assert "Dodano poprawkę dotyczącą finansowania transportu lokalnego." in rendered
+
+    md_match = re.search(
+        r'<script id="digest-markdown" type="application/json">(.*?)</script>',
+        rendered,
+        flags=re.DOTALL,
+    )
+    assert md_match is not None
+    md = json.loads(md_match.group(1))["story-1"]
+    assert "**Kontynuacja — co się zmieniło:**" in md
+
+
+def test_content_muting_filter_markup_and_audhd() -> None:
+    rendered = render_digest_html(_sample_artifact())
+    assert 'id="mute-panel"' in rendered
+    assert "Filtr tematów" in rendered
+    assert 'for="mute-keyword-input"' in rendered
+    assert 'id="mute-keyword-input"' in rendered
+    assert "wd_muted_keywords" in rendered
+    assert 'data-action="undo-mute"' in rendered
+    assert 'class="story-mute-shield"' in rendered
+    assert "Wyciszony temat (pasuje:" in rendered
+    assert "kliknij, aby pokazać" in rendered
+    visible_text = _extract_visible_body_text(rendered)
+    assert "!" not in visible_text
+
+
+def test_keyboard_navigation_shortcuts_and_input_guard() -> None:
+    rendered = render_digest_html(_sample_artifact())
+    css = _extract_style_block(rendered)
+
+    assert "Skróty klawiszowe" in rendered
+    assert "<kbd>j</kbd>" in rendered
+    assert "<kbd>k</kbd>" in rendered
+    assert "<kbd>Enter</kbd>" in rendered
+    assert "<kbd>r</kbd>" in rendered
+    assert '.story[data-active="true"]' in css
+    assert 'tag === "INPUT"' in rendered
+    assert 'tag === "TEXTAREA"' in rendered
+    assert 'tag === "SELECT"' in rendered
+    assert "isComposing" in rendered
+
+
+def test_audio_briefing_bar_markup_and_speech_api() -> None:
+    rendered = render_digest_html(_sample_artifact())
+    assert 'id="audio-bar"' in rendered
+    assert "Poranny briefing do słuchania" in rendered
+    assert 'data-action="audio-play"' in rendered
+    assert 'data-action="audio-pause"' in rendered
+    assert 'data-action="audio-stop"' in rendered
+    assert 'for="audio-rate"' in rendered
+    assert 'id="audio-rate"' in rendered
+    assert "0.9x" in rendered
+    assert "1.0x" in rendered
+    assert "1.2x" in rendered
+    assert '"pl-PL"' in rendered
+    assert 'getAttribute("data-muted") === "true"' in rendered
+
+
+def test_rss_feed_generation_and_autodiscovery(tmp_path: Path) -> None:
+    save_digest_html(_artifact_for_date("2026-12-19", 1), output_dir=tmp_path)
+    html_20 = save_digest_html(_artifact_for_date("2026-12-20", 2), output_dir=tmp_path)
+    index_path = tmp_path / "index.html"
+    feed_path = tmp_path / "feed.xml"
+
+    assert feed_path.is_file()
+    rss_xml = feed_path.read_text(encoding="utf-8")
+    root = ET.fromstring(rss_xml)
+    assert root.tag == "rss"
+    assert root.attrib.get("version") == "2.0"
+
+    channel = root.find("channel")
+    assert channel is not None
+    items = channel.findall("item")
+    assert len(items) == 2
+    assert items[0].findtext("title") == "World Digest — 2026-12-20"
+    assert items[0].findtext("link", "").endswith("digest_2026-12-20.html")
+    assert items[0].findtext("pubDate") is not None
+    assert "Wątek 1 z dnia 2026-12-20" in (items[0].findtext("description") or "")
+
+    for page_path in (html_20, index_path):
+        page_html = page_path.read_text(encoding="utf-8")
+        assert '<link rel="alternate" type="application/rss+xml"' in page_html
+        assert 'href="feed.xml"' in page_html
+    assert 'href="feed.xml">Kanał RSS</a>' in index_path.read_text(encoding="utf-8")
+
+
+def test_newsletter_export_cli_and_audhd(tmp_path: Path) -> None:
+    artifact = _sample_artifact()
+    json_path = save_digest_json(artifact, output_dir=tmp_path)
+    out_dir = tmp_path / "exported"
+
+    exit_code = run_cli.main(
+        [
+            "--from-json",
+            str(json_path),
+            "--output-dir",
+            str(out_dir),
+            "--no-open",
+            "--export-email",
+        ]
+    )
+    assert exit_code == 0
+    newsletter_path = out_dir / "newsletter_2026-12-20.html"
+    assert newsletter_path.is_file()
+    assert (out_dir / "feed.xml").is_file()
+
+    content = newsletter_path.read_text(encoding="utf-8")
+    assert "<script" not in content.lower()
+    assert "#FAF7F2" in content
+    assert "#1F2428" in content
+    assert re.search(r"#(?:fff(?:fff)?|000(?:000)?)\b", content, flags=re.IGNORECASE) is None
+    assert "Regulacje czasu pracy i algorytmów w UE" in content
+    assert "!" not in _extract_visible_body_text(content)
+    assert render_newsletter_html(artifact) == content

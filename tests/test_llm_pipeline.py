@@ -13,6 +13,7 @@ from src.llm_pipeline import (
     DEFAULT_STAGE1_MODEL,
     DEFAULT_STAGE2_MODEL,
     load_pipeline_config,
+    load_recent_digest_context,
     run_pipeline,
     save_digest_json,
     select_and_group_topics,
@@ -502,3 +503,109 @@ def test_stage2_sticky_fallback_to_stage1_model_on_503() -> None:
         "Wątek 1 z fallbacku",
         "Wątek 2 z fallbacku",
     ]
+
+
+def test_load_recent_digest_context_filters_dates_and_ignores_corrupt(
+    tmp_path: Path,
+) -> None:
+    # Uszkodzony plik oraz plik bieżącej/przyszłej daty muszą zostać pominięte
+    (tmp_path / "digest_2026-12-19.json").write_text("{not valid json", encoding="utf-8")
+    for day in (13, 14, 15, 16, 17, 18, 20, 21):
+        art = DigestArtifact(
+            generated_at_utc=datetime(2026, 12, day, 8, 0, 0, tzinfo=timezone.utc),
+            window_hours=24,
+            stage1_model=DEFAULT_STAGE1_MODEL,
+            stage2_model=DEFAULT_STAGE2_MODEL,
+            input_article_count=1,
+            selected_cluster_count=1,
+            is_valid=True,
+            digest=DigestOutput(
+                topics=[
+                    TopicSynthesis(
+                        topic_headline_pl=f"Nagłówek {day}",
+                        summary_pl=f"Streszczenie z dnia {day}.",
+                        facts=[],
+                        coverage_status="FULL_TEXT",
+                    )
+                ]
+            ),
+        )
+        save_digest_json(art, output_dir=tmp_path)
+
+    ctx = load_recent_digest_context(
+        tmp_path,
+        before_date=FIXED_NOW.date(),
+        max_days=5,
+    )
+    assert [entry["date"] for entry in ctx] == [
+        "2026-12-18",
+        "2026-12-17",
+        "2026-12-16",
+        "2026-12-15",
+        "2026-12-14",
+    ]
+    assert ctx[0]["topics"][0]["headline"] == "Nagłówek 18"
+
+
+def test_run_pipeline_passes_recent_context_to_stage2(tmp_path: Path) -> None:
+    prev_art = DigestArtifact(
+        generated_at_utc=datetime(2026, 12, 19, 8, 0, 0, tzinfo=timezone.utc),
+        window_hours=24,
+        stage1_model=DEFAULT_STAGE1_MODEL,
+        stage2_model=DEFAULT_STAGE2_MODEL,
+        input_article_count=1,
+        selected_cluster_count=1,
+        is_valid=True,
+        digest=DigestOutput(
+            topics=[
+                TopicSynthesis(
+                    topic_headline_pl="Rozmowy o pakiecie energetycznym",
+                    summary_pl="Wczoraj rozpoczęto negocjacje.",
+                    facts=[],
+                    coverage_status="FULL_TEXT",
+                )
+            ]
+        ),
+    )
+    save_digest_json(prev_art, output_dir=tmp_path)
+
+    art = _article("https://bbc.test/energy", title="Energy talks continue")
+    stage1_resp = Stage1Selection(
+        clusters=[
+            TopicCluster(
+                working_title_pl="Kontynuacja rozmów energetycznych",
+                rationale_pl="Wpływ na rynek energii.",
+                article_urls=[art.url],
+            )
+        ]
+    ).model_dump_json()
+    stage2_resp = TopicSynthesis(
+        topic_headline_pl="Nowy etap rozmów o pakiecie energetycznym",
+        summary_pl="Przedstawiono kompromisowy projekt.",
+        is_continuation=True,
+        whats_new_pl="Strony uzgodniły harmonogram konsultacji na kolejny miesiąc.",
+        facts=[
+            CitedPoint(
+                text="Opublikowano wstępny harmonogram.",
+                source_url=art.url,
+                source_name=art.source_name,
+            )
+        ],
+        coverage_status="FULL_TEXT",
+    ).model_dump_json()
+
+    client = FakeGeminiClient([stage1_resp, stage2_resp])
+    result = run_pipeline(
+        [art],
+        client=client,
+        now_utc=FIXED_NOW,
+        output_dir=tmp_path,
+    )
+    assert len(client.interactions.calls) == 2
+    stage2_input = client.interactions.calls[1]["input"]
+    assert "recent_digests_context" in stage2_input
+    assert "Rozmowy o pakiecie energetycznym" in stage2_input
+    assert result.digest.topics[0].is_continuation is True
+    assert result.digest.topics[0].whats_new_pl == (
+        "Strony uzgodniły harmonogram konsultacji na kolejny miesiąc."
+    )

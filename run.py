@@ -8,7 +8,12 @@ from typing import Optional
 
 from src.fetcher import SOURCES_PATH, fetch_all_feeds, load_sources
 from src.llm_pipeline import DEFAULT_MAX_TOPICS, DEFAULT_OUTPUT_DIR, run_pipeline, save_digest_json
-from src.renderer import render_from_json_file, save_digest_html
+from src.renderer import (
+    load_digest_artifact,
+    render_from_json_file,
+    save_digest_html,
+    save_newsletter_html,
+)
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -63,6 +68,11 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Opcjonalne nadpisanie modelu syntezy (Etap 2).",
     )
     parser.add_argument(
+        "--export-email",
+        action="store_true",
+        help="Zapisz dodatkowo jednokolumnowy plik HTML newslettera (output/newsletter_YYYY-MM-DD.html).",
+    )
+    parser.add_argument(
         "--no-open",
         action="store_true",
         help="Nie otwieraj wygenerowanego pliku HTML w przeglądarce.",
@@ -78,9 +88,14 @@ def main(argv: Optional[list[str]] = None) -> int:
     try:
         if args.from_json:
             json_path = Path(args.from_json)
+            artifact = load_digest_artifact(json_path)
             html_path = render_from_json_file(json_path, output_dir=output_dir)
             print(f"Wyrenderowano plik HTML z JSON: {html_path}")
             print(f"Zaktualizowano archiwum: {html_path.parent / 'index.html'}")
+            print(f"Zaktualizowano kanał RSS: {html_path.parent / 'feed.xml'}")
+            if args.export_email:
+                newsletter_path = save_newsletter_html(artifact, output_dir=output_dir)
+                print(f"Zapisano newsletter HTML: {newsletter_path}")
             if not args.no_open:
                 webbrowser.open(html_path.resolve().as_uri())
             return 0
@@ -98,6 +113,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             stage2_model=args.stage2_model,
             max_topics=args.max_topics,
             window_hours=args.hours,
+            output_dir=output_dir,
         )
         json_path = save_digest_json(artifact, output_dir=output_dir)
         html_path = save_digest_html(artifact, output_dir=output_dir)
@@ -110,6 +126,10 @@ def main(argv: Optional[list[str]] = None) -> int:
         print(f"Zapisano JSON: {json_path}")
         print(f"Zapisano HTML: {html_path}")
         print(f"Zaktualizowano archiwum: {html_path.parent / 'index.html'}")
+        print(f"Zaktualizowano kanał RSS: {html_path.parent / 'feed.xml'}")
+        if args.export_email:
+            newsletter_path = save_newsletter_html(artifact, output_dir=output_dir)
+            print(f"Zapisano newsletter HTML: {newsletter_path}")
 
         if not args.no_open:
             webbrowser.open(html_path.resolve().as_uri())

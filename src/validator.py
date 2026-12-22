@@ -144,6 +144,27 @@ def validate_digest(
             else:
                 topic.left_perspective = valid_perspective
 
+        if topic.quotes:
+            valid_quotes: list[CitedPoint] = []
+            for point in topic.quotes:
+                art = by_url.get(point.source_url) or by_url.get(normalize_url(point.source_url))
+                if art is None:
+                    issues.append(
+                        ValidationIssue(
+                            severity="error",
+                            code="UNKNOWN_SOURCE_URL",
+                            message=(
+                                f"Wątek {idx}: nieznany source_url w quotes: "
+                                f"{point.source_url}"
+                            ),
+                            topic_index=idx,
+                        )
+                    )
+                    continue
+                valid_quotes.append(point)
+                matched_articles.append(art)
+            topic.quotes = valid_quotes
+
         if (
             matched_articles
             and all(a.coverage_status == "SNIPPET_ONLY" for a in matched_articles)
@@ -172,6 +193,14 @@ def validate_digest(
         if topic.left_perspective:
             for pt in topic.left_perspective:
                 _check_microcopy(pt.text, idx, issues)
+        for pt in topic.quotes:
+            _check_microcopy(pt.text, idx, issues)
+        for step in topic.timeline:
+            _check_microcopy(step, idx, issues)
+        if not topic.is_continuation and topic.whats_new_pl is not None:
+            topic.whats_new_pl = None
+        if topic.whats_new_pl:
+            _check_microcopy(topic.whats_new_pl, idx, issues)
 
     is_valid = not any(issue.severity == "error" for issue in issues)
     return ValidationResult(digest=cleaned, issues=issues, is_valid=is_valid)

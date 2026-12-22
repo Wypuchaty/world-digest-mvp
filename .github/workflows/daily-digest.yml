@@ -56,7 +56,7 @@ jobs:
         shell: bash
         run: |
           shopt -s nullglob
-          cp -f output/index.html output/manifest.webmanifest output/sw.js output/icon.svg output/icon-192.png output/icon-512.png output/.nojekyll _gh_pages/
+          cp -f output/index.html output/feed.xml output/manifest.webmanifest output/sw.js output/icon.svg output/icon-192.png output/icon-512.png output/.nojekyll _gh_pages/
           for f in output/digest_*.html output/digest_*.json; do
             cp -f "$f" _gh_pages/
           done

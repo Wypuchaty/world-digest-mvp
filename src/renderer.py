@@ -4,11 +4,13 @@ import html
 import json
 import re
 import shutil
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
+from email.utils import format_datetime
 from pathlib import Path
 from typing import Literal, Optional
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 from src.models import CitedPoint, DigestArtifact, TopicSynthesis
 
@@ -17,6 +19,7 @@ DEFAULT_TEMPLATE_PATH = ROOT / "templates" / "digest.html"
 DEFAULT_ARCHIVE_TEMPLATE_PATH = ROOT / "templates" / "index.html"
 DEFAULT_PWA_DIR = ROOT / "templates" / "pwa"
 DEFAULT_OUTPUT_DIR = ROOT / "output"
+DEFAULT_SITE_URL = "https://wypuchaty.github.io/world-digest-mvp/"
 
 _PWA_ASSET_FILES = (
     "manifest.webmanifest",
@@ -95,6 +98,54 @@ def _render_points_list(points: list[CitedPoint]) -> str:
     return f'<ul class="point-list">{"".join(items)}</ul>'
 
 
+def _format_quote_text(text: str) -> str:
+    cleaned = text.strip()
+    if not cleaned:
+        return ""
+    opening = ('"', "„", "“", "«")
+    closing = ('"', "”", "“", "»")
+    if cleaned.startswith(opening) and cleaned.endswith(closing) and len(cleaned) >= 2:
+        return cleaned
+    return f"„{cleaned}”"
+
+
+def _render_quotes_block(quotes: list[CitedPoint]) -> str:
+    if not quotes:
+        return ""
+    items: list[str] = []
+    for quote in quotes:
+        q_text = _format_quote_text(quote.text)
+        if not q_text:
+            continue
+        items.append(
+            '<blockquote class="quote-item">'
+            f"<p>{html.escape(q_text)}</p>"
+            f'<footer class="quote-attribution">{_format_source_ref(quote)}</footer>'
+            "</blockquote>"
+        )
+    if not items:
+        return ""
+    return (
+        '<div class="story-quotes">'
+        "<h3>Kluczowe cytaty</h3>"
+        f'<div class="quotes-list">{"".join(items)}</div>'
+        "</div>"
+    )
+
+
+def _render_timeline_block(timeline: list[str]) -> str:
+    steps = [step.strip() for step in timeline if step and step.strip()]
+    if not steps:
+        return ""
+    items = [f"<li>{html.escape(step)}</li>" for step in steps]
+    return (
+        '<div class="story-timeline">'
+        "<h3>Jak do tego doszło</h3>"
+        f'<ol class="timeline-list">{"".join(items)}</ol>'
+        "</div>"
+    )
+
+
 def _count_topic_words(topic: TopicSynthesis) -> int:
     words = len(topic.topic_headline_pl.split())
     words += len(topic.summary_pl.split())
@@ -105,6 +156,12 @@ def _count_topic_words(topic: TopicSynthesis) -> int:
     if topic.left_perspective:
         for pt in topic.left_perspective:
             words += len(pt.text.split())
+    for pt in topic.quotes:
+        words += len(pt.text.split())
+    for step in topic.timeline:
+        words += len(step.split())
+    if topic.is_continuation and topic.whats_new_pl:
+        words += len(topic.whats_new_pl.split())
     return words
 
 
@@ -136,6 +193,9 @@ def format_story_markdown(topic: TopicSynthesis) -> str:
     if summary:
         sections.append(summary)
 
+    if topic.is_continuation and topic.whats_new_pl and topic.whats_new_pl.strip():
+        sections.append(f"**Kontynuacja — co się zmieniło:** {topic.whats_new_pl.strip()}")
+
     if topic.context_pl and topic.context_pl.strip():
         sections.append(f"### Kontekst\n{topic.context_pl.strip()}")
 
@@ -156,6 +216,14 @@ def format_story_markdown(topic: TopicSynthesis) -> str:
             "Brak źródeł z koszyka Perspektywa dla tego wątku w ostatnich 24 godzinach."
         )
 
+    if topic.quotes:
+        sections.append(f"### Kluczowe cytaty\n{_format_markdown_points(topic.quotes)}")
+
+    clean_timeline = [step.strip() for step in topic.timeline if step and step.strip()]
+    if clean_timeline:
+        timeline_lines = "\n".join(f"{idx}. {step}" for idx, step in enumerate(clean_timeline, start=1))
+        sections.append(f"### Jak do tego doszło\n{timeline_lines}")
+
     return "\n\n".join(sections)
 
 
@@ -171,6 +239,10 @@ def _collect_source_names(topic: TopicSynthesis) -> list[str]:
             if pt.source_name not in seen:
                 seen.add(pt.source_name)
                 names.append(pt.source_name)
+    for pt in topic.quotes:
+        if pt.source_name not in seen:
+            seen.add(pt.source_name)
+            names.append(pt.source_name)
     return names
 
 
@@ -298,6 +370,8 @@ def _render_story(
     source_urls = {p.source_url for p in topic.facts}
     if topic.left_perspective:
         source_urls.update(p.source_url for p in topic.left_perspective)
+    if topic.quotes:
+        source_urls.update(p.source_url for p in topic.quotes)
     source_count = len(source_urls)
     source_names = _collect_source_names(topic)
     sources_line = html.escape(" • ".join(source_names)) if source_names else ""
@@ -340,19 +414,45 @@ def _render_story(
             "w ostatnich 24 godzinach.</p>"
         )
 
+    quotes_html = _render_quotes_block(topic.quotes)
+    timeline_html = _render_timeline_block(topic.timeline)
+
+    continuation_badge = (
+        '<span class="badge-slate badge-continuation">Kontynuacja</span>'
+        if topic.is_continuation
+        else ""
+    )
+    whats_new_html = ""
+    if topic.is_continuation and topic.whats_new_pl and topic.whats_new_pl.strip():
+        whats_new_html = (
+            '<div class="story-whats-new">'
+            '<span class="story-whats-new-label">Co się zmieniło:</span> '
+            f'<span>{html.escape(topic.whats_new_pl.strip())}</span>'
+            "</div>"
+        )
+
     sources_span = f'<span class="story-sources">{sources_line}</span>' if sources_line else ""
     summary_label = f"Rozwiń fakty i perspektywę ({source_count})"
 
     return (
         f'<article class="story" id="{story_id}" data-story-id="{story_id}">'
+        '<div class="story-mute-shield" hidden>'
+        '<button type="button" class="story-mute-reveal" data-action="reveal-muted" '
+        f'data-story-id="{story_id}">'
+        'Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać'
+        "</button>"
+        "</div>"
+        '<div class="story-body">'
         '<div class="story-eyebrow">'
         f'<span class="story-number">{index:02d}</span>'
         f'<span class="badge-slate">{html.escape(coverage_label)}</span>'
+        f"{continuation_badge}"
         f'<span class="story-read-time">ok. {topic_read_minutes} min czytania</span>'
         f"{sources_span}"
         "</div>"
         f'<h2 class="story-headline">{headline}</h2>'
         f"{lead_html}"
+        f"{whats_new_html}"
         f"{coverage_html}"
         '<div class="story-actions">'
         '<button type="button" class="story-action-btn" data-action="toggle-read" '
@@ -379,8 +479,11 @@ def _render_story(
         f"{perspective_html}"
         "</div>"
         "</div>"
+        f"{quotes_html}"
+        f"{timeline_html}"
         "</div>"
         "</details>"
+        "</div>"
         "</article>"
     )
 
@@ -457,6 +560,50 @@ def _render_status_panel(artifact: DigestArtifact) -> str:
         f"{feeds_html}"
         f"{issues_html}"
         f"{meta_html}"
+        "</div>"
+        "</details>"
+    )
+
+
+def _render_audio_bar() -> str:
+    return (
+        '<section class="audio-bar" id="audio-bar" aria-label="Poranny briefing do słuchania" hidden>'
+        '<span class="audio-label">Poranny briefing do słuchania</span>'
+        '<div class="audio-controls">'
+        '<button type="button" class="audio-btn" data-action="audio-play">Odtwórz</button>'
+        '<button type="button" class="audio-btn" data-action="audio-pause" aria-pressed="false">Pauza</button>'
+        '<button type="button" class="audio-btn" data-action="audio-stop">Stop</button>'
+        '<label class="audio-rate-label" for="audio-rate">Tempo</label>'
+        '<select id="audio-rate" class="audio-rate-select">'
+        '<option value="0.9">0.9x</option>'
+        '<option value="1.0" selected>1.0x</option>'
+        '<option value="1.2">1.2x</option>'
+        "</select>"
+        "</div>"
+        '<span class="audio-status" id="audio-status" role="status"></span>'
+        "</section>"
+    )
+
+
+def _render_mute_panel() -> str:
+    return (
+        '<details class="mute-panel" id="mute-panel">'
+        '<summary>Filtr tematów <span class="mute-count" id="mute-count"></span></summary>'
+        '<div class="mute-panel-body">'
+        '<form class="mute-form" id="mute-form">'
+        '<label class="mute-label" for="mute-keyword-input">'
+        "Wycisz wątki zawierające słowo lub frazę"
+        "</label>"
+        '<div class="mute-input-row">'
+        '<input id="mute-keyword-input" class="mute-input" type="text" '
+        'autocomplete="off" placeholder="np. wybory, cła">'
+        '<button type="submit" class="mute-submit-btn">Dodaj</button>'
+        '<button type="button" class="mute-undo-btn" data-action="undo-mute" '
+        'id="mute-undo-btn" hidden>Cofnij</button>'
+        "</div>"
+        "</form>"
+        '<div class="mute-chips" id="mute-chips" aria-label="Wyciszone słowa-klucze"></div>'
+        '<p class="mute-status" id="mute-status" role="status"></p>'
         "</div>"
         "</details>"
     )
@@ -680,6 +827,8 @@ def render_archive_index_html(
             f"Otwórz najnowsze ({html.escape(latest.date_iso)})"
             "</a></span>"
         )
+    subtitle_parts.append('<span class="meta-dot" aria-hidden="true">•</span>')
+    subtitle_parts.append('<span><a href="feed.xml">Kanał RSS</a></span>')
 
     header_html = (
         '<div class="masthead-topbar">'
@@ -756,11 +905,239 @@ def _copy_pwa_assets(output_dir: Path, pwa_dir: Path = DEFAULT_PWA_DIR) -> None:
         nojekyll.write_text("", encoding="utf-8")
 
 
+def _load_artifact_for_issue(entry: IssueEntry) -> Optional[DigestArtifact]:
+    try:
+        content = entry.path.read_text(encoding="utf-8")
+    except OSError:
+        content = ""
+    if content:
+        embedded_match = _EMBEDDED_DIGEST_RE.search(content)
+        if embedded_match is not None:
+            raw_json = embedded_match.group(1).replace("<\\/", "</")
+            try:
+                return DigestArtifact.model_validate_json(raw_json)
+            except ValueError:
+                pass
+    sidecar_json = entry.path.with_suffix(".json")
+    if sidecar_json.is_file():
+        try:
+            return load_digest_artifact(sidecar_json)
+        except (OSError, ValueError):
+            pass
+    return None
+
+
+def render_rss_feed(
+    issues: list[IssueEntry],
+    *,
+    site_url: str = DEFAULT_SITE_URL,
+) -> str:
+    base_url = site_url if site_url.endswith("/") else f"{site_url}/"
+    feed_url = urljoin(base_url, "feed.xml")
+    atom_ns = "http://www.w3.org/2005/Atom"
+    ET.register_namespace("atom", atom_ns)
+
+    rss = ET.Element("rss", {"version": "2.0"})
+    channel = ET.SubElement(rss, "channel")
+    ET.SubElement(channel, "title").text = "World Digest"
+    ET.SubElement(channel, "link").text = base_url
+    ET.SubElement(channel, "description").text = (
+        "Spokojny codzienny przegląd wydarzeń ze świata w standardzie AuDHD."
+    )
+    ET.SubElement(channel, "language").text = "pl"
+    ET.SubElement(
+        channel,
+        f"{{{atom_ns}}}link",
+        {"href": feed_url, "rel": "self", "type": "application/rss+xml"},
+    )
+
+    ordered = sorted(issues, key=lambda item: item.date_iso, reverse=True)
+    if ordered:
+        latest_dt = datetime.strptime(ordered[0].date_iso, "%Y-%m-%d").replace(
+            hour=6, minute=30, tzinfo=timezone.utc
+        )
+        ET.SubElement(channel, "lastBuildDate").text = format_datetime(latest_dt)
+
+    for entry in ordered:
+        artifact = _load_artifact_for_issue(entry)
+        item_url = urljoin(base_url, entry.filename)
+        item_el = ET.SubElement(channel, "item")
+        ET.SubElement(item_el, "title").text = f"World Digest — {entry.date_iso}"
+        ET.SubElement(item_el, "link").text = item_url
+        guid_el = ET.SubElement(item_el, "guid", {"isPermaLink": "true"})
+        guid_el.text = item_url
+
+        if artifact is not None:
+            pub_dt = artifact.generated_at_utc
+            if pub_dt.tzinfo is None:
+                pub_dt = pub_dt.replace(tzinfo=timezone.utc)
+            lines = []
+            for topic in artifact.digest.topics:
+                headline = topic.topic_headline_pl.strip()
+                summary = topic.summary_pl.strip()
+                if summary:
+                    lines.append(f"• {headline}: {summary[:220]}")
+                else:
+                    lines.append(f"• {headline}")
+            description = (
+                "\n".join(lines)
+                if lines
+                else "Brak wybranych wątków w tym wydaniu."
+            )
+        else:
+            pub_dt = datetime.strptime(entry.date_iso, "%Y-%m-%d").replace(
+                hour=6, minute=30, tzinfo=timezone.utc
+            )
+            description = f"Wydanie z dnia {entry.date_iso}."
+
+        ET.SubElement(item_el, "pubDate").text = format_datetime(pub_dt)
+        ET.SubElement(item_el, "description").text = description
+
+    ET.indent(rss, space="  ")
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(
+        rss, encoding="unicode"
+    ) + "\n"
+
+
+def write_rss_feed(
+    issues: list[IssueEntry],
+    output_dir: Path,
+    *,
+    site_url: str = DEFAULT_SITE_URL,
+) -> Path:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    feed_path = output_dir / "feed.xml"
+    feed_path.write_text(
+        render_rss_feed(issues, site_url=site_url),
+        encoding="utf-8",
+    )
+    return feed_path
+
+
+def render_newsletter_html(artifact: DigestArtifact) -> str:
+    date_iso = artifact.generated_at_utc.date().isoformat()
+    topic_count = len(artifact.digest.topics)
+    read_minutes = _estimate_reading_minutes(artifact.digest.topics)
+
+    stories_html: list[str] = []
+    for idx, topic in enumerate(artifact.digest.topics, start=1):
+        headline = html.escape(topic.topic_headline_pl)
+        lead = html.escape(topic.summary_pl.strip()) if topic.summary_pl.strip() else ""
+        lead_block = (
+            f'<p style="margin:0 0 12px 0;color:#394047;line-height:1.6;">{lead}</p>'
+            if lead
+            else ""
+        )
+        whats_new_block = ""
+        if topic.is_continuation and topic.whats_new_pl and topic.whats_new_pl.strip():
+            whats_new_block = (
+                '<p style="margin:0 0 12px 0;padding:8px 12px;background-color:#EBF0F4;'
+                'border-left:3px solid #36526A;color:#394047;font-size:14px;line-height:1.5;">'
+                '<strong style="color:#36526A;">Kontynuacja — co się zmieniło:</strong> '
+                f"{html.escape(topic.whats_new_pl.strip())}</p>"
+            )
+
+        fact_items: list[str] = []
+        for pt in topic.facts:
+            safe_url = sanitize_url(pt.source_url)
+            src_html = (
+                f'<a href="{html.escape(safe_url, quote=True)}" style="color:#294D6B;">'
+                f"{html.escape(pt.source_name)}</a>"
+                if safe_url
+                else html.escape(pt.source_name)
+            )
+            fact_items.append(
+                f'<li style="margin:0 0 8px 0;line-height:1.55;">{html.escape(pt.text)} ({src_html})</li>'
+            )
+        facts_block = (
+            f'<ul style="margin:0 0 12px 0;padding-left:20px;color:#394047;">{"".join(fact_items)}</ul>'
+            if fact_items
+            else ""
+        )
+
+        persp_block = ""
+        if topic.left_perspective:
+            persp_items: list[str] = []
+            for pt in topic.left_perspective:
+                safe_url = sanitize_url(pt.source_url)
+                src_html = (
+                    f'<a href="{html.escape(safe_url, quote=True)}" style="color:#294D6B;">'
+                    f"{html.escape(pt.source_name)}</a>"
+                    if safe_url
+                    else html.escape(pt.source_name)
+                )
+                persp_items.append(
+                    f'<li style="margin:0 0 8px 0;line-height:1.55;">{html.escape(pt.text)} ({src_html})</li>'
+                )
+            persp_block = (
+                '<p style="margin:12px 0 6px 0;font-weight:700;color:#36526A;">Perspektywa progresywna</p>'
+                f'<ul style="margin:0;padding-left:20px;color:#394047;">{"".join(persp_items)}</ul>'
+            )
+
+        stories_html.append(
+            '<section style="padding:20px 0;border-bottom:1px solid #DDD5C7;">'
+            f'<p style="margin:0 0 6px 0;font-size:13px;color:#555D66;">Wątek {idx:02d}</p>'
+            f'<h2 style="margin:0 0 10px 0;font-size:20px;line-height:1.3;color:#1F2428;">{headline}</h2>'
+            f"{lead_block}"
+            f"{whats_new_block}"
+            f"{facts_block}"
+            f"{persp_block}"
+            "</section>"
+        )
+
+    body_content = (
+        "".join(stories_html)
+        if stories_html
+        else '<p style="color:#394047;line-height:1.6;">Brak wybranych wątków w tym wydaniu.</p>'
+    )
+
+    return (
+        "<!doctype html>\n"
+        '<html lang="pl">\n'
+        "<head>\n"
+        '  <meta charset="utf-8">\n'
+        '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        f"  <title>World Digest Newsletter — {html.escape(date_iso)}</title>\n"
+        "</head>\n"
+        '<body style="margin:0;padding:24px 16px;background-color:#FAF7F2;color:#1F2428;'
+        'font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:16px;">\n'
+        '  <div style="max-width:600px;margin:0 auto;">\n'
+        '    <header style="padding-bottom:16px;border-bottom:2px solid #C9BFAE;">\n'
+        '      <h1 style="margin:0 0 8px 0;font-size:28px;line-height:1.2;color:#1F2428;">World Digest</h1>\n'
+        f'      <p style="margin:0;font-size:14px;color:#555D66;">Wydanie {html.escape(date_iso)} • '
+        f"Wybrane wątki: {topic_count} • ok. {read_minutes} min czytania</p>\n"
+        "    </header>\n"
+        f"    <main>{body_content}</main>\n"
+        '    <footer style="padding-top:16px;font-size:13px;color:#555D66;line-height:1.5;">\n'
+        f"      <p style=\"margin:0;\">Koniec przeglądu z dnia {html.escape(date_iso)}. "
+        "Wygenerowano lokalnie przez World Digest MVP.</p>\n"
+        "    </footer>\n"
+        "  </div>\n"
+        "</body>\n"
+        "</html>\n"
+    )
+
+
+def save_newsletter_html(
+    artifact: DigestArtifact,
+    *,
+    output_path: Optional[Path] = None,
+    output_dir: Path = DEFAULT_OUTPUT_DIR,
+) -> Path:
+    target = output_path or (
+        output_dir / f"newsletter_{artifact.generated_at_utc.date().isoformat()}.html"
+    )
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(render_newsletter_html(artifact), encoding="utf-8")
+    return target
+
+
 def sync_archive_and_navigation(
     output_dir: Path,
     *,
     archive_template_path: Path = DEFAULT_ARCHIVE_TEMPLATE_PATH,
     pwa_dir: Path = DEFAULT_PWA_DIR,
+    site_url: str = DEFAULT_SITE_URL,
 ) -> Path:
     output_dir.mkdir(parents=True, exist_ok=True)
     issues = scan_digest_issues(output_dir)
@@ -793,6 +1170,7 @@ def sync_archive_and_navigation(
     index_path = output_dir / "index.html"
     index_html = render_archive_index_html(issues, template_path=archive_template_path)
     index_path.write_text(index_html, encoding="utf-8")
+    write_rss_feed(issues, output_dir, site_url=site_url)
     _copy_pwa_assets(output_dir, pwa_dir=pwa_dir)
     return index_path
 
@@ -850,6 +1228,8 @@ def render_digest_html(
             '<span class="label-collapse">Zwiń wszystkie</span>'
             "</button>"
             "</div>"
+            f"{_render_audio_bar()}"
+            f"{_render_mute_panel()}"
             f'<div class="stories-list">{"".join(stories)}</div>'
             "</section>"
         )
@@ -878,6 +1258,15 @@ def render_digest_html(
         '<button type="button" data-action="undo-complete">Cofnij</button>'
         "</div>"
         "</div>"
+        '<details class="shortcuts-panel">'
+        "<summary>Skróty klawiszowe</summary>"
+        '<ul class="shortcuts-list">'
+        '<li><kbd>j</kbd> — następny wątek</li>'
+        '<li><kbd>k</kbd> — poprzedni wątek</li>'
+        '<li><kbd>Enter</kbd> — rozwiń lub zwiń szczegóły aktywnego wątku</li>'
+        '<li><kbd>r</kbd> — oznacz aktywny wątek jako przeczytany</li>'
+        "</ul>"
+        "</details>"
         f"{_render_issue_nav(nav, placement='footer')}"
     )
 

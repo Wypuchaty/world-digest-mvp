@@ -59,10 +59,10 @@ Dotychczasowe fazy zostały w pełni zrealizowane i zatwierdzone w commicie `c78
 
 ## 4. Opcje dodatkowe (Backlog — do wyboru po zakończeniu Fazy 4)
 
-- [ ] **B1. Ciągłość wątków („Co się zmieniło od wczoraj”)** *(Techmeme / Kagi News)* — porównanie z wydaniami z ostatnich 3–5 dni, dyskretny znacznik „Kontynuacja” i 1 zdanie o nowościach.
-- [ ] **B2. Kluczowe cytaty i mikro-oś czasu w wątku** *(Kagi News)* — 1–2 dosłowne cytaty z przypisem + 2–3 punkty „Jak do tego doszło” wyłącznie na podstawie tekstów źródłowych.
-- [ ] **B3. Wyciszanie tematów / „Filtr przeciążenia” (Content Muting)** *(Kagi News / Inoreader)* — lokalna lista słów-kluczy zwijająca wybrane tematy za neutralną osłoną „Wyciszony temat — kliknij, aby pokazać”.
-- [ ] **B4. Nawigacja klawiaturą (`j`/`k`, `Enter`, `r`)** *(Miniflux / Brutalist Report)* — bezwizualne skróty klawiszowe do sprawnego przechodzenia po wątkach.
-- [ ] **B5. Wersja audio — „Poranny briefing do słuchania”** *(Readwise Reader / Particle)* — odsłuch lokalny (Web Speech API) lub generowany MP3 przez Gemini TTS.
-- [ ] **B6. Wzmocnienie ekstrakcji pełnej treści (`trafilatura`)** *(Inoreader)* — ewentualne rozszerzenie obecnego full-text enrichment dla źródeł wciąż wpadających w `SNIPPET_ONLY`.
-- [ ] **B7. Eksport do e-maila / newslettera (Gmail) lub lokalnego kanału RSS** *(1440 / Readwise)* — opcjonalna wysyłka porannego wydania na skrzynkę.
+- [x] **B1. Ciągłość wątków („Co się zmieniło od wczoraj”)** *(Techmeme / Kagi News)* — porównanie z wydaniami z ostatnich 3–5 dni, dyskretny znacznik „Kontynuacja” i 1 zdanie o nowościach.
+- [x] **B2. Kluczowe cytaty i mikro-oś czasu w wątku** *(Kagi News)* — 1–2 dosłowne cytaty z przypisem + 2–3 punkty „Jak do tego doszło” wyłącznie na podstawie tekstów źródłowych.
+- [x] **B3. Wyciszanie tematów / „Filtr przeciążenia” (Content Muting)** *(Kagi News / Inoreader)* — lokalna lista słów-kluczy zwijająca wybrane tematy za neutralną osłoną „Wyciszony temat — kliknij, aby pokazać”.
+- [x] **B4. Nawigacja klawiaturą (`j`/`k`, `Enter`, `r`)** *(Miniflux / Brutalist Report)* — bezwizualne skróty klawiszowe do sprawnego przechodzenia po wątkach.
+- [x] **B5. Wersja audio — „Poranny briefing do słuchania”** *(Readwise Reader / Particle)* — odsłuch lokalny (Web Speech API) lub generowany MP3 przez Gemini TTS.
+- [x] **B6. Wzmocnienie ekstrakcji pełnej treści (`trafilatura`)** *(Inoreader)* — ewentualne rozszerzenie obecnego full-text enrichment dla źródeł wciąż wpadających w `SNIPPET_ONLY`.
+- [x] **B7. Eksport do e-maila / newslettera (Gmail) lub lokalnego kanału RSS** *(1440 / Readwise)* — opcjonalna wysyłka porannego wydania na skrzynkę.

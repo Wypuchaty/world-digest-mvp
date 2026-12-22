@@ -152,3 +152,85 @@ def test_validate_digest_microcopy_warnings_keep_valid_true() -> None:
     assert "MICROCOPY_EXCLAMATION" in codes
     assert "MICROCOPY_ALL_CAPS" in codes
     assert all(i.severity == "warning" for i in res.issues)
+
+
+def test_validate_digest_quotes_url_and_timeline_microcopy() -> None:
+    articles = [_article("https://bbc.test/1", role="FAKT", coverage="FULL_TEXT")]
+    digest = DigestOutput(
+        topics=[
+            TopicSynthesis(
+                topic_headline_pl="Wątek z cytatami i osią czasu",
+                facts=[
+                    CitedPoint(
+                        text="Fakt.",
+                        source_url="https://bbc.test/1",
+                        source_name="BBC",
+                    )
+                ],
+                quotes=[
+                    CitedPoint(
+                        text="To wymaga szerokiej debaty publicznej!",
+                        source_url="https://bbc.test/1",
+                        source_name="BBC",
+                    ),
+                    CitedPoint(
+                        text="Zmyślony cytat.",
+                        source_url="https://fake.test/quote",
+                        source_name="Fake",
+                    ),
+                ],
+                timeline=[
+                    "Komisja przedstawiła projekt w październiku.",
+                    "PILNE głosowanie odbyło się w grudniu.",
+                ],
+                coverage_status="FULL_TEXT",
+            )
+        ]
+    )
+    res = validate_digest(digest, articles)
+    assert res.is_valid is False
+    codes = {i.code for i in res.issues}
+    assert "UNKNOWN_SOURCE_URL" in codes
+    assert "MICROCOPY_EXCLAMATION" in codes
+    assert "MICROCOPY_ALL_CAPS" in codes
+    assert len(res.digest.topics[0].quotes) == 1
+    assert res.digest.topics[0].quotes[0].source_url == "https://bbc.test/1"
+
+
+def test_validate_digest_continuation_whats_new_microcopy_and_cleanup() -> None:
+    articles = [_article("https://bbc.test/1", role="FAKT", coverage="FULL_TEXT")]
+    digest = DigestOutput(
+        topics=[
+            TopicSynthesis(
+                topic_headline_pl="Kontynuowany temat",
+                facts=[
+                    CitedPoint(
+                        text="Fakt.",
+                        source_url="https://bbc.test/1",
+                        source_name="BBC",
+                    )
+                ],
+                is_continuation=True,
+                whats_new_pl="Komisja ogłosiła decyzję!",
+                coverage_status="FULL_TEXT",
+            ),
+            TopicSynthesis(
+                topic_headline_pl="Nowy temat",
+                facts=[
+                    CitedPoint(
+                        text="Fakt.",
+                        source_url="https://bbc.test/1",
+                        source_name="BBC",
+                    )
+                ],
+                is_continuation=False,
+                whats_new_pl="Nie powinno tu być.",
+                coverage_status="FULL_TEXT",
+            ),
+        ]
+    )
+    res = validate_digest(digest, articles)
+    assert res.is_valid is True
+    assert any(i.code == "MICROCOPY_EXCLAMATION" and i.topic_index == 0 for i in res.issues)
+    assert res.digest.topics[0].whats_new_pl == "Komisja ogłosiła decyzję!"
+    assert res.digest.topics[1].whats_new_pl is None

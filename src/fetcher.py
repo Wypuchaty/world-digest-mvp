@@ -13,6 +13,11 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import feedparser
 import httpx
 
+try:
+    import trafilatura as _trafilatura
+except ImportError:
+    _trafilatura = None
+
 from src.models import Article, FeedStatus, SourceConfig
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -273,9 +278,7 @@ def _dedupe_paragraphs(paragraphs: list[str]) -> list[str]:
     return result
 
 
-def extract_article_text_from_html(html_doc: str) -> str:
-    if not html_doc:
-        return ""
+def _extract_article_text_fallback(html_doc: str) -> str:
     parser = _ArticleHTMLParser()
     parser.feed(html_doc)
     parser.close()
@@ -290,6 +293,40 @@ def extract_article_text_from_html(html_doc: str) -> str:
 
     all_paras = _dedupe_paragraphs(parser.all_paragraphs)
     return "\n\n".join(all_paras)
+
+
+def _extract_with_trafilatura(html_doc: str) -> str:
+    if _trafilatura is None:
+        return ""
+    try:
+        extracted = _trafilatura.extract(
+            html_doc,
+            include_comments=False,
+            include_tables=False,
+            deduplicate=True,
+        )
+    except Exception:
+        return ""
+    if not extracted:
+        return ""
+    cleaned_lines = [
+        re.sub(r"\s+", " ", line).strip()
+        for line in extracted.splitlines()
+    ]
+    paragraphs = _dedupe_paragraphs([line for line in cleaned_lines if len(line) >= 40])
+    return "\n\n".join(paragraphs)
+
+
+def extract_article_text_from_html(html_doc: str) -> str:
+    if not html_doc:
+        return ""
+    trafilatura_text = _extract_with_trafilatura(html_doc)
+    if len(trafilatura_text) >= 400:
+        return trafilatura_text
+    fallback_text = _extract_article_text_fallback(html_doc)
+    if len(trafilatura_text) > len(fallback_text):
+        return trafilatura_text
+    return fallback_text
 
 
 def _enrich_with_client(

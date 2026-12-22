@@ -1,8 +1,12 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from types import SimpleNamespace
 
 import httpx
+import pytest
+
+import src.fetcher as fetcher_mod
 
 from src.fetcher import (
     FULL_TEXT_CHAR_THRESHOLD,
@@ -244,3 +248,57 @@ def test_enrich_articles_full_text_upgrade_fallback_and_skip() -> None:
     assert result[1].text == "Original guardian snippet kept on 403."
     assert result[2].coverage_status == "FULL_TEXT"
     assert "https://jacobin.test/full" not in called_urls
+
+
+def test_extract_article_text_uses_trafilatura_when_available(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    p1 = "Pierwszy akapit wyodrębniony przez trafilatura z niestandardowej struktury div." * 4
+    p2 = "Drugi akapit zawierający szczegółowe dane liczbowe oraz kontekst regulacyjny." * 4
+    fake_output = f"{p1}\nZa krótki.\n{p2}\n{p1}\n"
+
+    monkeypatch.setattr(
+        fetcher_mod,
+        "_trafilatura",
+        SimpleNamespace(extract=lambda *_args, **_kwargs: fake_output),
+    )
+
+    extracted = extract_article_text_from_html("<html><body><div>minimal</div></body></html>")
+    assert p1 in extracted
+    assert p2 in extracted
+    assert extracted.count(p1) == 1
+    assert "Za krótki." not in extracted
+
+
+def test_extract_article_text_falls_back_when_trafilatura_missing_empty_or_fails(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    p1 = "Pierwszy pełny akapit artykułu w znaczniku article do testu mechanizmu fallback."
+    p2 = "Drugi pełny akapit artykułu opisujący przebieg głosowania w parlamencie europejskim."
+    p3 = "Trzeci pełny akapit artykułu prezentujący stanowiska związków zawodowych i pracodawców."
+    p4 = "Czwarty pełny akapit artykułu z podsumowaniem harmonogramu wejścia przepisów w życie."
+    p5 = "Piąty pełny akapit artykułu opisujący procedury kontroli oraz nadzoru administracyjnego."
+    html_doc = f"<html><body><article><p>{p1}</p><p>{p2}</p><p>{p3}</p><p>{p4}</p><p>{p5}</p></article></body></html>"
+
+    # 1. brak biblioteki
+    monkeypatch.setattr(fetcher_mod, "_trafilatura", None)
+    assert p1 in extract_article_text_from_html(html_doc)
+
+    # 2. trafilatura zwraca None
+    monkeypatch.setattr(
+        fetcher_mod,
+        "_trafilatura",
+        SimpleNamespace(extract=lambda *_args, **_kwargs: None),
+    )
+    assert p2 in extract_article_text_from_html(html_doc)
+
+    # 3. trafilatura rzuca wyjątek
+    def _boom(*_args, **_kwargs):
+        raise RuntimeError("parser error")
+
+    monkeypatch.setattr(
+        fetcher_mod,
+        "_trafilatura",
+        SimpleNamespace(extract=_boom),
+    )
+    assert p5 in extract_article_text_from_html(html_doc)
