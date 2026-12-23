@@ -1,7 +1,14 @@
 from __future__ import annotations
 
 from src.fetcher import normalize_url
-from src.models import Article, CitedPoint, DigestOutput, TopicSynthesis
+from src.models import (
+    Article,
+    CitedPoint,
+    DigestOutput,
+    SecondarySource,
+    SecondaryTopic,
+    TopicSynthesis,
+)
 from src.validator import validate_digest
 
 
@@ -234,3 +241,56 @@ def test_validate_digest_continuation_whats_new_microcopy_and_cleanup() -> None:
     assert any(i.code == "MICROCOPY_EXCLAMATION" and i.topic_index == 0 for i in res.issues)
     assert res.digest.topics[0].whats_new_pl == "Komisja ogłosiła decyzję!"
     assert res.digest.topics[1].whats_new_pl is None
+
+
+def test_validate_digest_secondary_topics_limit_urls_and_microcopy() -> None:
+    articles = [
+        _article("https://bbc.test/1", role="FAKT", source_name="BBC"),
+        _article("https://guardian.test/1", role="PERSPEKTYWA", source_name="The Guardian"),
+    ]
+    secondary = [
+        SecondaryTopic(
+            topic_headline_pl="PILNE wydarzenie w regionie!",
+            summary_pl="Krótkie streszczenie bez wykrzyknika.",
+            sources=[
+                SecondarySource(
+                    source_name="BBC",
+                    source_url="https://bbc.test/1",
+                    role="FAKT",
+                ),
+                SecondarySource(
+                    source_name="Fake",
+                    source_url="https://evil.test/unknown",
+                    role="FAKT",
+                ),
+            ],
+        ),
+        SecondaryTopic(
+            topic_headline_pl="Drugi wątek dodatkowy",
+            summary_pl="Opis drugiego wątku.",
+            sources=[
+                SecondarySource(
+                    source_name="The Guardian",
+                    source_url="https://guardian.test/1",
+                    role="PERSPEKTYWA",
+                )
+            ],
+        ),
+        SecondaryTopic(
+            topic_headline_pl="Trzeci wątek ponad limit",
+            summary_pl="Powinien zostać przycięty.",
+            sources=[],
+        ),
+    ]
+    digest = DigestOutput(topics=[], secondary_topics=secondary)
+    res = validate_digest(digest, articles, max_topics=5, max_secondary_topics=2)
+
+    assert res.is_valid is False
+    codes = {i.code for i in res.issues}
+    assert "TOO_MANY_SECONDARY_TOPICS" in codes
+    assert "UNKNOWN_SOURCE_URL" in codes
+    assert "MICROCOPY_EXCLAMATION" in codes
+    assert "MICROCOPY_ALL_CAPS" in codes
+    assert len(res.digest.secondary_topics) == 2
+    assert len(res.digest.secondary_topics[0].sources) == 1
+    assert res.digest.secondary_topics[0].sources[0].source_url == "https://bbc.test/1"

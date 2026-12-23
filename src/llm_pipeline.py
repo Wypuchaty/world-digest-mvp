@@ -20,6 +20,8 @@ from src.models import (
     DigestArtifact,
     DigestOutput,
     FeedStatus,
+    SecondarySource,
+    SecondaryTopic,
     Stage1Selection,
     TopicCluster,
     TopicSynthesis,
@@ -30,7 +32,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT_DIR = ROOT / "output"
 DEFAULT_STAGE1_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_STAGE2_MODEL = "gemini-3.8-flash"
-DEFAULT_MAX_TOPICS = 7
+DEFAULT_MAX_TOPICS = 5
+DEFAULT_MAX_SECONDARY_TOPICS = 7
 STAGE1_SNIPPET_CHARS = 400
 STAGE2_MAX_ARTICLE_CHARS = 6000
 _PLACEHOLDER_API_KEY = "your_gemini_api_key_here"
@@ -43,8 +46,9 @@ STAGE1_SYSTEM_INSTRUCTION = (
     "Twoje zadanie: wybrać najważniejsze wątki z ostatnich 24 godzin i pogrupować "
     "powiązane artykuły (łącząc źródła FAKT oraz PERSPEKTYWA).\n"
     "Zasady krytyczne:\n"
-    "- Wybierz maksymalnie 5–7 wątków społeczno-politycznych, gospodarczych, prawnych "
-    "i regulacyjnych (nigdy więcej niż wskazany limit max_topics).\n"
+    "- Wybierz do max_topics wątków społeczno-politycznych, gospodarczych, prawnych "
+    "i regulacyjnych, uporządkowanych malejąco według wagi (najważniejsze pierwsze — "
+    "pierwsze wątki trafią na górę wydania, kolejne do sekcji dodatkowej).\n"
     "- TWARDA REGUŁA: 1 klaster = 1 konkretne, spójne wydarzenie lub temat. "
     "Nie wolno łączyć dwóch niepowiązanych wydarzeń z różnych krajów w jeden klaster.\n"
     "- Preferuj klastry mające co najmniej jedno źródło FAKT oraz uwzględniaj istotne "
@@ -484,6 +488,41 @@ def synthesize_digest(
     return DigestOutput(topics=topics)
 
 
+def _build_secondary_topics(
+    clusters: list[TopicCluster],
+    articles: list[Article],
+) -> list[SecondaryTopic]:
+    if not clusters:
+        return []
+    by_url = _index_articles_by_url(articles)
+    secondary: list[SecondaryTopic] = []
+    for cluster in clusters:
+        sources: list[SecondarySource] = []
+        seen: set[str] = set()
+        for raw_url in cluster.article_urls:
+            matched = by_url.get(raw_url) or by_url.get(normalize_url(raw_url))
+            if matched is None or matched.url in seen:
+                continue
+            seen.add(matched.url)
+            sources.append(
+                SecondarySource(
+                    source_name=matched.source_name,
+                    source_url=matched.url,
+                    role=matched.role,
+                )
+            )
+        if not sources:
+            continue
+        secondary.append(
+            SecondaryTopic(
+                topic_headline_pl=cluster.working_title_pl,
+                summary_pl=cluster.rationale_pl,
+                sources=sources,
+            )
+        )
+    return secondary
+
+
 def run_pipeline(
     articles: list[Article],
     *,
@@ -492,6 +531,7 @@ def run_pipeline(
     stage1_model: Optional[str] = None,
     stage2_model: Optional[str] = None,
     max_topics: int = DEFAULT_MAX_TOPICS,
+    max_secondary_topics: int = DEFAULT_MAX_SECONDARY_TOPICS,
     window_hours: int = 24,
     now_utc: Optional[datetime] = None,
     enrich_full_text: bool = True,
@@ -509,26 +549,32 @@ def run_pipeline(
     resolved_stage1 = stage1_model or cfg.stage1_model
     resolved_stage2 = stage2_model or cfg.stage2_model
     generated_at = now_utc or datetime.now(timezone.utc)
+    primary_limit = max(0, max_topics)
+    secondary_limit = max(0, max_secondary_topics)
+    total_limit = primary_limit + secondary_limit
 
     selection = select_and_group_topics(
         articles,
         client=active_client,
         model=resolved_stage1,
-        max_topics=max_topics,
+        max_topics=total_limit,
         max_retries=2 if client is None else 0,
     )
+    primary_clusters = selection.clusters[:primary_limit]
+    secondary_clusters = selection.clusters[primary_limit:total_limit]
     print(
-        f"Etap 1 zakończony: wybrano {len(selection.clusters)} klastrów.",
+        f"Etap 1 zakończony: wybrano {len(selection.clusters)} klastrów "
+        f"(główne: {len(primary_clusters)}, dodatkowe: {len(secondary_clusters)}).",
         file=sys.stderr,
         flush=True,
     )
 
     pipeline_articles = articles
-    if enrich_full_text and (client is None or http_client is not None) and selection.clusters:
+    if enrich_full_text and (client is None or http_client is not None) and primary_clusters:
         by_url = _index_articles_by_url(articles)
         selected_urls: list[str] = []
         seen_urls: set[str] = set()
-        for cluster in selection.clusters:
+        for cluster in primary_clusters:
             for raw_url in cluster.article_urls:
                 matched = by_url.get(raw_url) or by_url.get(normalize_url(raw_url))
                 if matched is None or matched.url in seen_urls:
@@ -550,19 +596,29 @@ def run_pipeline(
         )
 
     raw_digest = synthesize_digest(
-        selection,
+        Stage1Selection(clusters=primary_clusters),
         pipeline_articles,
         client=active_client,
         model=resolved_stage2,
         fallback_model=resolved_stage1,
         previous_context=resolved_previous_context,
     )
+    raw_digest.secondary_topics = _build_secondary_topics(
+        secondary_clusters,
+        pipeline_articles,
+    )
     print(
-        f"Etap 2 zakończony: zsyntetyzowano {len(raw_digest.topics)} wątków.",
+        f"Etap 2 zakończony: zsyntetyzowano {len(raw_digest.topics)} wątków głównych, "
+        f"dodatkowe z Etapu 1: {len(raw_digest.secondary_topics)}.",
         file=sys.stderr,
         flush=True,
     )
-    validation = validate_digest(raw_digest, pipeline_articles, max_topics=max_topics)
+    validation = validate_digest(
+        raw_digest,
+        pipeline_articles,
+        max_topics=primary_limit,
+        max_secondary_topics=secondary_limit,
+    )
 
     return DigestArtifact(
         generated_at_utc=generated_at,

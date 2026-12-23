@@ -7,7 +7,13 @@ from pathlib import Path
 from typing import Optional
 
 from src.fetcher import SOURCES_PATH, fetch_all_feeds, load_sources
-from src.llm_pipeline import DEFAULT_MAX_TOPICS, DEFAULT_OUTPUT_DIR, run_pipeline, save_digest_json
+from src.llm_pipeline import (
+    DEFAULT_MAX_SECONDARY_TOPICS,
+    DEFAULT_MAX_TOPICS,
+    DEFAULT_OUTPUT_DIR,
+    run_pipeline,
+    save_digest_json,
+)
 from src.renderer import (
     load_digest_artifact,
     render_from_json_file,
@@ -36,7 +42,16 @@ def _build_parser() -> argparse.ArgumentParser:
         "--max-topics",
         type=int,
         default=DEFAULT_MAX_TOPICS,
-        help=f"Maksymalna liczba wątków w przeglądzie (domyślnie: {DEFAULT_MAX_TOPICS}).",
+        help=f"Maksymalna liczba głównych wątków w przeglądzie (domyślnie: {DEFAULT_MAX_TOPICS}).",
+    )
+    parser.add_argument(
+        "--max-secondary-topics",
+        type=int,
+        default=DEFAULT_MAX_SECONDARY_TOPICS,
+        help=(
+            "Maksymalna liczba dodatkowych wątków w sekcji 'Więcej ze świata' "
+            f"(domyślnie: {DEFAULT_MAX_SECONDARY_TOPICS})."
+        ),
     )
     parser.add_argument(
         "--include-older",
@@ -112,6 +127,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             stage1_model=args.stage1_model,
             stage2_model=args.stage2_model,
             max_topics=args.max_topics,
+            max_secondary_topics=args.max_secondary_topics,
             window_hours=args.hours,
             output_dir=output_dir,
         )
@@ -121,7 +137,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         error_feeds = sum(1 for fs in statuses if fs.coverage_status == "ERROR")
         print(
             f"Zakończono przegląd. Kanały: {len(statuses)} (błędy: {error_feeds}), "
-            f"artykuły: {len(articles)}, wątki: {len(artifact.digest.topics)}."
+            f"artykuły: {len(articles)}, wątki główne: {len(artifact.digest.topics)}, "
+            f"dodatkowe: {len(artifact.digest.secondary_topics)}."
         )
         print(f"Zapisano JSON: {json_path}")
         print(f"Zapisano HTML: {html_path}")

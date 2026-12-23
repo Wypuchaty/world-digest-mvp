@@ -662,3 +662,61 @@ def test_stage2_timeout_triggers_sticky_fallback() -> None:
     assert client.interactions.calls[0]["model"] == "gemini-3.8-flash"
     assert client.interactions.calls[1]["model"] == "gemini-3.5-flash-lite"
     assert result.topics[0].topic_headline_pl == "Wątek z fallbacku po timeout"
+
+
+def test_run_pipeline_splits_primary_and_secondary_from_stage1() -> None:
+    articles = [
+        _article(
+            f"https://bbc.test/story-{i}",
+            title=f"Wiadomość {i}",
+            role="PERSPEKTYWA" if i % 2 == 0 else "FAKT",
+            source_name="The Guardian (World)" if i % 2 == 0 else "BBC News (World)",
+        )
+        for i in range(1, 9)
+    ]
+
+    clusters = [
+        TopicCluster(
+            working_title_pl=f"Wątek {i}",
+            rationale_pl=f"Uzasadnienie wątku {i}.",
+            article_urls=[articles[i - 1].url],
+        )
+        for i in range(1, 9)
+    ]
+    stage1_resp = Stage1Selection(clusters=clusters).model_dump_json()
+
+    stage2_responses = [
+        TopicSynthesis(
+            topic_headline_pl=f"Synteza {i}",
+            facts=[
+                CitedPoint(
+                    text=f"Fakt {i}.",
+                    source_url=articles[i - 1].url,
+                    source_name=articles[i - 1].source_name,
+                )
+            ],
+            coverage_status="FULL_TEXT",
+        ).model_dump_json()
+        for i in range(1, 6)
+    ]
+
+    client = FakeGeminiClient([stage1_resp, *stage2_responses])
+    artifact = run_pipeline(
+        articles,
+        client=client,
+        max_topics=5,
+        max_secondary_topics=7,
+        enrich_full_text=False,
+        now_utc=FIXED_NOW,
+    )
+
+    # 1 Stage 1 call + exactly 5 Stage 2 calls (secondary topics skip Stage 2)
+    assert len(client.interactions.calls) == 6
+    assert artifact.selected_cluster_count == 8
+    assert len(artifact.digest.topics) == 5
+    assert len(artifact.digest.secondary_topics) == 3
+    assert artifact.digest.secondary_topics[0].topic_headline_pl == "Wątek 6"
+    assert artifact.digest.secondary_topics[0].summary_pl == "Uzasadnienie wątku 6."
+    assert artifact.digest.secondary_topics[0].sources[0].source_url == articles[5].url
+    assert artifact.digest.secondary_topics[0].sources[0].role == articles[5].role
+    assert artifact.is_valid is True

@@ -3,9 +3,17 @@ from __future__ import annotations
 import re
 
 from src.fetcher import normalize_url
-from src.models import Article, CitedPoint, DigestOutput, ValidationIssue, ValidationResult
+from src.models import (
+    Article,
+    CitedPoint,
+    DigestOutput,
+    SecondarySource,
+    ValidationIssue,
+    ValidationResult,
+)
 
-MAX_TOPICS = 7
+MAX_TOPICS = 5
+MAX_SECONDARY_TOPICS = 7
 
 _ALL_CAPS_RE = re.compile(r"\b[A-ZĄĆĘŁŃÓŚŹŻ]{5,}\b")
 _ACRONYM_ALLOWLIST = {
@@ -20,13 +28,20 @@ _ACRONYM_ALLOWLIST = {
 }
 
 
-def _check_microcopy(text: str, topic_index: int, issues: list[ValidationIssue]) -> None:
+def _check_microcopy(
+    text: str,
+    topic_index: int | None,
+    issues: list[ValidationIssue],
+    *,
+    label: str | None = None,
+) -> None:
+    prefix = label if label is not None else f"Wątek {topic_index}"
     if "!" in text:
         issues.append(
             ValidationIssue(
                 severity="warning",
                 code="MICROCOPY_EXCLAMATION",
-                message=f"Wątek {topic_index}: wykryto wykrzyknik w tekście (zasada AuDHD).",
+                message=f"{prefix}: wykryto wykrzyknik w tekście (zasada AuDHD).",
                 topic_index=topic_index,
             )
         )
@@ -37,7 +52,7 @@ def _check_microcopy(text: str, topic_index: int, issues: list[ValidationIssue])
                     severity="warning",
                     code="MICROCOPY_ALL_CAPS",
                     message=(
-                        f"Wątek {topic_index}: wykryto słowo ALL CAPS ({match}) "
+                        f"{prefix}: wykryto słowo ALL CAPS ({match}) "
                         "w tekście (zasada AuDHD)."
                     ),
                     topic_index=topic_index,
@@ -51,6 +66,7 @@ def validate_digest(
     articles: list[Article],
     *,
     max_topics: int = MAX_TOPICS,
+    max_secondary_topics: int = MAX_SECONDARY_TOPICS,
 ) -> ValidationResult:
     cleaned = digest.model_copy(deep=True)
     issues: list[ValidationIssue] = []
@@ -201,6 +217,44 @@ def validate_digest(
             topic.whats_new_pl = None
         if topic.whats_new_pl:
             _check_microcopy(topic.whats_new_pl, idx, issues)
+
+    if len(cleaned.secondary_topics) > max_secondary_topics:
+        issues.append(
+            ValidationIssue(
+                severity="error",
+                code="TOO_MANY_SECONDARY_TOPICS",
+                message=(
+                    f"Liczba wątków dodatkowych ({len(cleaned.secondary_topics)}) przekracza "
+                    f"limit {max_secondary_topics} — przycięto do {max_secondary_topics}."
+                ),
+            )
+        )
+        cleaned.secondary_topics = cleaned.secondary_topics[:max_secondary_topics]
+
+    for sec_idx, sec_topic in enumerate(cleaned.secondary_topics):
+        valid_sources: list[SecondarySource] = []
+        for src in sec_topic.sources:
+            art = by_url.get(src.source_url) or by_url.get(normalize_url(src.source_url))
+            if art is None:
+                issues.append(
+                    ValidationIssue(
+                        severity="error",
+                        code="UNKNOWN_SOURCE_URL",
+                        message=(
+                            f"Wątek dodatkowy {sec_idx}: nieznany source_url w sources: "
+                            f"{src.source_url}"
+                        ),
+                        topic_index=None,
+                    )
+                )
+                continue
+            valid_sources.append(src)
+        sec_topic.sources = valid_sources
+
+        sec_label = f"Wątek dodatkowy {sec_idx}"
+        _check_microcopy(sec_topic.topic_headline_pl, None, issues, label=sec_label)
+        if sec_topic.summary_pl:
+            _check_microcopy(sec_topic.summary_pl, None, issues, label=sec_label)
 
     is_valid = not any(issue.severity == "error" for issue in issues)
     return ValidationResult(digest=cleaned, issues=issues, is_valid=is_valid)

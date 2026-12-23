@@ -83,8 +83,21 @@ class TopicSynthesis(BaseModel):
     coverage_status: CoverageStatus
 
 
+class SecondarySource(BaseModel):
+    source_name: str
+    source_url: str
+    role: Role
+
+
+class SecondaryTopic(BaseModel):
+    topic_headline_pl: str
+    summary_pl: str
+    sources: list[SecondarySource] = Field(default_factory=list)
+
+
 class DigestOutput(BaseModel):
     topics: list[TopicSynthesis]
+    secondary_topics: list[SecondaryTopic] = Field(default_factory=list)
 
 
 class ValidationIssue(BaseModel):

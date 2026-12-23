@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Literal, Optional
 from urllib.parse import urljoin, urlsplit
 
-from src.models import CitedPoint, DigestArtifact, TopicSynthesis
+from src.models import CitedPoint, DigestArtifact, SecondaryTopic, TopicSynthesis
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_TEMPLATE_PATH = ROOT / "templates" / "digest.html"
@@ -485,6 +485,97 @@ def _render_story(
         "</details>"
         "</div>"
         "</article>"
+    )
+
+
+def _render_secondary_story(index: int, topic: SecondaryTopic) -> str:
+    story_id = f"more-story-{index}"
+    headline = html.escape(topic.topic_headline_pl.strip())
+    summary = topic.summary_pl.strip()
+    lead_html = f'<p class="story-lead">{html.escape(summary)}</p>' if summary else ""
+
+    source_names: list[str] = []
+    seen_names: set[str] = set()
+    source_items: list[str] = []
+    for src in topic.sources:
+        if src.source_name and src.source_name not in seen_names:
+            seen_names.add(src.source_name)
+            source_names.append(src.source_name)
+        safe_url = sanitize_url(src.source_url)
+        role_label = _ROLE_LABELS.get(src.role, html.escape(src.role))
+        role_mod = "perspective" if src.role == "PERSPEKTYWA" else "fact"
+        role_badge = (
+            f'<span class="secondary-source-role secondary-source-role--{role_mod}">'
+            f"{html.escape(role_label)}</span>"
+        )
+        src_name_escaped = html.escape(src.source_name)
+        if safe_url is not None:
+            link_html = (
+                f'<a href="{html.escape(safe_url, quote=True)}" '
+                f'target="_blank" rel="noopener noreferrer">{src_name_escaped}</a>'
+            )
+        else:
+            link_html = f"<span>{src_name_escaped}</span>"
+        source_items.append(f"<li>{role_badge}{link_html}</li>")
+
+    sources_line = html.escape(" • ".join(source_names)) if source_names else ""
+    sources_span = f'<span class="story-sources">{sources_line}</span>' if sources_line else ""
+    sources_list_html = (
+        f'<ul class="secondary-sources">{"".join(source_items)}</ul>'
+        if source_items
+        else ""
+    )
+
+    return (
+        f'<article class="story story--secondary" id="{story_id}" '
+        f'data-story-id="{story_id}" data-secondary="true">'
+        '<div class="story-mute-shield" hidden>'
+        '<button type="button" class="story-mute-reveal" data-action="reveal-muted" '
+        f'data-story-id="{story_id}">'
+        'Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać'
+        "</button>"
+        "</div>"
+        '<div class="story-body">'
+        '<div class="story-eyebrow">'
+        f'<span class="story-number">{index:02d}</span>'
+        '<span class="badge-slate">Skrót z selekcji</span>'
+        f"{sources_span}"
+        "</div>"
+        f'<h3 class="story-headline story-headline--secondary">{headline}</h3>'
+        f"{lead_html}"
+        f"{sources_list_html}"
+        '<div class="story-actions">'
+        '<button type="button" class="story-action-btn" data-action="toggle-read" '
+        f'data-story-id="{story_id}" aria-pressed="false">Przeczytane</button>'
+        "</div>"
+        "</div>"
+        "</article>"
+    )
+
+
+def _render_more_section(secondary_topics: list[SecondaryTopic]) -> str:
+    if not secondary_topics:
+        return ""
+    count = len(secondary_topics)
+    items = [
+        _render_secondary_story(idx, topic)
+        for idx, topic in enumerate(secondary_topics, start=1)
+    ]
+    summary_meta = html.escape(
+        f"+{count} wątków — krótkie streszczenia i linki źródłowe"
+    )
+    return (
+        '<details class="more-stories-panel" id="more-stories-panel">'
+        "<summary>"
+        '<span class="more-summary-text">'
+        "<span>Więcej ze świata</span>"
+        f'<span class="more-summary-meta">{summary_meta}</span>'
+        "</span>"
+        "</summary>"
+        '<div class="more-stories-body">'
+        f'<div class="stories-list stories-list--secondary">{"".join(items)}</div>'
+        "</div>"
+        "</details>"
     )
 
 
@@ -1091,6 +1182,45 @@ def render_newsletter_html(artifact: DigestArtifact) -> str:
         else '<p style="color:#394047;line-height:1.6;">Brak wybranych wątków w tym wydaniu.</p>'
     )
 
+    if artifact.digest.secondary_topics:
+        sec_items: list[str] = []
+        for topic in artifact.digest.secondary_topics:
+            sec_headline = html.escape(topic.topic_headline_pl.strip())
+            sec_summary = html.escape(topic.summary_pl.strip())
+            sec_links: list[str] = []
+            for src in topic.sources:
+                safe_url = sanitize_url(src.source_url)
+                name_esc = html.escape(src.source_name)
+                if safe_url is not None:
+                    sec_links.append(
+                        f'<a href="{html.escape(safe_url, quote=True)}" style="color:#294D6B;">{name_esc}</a>'
+                    )
+                else:
+                    sec_links.append(name_esc)
+            links_line = (
+                f'<p style="margin:6px 0 0 0;font-size:13px;color:#555D66;">Źródła: {", ".join(sec_links)}</p>'
+                if sec_links
+                else ""
+            )
+            summary_block = (
+                f'<p style="margin:0;font-size:14px;color:#394047;line-height:1.55;">{sec_summary}</p>'
+                if sec_summary
+                else ""
+            )
+            sec_items.append(
+                '<li style="margin:0 0 14px 0;">'
+                f'<p style="margin:0 0 4px 0;font-size:16px;font-weight:700;color:#1F2428;">{sec_headline}</p>'
+                f"{summary_block}"
+                f"{links_line}"
+                "</li>"
+            )
+        body_content += (
+            '<section style="padding:20px 0 4px 0;">'
+            '<h2 style="margin:0 0 12px 0;font-size:18px;line-height:1.3;color:#36526A;">Więcej ze świata</h2>'
+            f'<ul style="margin:0;padding-left:20px;color:#394047;">{"".join(sec_items)}</ul>'
+            "</section>"
+        )
+
     return (
         "<!doctype html>\n"
         '<html lang="pl">\n'
@@ -1187,9 +1317,16 @@ def render_digest_html(
     date_iso = artifact.generated_at_utc.date().isoformat()
     time_utc = artifact.generated_at_utc.strftime("%H:%M UTC")
     topic_count = len(artifact.digest.topics)
+    secondary_count = len(artifact.digest.secondary_topics)
     read_minutes = _estimate_reading_minutes(artifact.digest.topics)
 
     page_title = f"World Digest — {date_iso}"
+    secondary_meta_html = (
+        '<span class="meta-dot" aria-hidden="true">•</span>'
+        f"<span>Więcej ze świata: +{secondary_count}</span>"
+        if secondary_count > 0
+        else ""
+    )
 
     header_html = (
         '<div class="masthead-topbar">'
@@ -1204,6 +1341,7 @@ def render_digest_html(
         f"<span>Przegląd dnia {html.escape(date_iso)}</span>"
         '<span class="meta-dot" aria-hidden="true">•</span>'
         f"<span>Wybrane wątki: {topic_count}</span>"
+        f"{secondary_meta_html}"
         '<span class="meta-dot" aria-hidden="true">•</span>'
         f"<span>ok. {read_minutes} min czytania</span>"
         '<span class="meta-dot" aria-hidden="true">•</span>'
@@ -1244,7 +1382,8 @@ def render_digest_html(
             "</section>"
         )
 
-    main_html = f"{topics_section_html}{_render_status_panel(artifact)}"
+    more_section_html = _render_more_section(artifact.digest.secondary_topics)
+    main_html = f"{topics_section_html}{more_section_html}{_render_status_panel(artifact)}"
 
     footer_html = (
         f'<div data-closure-container data-date="{html.escape(date_iso, quote=True)}">'

@@ -15,6 +15,8 @@ from src.models import (
     DigestArtifact,
     DigestOutput,
     FeedStatus,
+    SecondarySource,
+    SecondaryTopic,
     TopicSynthesis,
     ValidationIssue,
 )
@@ -881,3 +883,68 @@ def test_newsletter_export_cli_and_audhd(tmp_path: Path) -> None:
     assert "Regulacje czasu pracy i algorytmów w UE" in content
     assert "!" not in _extract_visible_body_text(content)
     assert render_newsletter_html(artifact) == content
+
+
+def test_typography_matches_kalkulator_wolnosci(tmp_path: Path) -> None:
+    html_path = save_digest_html(_sample_artifact(), output_dir=tmp_path)
+    index_path = tmp_path / "index.html"
+    assert index_path.is_file()
+
+    for page_path in (html_path, index_path):
+        page_html = page_path.read_text(encoding="utf-8")
+        css = _extract_style_block(page_html)
+        assert "font-size: 23px;" in css
+        assert "Plus Jakarta Sans" in css
+        assert "Google Sans" in css
+        assert re.search(r"font-style\s*:\s*italic", css, flags=re.IGNORECASE) is None
+        assert "data-text-scale-pick" not in page_html
+        assert "text-scale" not in page_html
+
+
+def test_render_more_stories_section_audhd_and_newsletter() -> None:
+    base_artifact = _sample_artifact()
+    base_artifact.digest.secondary_topics = [
+        SecondaryTopic(
+            topic_headline_pl="Rozmowy o transporcie kolejowym w Europie",
+            summary_pl="Państwa członkowskie uzgadniają wspólne zasady połączeń transgranicznych.",
+            sources=[
+                SecondarySource(
+                    source_name="DW",
+                    source_url="https://dw.test/rail",
+                    role="FAKT",
+                ),
+                SecondarySource(
+                    source_name="Krytyka Polityczna",
+                    source_url="javascript:alert(1)",
+                    role="PERSPEKTYWA",
+                ),
+            ],
+        )
+    ]
+
+    rendered = render_digest_html(base_artifact)
+    assert '<details class="more-stories-panel" id="more-stories-panel">' in rendered
+    assert '<details class="more-stories-panel" id="more-stories-panel" open' not in rendered
+    assert "Więcej ze świata: +1" in rendered
+    assert "Rozmowy o transporcie kolejowym w Europie" in rendered
+    assert 'id="more-story-1"' in rendered
+    assert 'href="https://dw.test/rail"' in rendered
+    assert 'href="javascript:' not in rendered
+    assert "isStoryInsideClosedDetails" in rendered
+    assert "morePanel.open = false" in rendered
+
+    css = _extract_style_block(rendered)
+    assert re.search(r"#(?:fff(?:fff)?|000(?:000)?)\b", css, flags=re.IGNORECASE) is None
+    assert re.search(r"font-style\s*:\s*italic", css, flags=re.IGNORECASE) is None
+
+    for summary in re.findall(r"<summary>(.*?)</summary>", rendered, flags=re.DOTALL | re.IGNORECASE):
+        assert re.search(r"<h[23]\b", summary, flags=re.IGNORECASE) is None
+
+    assert "!" not in _extract_visible_body_text(rendered)
+
+    newsletter = render_newsletter_html(base_artifact)
+    assert "Więcej ze świata" in newsletter
+    assert "Rozmowy o transporcie kolejowym w Europie" in newsletter
+    assert 'href="https://dw.test/rail"' in newsletter
+    assert 'href="javascript:' not in newsletter
+    assert "!" not in _extract_visible_body_text(newsletter)
