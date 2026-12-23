@@ -1,0 +1,364 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-23T12:35:57.962923Z",
+  "window_hours": 24,
+  "stage1_model": "gemini-3.5-flash-lite",
+  "stage2_model": "gemini-3.8-flash",
+  "input_article_count": 96,
+  "selected_cluster_count": 6,
+  "is_valid": false,
+  "issues": [
+    {
+      "severity": "error",
+      "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE",
+      "message": "Wątek 0: źródło https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.",
+      "topic_index": 0
+    }
+  ],
+  "feed_statuses": [
+    {
+      "id": "bbc_world",
+      "name": "BBC News (World)",
+      "role": "FAKT",
+      "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "http_status": 200,
+      "total_entries": 26,
+      "last_24h": 20,
+      "avg_chars": 118,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "dw_world",
+      "name": "Deutsche Welle (DW)",
+      "role": "FAKT",
+      "rss_url": "https://rss.dw.com/xml/rss-en-world",
+      "http_status": 200,
+      "total_entries": 12,
+      "last_24h": 10,
+      "avg_chars": 188,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "osw",
+      "name": "Ośrodek Studiów Wschodnich (OSW)",
+      "role": "FAKT",
+      "rss_url": "https://www.osw.waw.pl/rss.xml",
+      "http_status": 403,
+      "total_entries": 0,
+      "last_24h": 0,
+      "avg_chars": 0,
+      "coverage_status": "ERROR",
+      "error": "HTTP 403"
+    },
+    {
+      "id": "demagog",
+      "name": "Demagog",
+      "role": "FAKT",
+      "rss_url": "https://demagog.org.pl/feed/",
+      "http_status": 200,
+      "total_entries": 30,
+      "last_24h": 5,
+      "avg_chars": 3726,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "krytyka_polityczna",
+      "name": "Krytyka Polityczna",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://krytykapolityczna.pl/feed/",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 3,
+      "avg_chars": 292,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "oko_press",
+      "name": "OKO.press",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://oko.press/feed",
+      "http_status": 200,
+      "total_entries": 111,
+      "last_24h": 16,
+      "avg_chars": 334,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "guardian_world",
+      "name": "The Guardian (World)",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://www.theguardian.com/world/rss",
+      "http_status": 200,
+      "total_entries": 45,
+      "last_24h": 37,
+      "avg_chars": 660,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "jacobin",
+      "name": "Jacobin",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://jacobin.com/feed",
+      "http_status": 200,
+      "total_entries": 20,
+      "last_24h": 5,
+      "avg_chars": 15226,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    }
+  ],
+  "digest": {
+    "topics": [
+      {
+        "topic_headline_pl": "Zmasowane rosyjskie ataki na Ukrainę w przeddzień świątecznego rozejmu",
+        "summary_pl": "W nocy z wtorku na środę Rosja przeprowadziła zmasowane ataki rakietowe i dronowe na Kijów, Zaporoże oraz Dnipro, w wyniku których zginęło co najmniej 10 osób, a kilkadziesiąt zostało rannych. Uderzenia uszkodziły infrastrukturę krytyczną, pozostawiając bez prądu setki tysięcy gospodarstw domowych w przeddzień wejścia w życie pierwszego z trzech zaplanowanych 48-godzinnych rozejmów.",
+        "context_pl": "Ataki nastąpiły bezpośrednio przed ogłoszonymi trzema dwudobowymi okresami rozejmu uzgodnionymi na Boże Narodzenie, Nowy Rok i prawosławne Boże Narodzenie, podczas gdy ukraińska gospodarka zmaga się z rosnącym zadłużeniem w obliczu przedłużającej się wojny.",
+        "facts": [
+          {
+            "text": "W wyniku rosyjskich ataków w Kijowie, Zaporożu i Dnipro zginęło co najmniej 10 osób, a ponad 20 zostało rannych.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Atak w Kijowie odciął dostawy prądu dla 360 tysięcy rodzin, a system energetyczny w mieście uległ poważnym uszkodzeniom.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "W Zaporożu w wyniku uderzenia drona w budynek mieszkalny zginęło siedem osób, w tym matka i jej dwie córki.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Planowany rozejm ma objąć trzy dwudobowe okresy: od 24 do 26 grudnia, od 31 grudnia do 2 stycznia oraz od 6 do 8 stycznia.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-zaatakowala-kijow-rakietami-tuz-przed-swiatecznym-rozejmem",
+            "source_name": "OKO.press"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Eksperti i komentatorze zwracają uwagę, że uzgodnione przez Moskwę i Kijów krótkie przerwy obejmują jedynie wybrane święta, co oznacza kontynuację walk w okresach pomiędzy nimi.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-zaatakowala-kijow-rakietami-tuz-przed-swiatecznym-rozejmem",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "It is important that the world not remain silent about yet another Russian war crime – killings and destruction ahead of Christmas.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "Prezydent Wołodymyr Zełenski ostrzegł na podstawie danych wywiadowczych o przygotowaniach Rosji do nowych uderzeń rakietowych.",
+          "Rosja przeprowadziła zmasowany atak dronowy i rakietowy na ukraińskie miasta, powodując liczne zniszczenia infrastrukturalne i ofiary śmiertelne.",
+          "Weszły w życie przygotowania do pierwszej z trzech uzgodnionych przerw w ramach świątecznego rozejmu."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "W porównaniu do wcześniejszych raportów o ostrzałach infrastruktury, obecna fala ataków zbiegła się bezpośrednio z ogłoszeniem serii krótkich świątecznych rozejmów.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Spotkanie prezydenta USA z nowym premierem Izraela i sytuacja w regionie",
+        "summary_pl": "Prezydent USA Donald Trump spotkał się na Florydzie z nowym premierem Izraela Gadiem Eisenkotem, co oznaczałoby zwrot w relacjach sojuszniczych po odejściu Benjamina Netanjahu. Przywódcy omówili kwestie Iranu i Gazy, przy czym Trump oświadczył, że nie ma natychmiastowych planów dalszych działań zbrojnych przeciwko Teheranowi.",
+        "context_pl": "Spotkanie to odzwierciedla próbę reorientacji polityki zagranicznej Waszamentu i Tel Awiwu po latach bliskiej współpracy Trumpa z Benjaminem Netanjahu, w obliczu kosztownych konfliktów bliskowschodnich oraz zmieniających się nastrojów politycznych w USA.",
+        "facts": [
+          {
+            "text": "Prezydent USA Donald Trump i nowy premier Izraela Gadi Eisenkot przeprowadzili rozmowy w ośrodku Mar-a-Lago na Florydzie.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Donald Trump oznajmił po spotkaniu, że nie ma natychmiastowych planów przeprowadzania dalszych akcji militarnych przeciwko Iranowi.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Gadi Eisenkot zadeklarował pełne zaangażowanie w realizację 20-punktowego planu pokojowego Trumpa dla Strefy Gazy.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Komentatorzy zwracają uwagę, że spotkanie z nowym szefem izraelskiego rządu może zdefiniować ostatnie dwa lata prezydentury Trumpa i stanowić próbę odcięcia się od destrukcyjnego dziedzictwa zagranicznej polityki Benjamina Netanjahu, która doprowadziła do eskalacji w regionie.",
+            "source_url": "https://www.theguardian.com/world/2026/dec/23/gadi-eisenkot-donald-trump-meeting-netanyahu-israel",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "We're not looking for anything immediate.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "I would like to thank you for your contribution to our national security and to our prosperity.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "Gadi Eisenkot objął urząd premiera Izraela po wyborczej porażce Benjamina Netanjahu.",
+          "Nowy premier Izraela udał się z wizytą do Stanów Zjednoczonych na spotkanie z Donaldem Trumpem w rezydencji Mar-a-Lago.",
+          "Przywódcy omówili perspektywy działań wobec Iranu oraz wdrażanie planu pokojowego dla Strefy Gazy."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Weta prezydenta wobec nowelizacji Kodeksu wyborczego i ustawy sankcyjnej",
+        "summary_pl": "Prezydent Karol Nawrocki zawetował nowelizację Kodeksu wyborczego oraz ustawę o środkach ograniczających. Decyzje te zablokowały między innymi automatyczną aktualizację liczby mandatów w okręgach wyborczych oraz przepisy mające ułatwić ściągnięcie 174,5 mln zł kary od Gazpromu.",
+        "context_pl": "Weto wobec ustawy sankcyjnej uniemożliwiło wdrożenie mechanizmów pozwalających na szybkie nakładanie kar na podmioty wspierające Rosję oraz zwalczanie dezinformacji w sieci bez uprzedniej kontroli sądowej.",
+        "facts": [
+          {
+            "text": "Prezydent zawetował 22 grudnia nowelizację Kodeksu wyborczego oraz ustawę o środkach ograniczających.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/weto-prezydenta-zablokuje-odzyskanie-1745-mln-zl-od-gazpromu",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Zawetowana ustawa sankcyjna przewidywała kary do 20 mln zł i 12 lat więzienia za łamanie i obchodzenie sankcji.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/weto-prezydenta-zablokuje-odzyskanie-1745-mln-zl-od-gazpromu",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Średnio na mandat w Polsce przypada ok. 76 tysięcy głosów, jednak ze względu na brak aktualizacji od 2011 roku w niektórych okręgach wskaźnik ten wynosi 96 tysięcy, a w innych 66 tysięcy.",
+            "source_url": "https://oko.press/prezydent-blokuje-wyrownanie-sily-glosu-w-okregach-wyborczych-kogo-chroni",
+            "source_name": "OKO.press"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Krytycy decyzji prezydenta, w tym premier Donald Tusk oraz minister MSWiA Marcin Kierwiński, ocenili weto jako cios w bezpieczeństwo państwa, osłabienie mechanizmów demokratycznych oraz uderzenie w zdolność kraju do przeciwdziałania rosyjskiej dywersji informacyjnej.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/weto-prezydenta-zablokuje-odzyskanie-1745-mln-zl-od-gazpromu",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Z kolei perspektywa prawicowa reprezentowana przez Konfederację i argumentacja prezydenta wskazywały, że przepisy ustawy sankcyjnej dotykające działalności informacyjnej i przyznające ministrowi MSWiA jednoosobowe uprawnienia bez kontroli sądu stanowiły zagrożenie dla wolności słowa i praw obywatelskich.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/weto-prezydenta-zablokuje-odzyskanie-1745-mln-zl-od-gazpromu",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "Walka z dezinformacją nie może być walką z wolnością słowa i prawami obywatelskimi. Władza nie może decydować o tym, co obywatele mogą pisać, mówić i myśleć.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/weto-prezydenta-zablokuje-odzyskanie-1745-mln-zl-od-gazpromu",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "To jest dość symboliczne, że przed świętami Bożego Narodzenia prezydent w sposób bezwstydny osłabia państwo polskie w aspektach prawdziwej demokracji i bezpieczeństwa wobec agresywnych państw.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej",
+            "source_name": "OKO.press"
+          }
+        ],
+        "timeline": [
+          "Wieloletni brak aktualizacji podziału mandatów w okręgach wyborczych doprowadził do nierównowagi w sile głosu obywateli.",
+          "Prezes UOKiK zaproponował dopisanie do ustawy sankcyjnej przepisów ułatwiających wyegzekwowanie kary od Gazpromu.",
+          "Prezydent Karol Nawrocki podjął decyzję o zawetowaniu nowelizacji Kodeksu wyborczego oraz ustawy sankcyjnej."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Wątek jest kontynuacją informacji o wetach prezydenta Karol Nawrockiego, które były sygnalizowane w poprzednim wydaniu.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Eskalacja napięć na linii USA-Iran po zamachu w Iraku",
+        "summary_pl": "W wyniku ataku drona na autostradzie w południowym Iraku zginęło trzech obywateli Iranu oraz dowódca powiązanej z Iranem milicji Kataib Hezbollah. Władze w Teheranie potęmiły zamach, obwiniając Stany Zjednoczone i zapowiadając bolesną zemstę, podczas gdy premier Iraku uznał incydent za naruszenie suwerenności kraju.",
+        "context_pl": "Wydarzenia te wpisują się w szerszy kontekst trwającego konfliktu na Bliskim Wschodzie oraz prób ograniczania przez iracki rząd wpływów pro-irańskich milicji w regionie.",
+        "facts": [
+          {
+            "text": "Atak dronów uderzył w samochód na głównej drodze łączącej Basrą z Bagdadem w prowincji Dhi Qar.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Wśród czterech ofiar śmiertelnych było trzech obywateli Iranu z Korpusu Strażników Rewolucji Islamskiej oraz jeden iracki dowódca Kataib Hezbollah.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Iran przeprowadził również odwetowy atak rakietowy na amerykańską bazę lotniczą Ali Al Salem w Kuwejcie.",
+            "source_url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Niska intensywność trwającego konfliktu jest trudna do utrzymania w dłuższej perspektywie, ponieważ generuje stałe koszty i prowadzi do cyklicznych eskalacji oraz zmian charakteru działań zbrojnych.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/zamach-iran-irak-usa-wojna-eskalacja",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Działania irackiego premiera mające na celu ograniczenie wpływów milicji są trudne w realizacji, ponieważ organizacje te stanowią dla Iranu kluczowe narzędzie polityki zagranicznej.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/zamach-iran-irak-usa-wojna-eskalacja",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "heinous attack that violated Iraq's sovereignty",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "painful revenge",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "Dron zaatakował samochód podróżujący autostradą w południowym Iraku, co doprowadziło do śmierci czterech osób.",
+          "Władze w Teheranie oficjalnie obwiniły Stany Zjednoczone o przeprowadzenie zamachu i zapowiedziały odwet.",
+          "Iran ostrzelał rakietami bazę lotniczą w Kuwejcie w odpowiedzi na naruszenie przestrzeń powietrznej."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Wątek jest kontynuacją informacji o ataku w Iraku, uzupełnioną o doniesienia dotyczące irańskiego ataku odwetowego na bazę w Kuwejcie.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Hiszpański Sąd Najwyższy utrzymał wyrok skazujący Luisa Rubialesa",
+        "summary_pl": "Sąd Najwyższy w Hiszpanii ostatecznie utrzymał wyrok skazujący dla byłego szefa federacji piłkarskiej Luisa Rubialesa za napaść na tle seksualnym. Sąd orzekł, że Rubiales musi zapłacić dodatkowe 3000 euro zadośćuczynienia kapitanowi reprezentacji Jenni Hermoso za pocałunek bez jej zgody po finale Mistrzostw Świata w 2023 roku.",
+        "context_pl": null,
+        "facts": [
+          {
+            "text": "Sąd Najwyższy uznał, że kobieta nie jest zobowiązana do tolerowania pocałunku tylko dlatego, że druga osoba ma dobry humor.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ck799nqplw8eo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "W ubiegłym roku Luis Rubiales został ukarany grzywną w wysokości 10 800 euro.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ck799nqplw8eo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Rubiales został uniewinniony od zarzutu próby zmuszenia Hermoso do stwierdzenia, że pocałunek był dobrowolny.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ck799nqplw8eo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": null,
+        "quotes": [
+          {
+            "text": "My boss was kissing me, and this shouldn't happen in any social or work setting.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ck799nqplw8eo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "Sierpień 2023: Luis Rubiales całuje Jenni Hermoso bez jej zgody podczas ceremonii wręczenia medali po finale Mistrzostw Świata.",
+          "Wrzesień 2023: Rubiales rezygnuje ze stanowiska po wielu tygodniach oporu.",
+          "Luty 2025: Odbywa się początkowy proces sądowy w Madrycie."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      }
+    ]
+  }
+}
