@@ -1,18 +1,24 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-23T12:35:57.962923Z",
+  "generated_at_utc": "2026-12-23T14:28:18.991213Z",
   "window_hours": 24,
   "stage1_model": "gemini-3.5-flash-lite",
   "stage2_model": "gemini-3.8-flash",
-  "input_article_count": 96,
-  "selected_cluster_count": 6,
+  "input_article_count": 97,
+  "selected_cluster_count": 10,
   "is_valid": false,
   "issues": [
     {
       "severity": "error",
       "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE",
-      "message": "Wątek 0: źródło https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.",
-      "topic_index": 0
+      "message": "Wątek 2: źródło https://www.bbc.co.uk/news/articles/cm4ggdqgv0e1o?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.",
+      "topic_index": 2
+    },
+    {
+      "severity": "error",
+      "code": "LEFT_PERSPECTIVE_MUST_BE_NULL",
+      "message": "Wątek 2: brak poprawnych źródeł PERSPEKTYWA — nadpisano left_perspective na null.",
+      "topic_index": 2
     }
   ],
   "feed_statuses": [
@@ -23,7 +29,7 @@
       "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
       "http_status": 200,
       "total_entries": 26,
-      "last_24h": 20,
+      "last_24h": 19,
       "avg_chars": 118,
       "coverage_status": "SNIPPET_ONLY",
       "error": null
@@ -34,9 +40,9 @@
       "role": "FAKT",
       "rss_url": "https://rss.dw.com/xml/rss-en-world",
       "http_status": 200,
-      "total_entries": 12,
-      "last_24h": 10,
-      "avg_chars": 188,
+      "total_entries": 11,
+      "last_24h": 11,
+      "avg_chars": 180,
       "coverage_status": "SNIPPET_ONLY",
       "error": null
     },
@@ -45,12 +51,12 @@
       "name": "Ośrodek Studiów Wschodnich (OSW)",
       "role": "FAKT",
       "rss_url": "https://www.osw.waw.pl/rss.xml",
-      "http_status": 403,
-      "total_entries": 0,
+      "http_status": 200,
+      "total_entries": 10,
       "last_24h": 0,
-      "avg_chars": 0,
-      "coverage_status": "ERROR",
-      "error": "HTTP 403"
+      "avg_chars": 436,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
     },
     {
       "id": "demagog",
@@ -59,8 +65,8 @@
       "rss_url": "https://demagog.org.pl/feed/",
       "http_status": 200,
       "total_entries": 30,
-      "last_24h": 5,
-      "avg_chars": 3726,
+      "last_24h": 6,
+      "avg_chars": 3402,
       "coverage_status": "FULL_TEXT",
       "error": null
     },
@@ -82,8 +88,8 @@
       "role": "PERSPEKTYWA",
       "rss_url": "https://oko.press/feed",
       "http_status": 200,
-      "total_entries": 111,
-      "last_24h": 16,
+      "total_entries": 114,
+      "last_24h": 17,
       "avg_chars": 334,
       "coverage_status": "SNIPPET_ONLY",
       "error": null
@@ -95,8 +101,8 @@
       "rss_url": "https://www.theguardian.com/world/rss",
       "http_status": 200,
       "total_entries": 45,
-      "last_24h": 37,
-      "avg_chars": 660,
+      "last_24h": 35,
+      "avg_chars": 643,
       "coverage_status": "SNIPPET_ONLY",
       "error": null
     },
@@ -107,8 +113,8 @@
       "rss_url": "https://jacobin.com/feed",
       "http_status": 200,
       "total_entries": 20,
-      "last_24h": 5,
-      "avg_chars": 15226,
+      "last_24h": 6,
+      "avg_chars": 14732,
       "coverage_status": "FULL_TEXT",
       "error": null
     }
@@ -116,79 +122,94 @@
   "digest": {
     "topics": [
       {
-        "topic_headline_pl": "Zmasowane rosyjskie ataki na Ukrainę w przeddzień świątecznego rozejmu",
-        "summary_pl": "W nocy z wtorku na środę Rosja przeprowadziła zmasowane ataki rakietowe i dronowe na Kijów, Zaporoże oraz Dnipro, w wyniku których zginęło co najmniej 10 osób, a kilkadziesiąt zostało rannych. Uderzenia uszkodziły infrastrukturę krytyczną, pozostawiając bez prądu setki tysięcy gospodarstw domowych w przeddzień wejścia w życie pierwszego z trzech zaplanowanych 48-godzinnych rozejmów.",
-        "context_pl": "Ataki nastąpiły bezpośrednio przed ogłoszonymi trzema dwudobowymi okresami rozejmu uzgodnionymi na Boże Narodzenie, Nowy Rok i prawosławne Boże Narodzenie, podczas gdy ukraińska gospodarka zmaga się z rosnącym zadłużeniem w obliczu przedłużającej się wojny.",
+        "topic_headline_pl": "Zmasowane ataki rakietowe i dronowe na Ukrainę w przeddzień świątecznego rozejmu",
+        "summary_pl": "Rosyjskie wojska przeprowadziły zmasowane ataki rakietowe i dronowe na Kijów, Zaporoże oraz inne regiony Ukrainy, w wyniku których zginęło co najmniej 19 osób, a dziesiątki zostały ranne. Uderzenia uszkodziły infrastrukturę krytyczną, pozostawiając bez prądu setki tysięcy gospodarstw domowych tuż przed wejściem w życie uzgodnionego trójfazowego rozejmu świątecznego.",
+        "context_pl": "Ataki nastąpiły w przededniu wejścia w życie pierwszego z trzech planowanych 48-godzinnych rozejmów negocjowanych przez Stany Zjednoczone na okres Bożego Narodzenia, Nowego Roku i prawosławnego Bożego Narodzenia.",
         "facts": [
           {
-            "text": "W wyniku rosyjskich ataków w Kijowie, Zaporożu i Dnipro zginęło co najmniej 10 osób, a ponad 20 zostało rannych.",
+            "text": "W wyniku rosyjskich ataków powietrznych na Kijów, Zaporoże i Dnipro zginęło co najmniej 14 osób, a dwie tuziny zostały ranne.",
             "source_url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           },
           {
-            "text": "Atak w Kijowie odciął dostawy prądu dla 360 tysięcy rodzin, a system energetyczny w mieście uległ poważnym uszkodzeniom.",
+            "text": "W Zaporożu zginęło siedem osób, w tym matka i jej dwie córki, po uderzeniu drona w budynek mieszkalny.",
             "source_url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           },
           {
-            "text": "W Zaporożu w wyniku uderzenia drona w budynek mieszkalny zginęło siedem osób, w tym matka i jej dwie córki.",
+            "text": "Władze Kijowa potwierdziły, że 360,000 rodzin zostało pozbawionych prądu w wyniku nocnych uderzeń.",
             "source_url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           },
           {
-            "text": "Planowany rozejm ma objąć trzy dwudobowe okresy: od 24 do 26 grudnia, od 31 grudnia do 2 stycznia oraz od 6 do 8 stycznia.",
-            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-zaatakowala-kijow-rakietami-tuz-przed-swiatecznym-rozejmem",
-            "source_name": "OKO.press"
+            "text": "W Zaporożu około 60,000 odbiorców zostało odciętych od dostaw energii elektrycznej po trwającym niemal trzy godziny ataku.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
           }
         ],
         "left_perspective": [
           {
-            "text": "Eksperti i komentatorze zwracają uwagę, że uzgodnione przez Moskwę i Kijów krótkie przerwy obejmują jedynie wybrane święta, co oznacza kontynuację walk w okresach pomiędzy nimi.",
+            "text": "Komentatorzy zwracają uwagę na społeczny wymiar eskalacji, w której ataki na infrastrukturę komunalną i energetyczną paraliżują codzienne życie cywilów, pozbawiając ich prądu, ciepła i wody w okresie zimowym oraz bezpośrednio przed symbolicznym rozejmem.",
             "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-zaatakowala-kijow-rakietami-tuz-przed-swiatecznym-rozejmem",
             "source_name": "OKO.press"
           }
         ],
         "quotes": [
           {
-            "text": "It is important that the world not remain silent about yet another Russian war crime – killings and destruction ahead of Christmas.",
+            "text": "It is important that the world not remain silent about yet another Russian war crime – killings and destruction ahead of Christmas",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Such deliberate strikes on a major civilian infrastructure object create unacceptable humanitarian risks for civilians",
             "source_url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           }
         ],
         "timeline": [
-          "Prezydent Wołodymyr Zełenski ostrzegł na podstawie danych wywiadowczych o przygotowaniach Rosji do nowych uderzeń rakietowych.",
-          "Rosja przeprowadziła zmasowany atak dronowy i rakietowy na ukraińskie miasta, powodując liczne zniszczenia infrastrukturalne i ofiary śmiertelne.",
-          "Weszły w życie przygotowania do pierwszej z trzech uzgodnionych przerw w ramach świątecznego rozejmu."
+          "Ukraina zaproponowała dwutygodniowy rozejm świąteczny od 24 grudnia do 8 stycznia, który został zignorowany przez Rosję.",
+          "W nocy z wtorku na środę Rosja przeprowadziła zmasowany atak dronów i rakiet balistycznych na Kijów, Zaporoże oraz inne regiony.",
+          "Uzgodniono ostatecznie trzy krótkie, 48-godzinne okresy rozejmu na Boże Narodzenie, Nowy Rok i prawosławne Boże Narodzenie."
         ],
         "is_continuation": true,
-        "whats_new_pl": "W porównaniu do wcześniejszych raportów o ostrzałach infrastruktury, obecna fala ataków zbiegła się bezpośrednio z ogłoszeniem serii krótkich świątecznych rozejmów.",
+        "whats_new_pl": "Wątek jest kontynuacją wcześniejszych doniesień o eskalacji ostrzałów i ataków dronowych na ukraińską infrastrukturę energetyczną.",
         "coverage_status": "FULL_TEXT"
       },
       {
-        "topic_headline_pl": "Spotkanie prezydenta USA z nowym premierem Izraela i sytuacja w regionie",
-        "summary_pl": "Prezydent USA Donald Trump spotkał się na Florydzie z nowym premierem Izraela Gadiem Eisenkotem, co oznaczałoby zwrot w relacjach sojuszniczych po odejściu Benjamina Netanjahu. Przywódcy omówili kwestie Iranu i Gazy, przy czym Trump oświadczył, że nie ma natychmiastowych planów dalszych działań zbrojnych przeciwko Teheranowi.",
-        "context_pl": "Spotkanie to odzwierciedla próbę reorientacji polityki zagranicznej Waszamentu i Tel Awiwu po latach bliskiej współpracy Trumpa z Benjaminem Netanjahu, w obliczu kosztownych konfliktów bliskowschodnich oraz zmieniających się nastrojów politycznych w USA.",
+        "topic_headline_pl": "Spotkanie prezydenta USA z nowym premierem Izraela na Florydzie",
+        "summary_pl": "Prezydent USA Donald Trump spotkał się na Florydzie z nowym premierem Izraela Gadim Eisenkotem, co jest ich pierwszą oficjalną rozmową bilateralną od momentu zmiany władzy w Izraelu. Po spotkaniu Trump zadeklarował brak natychmiastowych planów dalszych działań zbrojnych przeciwko Iranowi oraz omówił kwestie związane z planem pokojowym dla Strefy Gazy i amerykańską pomocą wojskową.",
+        "context_pl": "Zmiana na stanowisku premiera Izraela oraz zmęczenie amerykańskiej opinii publicznej kosztownymi konfliktami na Bliskim Wschodzie skłaniają obie administracje do redefiniowania dotychczasowych relacji dwustronnych i polityki regionalnej.",
         "facts": [
           {
-            "text": "Prezydent USA Donald Trump i nowy premier Izraela Gadi Eisenkot przeprowadzili rozmowy w ośrodku Mar-a-Lago na Florydzie.",
+            "text": "Spotkanie odbyło się w rezydencji prezydenta USA Mar-a-Lago na Florydzie we wtorek.",
             "source_url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           },
           {
-            "text": "Donald Trump oznajmił po spotkaniu, że nie ma natychmiastowych planów przeprowadzania dalszych akcji militarnych przeciwko Iranowi.",
+            "text": "Donald Trump poinformował, że nie ma natychmiastowych planów przeprowadzania kolejnych akcji militarnych przeciwko Iranowi.",
             "source_url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           },
           {
-            "text": "Gadi Eisenkot zadeklarował pełne zaangażowanie w realizację 20-punktowego planu pokojowego Trumpa dla Strefy Gazy.",
+            "text": "Gadi Eisenkot zdeklarował zamiar pełnego wdrażania 20-punktowego planu pokojowego Trumpa dla Strefy Gazy, zaznaczając jednocześnie, że Hamas musi zostać rozbrojony.",
             "source_url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Obecna 10-letnia umowa o amerykańskiej pomocy wojskowej dla Izraela o wartości 38 miliardów dolarów wygasa w 2028 roku.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmn003y2p407o?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           }
         ],
         "left_perspective": [
           {
-            "text": "Komentatorzy zwracają uwagę, że spotkanie z nowym szefem izraelskiego rządu może zdefiniować ostatnie dwa lata prezydentury Trumpa i stanowić próbę odcięcia się od destrukcyjnego dziedzictwa zagranicznej polityki Benjamina Netanjahu, która doprowadziła do eskalacji w regionie.",
+            "text": "Komentatorzy zwracają uwagę, że dwugodzinne spotkanie z Gadim Eisenkotem stanowi wyraźny sygnał odejścia administracji USA od dotychczasowej, toksycznej polityki i destrukcyjnego dziedzictwa poprzedniego premiera Benjamina Netanjahu.",
             "source_url": "https://www.theguardian.com/world/2026/dec/23/gadi-eisenkot-donald-trump-meeting-netanyahu-israel",
+            "source_name": "The Guardian (World)"
+          },
+          {
+            "text": "Wizyta nowego szefa rządu Izraela u prezydenta USA ma na celu złagodzenie napięć wywołanych dotychczasowymi konfliktami w regionie oraz odbudowę nadszarpniętego wizerunku międzynarodowego i relacji z Waszyngtonem.",
+            "source_url": "https://www.theguardian.com/world/2026/dec/22/donald-trump-israel-gadi-eisenkot-mar-a-lago",
             "source_name": "The Guardian (World)"
           }
         ],
@@ -205,159 +226,171 @@
           }
         ],
         "timeline": [
-          "Gadi Eisenkot objął urząd premiera Izraela po wyborczej porażce Benjamina Netanjahu.",
-          "Nowy premier Izraela udał się z wizytą do Stanów Zjednoczonych na spotkanie z Donaldem Trumpem w rezydencji Mar-a-Lago.",
-          "Przywódcy omówili perspektywy działań wobec Iranu oraz wdrażanie planu pokojowego dla Strefy Gazy."
+          "Gadi Eisenkot obejmuje urząd premiera Izraela po zmianie władzy i porażce wyborczej Benjamina Netanjahu.",
+          "Nowy premier udaje się z wizytą na Florydę na swoje pierwsze spotkanie z prezydentem USA Donaldem Trumpem.",
+          "Lideri omawiają kwestie powstrzymania programu atomowego Iranu, przyszłość Strefy Gazy oraz dalsze wsparcie wojskowe."
         ],
         "is_continuation": false,
         "whats_new_pl": null,
         "coverage_status": "FULL_TEXT"
       },
       {
-        "topic_headline_pl": "Weta prezydenta wobec nowelizacji Kodeksu wyborczego i ustawy sankcyjnej",
-        "summary_pl": "Prezydent Karol Nawrocki zawetował nowelizację Kodeksu wyborczego oraz ustawę o środkach ograniczających. Decyzje te zablokowały między innymi automatyczną aktualizację liczby mandatów w okręgach wyborczych oraz przepisy mające ułatwić ściągnięcie 174,5 mln zł kary od Gazpromu.",
-        "context_pl": "Weto wobec ustawy sankcyjnej uniemożliwiło wdrożenie mechanizmów pozwalających na szybkie nakładanie kar na podmioty wspierające Rosję oraz zwalczanie dezinformacji w sieci bez uprzedniej kontroli sądowej.",
+        "topic_headline_pl": "Wybór nowego premiera w Serbii i wyzwania polityczne nowego rządu",
+        "summary_pl": "Ruch studencki w Serbii wybrał 59-letniego ekonomistę Dejana Šoškića na stanowisko kandydata na premiera, prawie dwa miesiące po wyborach parlamentarnych. Nowy gabinet musi zmierzyć się ze skutkami tragicznego wybuchu w fabryce materiałów wybuchowych w Bariču, w którym zginęło 20 osób, a około 1800 zostało rannych.",
+        "context_pl": "Formowanie nowego rządu przebiega w cieniu politycznych przetasowań po odwołaniu nacjonalistycznego obozu politycznego oraz narastającego niezadowolenia społecznego i pytań o zagraniczne wpływy.",
         "facts": [
           {
-            "text": "Prezydent zawetował 22 grudnia nowelizację Kodeksu wyborczego oraz ustawę o środkach ograniczających.",
-            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/weto-prezydenta-zablokuje-odzyskanie-1745-mln-zl-od-gazpromu",
-            "source_name": "OKO.press"
-          },
-          {
-            "text": "Zawetowana ustawa sankcyjna przewidywała kary do 20 mln zł i 12 lat więzienia za łamanie i obchodzenie sankcji.",
-            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/weto-prezydenta-zablokuje-odzyskanie-1745-mln-zl-od-gazpromu",
-            "source_name": "OKO.press"
-          },
-          {
-            "text": "Średnio na mandat w Polsce przypada ok. 76 tysięcy głosów, jednak ze względu na brak aktualizacji od 2011 roku w niektórych okręgach wskaźnik ten wynosi 96 tysięcy, a w innych 66 tysięcy.",
-            "source_url": "https://oko.press/prezydent-blokuje-wyrownanie-sily-glosu-w-okregach-wyborczych-kogo-chroni",
-            "source_name": "OKO.press"
-          }
-        ],
-        "left_perspective": [
-          {
-            "text": "Krytycy decyzji prezydenta, w tym premier Donald Tusk oraz minister MSWiA Marcin Kierwiński, ocenili weto jako cios w bezpieczeństwo państwa, osłabienie mechanizmów demokratycznych oraz uderzenie w zdolność kraju do przeciwdziałania rosyjskiej dywersji informacyjnej.",
-            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/weto-prezydenta-zablokuje-odzyskanie-1745-mln-zl-od-gazpromu",
-            "source_name": "OKO.press"
-          },
-          {
-            "text": "Z kolei perspektywa prawicowa reprezentowana przez Konfederację i argumentacja prezydenta wskazywały, że przepisy ustawy sankcyjnej dotykające działalności informacyjnej i przyznające ministrowi MSWiA jednoosobowe uprawnienia bez kontroli sądu stanowiły zagrożenie dla wolności słowa i praw obywatelskich.",
-            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/weto-prezydenta-zablokuje-odzyskanie-1745-mln-zl-od-gazpromu",
-            "source_name": "OKO.press"
-          }
-        ],
-        "quotes": [
-          {
-            "text": "Walka z dezinformacją nie może być walką z wolnością słowa i prawami obywatelskimi. Władza nie może decydować o tym, co obywatele mogą pisać, mówić i myśleć.",
-            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/weto-prezydenta-zablokuje-odzyskanie-1745-mln-zl-od-gazpromu",
-            "source_name": "OKO.press"
-          },
-          {
-            "text": "To jest dość symboliczne, że przed świętami Bożego Narodzenia prezydent w sposób bezwstydny osłabia państwo polskie w aspektach prawdziwej demokracji i bezpieczeństwa wobec agresywnych państw.",
-            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwa-kolejne-weta-nawrockiego-w-tym-dla-ustawy-sankcyjnej",
-            "source_name": "OKO.press"
-          }
-        ],
-        "timeline": [
-          "Wieloletni brak aktualizacji podziału mandatów w okręgach wyborczych doprowadził do nierównowagi w sile głosu obywateli.",
-          "Prezes UOKiK zaproponował dopisanie do ustawy sankcyjnej przepisów ułatwiających wyegzekwowanie kary od Gazpromu.",
-          "Prezydent Karol Nawrocki podjął decyzję o zawetowaniu nowelizacji Kodeksu wyborczego oraz ustawy sankcyjnej."
-        ],
-        "is_continuation": true,
-        "whats_new_pl": "Wątek jest kontynuacją informacji o wetach prezydenta Karol Nawrockiego, które były sygnalizowane w poprzednim wydaniu.",
-        "coverage_status": "FULL_TEXT"
-      },
-      {
-        "topic_headline_pl": "Eskalacja napięć na linii USA-Iran po zamachu w Iraku",
-        "summary_pl": "W wyniku ataku drona na autostradzie w południowym Iraku zginęło trzech obywateli Iranu oraz dowódca powiązanej z Iranem milicji Kataib Hezbollah. Władze w Teheranie potęmiły zamach, obwiniając Stany Zjednoczone i zapowiadając bolesną zemstę, podczas gdy premier Iraku uznał incydent za naruszenie suwerenności kraju.",
-        "context_pl": "Wydarzenia te wpisują się w szerszy kontekst trwającego konfliktu na Bliskim Wschodzie oraz prób ograniczania przez iracki rząd wpływów pro-irańskich milicji w regionie.",
-        "facts": [
-          {
-            "text": "Atak dronów uderzył w samochód na głównej drodze łączącej Basrą z Bagdadem w prowincji Dhi Qar.",
-            "source_url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
+            "text": "Dejan Šoškić, były gubernator Narodowego Banku Serbii, został nominowany na premiera przez ruch studencki.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm4ggdqgv0e1o?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           },
           {
-            "text": "Wśród czterech ofiar śmiertelnych było trzech obywateli Iranu z Korpusu Strażników Rewolucji Islamskiej oraz jeden iracki dowódca Kataib Hezbollah.",
-            "source_url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
+            "text": "Wybuch w fabryce materiałów wybuchowych Prva Iskra w Bariču spowodował śmierć 20 osób, a około 1800 osób zostało rannych.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm4ggdqgv0e1o?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           },
           {
-            "text": "Iran przeprowadził również odwetowy atak rakietowy na amerykańską bazę lotniczą Ali Al Salem w Kuwejcie.",
-            "source_url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
-            "source_name": "The Guardian (World)"
-          }
-        ],
-        "left_perspective": [
-          {
-            "text": "Niska intensywność trwającego konfliktu jest trudna do utrzymania w dłuższej perspektywie, ponieważ generuje stałe koszty i prowadzi do cyklicznych eskalacji oraz zmian charakteru działań zbrojnych.",
-            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/zamach-iran-irak-usa-wojna-eskalacja",
-            "source_name": "OKO.press"
-          },
-          {
-            "text": "Działania irackiego premiera mające na celu ograniczenie wpływów milicji są trudne w realizacji, ponieważ organizacje te stanowią dla Iranu kluczowe narzędzie polityki zagranicznej.",
-            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/zamach-iran-irak-usa-wojna-eskalacja",
-            "source_name": "OKO.press"
-          }
-        ],
-        "quotes": [
-          {
-            "text": "heinous attack that violated Iraq's sovereignty",
-            "source_url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
-            "source_name": "BBC News (World)"
-          },
-          {
-            "text": "painful revenge",
-            "source_url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
-            "source_name": "BBC News (World)"
-          }
-        ],
-        "timeline": [
-          "Dron zaatakował samochód podróżujący autostradą w południowym Iraku, co doprowadziło do śmierci czterech osób.",
-          "Władze w Teheranie oficjalnie obwiniły Stany Zjednoczone o przeprowadzenie zamachu i zapowiedziały odwet.",
-          "Iran ostrzelał rakietami bazę lotniczą w Kuwejcie w odpowiedzi na naruszenie przestrzeń powietrznej."
-        ],
-        "is_continuation": true,
-        "whats_new_pl": "Wątek jest kontynuacją informacji o ataku w Iraku, uzupełnioną o doniesienia dotyczące irańskiego ataku odwetowego na bazę w Kuwejcie.",
-        "coverage_status": "FULL_TEXT"
-      },
-      {
-        "topic_headline_pl": "Hiszpański Sąd Najwyższy utrzymał wyrok skazujący Luisa Rubialesa",
-        "summary_pl": "Sąd Najwyższy w Hiszpanii ostatecznie utrzymał wyrok skazujący dla byłego szefa federacji piłkarskiej Luisa Rubialesa za napaść na tle seksualnym. Sąd orzekł, że Rubiales musi zapłacić dodatkowe 3000 euro zadośćuczynienia kapitanowi reprezentacji Jenni Hermoso za pocałunek bez jej zgody po finale Mistrzostw Świata w 2023 roku.",
-        "context_pl": null,
-        "facts": [
-          {
-            "text": "Sąd Najwyższy uznał, że kobieta nie jest zobowiązana do tolerowania pocałunku tylko dlatego, że druga osoba ma dobry humor.",
-            "source_url": "https://www.bbc.co.uk/news/articles/ck799nqplw8eo?at_medium=RSS&at_campaign=rss",
-            "source_name": "BBC News (World)"
-          },
-          {
-            "text": "W ubiegłym roku Luis Rubiales został ukarany grzywną w wysokości 10 800 euro.",
-            "source_url": "https://www.bbc.co.uk/news/articles/ck799nqplw8eo?at_medium=RSS&at_campaign=rss",
-            "source_name": "BBC News (World)"
-          },
-          {
-            "text": "Rubiales został uniewinniony od zarzutu próby zmuszenia Hermoso do stwierdzenia, że pocałunek był dobrowolny.",
-            "source_url": "https://www.bbc.co.uk/news/articles/ck799nqplw8eo?at_medium=RSS&at_campaign=rss",
+            "text": "Dejan Šoškić ma czas do 15 lutego na skompletowanie nowego rządu.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm4ggdqgv0e1o?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           }
         ],
         "left_perspective": null,
         "quotes": [
           {
-            "text": "My boss was kissing me, and this shouldn't happen in any social or work setting.",
-            "source_url": "https://www.bbc.co.uk/news/articles/ck799nqplw8eo?at_medium=RSS&at_campaign=rss",
+            "text": "I hope the disaster will speed up the formation of a new government",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm4ggdqgv0e1o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "The anger from society was very strong, and that anger actually toppled the former government of this country",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm4ggdqgv0e1o?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           }
         ],
         "timeline": [
-          "Sierpień 2023: Luis Rubiales całuje Jenni Hermoso bez jej zgody podczas ceremonii wręczenia medali po finale Mistrzostw Świata.",
-          "Wrzesień 2023: Rubiales rezygnuje ze stanowiska po wielu tygodniach oporu.",
-          "Luty 2025: Odbywa się początkowy proces sądowy w Madrycie."
+          "Ruch studencki odsunął od władzy obóz polityczny Aleksandara Vučicia w wyniku wyborów parlamentarnych.",
+          "W grudniu doszło do tragicznego wybuchu w fabryce materiałów wybuchowych w Bariču.",
+          "W środę nad ranem ruch studencki zagłosował za nominacją Dejana Šoškića na stanowisko premiera."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Ruch studencki oficjalnie wyłonił kandydata na premiera, którym został były gubernator banku centralnego Dejan Šoškić.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Kenia ogłasza koniec epidemii eboli, podczas gdy sytuacja w DR Konga pozostaje trudna",
+        "summary_pl": "Ministerstwo Zdrowia Kenii ogłosiło zakończenie epidemii eboli po 42 dniach obserwacji bez nowych przypadków zakażenia. W kraju odnotowano łącznie 9 przypadków i 2 zgony, a służby medyczne przeskanowały ponad 87 tysięcy podróżnych. Jednocześnie Światowa Organizacja Zdrowia ostrzega, że trwający konflikt w Demokratycznej Republice Konga uniemożliwia skuteczną walkę z wirusem.",
+        "context_pl": "Zgodnie z wytycznymi Światowej Organizacji Zdrowia wymagane jest upływnięcie 42 dni od wyzdrowienia lub bezpiecznego pochówku ostatniego pacjenta, aby oficjalnie ogłosić koniec epidemii. W DR Konga w trwającej epidemii zginęło co najmniej 6800 osób, a działania zbrojne w regionach wschodnich paraliżują pomoc humanitarną.",
+        "facts": [
+          {
+            "text": "Kenia zakończyła 42-dniowy okres monitorowania bez ani jednej nowej infekcji eboli i ogłosiła kraj wolnym od wirusa.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqm22902kn23o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Pierwszy przypadek w Kenii odnotowano 6 października u biznesmena, który przybył z Demokratycznej Republiki Konga; łącznie w Kenii stwierdzono 9 przypadków i 2 zgony.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqm22902kn23o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Ostatni pacjent w Kenii został wypisany ze szpitala 11 listopada, a obserwacja zakończyła się 24 listopada.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqm22902kn23o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Światowa Organizacja Zdrowia poinformowała, że walki we wschodnich regionach DR Konga aktywnie utrudniają reakcję na epidemię wywołaną rzadkim szczepem Bundibugyo.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqm22902kn23o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": null,
+        "quotes": [
+          {
+            "text": "Kenya celebrates the successful containment of the Ebola outbreak after 42 days of vigilance, reflecting our collective commitment to protecting lives",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqm22902kn23o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "As we mark this important milestone, we reaffirm our commitment to strengthening disease surveillance, preparedness and national health security",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqm22902kn23o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "6 października: Kenia odnotowuje pierwszy przypadek eboli u biznesmena przybyłego z DR Konga.",
+          "19 października: W Kenii zarejestrowano ostatni potwierdzony przypadek zakażenia.",
+          "11 listopada: Ostatni chory opuszcza kenijski szpital, a następnego dnia rozpoczyna się 42-dniowy okres obserwacji."
         ],
         "is_continuation": false,
         "whats_new_pl": null,
         "coverage_status": "FULL_TEXT"
+      }
+    ],
+    "secondary_topics": [
+      {
+        "topic_headline_pl": "Wpływ funduszy z KPO oraz decyzje wokół ustawy sankcyjnej w Polsce",
+        "summary_pl": "Napływ ostatniej płatności z Krajowego Planu Odbudowy oraz kontrowersje wokół prezydenckiego weta do ustawy sankcyjnej bezpośrednio rzutują na gospodarkę i finansiowanie kluczowych projektów w Polsce.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/127-mld-euro-wlasnie-trafilo-do-polski",
+            "role": "PERSPEKTYWA"
+          },
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/weto-prezydenta-zablokuje-odzyskanie-1745-mln-zl-od-gazpromu",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Naciski USA na deportację uchodźców z Somalii",
+        "summary_pl": "Decyzja Departamentu Bezpieczeństwa Wewnętrznego USA nakazująca somalijskim uchodźcom opuszczenie kraju wywołuje poważne obawy humanitarne i polityczne.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/22/homeland-security-somali-refugees-leave-or-be-deported",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Chińskie restrykcje eksportowe metali ziem rzadkich w odpowiedzi na amerykańskie sankcje",
+        "summary_pl": "Rozważane przez Pekin ograniczenia eksportu surowców strategicznych stanowią eskalację technologiczno-gospodarczej rywalizacji między USA a Chinami.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Sytuacja uwięzionego w Hongkongu aktywisty Jimmy'ego Laia",
+        "summary_pl": "Pogarszający się stan zdrowia i hospitalizacja opozycyjnego wydawcy Jimmy'ego Laia mobilizują brytyjskich polityków i międzynarodowe organizacje praw człowieka do apeli o jego zwolnienie.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cw8rrdmrgkzxo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/22/andy-burnham-urged-to-act-jimmy-lai-hong-kong-media-tycoon-hospital",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Hiszpański Sąd Najwyższy podtrzymuje wyrok w sprawie Luisa Rubialesa",
+        "summary_pl": "Decyzja sądu ma istotne znaczenie dla standardów odpowiedzialności karnej za naruszenie wolności seksualnej w sporcie i przestrzeni publicznej.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/ck799nqplw8eo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
       }
     ]
   }
