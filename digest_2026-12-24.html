@@ -1,0 +1,2305 @@
+<!doctype html>
+<html lang="pl" data-theme="light-soft" data-density="full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var VALID = ["light-soft", "light-high", "dark-soft", "dark-high"];
+      var META_BG = {
+        "light-soft": "#FAF7F2",
+        "light-high": "#F7F4EE",
+        "dark-soft": "#1A1E22",
+        "dark-high": "#121518"
+      };
+      var theme = "light-soft";
+      try {
+        var stored = localStorage.getItem("wd_theme");
+        if (stored && VALID.indexOf(stored) !== -1) {
+          theme = stored;
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          theme = "dark-soft";
+        }
+      } catch (e) {
+        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          theme = "dark-soft";
+        }
+      }
+      var isDark = theme.indexOf("dark") === 0;
+      document.documentElement.dataset.theme = theme;
+      var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+      if (schemeMeta) schemeMeta.content = isDark ? "dark" : "light";
+      var colorMeta = document.querySelector('meta[name="theme-color"]');
+      if (colorMeta) colorMeta.content = META_BG[theme];
+
+      var density = "full";
+      try {
+        var storedDensity = localStorage.getItem("wd_density");
+        if (storedDensity === "full" || storedDensity === "scan") {
+          density = storedDensity;
+        }
+      } catch (e) {}
+      document.documentElement.dataset.density = density;
+    })();
+  </script>
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="World Digest RSS" href="feed.xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FAF7F2'/%3E%3Crect x='5' y='7' width='22' height='4' rx='2' fill='%233D5A73'/%3E%3Crect x='5' y='14' width='16' height='3' rx='1.5' fill='%233D5A73' opacity='0.75'/%3E%3Crect x='5' y='20' width='19' height='3' rx='1.5' fill='%233D5A73' opacity='0.55'/%3E%3C/svg%3E">
+  <title>World Digest — 2026-12-24</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" media="(min-width: 900px)">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --font-sans: "Plus Jakarta Sans", "Google Sans", "Google Sans Text", Inter, system-ui, Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --bg: #FAF7F2;
+      --surface: #F2EDE4;
+      --surface-soft: #F5F1EA;
+      --surface-elevated: #EAE3D7;
+      --text: #1F2428;
+      --text-secondary: #394047;
+      --text-muted: #555D66;
+      --border: #DDD5C7;
+      --border-strong: #C9BFAE;
+      --accent-slate: #36526A;
+      --accent-slate-bg: #EBF0F4;
+      --accent-amber: #825E1D;
+      --accent-amber-bg: #F4EDE0;
+      --focus: #2D5A7B;
+      --link: #294D6B;
+      --btn-bg: #EFE9DE;
+      --btn-hover: #E5DDCE;
+      --btn-active-bg: #36526A;
+      --btn-active-text: #FAF7F2;
+    }
+
+    html[data-theme="light-soft"] {
+      color-scheme: light;
+      --bg: #FAF7F2;
+      --surface: #F2EDE4;
+      --surface-soft: #F5F1EA;
+      --surface-elevated: #EAE3D7;
+      --text: #1F2428;
+      --text-secondary: #394047;
+      --text-muted: #555D66;
+      --border: #DDD5C7;
+      --border-strong: #C9BFAE;
+      --accent-slate: #36526A;
+      --accent-slate-bg: #EBF0F4;
+      --accent-amber: #825E1D;
+      --accent-amber-bg: #F4EDE0;
+      --focus: #2D5A7B;
+      --link: #294D6B;
+      --btn-bg: #EFE9DE;
+      --btn-hover: #E5DDCE;
+      --btn-active-bg: #36526A;
+      --btn-active-text: #FAF7F2;
+    }
+
+    html[data-theme="light-high"] {
+      color-scheme: light;
+      --bg: #F7F4EE;
+      --surface: #EDE7DC;
+      --surface-soft: #F1ECE3;
+      --surface-elevated: #E3DBCD;
+      --text: #14181B;
+      --text-secondary: #242A2F;
+      --text-muted: #3A4249;
+      --border: #8B8376;
+      --border-strong: #635D52;
+      --accent-slate: #1E3B54;
+      --accent-slate-bg: #E1E9F0;
+      --accent-amber: #684910;
+      --accent-amber-bg: #EFE5D0;
+      --focus: #1B3B54;
+      --link: #1D3D59;
+      --btn-bg: #E3DBCD;
+      --btn-hover: #D6CCB9;
+      --btn-active-bg: #1E3B54;
+      --btn-active-text: #F7F4EE;
+    }
+
+    html[data-theme="dark-soft"] {
+      color-scheme: dark;
+      --bg: #1A1E22;
+      --surface: #22282E;
+      --surface-soft: #1F242A;
+      --surface-elevated: #2A3138;
+      --text: #E6E2D8;
+      --text-secondary: #CEC9BE;
+      --text-muted: #ACA79C;
+      --border: #333B44;
+      --border-strong: #46505B;
+      --accent-slate: #8FB2D1;
+      --accent-slate-bg: #222E3A;
+      --accent-amber: #D4AE6A;
+      --accent-amber-bg: #30291D;
+      --focus: #9CC0DF;
+      --link: #9CC0DF;
+      --btn-bg: #262D34;
+      --btn-hover: #303841;
+      --btn-active-bg: #8FB2D1;
+      --btn-active-text: #1A1E22;
+    }
+
+    html[data-theme="dark-high"] {
+      color-scheme: dark;
+      --bg: #121518;
+      --surface: #1A1F24;
+      --surface-soft: #161A1E;
+      --surface-elevated: #22282F;
+      --text: #F2EFE9;
+      --text-secondary: #DEDAD0;
+      --text-muted: #C2BEB4;
+      --border: #687079;
+      --border-strong: #8B939C;
+      --accent-slate: #A8CBEB;
+      --accent-slate-bg: #1C2936;
+      --accent-amber: #E2BE78;
+      --accent-amber-bg: #2C2416;
+      --focus: #B8D8F5;
+      --link: #B8D8F5;
+      --btn-bg: #22282F;
+      --btn-hover: #2E363F;
+      --btn-active-bg: #A8CBEB;
+      --btn-active-text: #121518;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 23px;
+    }
+
+    @media (max-width: 899px) {
+      :root {
+        --font-sans: "Google Sans", "Google Sans Text", system-ui, Roboto, sans-serif;
+      }
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      text-rendering: optimizeLegibility;
+    }
+
+    em, i, cite, address, dfn, var, blockquote {
+      font-style: normal;
+    }
+
+    p {
+      margin-block: 0 2em;
+    }
+
+    p:last-child {
+      margin-block-end: 0;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    :where(a, button, summary, input, select):focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-inline-start: -9999px;
+      inset-block-start: 0.5rem;
+      padding: 0.75rem 1rem;
+      background-color: var(--surface-elevated);
+      color: var(--text);
+      border: 2px solid var(--focus);
+      border-radius: 6px;
+      z-index: 100;
+    }
+
+    .skip-link:focus-visible {
+      inset-inline-start: 0.75rem;
+    }
+
+    .page-shell {
+      max-inline-size: 52rem;
+      margin-inline: auto;
+      padding: 1.5rem 1.125rem 4rem;
+      overflow-wrap: break-word;
+    }
+
+    /* Masthead */
+    .masthead {
+      padding-block-end: 1.75rem;
+      margin-block-end: 0.5rem;
+      border-block-end: 2px solid var(--border-strong);
+    }
+
+    .masthead-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-block-end: 1.25rem;
+    }
+
+    .masthead-date {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .masthead h1 {
+      font-size: 2rem;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-block: 0 0.625rem;
+      font-weight: 700;
+      color: var(--text);
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+
+    .masthead-subtitle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.625rem;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+      margin: 0;
+    }
+
+    .meta-dot {
+      color: var(--border-strong);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+    }
+
+    /* Buttons */
+    button {
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      line-height: 1.4;
+      color: var(--text);
+      background-color: var(--btn-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5625rem 0.9375rem;
+      min-block-size: 44px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: var(--btn-hover);
+    }
+
+    button[aria-pressed="true"] {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--btn-active-bg);
+      font-weight: 600;
+    }
+
+    /* Compact masthead controls */
+    .masthead-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .density-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.1875rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+    }
+
+    .density-switch button {
+      min-block-size: 44px;
+      padding: 0.375rem 0.8125rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .density-switch button:hover {
+      background-color: var(--btn-hover);
+    }
+
+    .density-switch button[aria-pressed="true"] {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--btn-active-bg);
+    }
+
+    /* Compact theme switcher pill */
+    .theme-panel {
+      position: relative;
+    }
+
+    .theme-panel > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.875rem;
+      min-block-size: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .theme-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .theme-panel > summary::before {
+      content: "";
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+    }
+
+    .theme-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .theme-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-block-start: 0.625rem;
+      padding: 0.75rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      summary::before {
+        transition: transform 0.16s ease;
+      }
+    }
+
+    /* Toolbar */
+    .section-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-block: 1rem 0.5rem;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .toggle-all-btn {
+      font-size: 0.875rem;
+      padding: 0.5rem 0.875rem;
+      background-color: transparent;
+      border: 1px solid var(--border);
+    }
+
+    .toggle-all-btn:hover {
+      background-color: var(--surface-soft);
+    }
+
+    .toggle-all-btn[aria-expanded="true"] .label-expand,
+    .toggle-all-btn[aria-expanded="false"] .label-collapse {
+      display: none;
+    }
+
+    /* Audio briefing bar (B5) */
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.625rem 0.875rem;
+      margin-block: 0.25rem 0.75rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent-slate);
+      border-radius: 8px;
+      background-color: var(--surface-soft);
+    }
+
+    .audio-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--accent-slate);
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .audio-btn {
+      min-block-size: 44px;
+      padding: 0.4375rem 0.875rem;
+      font-size: 0.875rem;
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .audio-rate-label {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-inline-start: 0.25rem;
+    }
+
+    .audio-rate-select {
+      min-block-size: 44px;
+      padding: 0.375rem 0.625rem;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--text);
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+    }
+
+    .audio-status {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .audio-status:empty {
+      display: none;
+    }
+
+    /* Content muting filter (B3) */
+    .mute-panel {
+      margin-block: 0.25rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--surface-soft);
+    }
+
+    .mute-panel > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 44px;
+      padding: 0.5rem 0.9375rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .mute-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .mute-panel > summary::before {
+      content: "";
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+      flex-shrink: 0;
+    }
+
+    .mute-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .mute-count {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--accent-slate);
+    }
+
+    .mute-panel-body {
+      padding: 0.75rem 1rem 1rem;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .mute-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .mute-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .mute-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .mute-input {
+      flex: 1 1 14rem;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      min-block-size: 44px;
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      color: var(--text);
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+    }
+
+    .mute-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .mute-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      min-block-size: 44px;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background-color: var(--accent-slate-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-slate);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .mute-chip:hover {
+      background-color: var(--surface-elevated);
+    }
+
+    .mute-status {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .mute-status:empty {
+      display: none;
+    }
+
+    .story-mute-shield {
+      margin-block: 0;
+    }
+
+    .story-mute-reveal {
+      inline-size: 100%;
+      text-align: start;
+      min-block-size: 44px;
+      padding: 0.875rem 1.125rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent-slate);
+      background-color: var(--surface-soft);
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .story-mute-reveal:hover {
+      background-color: var(--surface);
+    }
+
+    .mute-match-word {
+      font-weight: 700;
+      color: var(--accent-slate);
+    }
+
+    .story[data-muted="true"] .story-body {
+      display: none;
+    }
+
+    /* Editorial story flow */
+    .stories-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story {
+      padding-block: 2rem;
+      border-block-end: 1px solid var(--border);
+      overflow-wrap: break-word;
+    }
+
+    .story:last-child {
+      border-block-end: none;
+    }
+
+    /* Keyboard navigation active story (B4) */
+    .story[data-active="true"] {
+      outline: 3px solid var(--focus);
+      outline-offset: 6px;
+      border-radius: 8px;
+    }
+
+    .shortcuts-panel {
+      margin-block-start: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--bg);
+    }
+
+    .shortcuts-panel > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 44px;
+      padding: 0.5rem 0.9375rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .shortcuts-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .shortcuts-panel > summary::before {
+      content: "";
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+      flex-shrink: 0;
+    }
+
+    .shortcuts-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .shortcuts-list {
+      list-style: none;
+      margin: 0;
+      padding: 0.75rem 1rem 1rem;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      font-style: normal;
+      padding: 0.125rem 0.4375rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .story-eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+      margin-block-end: 0.75rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .story-number {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-slate);
+      font-size: 0.875rem;
+    }
+
+    .badge-slate {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 4px;
+      background-color: var(--accent-slate-bg);
+      color: var(--accent-slate);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .story-sources {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    .story-read-time {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .story-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+      margin-block: 0 1.125rem;
+    }
+
+    .story-action-btn {
+      font-size: 0.875rem;
+      padding: 0.4375rem 0.8125rem;
+      min-block-size: 44px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .story-action-btn:hover {
+      background-color: var(--surface);
+    }
+
+    .story-action-btn[aria-pressed="true"] {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--btn-active-bg);
+    }
+
+    .copy-control {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .copy-status {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent-slate);
+      opacity: 0;
+    }
+
+    .story-action-btn[data-copied] + .copy-status {
+      color: var(--accent-slate);
+      opacity: 1;
+    }
+
+    .story-action-btn[data-failed] + .copy-status {
+      color: var(--accent-amber);
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .copy-status {
+        transition: opacity 0.16s ease;
+      }
+    }
+
+    .story[data-read="true"] .story-eyebrow {
+      opacity: 0.75;
+    }
+
+    .story[data-read="true"] .story-headline,
+    .story[data-read="true"] .story-lead,
+    .story[data-read="true"] .story-coverage,
+    .story[data-read="true"] .story-details,
+    .story[data-read="true"] .secondary-sources {
+      opacity: 0.62;
+    }
+
+    .story[data-read="true"] .story-actions {
+      opacity: 1;
+    }
+
+    html[data-density="scan"] .story {
+      padding-block: 1.375rem;
+    }
+
+    html[data-density="scan"] .story--secondary {
+      padding-block: 1rem;
+    }
+
+    html[data-density="scan"] .story-coverage,
+    html[data-density="scan"] .story-details,
+    html[data-density="scan"] .toggle-all-btn {
+      display: none;
+    }
+
+    .story-headline {
+      font-size: 1.4375rem;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      font-weight: 700;
+      color: var(--text);
+      margin-block: 0 0.875rem;
+      max-inline-size: 42rem;
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+
+    .story-lead {
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin-block: 0 1.25rem;
+      max-inline-size: 44rem;
+      text-wrap: pretty;
+    }
+
+    /* Topic continuity (B1) */
+    .badge-continuation {
+      border: 1px solid var(--border-strong);
+    }
+
+    .story-whats-new {
+      margin-block: 0 1.125rem;
+      padding: 0.6875rem 1rem;
+      background-color: var(--accent-slate-bg);
+      border-inline-start: 3px solid var(--accent-slate);
+      border-radius: 0 6px 6px 0;
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      max-inline-size: 44rem;
+    }
+
+    .story-whats-new-label {
+      font-weight: 700;
+      color: var(--accent-slate);
+    }
+
+    /* Source coverage bar and blindspot badge */
+    .story-coverage {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.875rem;
+      margin-block: 0 1.125rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .coverage-bar {
+      display: inline-flex;
+      gap: 2px;
+      inline-size: 6.5rem;
+      block-size: 0.5rem;
+      border-radius: 999px;
+      overflow: hidden;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .coverage-segment {
+      flex-basis: 0;
+      min-inline-size: 0.375rem;
+    }
+
+    .coverage-segment--fact {
+      background-color: var(--accent-slate);
+    }
+
+    .coverage-segment--perspective {
+      background-color: var(--accent-amber);
+    }
+
+    .coverage-counts {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.375rem 0.75rem;
+    }
+
+    .coverage-label {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .coverage-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    .coverage-dot {
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .coverage-dot--fact {
+      background-color: var(--accent-slate);
+    }
+
+    .coverage-dot--perspective {
+      background-color: var(--accent-amber);
+    }
+
+    .badge-blindspot {
+      display: inline-block;
+      padding: 0.1875rem 0.625rem;
+      border-radius: 0 4px 4px 0;
+      background-color: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      border-inline-start: 3px solid var(--accent-amber);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    /* Inline progressive disclosure */
+    .story-details > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      min-block-size: 44px;
+      padding: 0.5rem 0.875rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+      color: var(--accent-slate);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .story-details > summary:hover {
+      background-color: var(--surface);
+    }
+
+    .story-details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .story-details > summary::before {
+      content: "";
+      flex-shrink: 0;
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+    }
+
+    .story-details[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .story-expanded {
+      margin-block-start: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .story-context {
+      padding: 0.875rem 1.125rem;
+      background-color: var(--surface-soft);
+      border-inline-start: 3px solid var(--border-strong);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .story-context-label {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-block: 0 0.375rem;
+    }
+
+    .story-context p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.96875rem;
+      line-height: 1.6;
+    }
+
+    .story-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .story-col {
+      padding: 1.125rem 1.25rem;
+      border-radius: 8px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .story-col--perspective {
+      background-color: var(--accent-slate-bg);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent-slate);
+    }
+
+    .story-col h3 {
+      font-size: 0.9375rem;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--text);
+      margin-block: 0 0.875rem;
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .story-col--perspective h3 {
+      color: var(--accent-slate);
+    }
+
+    .point-list {
+      margin: 0;
+      padding-inline-start: 1.125rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+      color: var(--text-secondary);
+      font-size: 0.96875rem;
+      line-height: 1.6;
+    }
+
+    .point-source {
+      display: block;
+      margin-block-start: 0.25rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .perspective-empty {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* Quotes & timeline (B2) */
+    .story-quotes,
+    .story-timeline {
+      padding: 1.125rem 1.25rem;
+      border-radius: 8px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .story-quotes h3,
+    .story-timeline h3 {
+      font-size: 0.9375rem;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--text);
+      margin-block: 0 0.875rem;
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .quotes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    .quote-item {
+      margin: 0;
+      padding: 0.75rem 1rem;
+      border-inline-start: 3px solid var(--accent-slate);
+      background-color: var(--bg);
+      border-radius: 0 6px 6px 0;
+      font-style: normal;
+    }
+
+    .quote-item p {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.96875rem;
+      line-height: 1.6;
+    }
+
+    .quote-attribution {
+      margin-block-start: 0.375rem;
+    }
+
+    .timeline-list {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      color: var(--text-secondary);
+      font-size: 0.96875rem;
+      line-height: 1.6;
+    }
+
+    /* Calm notices */
+    .notice-slate,
+    .notice-amber {
+      border-radius: 6px;
+      padding: 0.875rem 1.125rem;
+    }
+
+    .notice-slate {
+      background-color: var(--accent-slate-bg);
+      border-inline-start: 4px solid var(--accent-slate);
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+    }
+
+    .notice-amber {
+      background-color: var(--accent-amber-bg);
+      border-inline-start: 4px solid var(--accent-amber);
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+    }
+
+    /* More from the world (secondary Stage 1 topics) */
+    .more-stories-panel {
+      margin-block-start: 2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent-slate);
+      background-color: var(--surface-soft);
+      padding: 0;
+    }
+
+    .more-stories-panel > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1.125rem;
+      min-block-size: 44px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .more-stories-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .more-stories-panel > summary::before {
+      content: "";
+      flex-shrink: 0;
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+    }
+
+    .more-stories-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .more-summary-text {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+      align-items: baseline;
+    }
+
+    .more-summary-meta {
+      font-weight: 400;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .more-stories-body {
+      padding: 0.25rem 1.125rem 0.75rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .story--secondary {
+      padding-block: 1.5rem;
+    }
+
+    .story-headline--secondary {
+      font-size: 1.25rem;
+      line-height: 1.32;
+      margin-block: 0 0.625rem;
+    }
+
+    .secondary-sources {
+      list-style: none;
+      margin: 0 0 1rem;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+    }
+
+    .secondary-sources li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .secondary-source-role {
+      display: inline-block;
+      padding: 0.125rem 0.4375rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .secondary-source-role--fact {
+      background-color: var(--accent-slate-bg);
+      color: var(--accent-slate);
+    }
+
+    .secondary-source-role--perspective {
+      background-color: var(--accent-amber-bg);
+      color: var(--accent-amber);
+    }
+
+    /* Status panel */
+    .status-panel {
+      margin-block-start: 2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+      padding: 0;
+    }
+
+    .status-panel.notice-slate {
+      border-inline-start: 4px solid var(--accent-slate);
+    }
+
+    .status-panel.notice-amber {
+      border-inline-start: 4px solid var(--accent-amber);
+    }
+
+    .status-panel > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1.125rem;
+      min-block-size: 44px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .status-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .status-panel > summary::before {
+      content: "";
+      flex-shrink: 0;
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+    }
+
+    .status-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .status-summary-text {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+      align-items: baseline;
+    }
+
+    .status-summary-meta {
+      font-weight: 400;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .status-body {
+      padding: 0.75rem 1.125rem 1.25rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .status-body h3 {
+      font-size: 0.9375rem;
+      margin-block: 0 0.625rem;
+      font-weight: 700;
+    }
+
+    .status-block {
+      margin-block-start: 1.25rem;
+    }
+
+    .status-list {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.9375rem;
+    }
+
+    .status-meta {
+      margin-block-start: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    /* Closure ritual */
+    .closure-footer {
+      margin-block-start: 2.5rem;
+      padding: 1.75rem 1.25rem;
+      border-block-start: 2px solid var(--border-strong);
+      background-color: var(--surface-soft);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .closure-footer h2 {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      margin-block: 0 0.5rem;
+    }
+
+    .closure-footer p {
+      color: var(--text-secondary);
+      margin-block: 0 1.25rem;
+    }
+
+    .closure-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .closure-done-panel {
+      margin-block-start: 1rem;
+      padding: 1rem 1.125rem;
+      background-color: var(--accent-slate-bg);
+      border-inline-start: 4px solid var(--accent-slate);
+      border-radius: 6px;
+    }
+
+    .closure-done-panel p {
+      margin-block: 0 0.875rem;
+    }
+
+    /* Time Travel navigation */
+    .issue-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+    }
+
+    .issue-nav--header {
+      margin-block-start: 1.25rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .issue-nav--footer {
+      margin-block-start: 1.5rem;
+      padding-block-start: 1.25rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .issue-nav-link,
+    .issue-nav-disabled {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      min-block-size: 44px;
+      padding: 0.4375rem 0.875rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .issue-nav-link {
+      color: var(--link);
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .issue-nav-link:hover {
+      background-color: var(--surface);
+      border-color: var(--border-strong);
+      text-decoration: underline;
+    }
+
+    .issue-nav-link--archive {
+      color: var(--accent-slate);
+      background-color: var(--accent-slate-bg);
+      border-color: var(--border);
+    }
+
+    .issue-nav-disabled {
+      color: var(--text-muted);
+      background-color: transparent;
+      border: 1px dashed var(--border);
+      opacity: 0.72;
+      cursor: default;
+    }
+
+    .issue-nav-date {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    [hidden] {
+      display: none;
+    }
+
+    @media (min-width: 720px) {
+      .page-shell {
+        padding: 2.25rem 2rem 5rem;
+      }
+
+      .masthead h1 {
+        font-size: 2.5rem;
+      }
+
+      .story {
+        padding-block: 2.25rem;
+      }
+
+      .story-headline {
+        font-size: 1.625rem;
+      }
+
+      .theme-options {
+        position: absolute;
+        inset-inline-end: 0;
+        inset-block-start: calc(100% + 0.25rem);
+        min-inline-size: 18rem;
+        max-inline-size: calc(100vw - 2rem);
+        z-index: 20;
+        flex-direction: column;
+        margin-block-start: 0;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .story-columns {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Przejdź do treści przeglądu</a>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead-topbar"><span class="masthead-date">Wydanie 2026-12-24 • 07:04 UTC</span><div class="masthead-controls"><div class="density-switch" role="group" aria-label="Tryb czytania"><button type="button" data-density-choice="full" aria-pressed="true">Pełne wydanie</button><button type="button" data-density-choice="scan" aria-pressed="false">Szybki skan</button></div><details class="theme-panel"><summary>Wygląd</summary><div class="theme-options" role="group" aria-label="Wybór motywu kontrastu"><button type="button" data-theme-choice="light-soft" aria-pressed="false">Jasny miękki</button><button type="button" data-theme-choice="light-high" aria-pressed="false">Jasny wysoki kontrast</button><button type="button" data-theme-choice="dark-soft" aria-pressed="false">Ciemny miękki</button><button type="button" data-theme-choice="dark-high" aria-pressed="false">Ciemny wysoki kontrast</button></div></details></div></div><h1>World Digest</h1><p class="masthead-subtitle"><span>Przegląd dnia 2026-12-24</span><span class="meta-dot" aria-hidden="true">•</span><span>Wybrane wątki: 5</span><span class="meta-dot" aria-hidden="true">•</span><span>Więcej ze świata: +3</span><span class="meta-dot" aria-hidden="true">•</span><span>ok. 7 min czytania</span><span class="meta-dot" aria-hidden="true">•</span><span>ostatnie 24 godzin</span></p><!-- WD_NAV_HEADER_START --><nav class="issue-nav issue-nav--header" aria-label="Wydania — góra"><a class="issue-nav-link issue-nav-link--prev" href="digest_2026-12-23.html" rel="prev"><span aria-hidden="true">←</span> Poprzednie <span class="issue-nav-date">(2026-12-23)</span></a><a class="issue-nav-link issue-nav-link--archive" href="index.html">Archiwum</a><span class="issue-nav-disabled issue-nav-link--next">Następne <span aria-hidden="true">→</span></span></nav><!-- WD_NAV_HEADER_END -->
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="topics-section" aria-label="Wybrane wątki"><div class="section-toolbar"><span class="section-label">Najważniejsze wydarzenia</span><button type="button" class="toggle-all-btn" data-action="toggle-all-topics" aria-expanded="false"><span class="label-expand">Rozwiń wszystkie</span><span class="label-collapse">Zwiń wszystkie</span></button></div><section class="audio-bar" id="audio-bar" aria-label="Poranny briefing do słuchania" hidden><span class="audio-label">Poranny briefing do słuchania</span><div class="audio-controls"><button type="button" class="audio-btn" data-action="audio-play">Odtwórz</button><button type="button" class="audio-btn" data-action="audio-pause" aria-pressed="false">Pauza</button><button type="button" class="audio-btn" data-action="audio-stop">Stop</button><label class="audio-rate-label" for="audio-rate">Tempo</label><select id="audio-rate" class="audio-rate-select"><option value="0.9">0.9x</option><option value="1.0" selected>1.0x</option><option value="1.2">1.2x</option></select></div><span class="audio-status" id="audio-status" role="status"></span></section><details class="mute-panel" id="mute-panel"><summary>Filtr tematów <span class="mute-count" id="mute-count"></span></summary><div class="mute-panel-body"><form class="mute-form" id="mute-form"><label class="mute-label" for="mute-keyword-input">Wycisz wątki zawierające słowo lub frazę</label><div class="mute-input-row"><input id="mute-keyword-input" class="mute-input" type="text" autocomplete="off" placeholder="np. wybory, cła"><button type="submit" class="mute-submit-btn">Dodaj</button><button type="button" class="mute-undo-btn" data-action="undo-mute" id="mute-undo-btn" hidden>Cofnij</button></div></form><div class="mute-chips" id="mute-chips" aria-label="Wyciszone słowa-klucze"></div><p class="mute-status" id="mute-status" role="status"></p></div></details><div class="stories-list"><article class="story" id="story-1" data-story-id="story-1"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="story-1">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">01</span><span class="badge-slate">Pełny tekst</span><span class="badge-slate badge-continuation">Kontynuacja</span><span class="story-read-time">ok. 2 min czytania</span><span class="story-sources">BBC News (World) • OKO.press</span></div><h2 class="story-headline">Rozejm świąteczny i eskalacja starć między Rosją a Ukrainą</h2><p class="story-lead">W środę wszedł w życie dwudniowy rozejm świąteczny uzgodniony między Rosją a Ukrainą, poprzedzony zmasowanymi atakami rakietowymi i dronowymi na Kijów, Zaporoże oraz inne regiony. W wyniku wcześniejszych uderzeń zginęło co najmniej 19 osób, a dziesiątki zostały ranne, co wywołało głęboką sceptyczność ukraińskiej opinii publicznej co do trwałego wstrzymania ognia.</p><div class="story-whats-new"><span class="story-whats-new-label">Co się zmieniło:</span> <span>Wprowadzono uzgodniony rozejm świąteczny po wcześniejszych intensywnych bombardowaniach ukraińskich miast.</span></div><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--fact" style="flex-grow: 1"></span><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 1</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 1</span></span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-1" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" command="--copy-markdown" commandfor="story-1" data-action="copy-markdown" data-story-id="story-1">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (3)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Zawieszenie broni ma objąć trzy 48-godzinne okresy w okresie świątecznym i noworocznym, jednak mieszkańcy oraz obserwatorzy wskazują na niewielkie szanse na trwałe zakończenie konfliktu.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>Rozejm rozpoczął się w środę o godzinie 23:00 czasu lokalnego i stanowi pierwszy z trzech zaplanowanych 48-godzinnych okresów wstrzymania ognia.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>W atakach poprzedzających rozejm zginęło co najmniej 19 osób w całej Ukrainie, w tym 9 osób w Zaporożu i 6 w Kijowie.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Ataki uszkodziły budynki mieszkalne, szkołę oraz infrastrukturę energetyczną, co doprowadziło do zawieszenia miejskiego transportu elektrycznego w Kijowie.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/rosja-zaatakowala-kijow-rakietami-tuz-przed-swiatecznym-rozejmem" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Organizacje społeczne i mieszkańcy zwracają uwagę na skrajne wyczerpanie ludności cywilnej, która od lat żyje w ciągłym zagrożeniu, nie wierząc w długofalowe intencje strony rosyjskiej.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/rosja-zaatakowala-kijow-rakietami-tuz-przed-swiatecznym-rozejmem" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div></div><div class="story-quotes"><h3>Kluczowe cytaty</h3><div class="quotes-list"><blockquote class="quote-item"><p>„I expect both sides to fully honour their commitments, and hope that we can build on this progress with the upcoming New Year&#x27;s and Orthodox Christmas ceasefires and, ultimately, bring this terrible War to an end”</p><footer class="quote-attribution"><span class="point-source"><a href="https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></footer></blockquote><blockquote class="quote-item"><p>„It is important that the world not remain silent about yet another Russian war crime – killings and destruction ahead of Christmas”</p><footer class="quote-attribution"><span class="point-source"><a href="https://www.bbc.co.uk/news/videos/cwlyylmzlme2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></footer></blockquote></div></div><div class="story-timeline"><h3>Jak do tego doszło</h3><ol class="timeline-list"><li>Rosja przeprowadziła zmasowane ataki rakietowe i dronowe na ukraińskie miasta, powodując liczne ofiary śmiertelne.</li><li>W środę o godzinie 23:00 czasu lokalnego wszedł w życie pierwszy dwudniowy rozejm świąteczny.</li><li>Strony zapowiedziały przestrzeganie rozejmu, planując kolejne przerwy na Nowy Rok oraz prawosławne Boże Narodzenie.</li></ol></div></div></details></div></article><article class="story" id="story-2" data-story-id="story-2"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="story-2">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">02</span><span class="badge-slate">Pełny tekst</span><span class="badge-slate badge-continuation">Kontynuacja</span><span class="story-read-time">ok. 2 min czytania</span><span class="story-sources">BBC News (World) • The Guardian (World)</span></div><h2 class="story-headline">Przedłużenie amerykańsko-chińskiego rozejmu handlowego</h2><p class="story-lead">Stany Zjednoczone i Chiny zgodziły się na przedłużenie dotychczasowego rozejmu handlowego o kolejne sześć miesięcy, co pozwoli uniknąć zakłóceń w gospodarce i utrzymać obniżone stawki ceł oraz złagodzone restrykcje eksportowe. Decyzja została ogłoszona przez amerykańskiego sekretarza skarbu Scotta Bessenta i przedstawiciela ds. handlu Jamiesona Greera, a także potwierdzona przez chińskie Ministerstwo Handlu.</p><div class="story-whats-new"><span class="story-whats-new-label">Co się zmieniło:</span> <span>Oficjalnie ogłoszono przedłużenie dotychczasowego amerykańsko-chińskiego rozejmu handlowego o kolejne sześć miesięcy w celu uniknięcia zakłóceń gospodarczych.</span></div><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--fact" style="flex-grow: 1"></span><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 1</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 1</span></span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-2" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" command="--copy-markdown" commandfor="story-2" data-action="copy-markdown" data-story-id="story-2">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (3)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Porozumienie ma na celu złagodzenie napięć gospodarczych między dwoma mocarstwami, choć w tle pozostają spory wokół amerykańskich restrykcji eksportowych na zaawansowane chipy oraz chińskiej dominacji w dostawach metali ziem rzadkich.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>Strony uzgodniły przedłużenie porozumienia handlowego zawartego w październiku 2025 roku w Korei Południowej do co najmniej 10 lipca kolejnego roku.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>W ubiegłym roku Stany Zjednoczone kupiły od Chin o ponad 200 miliardów dolarów więcej towarów, niż im sprzedały, co stanowi spadek o połowę w porównaniu z szczytem z 2018 roku.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Chiny kontrolują rafinację 90 procent światowych dostaw metali ziem rzadkich, które są kluczowe dla przemysłu technologicznego.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Chińska Republika Ludowa rozważa wprowadzenie nowych restrykcji na eksport metali ziem rzadkich, w tym potencjalny całkowity zakaz, w ramach retelacji za amerykańskie ograniczenia dostępu do zaawansowanych chipów sztucznej inteligencji.<span class="point-source"><a href="https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></span></li><li>Porozumienie z Busan z października 2025 roku utrzymało niskie stawki celne oraz złagodziło restrykcje eksportowe, w tym na chińskie produkty ziem rzadkich, co pozwala unikać natychmiastowej eskalacji pomimo tarć technologicznych.<span class="point-source"><a href="https://www.theguardian.com/us-news/2026/dec/23/us-china-extend-trade-truce" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></span></li></ul></div></div><div class="story-quotes"><h3>Kluczowe cytaty</h3><div class="quotes-list"><blockquote class="quote-item"><p>„The extension avoids unnecessary disruption to the economy, while we intensify our efforts to restore critical industries.”</p><footer class="quote-attribution"><span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></footer></blockquote><blockquote class="quote-item"><p>„We will continue to work with our Chinese counterparts to deliver a trading relationship that brings more production back to the US, while safeguarding our national security.”</p><footer class="quote-attribution"><span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></footer></blockquote></div></div><div class="story-timeline"><h3>Jak do tego doszło</h3><ol class="timeline-list"><li>W październiku 2025 roku USA i Chiny zawarły porozumienie handlowe w Korei Południowej, obniżając cła i zawieszając wybrane restrykcje.</li><li>W grudniu 2026 roku amerykańska administracja ogłosiła decyzję o przedłużeniu tego rozejmu handlowego o kolejne sześć miesięcy.</li><li>Porozumienie przesunęło termin wygaśnięcia dotychczasowych warunków handlowych na co najmniej 10 lipca następnego roku.</li></ol></div></div></details></div></article><article class="story" id="story-3" data-story-id="story-3"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="story-3">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">03</span><span class="badge-slate">Pełny tekst</span><span class="story-read-time">ok. 1 min czytania</span><span class="story-sources">BBC News (World) • The Guardian (World)</span></div><h2 class="story-headline">Ograniczenie prędkości usługi Starlink w Ukrainie przez SpaceX</h2><p class="story-lead">Firma SpaceX potwierdziła nałożenie limitów prędkości na satelitarny internet Starlink w Ukrainie w październiku, uzasadniając to nieautoryzowanym wykorzystaniem dronów wojskowych. Ograniczenia nadal obowiązują na terytoriach ukraińskich okupowanych przez Rosję, co wywołało spór z władzami w Kijowie i Kongresem USA.</p><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--fact" style="flex-grow: 1"></span><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 1</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 1</span></span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-3" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" command="--copy-markdown" commandfor="story-3" data-action="copy-markdown" data-story-id="story-3">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (2)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Sprawa naświetla napięcia wokół granic wykorzystania komercyjnej technologii satelitarnej w konfliktach zbrojnych oraz relacji między prywatnymi dostawcami a rządami.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>SpaceX potwierdziło wprowadzenie limitów prędkości usługi Starlink w Ukrainie w październiku z powodu naruszenia warunków kontraktu z rządem USA.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Ograniczenia prędkości wciąż pozostają w mocy na terenach Ukrainy kontrolowanych przez Rosję, aby zapobiec ofensywnym operacjom z użyciem dronów.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Amerykański senator Richard Blumenthal wszczął w październiku śledztwo w sprawie uzależnienia rządu USA od SpaceX po tym, jak ograniczenia utrudniły operacje ukraińskie.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Wątpliwości budzi rozróżnienie między komercyjną usługą internetową Starlink a militarnym systemem Starshield w kontekście suwerenności i bezpieczeństwa Ukrainy.<span class="point-source"><a href="https://www.theguardian.com/science/2026/dec/23/spacex-starlink-ukraine-drone-use" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></span></li></ul></div></div><div class="story-quotes"><h3>Kluczowe cytaty</h3><div class="quotes-list"><blockquote class="quote-item"><p>„The Ukrainian side has also expressed its readiness to engage in immediate consultations should any contractual or technical adjustments be necessary.”</p><footer class="quote-attribution"><span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></footer></blockquote></div></div><div class="story-timeline"><h3>Jak do tego doszło</h3><ol class="timeline-list"><li>W październiku SpaceX nałożyło limity prędkości na system Starlink w Ukrainie.</li><li>Prezydent Wołodymyr Zełenski wskazał, że ograniczenia utrudniły działania operacyjne, a senator Richard Blumenthal zainicjował inquiry.</li><li>W grudniu SpaceX przedstawiło wyjaśnienia i utrzymało restrykcje na obszarach okupowanych przez Rosję.</li></ol></div></div></details></div></article><article class="story" id="story-4" data-story-id="story-4"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="story-4">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">04</span><span class="badge-slate">Pełny tekst</span><span class="story-read-time">ok. 2 min czytania</span><span class="story-sources">BBC News (World) • Deutsche Welle (DW) • Jacobin</span></div><h2 class="story-headline">Śmierć Clinta Eastwooda, wybitnego amerykańskiego aktora i reżysera</h2><p class="story-lead">Amerykański aktor i reżyser Clint Eastwood zmarł z przyczyn naturalnych w wieku 96 lat na swoim ranchu w Kalifornii. W trakcie siedmiodniowej kariery wystąpił w ponad 60 filmach, zyskując globalną sławę jako odtwórca ról w spaghetti westernach oraz jako twórca nagrodzonych Oscarami filmów takich jak Bez przebaczenia i Za wszelką cenę. Hołdy zmarłemu twórcy złożyli liczni przedstawiciele Hollywood oraz politycy, w tym Donald Trump i Arnold Schwarzenegger.</p><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--fact" style="flex-grow: 2"></span><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 2</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 1</span></span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-4" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" command="--copy-markdown" commandfor="story-4" data-action="copy-markdown" data-story-id="story-4">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (3)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Postać Clinta Eastwooda przez dziesięciolecia stanowiła istotny punkt odniesienia w amerykańskiej kulturze masowej, łącząc wizerunek konserwatywnego indywidualisty z artystyczną niezależnością w kinie.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>Clint Eastwood zmarł w wieku 96 lat z przyczyn naturalnych na swoim ranchu w Kalifornii.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Artysta zdobył cztery konkurencyjne nagrody Oskar, w tym za najlepszą reżyserję i najlepszy film dla obrazów Bez przebaczenia z 1992 roku oraz Za wszelką cenę z 2004 roku.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Międzynarodową rozpoznawalność przyniosła mu rola w trylogii spaghetti westernów włoskiego reżysera Sergia Leone w latach sześćdziesiątych.<span class="point-source"><a href="https://www.dw.com/en/clint-eastwood-hollywood-star-and-director-dies-at-96/a-80283173?maca=en-rss-en-world-4025-xml-mrss" target="_blank" rel="noopener noreferrer">Deutsche Welle (DW)</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Krytycy lewicowi, tacy jak Pauline Kael, w przeszłości mocno krytykowali filmy z cyklu Brudny Harry za ich potencjał faszyzujący oraz usprawiedliwianie przemocy i samosądów w konwencji policyjnego kina akcji.<span class="point-source"><a href="https://jacobin.com/2026/12/clint-eastwood-obit" target="_blank" rel="noopener noreferrer">Jacobin</a></span></li><li>Komentatorzy publicystyki społecznej zwracają uwagę na ideologiczne sprzeczności w karierze Eastwooda, który z jednej strony ucieleśniał konserwatywny etos i krytykował poprawność polityczną, a z drugiej w późniejszych wypowiedziach popierał ruch MeToo i dystansował się od Donalda Trumpa.<span class="point-source"><a href="https://jacobin.com/2026/12/clint-eastwood-obit" target="_blank" rel="noopener noreferrer">Jacobin</a></span></li></ul></div></div><div class="story-quotes"><h3>Kluczowe cytaty</h3><div class="quotes-list"><blockquote class="quote-item"><p>„They say you should never meet your heroes. They never met Clint.”</p><footer class="quote-attribution"><span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></footer></blockquote><blockquote class="quote-item"><p>„Eastwood had two expressions, with or without cigar.”</p><footer class="quote-attribution"><span class="point-source"><a href="https://jacobin.com/2026/12/clint-eastwood-obit" target="_blank" rel="noopener noreferrer">Jacobin</a></span></footer></blockquote></div></div><div class="story-timeline"><h3>Jak do tego doszło</h3><ol class="timeline-list"><li>W latach sześćdziesiątych Eastwood zyskał globalną popularność dzięki roli w spaghetti westernach Sergia Leone.</li><li>W latach siedemdziesiątych stworzył ikoniczną kreację inspektora policji w serii filmów o Brudnym Harrym.</li><li>W 1993 oraz 2005 roku odebrał nagrody Oskar za reżyserię filmów Bez przebaczenia oraz Za wszelką cenę.</li></ol></div></div></details></div></article><article class="story" id="story-5" data-story-id="story-5"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="story-5">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">05</span><span class="badge-slate">Pełny tekst</span><span class="story-read-time">ok. 1 min czytania</span><span class="story-sources">BBC News (World) • The Guardian (World)</span></div><h2 class="story-headline">Strzelanina w Singapurze i atak kierowcy autobusu</h2><p class="story-lead">W Singapurze policja zastrzeliła 40-letniego kierowcę autobusu, który staranował 45 pojazdów na autostradach. W wyniku incydentu rannych zostało 21 osób, a zatrzymany mężczyzna wykazywał objawy zaburzeń psychicznych.</p><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--fact" style="flex-grow: 1"></span><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 1</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 1</span></span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-5" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" command="--copy-markdown" commandfor="story-5" data-action="copy-markdown" data-story-id="story-5">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (2)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Śmiertelne użycie broni palnej przez policję jest w Singapurze rzadkim zjawiskiem ze względu na ścisłe ograniczenia dotyczące dostępu do broni i bardzo niski poziom przestępczości z użyciem przemocy.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>Incydent wydarzył się w środę wieczorem na autostradach w Singapurze, gdzie kierowca autobusu taranował napotkane pojazdy.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>W wyniku zdarzenia uszkodzonych zostało 45 pojazdów, a 21 osób trafiło do szpitala z obrażeniami zagrażającymi życiu.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Pracodawca kierowcy zgłosił wcześniej służbom obawy o stan psychiczny pracownika, który twierdził, że chce jechać, aby zobaczyć kosmitów.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Sprawcą okazał się 40-letni obywatelem Indii posiadający historię choroby psychicznej.<span class="point-source"><a href="https://www.theguardian.com/world/2026/dec/24/singapore-police-fatally-shoot-bus-driver-after-expressway-rampage" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Wydarzenie to uwypukla rzadkość użycia śmiertelnej siły przez policję w Singapurze, państwie-mieście powszechnie znanym z wysokiego poziomu bezpieczeństwa publicznego.<span class="point-source"><a href="https://www.theguardian.com/world/2026/dec/24/singapore-police-fatally-shoot-bus-driver-after-expressway-rampage" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></span></li></ul></div></div><div class="story-quotes"><h3>Kluczowe cytaty</h3><div class="quotes-list"><blockquote class="quote-item"><p>„I have told the police that public safety comes first - and if anyone threatens public safety, police should use lethal force as necessary and justified under the law.”</p><footer class="quote-attribution"><span class="point-source"><a href="https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></footer></blockquote></div></div><div class="story-timeline"><h3>Jak do tego doszło</h3><ol class="timeline-list"><li>Pracodawca kierowcy skontaktował się z władzami, zgłaszając obawy dotyczące stanu psychicznego mężczyzny.</li><li>Kierowca wjechał pustym autobusem na autostrady, taranując pojazdy przez około dwie godziny pomimo wezwań policji do zatrzymania.</li><li>Policja oddała strzały w kierunku pojazdu, po czym ranny mężczyzna został przewieziony do szpitala, gdzie zmarł.</li></ol></div></div></details></div></article></div></section><details class="more-stories-panel" id="more-stories-panel"><summary><span class="more-summary-text"><span>Więcej ze świata</span><span class="more-summary-meta">+3 wątków — krótkie streszczenia i linki źródłowe</span></span></summary><div class="more-stories-body"><div class="stories-list stories-list--secondary"><article class="story story--secondary" id="more-story-1" data-story-id="more-story-1" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-1">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">01</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World) • The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Wizyta izraelskiego premiera i brak planów działań w Iranie według USA</h3><p class="story-lead">Spotkanie administracji USA z nowym izraelskim premierem i deklaracje dotyczące braku natychmiastowych planów militarnych wobec Iranu.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/world/2026/dec/23/gadi-eisenkot-donald-trump-meeting-netanyahu-israel" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-1" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-2" data-story-id="more-story-2" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-2">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">02</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World) • The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Sytuacja uwięzionego w Hong Kongu wydawcy Jimmy&#x27;ego Laia</h3><p class="story-lead">Apel brytyjskich władz i rodziny o uwolnienie oraz opiekę medyczną dla uwięzionego twórcy mediów demokratycznych Jimmy&#x27;ego Laia.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/cw8rrdmrgkzxo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/world/2026/dec/22/andy-burnham-urged-to-act-jimmy-lai-hong-kong-media-tycoon-hospital" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-2" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-3" data-story-id="more-story-3" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-3">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">03</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World) • The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Zapowiedź powrotu do kraju obalonej premier Bangladeszu Sheikh Hasiny</h3><p class="story-lead">Kontrowersje wokół planowanego powrotu do Bangladeszu skazanej na karę śmierci w orzeczeniu zaocznego sądu byłem premier Sheikh Hasiny.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/crn44yd9q1d5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/world/2026/dec/24/ousted-bangladesh-pm-sheikh-hasina-to-return-home" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-3" aria-pressed="false">Przeczytane</button></div></div></article></div></div></details><details class="status-panel notice-slate"><summary><span class="status-summary-text"><span>Status źródeł i walidacji</span><span class="status-summary-meta">Kanały: 8 aktywnych, 0 z błędem</span></span></summary><div class="status-body"><h3>Kanały RSS</h3><ul class="status-list"><li><strong>BBC News (World)</strong> (Fakt): Tylko skrót RSS, wpisy z okna: 21</li><li><strong>Deutsche Welle (DW)</strong> (Fakt): Tylko skrót RSS, wpisy z okna: 5</li><li><strong>Ośrodek Studiów Wschodnich (OSW)</strong> (Fakt): Tylko skrót RSS, wpisy z okna: 0</li><li><strong>Demagog</strong> (Fakt): Pełny tekst, wpisy z okna: 4</li><li><strong>Krytyka Polityczna</strong> (Perspektywa): Tylko skrót RSS, wpisy z okna: 9</li><li><strong>OKO.press</strong> (Perspektywa): Tylko skrót RSS, wpisy z okna: 16</li><li><strong>The Guardian (World)</strong> (Perspektywa): Tylko skrót RSS, wpisy z okna: 34</li><li><strong>Jacobin</strong> (Perspektywa): Pełny tekst, wpisy z okna: 7</li></ul><div class="status-block"><h3>Uwagi walidacji</h3><p>Brak uwag walidacji dla tego przeglądu.</p></div><p class="status-meta mono">Artykuły wejściowe: 96 | Klastry: 8 | Etap 1: gemini-3.5-flash-lite | Etap 2: gemini-3.8-flash</p></div></details>
+    </main>
+
+    <footer class="closure-footer" id="closure-ritual" data-digest-date="2026-12-24">
+      <div data-closure-container data-date="2026-12-24"><h2>Koniec dzisiejszego przeglądu</h2><p>Koniec dzisiejszego przeglądu. To wszystkie wybrane wątki z ostatnich 24 godzin.</p><div class="closure-actions"><button type="button" data-action="complete-digest">Zakończ przegląd na dziś</button></div><div class="closure-done-panel" id="closure-done-panel" hidden><p>Przegląd został zamknięty na dziś. Możesz zamknąć tę kartę.</p><button type="button" data-action="undo-complete">Cofnij</button></div></div><details class="shortcuts-panel"><summary>Skróty klawiszowe</summary><ul class="shortcuts-list"><li><kbd>j</kbd> — następny wątek</li><li><kbd>k</kbd> — poprzedni wątek</li><li><kbd>Enter</kbd> — rozwiń lub zwiń szczegóły aktywnego wątku</li><li><kbd>r</kbd> — oznacz aktywny wątek jako przeczytany</li></ul></details><!-- WD_NAV_FOOTER_START --><nav class="issue-nav issue-nav--footer" aria-label="Wydania — dół"><a class="issue-nav-link issue-nav-link--prev" href="digest_2026-12-23.html" rel="prev"><span aria-hidden="true">←</span> Poprzednie <span class="issue-nav-date">(2026-12-23)</span></a><a class="issue-nav-link issue-nav-link--archive" href="index.html">Archiwum</a><span class="issue-nav-disabled issue-nav-link--next">Następne <span aria-hidden="true">→</span></span></nav><!-- WD_NAV_FOOTER_END -->
+    </footer>
+  </div>
+
+  <script id="digest-data" type="application/json">{"schema_version": "1.0", "generated_at_utc": "2026-12-24T07:04:55.024612Z", "window_hours": 24, "stage1_model": "gemini-3.5-flash-lite", "stage2_model": "gemini-3.8-flash", "input_article_count": 96, "selected_cluster_count": 8, "is_valid": true, "issues": [], "feed_statuses": [{"id": "bbc_world", "name": "BBC News (World)", "role": "FAKT", "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml", "http_status": 200, "total_entries": 29, "last_24h": 21, "avg_chars": 116, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "dw_world", "name": "Deutsche Welle (DW)", "role": "FAKT", "rss_url": "https://rss.dw.com/xml/rss-en-world", "http_status": 200, "total_entries": 12, "last_24h": 5, "avg_chars": 182, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "osw", "name": "Ośrodek Studiów Wschodnich (OSW)", "role": "FAKT", "rss_url": "https://www.osw.waw.pl/rss.xml", "http_status": 200, "total_entries": 10, "last_24h": 0, "avg_chars": 436, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "demagog", "name": "Demagog", "role": "FAKT", "rss_url": "https://demagog.org.pl/feed/", "http_status": 200, "total_entries": 30, "last_24h": 4, "avg_chars": 3402, "coverage_status": "FULL_TEXT", "error": null}, {"id": "krytyka_polityczna", "name": "Krytyka Polityczna", "role": "PERSPEKTYWA", "rss_url": "https://krytykapolityczna.pl/feed/", "http_status": 200, "total_entries": 10, "last_24h": 9, "avg_chars": 300, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "oko_press", "name": "OKO.press", "role": "PERSPEKTYWA", "rss_url": "https://oko.press/feed", "http_status": 200, "total_entries": 108, "last_24h": 16, "avg_chars": 335, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "guardian_world", "name": "The Guardian (World)", "role": "PERSPEKTYWA", "rss_url": "https://www.theguardian.com/world/rss", "http_status": 200, "total_entries": 45, "last_24h": 34, "avg_chars": 550, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "jacobin", "name": "Jacobin", "role": "PERSPEKTYWA", "rss_url": "https://jacobin.com/feed", "http_status": 200, "total_entries": 20, "last_24h": 7, "avg_chars": 16834, "coverage_status": "FULL_TEXT", "error": null}], "digest": {"topics": [{"topic_headline_pl": "Rozejm świąteczny i eskalacja starć między Rosją a Ukrainą", "summary_pl": "W środę wszedł w życie dwudniowy rozejm świąteczny uzgodniony między Rosją a Ukrainą, poprzedzony zmasowanymi atakami rakietowymi i dronowymi na Kijów, Zaporoże oraz inne regiony. W wyniku wcześniejszych uderzeń zginęło co najmniej 19 osób, a dziesiątki zostały ranne, co wywołało głęboką sceptyczność ukraińskiej opinii publicznej co do trwałego wstrzymania ognia.", "context_pl": "Zawieszenie broni ma objąć trzy 48-godzinne okresy w okresie świątecznym i noworocznym, jednak mieszkańcy oraz obserwatorzy wskazują na niewielkie szanse na trwałe zakończenie konfliktu.", "facts": [{"text": "Rozejm rozpoczął się w środę o godzinie 23:00 czasu lokalnego i stanowi pierwszy z trzech zaplanowanych 48-godzinnych okresów wstrzymania ognia.", "source_url": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "W atakach poprzedzających rozejm zginęło co najmniej 19 osób w całej Ukrainie, w tym 9 osób w Zaporożu i 6 w Kijowie.", "source_url": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Ataki uszkodziły budynki mieszkalne, szkołę oraz infrastrukturę energetyczną, co doprowadziło do zawieszenia miejskiego transportu elektrycznego w Kijowie.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-zaatakowala-kijow-rakietami-tuz-przed-swiatecznym-rozejmem", "source_name": "OKO.press"}], "left_perspective": [{"text": "Organizacje społeczne i mieszkańcy zwracają uwagę na skrajne wyczerpanie ludności cywilnej, która od lat żyje w ciągłym zagrożeniu, nie wierząc w długofalowe intencje strony rosyjskiej.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-zaatakowala-kijow-rakietami-tuz-przed-swiatecznym-rozejmem", "source_name": "OKO.press"}], "quotes": [{"text": "I expect both sides to fully honour their commitments, and hope that we can build on this progress with the upcoming New Year's and Orthodox Christmas ceasefires and, ultimately, bring this terrible War to an end", "source_url": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "It is important that the world not remain silent about yet another Russian war crime – killings and destruction ahead of Christmas", "source_url": "https://www.bbc.co.uk/news/videos/cwlyylmzlme2o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}], "timeline": ["Rosja przeprowadziła zmasowane ataki rakietowe i dronowe na ukraińskie miasta, powodując liczne ofiary śmiertelne.", "W środę o godzinie 23:00 czasu lokalnego wszedł w życie pierwszy dwudniowy rozejm świąteczny.", "Strony zapowiedziały przestrzeganie rozejmu, planując kolejne przerwy na Nowy Rok oraz prawosławne Boże Narodzenie."], "is_continuation": true, "whats_new_pl": "Wprowadzono uzgodniony rozejm świąteczny po wcześniejszych intensywnych bombardowaniach ukraińskich miast.", "coverage_status": "FULL_TEXT"}, {"topic_headline_pl": "Przedłużenie amerykańsko-chińskiego rozejmu handlowego", "summary_pl": "Stany Zjednoczone i Chiny zgodziły się na przedłużenie dotychczasowego rozejmu handlowego o kolejne sześć miesięcy, co pozwoli uniknąć zakłóceń w gospodarce i utrzymać obniżone stawki ceł oraz złagodzone restrykcje eksportowe. Decyzja została ogłoszona przez amerykańskiego sekretarza skarbu Scotta Bessenta i przedstawiciela ds. handlu Jamiesona Greera, a także potwierdzona przez chińskie Ministerstwo Handlu.", "context_pl": "Porozumienie ma na celu złagodzenie napięć gospodarczych między dwoma mocarstwami, choć w tle pozostają spory wokół amerykańskich restrykcji eksportowych na zaawansowane chipy oraz chińskiej dominacji w dostawach metali ziem rzadkich.", "facts": [{"text": "Strony uzgodniły przedłużenie porozumienia handlowego zawartego w październiku 2025 roku w Korei Południowej do co najmniej 10 lipca kolejnego roku.", "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "W ubiegłym roku Stany Zjednoczone kupiły od Chin o ponad 200 miliardów dolarów więcej towarów, niż im sprzedały, co stanowi spadek o połowę w porównaniu z szczytem z 2018 roku.", "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Chiny kontrolują rafinację 90 procent światowych dostaw metali ziem rzadkich, które są kluczowe dla przemysłu technologicznego.", "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}], "left_perspective": [{"text": "Chińska Republika Ludowa rozważa wprowadzenie nowych restrykcji na eksport metali ziem rzadkich, w tym potencjalny całkowity zakaz, w ramach retelacji za amerykańskie ograniczenia dostępu do zaawansowanych chipów sztucznej inteligencji.", "source_url": "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips", "source_name": "The Guardian (World)"}, {"text": "Porozumienie z Busan z października 2025 roku utrzymało niskie stawki celne oraz złagodziło restrykcje eksportowe, w tym na chińskie produkty ziem rzadkich, co pozwala unikać natychmiastowej eskalacji pomimo tarć technologicznych.", "source_url": "https://www.theguardian.com/us-news/2026/dec/23/us-china-extend-trade-truce", "source_name": "The Guardian (World)"}], "quotes": [{"text": "The extension avoids unnecessary disruption to the economy, while we intensify our efforts to restore critical industries.", "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "We will continue to work with our Chinese counterparts to deliver a trading relationship that brings more production back to the US, while safeguarding our national security.", "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}], "timeline": ["W październiku 2025 roku USA i Chiny zawarły porozumienie handlowe w Korei Południowej, obniżając cła i zawieszając wybrane restrykcje.", "W grudniu 2026 roku amerykańska administracja ogłosiła decyzję o przedłużeniu tego rozejmu handlowego o kolejne sześć miesięcy.", "Porozumienie przesunęło termin wygaśnięcia dotychczasowych warunków handlowych na co najmniej 10 lipca następnego roku."], "is_continuation": true, "whats_new_pl": "Oficjalnie ogłoszono przedłużenie dotychczasowego amerykańsko-chińskiego rozejmu handlowego o kolejne sześć miesięcy w celu uniknięcia zakłóceń gospodarczych.", "coverage_status": "FULL_TEXT"}, {"topic_headline_pl": "Ograniczenie prędkości usługi Starlink w Ukrainie przez SpaceX", "summary_pl": "Firma SpaceX potwierdziła nałożenie limitów prędkości na satelitarny internet Starlink w Ukrainie w październiku, uzasadniając to nieautoryzowanym wykorzystaniem dronów wojskowych. Ograniczenia nadal obowiązują na terytoriach ukraińskich okupowanych przez Rosję, co wywołało spór z władzami w Kijowie i Kongresem USA.", "context_pl": "Sprawa naświetla napięcia wokół granic wykorzystania komercyjnej technologii satelitarnej w konfliktach zbrojnych oraz relacji między prywatnymi dostawcami a rządami.", "facts": [{"text": "SpaceX potwierdziło wprowadzenie limitów prędkości usługi Starlink w Ukrainie w październiku z powodu naruszenia warunków kontraktu z rządem USA.", "source_url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Ograniczenia prędkości wciąż pozostają w mocy na terenach Ukrainy kontrolowanych przez Rosję, aby zapobiec ofensywnym operacjom z użyciem dronów.", "source_url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Amerykański senator Richard Blumenthal wszczął w październiku śledztwo w sprawie uzależnienia rządu USA od SpaceX po tym, jak ograniczenia utrudniły operacje ukraińskie.", "source_url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}], "left_perspective": [{"text": "Wątpliwości budzi rozróżnienie między komercyjną usługą internetową Starlink a militarnym systemem Starshield w kontekście suwerenności i bezpieczeństwa Ukrainy.", "source_url": "https://www.theguardian.com/science/2026/dec/23/spacex-starlink-ukraine-drone-use", "source_name": "The Guardian (World)"}], "quotes": [{"text": "The Ukrainian side has also expressed its readiness to engage in immediate consultations should any contractual or technical adjustments be necessary.", "source_url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}], "timeline": ["W październiku SpaceX nałożyło limity prędkości na system Starlink w Ukrainie.", "Prezydent Wołodymyr Zełenski wskazał, że ograniczenia utrudniły działania operacyjne, a senator Richard Blumenthal zainicjował inquiry.", "W grudniu SpaceX przedstawiło wyjaśnienia i utrzymało restrykcje na obszarach okupowanych przez Rosję."], "is_continuation": false, "whats_new_pl": null, "coverage_status": "FULL_TEXT"}, {"topic_headline_pl": "Śmierć Clinta Eastwooda, wybitnego amerykańskiego aktora i reżysera", "summary_pl": "Amerykański aktor i reżyser Clint Eastwood zmarł z przyczyn naturalnych w wieku 96 lat na swoim ranchu w Kalifornii. W trakcie siedmiodniowej kariery wystąpił w ponad 60 filmach, zyskując globalną sławę jako odtwórca ról w spaghetti westernach oraz jako twórca nagrodzonych Oscarami filmów takich jak Bez przebaczenia i Za wszelką cenę. Hołdy zmarłemu twórcy złożyli liczni przedstawiciele Hollywood oraz politycy, w tym Donald Trump i Arnold Schwarzenegger.", "context_pl": "Postać Clinta Eastwooda przez dziesięciolecia stanowiła istotny punkt odniesienia w amerykańskiej kulturze masowej, łącząc wizerunek konserwatywnego indywidualisty z artystyczną niezależnością w kinie.", "facts": [{"text": "Clint Eastwood zmarł w wieku 96 lat z przyczyn naturalnych na swoim ranchu w Kalifornii.", "source_url": "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Artysta zdobył cztery konkurencyjne nagrody Oskar, w tym za najlepszą reżyserję i najlepszy film dla obrazów Bez przebaczenia z 1992 roku oraz Za wszelką cenę z 2004 roku.", "source_url": "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Międzynarodową rozpoznawalność przyniosła mu rola w trylogii spaghetti westernów włoskiego reżysera Sergia Leone w latach sześćdziesiątych.", "source_url": "https://www.dw.com/en/clint-eastwood-hollywood-star-and-director-dies-at-96/a-80283173?maca=en-rss-en-world-4025-xml-mrss", "source_name": "Deutsche Welle (DW)"}], "left_perspective": [{"text": "Krytycy lewicowi, tacy jak Pauline Kael, w przeszłości mocno krytykowali filmy z cyklu Brudny Harry za ich potencjał faszyzujący oraz usprawiedliwianie przemocy i samosądów w konwencji policyjnego kina akcji.", "source_url": "https://jacobin.com/2026/12/clint-eastwood-obit", "source_name": "Jacobin"}, {"text": "Komentatorzy publicystyki społecznej zwracają uwagę na ideologiczne sprzeczności w karierze Eastwooda, który z jednej strony ucieleśniał konserwatywny etos i krytykował poprawność polityczną, a z drugiej w późniejszych wypowiedziach popierał ruch MeToo i dystansował się od Donalda Trumpa.", "source_url": "https://jacobin.com/2026/12/clint-eastwood-obit", "source_name": "Jacobin"}], "quotes": [{"text": "They say you should never meet your heroes. They never met Clint.", "source_url": "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Eastwood had two expressions, with or without cigar.", "source_url": "https://jacobin.com/2026/12/clint-eastwood-obit", "source_name": "Jacobin"}], "timeline": ["W latach sześćdziesiątych Eastwood zyskał globalną popularność dzięki roli w spaghetti westernach Sergia Leone.", "W latach siedemdziesiątych stworzył ikoniczną kreację inspektora policji w serii filmów o Brudnym Harrym.", "W 1993 oraz 2005 roku odebrał nagrody Oskar za reżyserię filmów Bez przebaczenia oraz Za wszelką cenę."], "is_continuation": false, "whats_new_pl": null, "coverage_status": "FULL_TEXT"}, {"topic_headline_pl": "Strzelanina w Singapurze i atak kierowcy autobusu", "summary_pl": "W Singapurze policja zastrzeliła 40-letniego kierowcę autobusu, który staranował 45 pojazdów na autostradach. W wyniku incydentu rannych zostało 21 osób, a zatrzymany mężczyzna wykazywał objawy zaburzeń psychicznych.", "context_pl": "Śmiertelne użycie broni palnej przez policję jest w Singapurze rzadkim zjawiskiem ze względu na ścisłe ograniczenia dotyczące dostępu do broni i bardzo niski poziom przestępczości z użyciem przemocy.", "facts": [{"text": "Incydent wydarzył się w środę wieczorem na autostradach w Singapurze, gdzie kierowca autobusu taranował napotkane pojazdy.", "source_url": "https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "W wyniku zdarzenia uszkodzonych zostało 45 pojazdów, a 21 osób trafiło do szpitala z obrażeniami zagrażającymi życiu.", "source_url": "https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Pracodawca kierowcy zgłosił wcześniej służbom obawy o stan psychiczny pracownika, który twierdził, że chce jechać, aby zobaczyć kosmitów.", "source_url": "https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Sprawcą okazał się 40-letni obywatelem Indii posiadający historię choroby psychicznej.", "source_url": "https://www.theguardian.com/world/2026/dec/24/singapore-police-fatally-shoot-bus-driver-after-expressway-rampage", "source_name": "The Guardian (World)"}], "left_perspective": [{"text": "Wydarzenie to uwypukla rzadkość użycia śmiertelnej siły przez policję w Singapurze, państwie-mieście powszechnie znanym z wysokiego poziomu bezpieczeństwa publicznego.", "source_url": "https://www.theguardian.com/world/2026/dec/24/singapore-police-fatally-shoot-bus-driver-after-expressway-rampage", "source_name": "The Guardian (World)"}], "quotes": [{"text": "I have told the police that public safety comes first - and if anyone threatens public safety, police should use lethal force as necessary and justified under the law.", "source_url": "https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}], "timeline": ["Pracodawca kierowcy skontaktował się z władzami, zgłaszając obawy dotyczące stanu psychicznego mężczyzny.", "Kierowca wjechał pustym autobusem na autostrady, taranując pojazdy przez około dwie godziny pomimo wezwań policji do zatrzymania.", "Policja oddała strzały w kierunku pojazdu, po czym ranny mężczyzna został przewieziony do szpitala, gdzie zmarł."], "is_continuation": false, "whats_new_pl": null, "coverage_status": "FULL_TEXT"}], "secondary_topics": [{"topic_headline_pl": "Wizyta izraelskiego premiera i brak planów działań w Iranie według USA", "summary_pl": "Spotkanie administracji USA z nowym izraelskim premierem i deklaracje dotyczące braku natychmiastowych planów militarnych wobec Iranu.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss", "role": "FAKT"}, {"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran", "role": "PERSPEKTYWA"}, {"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/world/2026/dec/23/gadi-eisenkot-donald-trump-meeting-netanyahu-israel", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Sytuacja uwięzionego w Hong Kongu wydawcy Jimmy'ego Laia", "summary_pl": "Apel brytyjskich władz i rodziny o uwolnienie oraz opiekę medyczną dla uwięzionego twórcy mediów demokratycznych Jimmy'ego Laia.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/cw8rrdmrgkzxo?at_medium=RSS&at_campaign=rss", "role": "FAKT"}, {"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/world/2026/dec/22/andy-burnham-urged-to-act-jimmy-lai-hong-kong-media-tycoon-hospital", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Zapowiedź powrotu do kraju obalonej premier Bangladeszu Sheikh Hasiny", "summary_pl": "Kontrowersje wokół planowanego powrotu do Bangladeszu skazanej na karę śmierci w orzeczeniu zaocznego sądu byłem premier Sheikh Hasiny.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/crn44yd9q1d5o?at_medium=RSS&at_campaign=rss", "role": "FAKT"}, {"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/world/2026/dec/24/ousted-bangladesh-pm-sheikh-hasina-to-return-home", "role": "PERSPEKTYWA"}]}]}}</script>
+  <script id="digest-markdown" type="application/json">{"story-1": "## Rozejm świąteczny i eskalacja starć między Rosją a Ukrainą\n\nW środę wszedł w życie dwudniowy rozejm świąteczny uzgodniony między Rosją a Ukrainą, poprzedzony zmasowanymi atakami rakietowymi i dronowymi na Kijów, Zaporoże oraz inne regiony. W wyniku wcześniejszych uderzeń zginęło co najmniej 19 osób, a dziesiątki zostały ranne, co wywołało głęboką sceptyczność ukraińskiej opinii publicznej co do trwałego wstrzymania ognia.\n\n**Kontynuacja — co się zmieniło:** Wprowadzono uzgodniony rozejm świąteczny po wcześniejszych intensywnych bombardowaniach ukraińskich miast.\n\n### Kontekst\nZawieszenie broni ma objąć trzy 48-godzinne okresy w okresie świątecznym i noworocznym, jednak mieszkańcy oraz obserwatorzy wskazują na niewielkie szanse na trwałe zakończenie konfliktu.\n\n### Fakty\n- Rozejm rozpoczął się w środę o godzinie 23:00 czasu lokalnego i stanowi pierwszy z trzech zaplanowanych 48-godzinnych okresów wstrzymania ognia. ([BBC News (World)](https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss))\n- W atakach poprzedzających rozejm zginęło co najmniej 19 osób w całej Ukrainie, w tym 9 osób w Zaporożu i 6 w Kijowie. ([BBC News (World)](https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss))\n- Ataki uszkodziły budynki mieszkalne, szkołę oraz infrastrukturę energetyczną, co doprowadziło do zawieszenia miejskiego transportu elektrycznego w Kijowie. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/rosja-zaatakowala-kijow-rakietami-tuz-przed-swiatecznym-rozejmem))\n\n### Perspektywa progresywna\n- Organizacje społeczne i mieszkańcy zwracają uwagę na skrajne wyczerpanie ludności cywilnej, która od lat żyje w ciągłym zagrożeniu, nie wierząc w długofalowe intencje strony rosyjskiej. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/rosja-zaatakowala-kijow-rakietami-tuz-przed-swiatecznym-rozejmem))\n\n### Kluczowe cytaty\n- I expect both sides to fully honour their commitments, and hope that we can build on this progress with the upcoming New Year's and Orthodox Christmas ceasefires and, ultimately, bring this terrible War to an end ([BBC News (World)](https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss))\n- It is important that the world not remain silent about yet another Russian war crime – killings and destruction ahead of Christmas ([BBC News (World)](https://www.bbc.co.uk/news/videos/cwlyylmzlme2o?at_medium=RSS&at_campaign=rss))\n\n### Jak do tego doszło\n1. Rosja przeprowadziła zmasowane ataki rakietowe i dronowe na ukraińskie miasta, powodując liczne ofiary śmiertelne.\n2. W środę o godzinie 23:00 czasu lokalnego wszedł w życie pierwszy dwudniowy rozejm świąteczny.\n3. Strony zapowiedziały przestrzeganie rozejmu, planując kolejne przerwy na Nowy Rok oraz prawosławne Boże Narodzenie.", "story-2": "## Przedłużenie amerykańsko-chińskiego rozejmu handlowego\n\nStany Zjednoczone i Chiny zgodziły się na przedłużenie dotychczasowego rozejmu handlowego o kolejne sześć miesięcy, co pozwoli uniknąć zakłóceń w gospodarce i utrzymać obniżone stawki ceł oraz złagodzone restrykcje eksportowe. Decyzja została ogłoszona przez amerykańskiego sekretarza skarbu Scotta Bessenta i przedstawiciela ds. handlu Jamiesona Greera, a także potwierdzona przez chińskie Ministerstwo Handlu.\n\n**Kontynuacja — co się zmieniło:** Oficjalnie ogłoszono przedłużenie dotychczasowego amerykańsko-chińskiego rozejmu handlowego o kolejne sześć miesięcy w celu uniknięcia zakłóceń gospodarczych.\n\n### Kontekst\nPorozumienie ma na celu złagodzenie napięć gospodarczych między dwoma mocarstwami, choć w tle pozostają spory wokół amerykańskich restrykcji eksportowych na zaawansowane chipy oraz chińskiej dominacji w dostawach metali ziem rzadkich.\n\n### Fakty\n- Strony uzgodniły przedłużenie porozumienia handlowego zawartego w październiku 2025 roku w Korei Południowej do co najmniej 10 lipca kolejnego roku. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss))\n- W ubiegłym roku Stany Zjednoczone kupiły od Chin o ponad 200 miliardów dolarów więcej towarów, niż im sprzedały, co stanowi spadek o połowę w porównaniu z szczytem z 2018 roku. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss))\n- Chiny kontrolują rafinację 90 procent światowych dostaw metali ziem rzadkich, które są kluczowe dla przemysłu technologicznego. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss))\n\n### Perspektywa progresywna\n- Chińska Republika Ludowa rozważa wprowadzenie nowych restrykcji na eksport metali ziem rzadkich, w tym potencjalny całkowity zakaz, w ramach retelacji za amerykańskie ograniczenia dostępu do zaawansowanych chipów sztucznej inteligencji. ([The Guardian (World)](https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips))\n- Porozumienie z Busan z października 2025 roku utrzymało niskie stawki celne oraz złagodziło restrykcje eksportowe, w tym na chińskie produkty ziem rzadkich, co pozwala unikać natychmiastowej eskalacji pomimo tarć technologicznych. ([The Guardian (World)](https://www.theguardian.com/us-news/2026/dec/23/us-china-extend-trade-truce))\n\n### Kluczowe cytaty\n- The extension avoids unnecessary disruption to the economy, while we intensify our efforts to restore critical industries. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss))\n- We will continue to work with our Chinese counterparts to deliver a trading relationship that brings more production back to the US, while safeguarding our national security. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss))\n\n### Jak do tego doszło\n1. W październiku 2025 roku USA i Chiny zawarły porozumienie handlowe w Korei Południowej, obniżając cła i zawieszając wybrane restrykcje.\n2. W grudniu 2026 roku amerykańska administracja ogłosiła decyzję o przedłużeniu tego rozejmu handlowego o kolejne sześć miesięcy.\n3. Porozumienie przesunęło termin wygaśnięcia dotychczasowych warunków handlowych na co najmniej 10 lipca następnego roku.", "story-3": "## Ograniczenie prędkości usługi Starlink w Ukrainie przez SpaceX\n\nFirma SpaceX potwierdziła nałożenie limitów prędkości na satelitarny internet Starlink w Ukrainie w październiku, uzasadniając to nieautoryzowanym wykorzystaniem dronów wojskowych. Ograniczenia nadal obowiązują na terytoriach ukraińskich okupowanych przez Rosję, co wywołało spór z władzami w Kijowie i Kongresem USA.\n\n### Kontekst\nSprawa naświetla napięcia wokół granic wykorzystania komercyjnej technologii satelitarnej w konfliktach zbrojnych oraz relacji między prywatnymi dostawcami a rządami.\n\n### Fakty\n- SpaceX potwierdziło wprowadzenie limitów prędkości usługi Starlink w Ukrainie w październiku z powodu naruszenia warunków kontraktu z rządem USA. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss))\n- Ograniczenia prędkości wciąż pozostają w mocy na terenach Ukrainy kontrolowanych przez Rosję, aby zapobiec ofensywnym operacjom z użyciem dronów. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss))\n- Amerykański senator Richard Blumenthal wszczął w październiku śledztwo w sprawie uzależnienia rządu USA od SpaceX po tym, jak ograniczenia utrudniły operacje ukraińskie. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss))\n\n### Perspektywa progresywna\n- Wątpliwości budzi rozróżnienie między komercyjną usługą internetową Starlink a militarnym systemem Starshield w kontekście suwerenności i bezpieczeństwa Ukrainy. ([The Guardian (World)](https://www.theguardian.com/science/2026/dec/23/spacex-starlink-ukraine-drone-use))\n\n### Kluczowe cytaty\n- The Ukrainian side has also expressed its readiness to engage in immediate consultations should any contractual or technical adjustments be necessary. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss))\n\n### Jak do tego doszło\n1. W październiku SpaceX nałożyło limity prędkości na system Starlink w Ukrainie.\n2. Prezydent Wołodymyr Zełenski wskazał, że ograniczenia utrudniły działania operacyjne, a senator Richard Blumenthal zainicjował inquiry.\n3. W grudniu SpaceX przedstawiło wyjaśnienia i utrzymało restrykcje na obszarach okupowanych przez Rosję.", "story-4": "## Śmierć Clinta Eastwooda, wybitnego amerykańskiego aktora i reżysera\n\nAmerykański aktor i reżyser Clint Eastwood zmarł z przyczyn naturalnych w wieku 96 lat na swoim ranchu w Kalifornii. W trakcie siedmiodniowej kariery wystąpił w ponad 60 filmach, zyskując globalną sławę jako odtwórca ról w spaghetti westernach oraz jako twórca nagrodzonych Oscarami filmów takich jak Bez przebaczenia i Za wszelką cenę. Hołdy zmarłemu twórcy złożyli liczni przedstawiciele Hollywood oraz politycy, w tym Donald Trump i Arnold Schwarzenegger.\n\n### Kontekst\nPostać Clinta Eastwooda przez dziesięciolecia stanowiła istotny punkt odniesienia w amerykańskiej kulturze masowej, łącząc wizerunek konserwatywnego indywidualisty z artystyczną niezależnością w kinie.\n\n### Fakty\n- Clint Eastwood zmarł w wieku 96 lat z przyczyn naturalnych na swoim ranchu w Kalifornii. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss))\n- Artysta zdobył cztery konkurencyjne nagrody Oskar, w tym za najlepszą reżyserję i najlepszy film dla obrazów Bez przebaczenia z 1992 roku oraz Za wszelką cenę z 2004 roku. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss))\n- Międzynarodową rozpoznawalność przyniosła mu rola w trylogii spaghetti westernów włoskiego reżysera Sergia Leone w latach sześćdziesiątych. ([Deutsche Welle (DW)](https://www.dw.com/en/clint-eastwood-hollywood-star-and-director-dies-at-96/a-80283173?maca=en-rss-en-world-4025-xml-mrss))\n\n### Perspektywa progresywna\n- Krytycy lewicowi, tacy jak Pauline Kael, w przeszłości mocno krytykowali filmy z cyklu Brudny Harry za ich potencjał faszyzujący oraz usprawiedliwianie przemocy i samosądów w konwencji policyjnego kina akcji. ([Jacobin](https://jacobin.com/2026/12/clint-eastwood-obit))\n- Komentatorzy publicystyki społecznej zwracają uwagę na ideologiczne sprzeczności w karierze Eastwooda, który z jednej strony ucieleśniał konserwatywny etos i krytykował poprawność polityczną, a z drugiej w późniejszych wypowiedziach popierał ruch MeToo i dystansował się od Donalda Trumpa. ([Jacobin](https://jacobin.com/2026/12/clint-eastwood-obit))\n\n### Kluczowe cytaty\n- They say you should never meet your heroes. They never met Clint. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss))\n- Eastwood had two expressions, with or without cigar. ([Jacobin](https://jacobin.com/2026/12/clint-eastwood-obit))\n\n### Jak do tego doszło\n1. W latach sześćdziesiątych Eastwood zyskał globalną popularność dzięki roli w spaghetti westernach Sergia Leone.\n2. W latach siedemdziesiątych stworzył ikoniczną kreację inspektora policji w serii filmów o Brudnym Harrym.\n3. W 1993 oraz 2005 roku odebrał nagrody Oskar za reżyserię filmów Bez przebaczenia oraz Za wszelką cenę.", "story-5": "## Strzelanina w Singapurze i atak kierowcy autobusu\n\nW Singapurze policja zastrzeliła 40-letniego kierowcę autobusu, który staranował 45 pojazdów na autostradach. W wyniku incydentu rannych zostało 21 osób, a zatrzymany mężczyzna wykazywał objawy zaburzeń psychicznych.\n\n### Kontekst\nŚmiertelne użycie broni palnej przez policję jest w Singapurze rzadkim zjawiskiem ze względu na ścisłe ograniczenia dotyczące dostępu do broni i bardzo niski poziom przestępczości z użyciem przemocy.\n\n### Fakty\n- Incydent wydarzył się w środę wieczorem na autostradach w Singapurze, gdzie kierowca autobusu taranował napotkane pojazdy. ([BBC News (World)](https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss))\n- W wyniku zdarzenia uszkodzonych zostało 45 pojazdów, a 21 osób trafiło do szpitala z obrażeniami zagrażającymi życiu. ([BBC News (World)](https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss))\n- Pracodawca kierowcy zgłosił wcześniej służbom obawy o stan psychiczny pracownika, który twierdził, że chce jechać, aby zobaczyć kosmitów. ([BBC News (World)](https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss))\n- Sprawcą okazał się 40-letni obywatelem Indii posiadający historię choroby psychicznej. ([The Guardian (World)](https://www.theguardian.com/world/2026/dec/24/singapore-police-fatally-shoot-bus-driver-after-expressway-rampage))\n\n### Perspektywa progresywna\n- Wydarzenie to uwypukla rzadkość użycia śmiertelnej siły przez policję w Singapurze, państwie-mieście powszechnie znanym z wysokiego poziomu bezpieczeństwa publicznego. ([The Guardian (World)](https://www.theguardian.com/world/2026/dec/24/singapore-police-fatally-shoot-bus-driver-after-expressway-rampage))\n\n### Kluczowe cytaty\n- I have told the police that public safety comes first - and if anyone threatens public safety, police should use lethal force as necessary and justified under the law. ([BBC News (World)](https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss))\n\n### Jak do tego doszło\n1. Pracodawca kierowcy skontaktował się z władzami, zgłaszając obawy dotyczące stanu psychicznego mężczyzny.\n2. Kierowca wjechał pustym autobusem na autostrady, taranując pojazdy przez około dwie godziny pomimo wezwań policji do zatrzymania.\n3. Policja oddała strzały w kierunku pojazdu, po czym ranny mężczyzna został przewieziony do szpitala, gdzie zmarł."}</script>
+  <script>
+    (function () {
+      var VALID_THEMES = ["light-soft", "light-high", "dark-soft", "dark-high"];
+      var META_BG = {
+        "light-soft": "#FAF7F2",
+        "light-high": "#F7F4EE",
+        "dark-soft": "#1A1E22",
+        "dark-high": "#121518"
+      };
+
+      function applyTheme(theme, persist) {
+        if (VALID_THEMES.indexOf(theme) === -1) return;
+        document.documentElement.dataset.theme = theme;
+        var isDark = theme.indexOf("dark") === 0;
+        var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+        if (schemeMeta) schemeMeta.content = isDark ? "dark" : "light";
+        var colorMeta = document.querySelector('meta[name="theme-color"]');
+        if (colorMeta) colorMeta.content = META_BG[theme];
+
+        var buttons = document.querySelectorAll("[data-theme-choice]");
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].setAttribute(
+            "aria-pressed",
+            buttons[i].getAttribute("data-theme-choice") === theme ? "true" : "false"
+          );
+        }
+
+        if (persist) {
+          try {
+            localStorage.setItem("wd_theme", theme);
+          } catch (e) {}
+        }
+      }
+
+      var initialTheme = document.documentElement.dataset.theme || "light-soft";
+      applyTheme(initialTheme, false);
+
+      var themeButtons = document.querySelectorAll("[data-theme-choice]");
+      for (var i = 0; i < themeButtons.length; i++) {
+        themeButtons[i].addEventListener("click", function () {
+          applyTheme(this.getAttribute("data-theme-choice"), true);
+        });
+      }
+
+      window.addEventListener("storage", function (event) {
+        if (event.key === "wd_theme" && event.newValue) {
+          applyTheme(event.newValue, false);
+        }
+        if (event.key === "wd_density" && event.newValue) {
+          applyDensity(event.newValue, false);
+        }
+        if (readStorageKey && event.key === readStorageKey) {
+          syncReadFromStorage();
+        }
+        if (event.key === "wd_muted_keywords") {
+          applyMuteFilter(loadMutedKeywords(), false);
+        }
+      });
+
+      var VALID_DENSITIES = ["full", "scan"];
+      function applyDensity(density, persist) {
+        if (VALID_DENSITIES.indexOf(density) === -1) return;
+        document.documentElement.dataset.density = density;
+        var buttons = document.querySelectorAll("[data-density-choice]");
+        for (var d = 0; d < buttons.length; d++) {
+          buttons[d].setAttribute(
+            "aria-pressed",
+            buttons[d].getAttribute("data-density-choice") === density ? "true" : "false"
+          );
+        }
+        if (persist) {
+          try {
+            localStorage.setItem("wd_density", density);
+          } catch (e) {}
+        }
+      }
+
+      var initialDensity = document.documentElement.dataset.density || "full";
+      applyDensity(initialDensity, false);
+
+      var densityButtons = document.querySelectorAll("[data-density-choice]");
+      for (var d = 0; d < densityButtons.length; d++) {
+        densityButtons[d].addEventListener("click", function () {
+          applyDensity(this.getAttribute("data-density-choice"), true);
+        });
+      }
+
+      var toggleAllBtn = document.querySelector('[data-action="toggle-all-topics"]');
+      function syncToggleAllState() {
+        if (!toggleAllBtn) return;
+        var cards = document.querySelectorAll(".topic-card");
+        if (!cards.length) return;
+        var allOpen = true;
+        for (var j = 0; j < cards.length; j++) {
+          if (!cards[j].open) {
+            allOpen = false;
+            break;
+          }
+        }
+        toggleAllBtn.setAttribute("aria-expanded", allOpen ? "true" : "false");
+      }
+
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener("click", function () {
+          var expand = toggleAllBtn.getAttribute("aria-expanded") !== "true";
+          var cards = document.querySelectorAll(".topic-card");
+          for (var j = 0; j < cards.length; j++) {
+            cards[j].open = expand;
+          }
+          syncToggleAllState();
+        });
+      }
+
+      document.addEventListener(
+        "toggle",
+        function (event) {
+          if (event.target && event.target.classList && event.target.classList.contains("topic-card")) {
+            syncToggleAllState();
+          }
+        },
+        true
+      );
+
+      var footer = document.getElementById("closure-ritual");
+      var completeBtn = document.querySelector('[data-action="complete-digest"]');
+      var undoBtn = document.querySelector('[data-action="undo-complete"]');
+      var donePanel = document.getElementById("closure-done-panel");
+      var digestDate = footer ? footer.getAttribute("data-digest-date") : "";
+      var storageKey = digestDate ? "wd_closed_" + digestDate : "";
+      var readStorageKey = digestDate ? "wd_read_" + digestDate : "";
+
+      function loadReadSet() {
+        var set = {};
+        if (!readStorageKey) return set;
+        try {
+          var raw = localStorage.getItem(readStorageKey);
+          if (!raw) return set;
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            for (var r = 0; r < parsed.length; r++) {
+              if (typeof parsed[r] === "string") set[parsed[r]] = true;
+            }
+          }
+        } catch (e) {}
+        return set;
+      }
+
+      function saveReadSet(set) {
+        if (!readStorageKey) return;
+        try {
+          localStorage.setItem(readStorageKey, JSON.stringify(Object.keys(set)));
+        } catch (e) {}
+      }
+
+      function setStoryRead(storyId, isRead, persist) {
+        if (!storyId) return;
+        var article = document.getElementById(storyId);
+        if (article) {
+          if (isRead) {
+            article.setAttribute("data-read", "true");
+          } else {
+            article.removeAttribute("data-read");
+          }
+        }
+        var btn = document.querySelector('[data-action="toggle-read"][data-story-id="' + storyId + '"]');
+        if (btn) {
+          btn.setAttribute("aria-pressed", isRead ? "true" : "false");
+        }
+        if (persist) {
+          var readSet = loadReadSet();
+          if (isRead) {
+            readSet[storyId] = true;
+          } else {
+            delete readSet[storyId];
+          }
+          saveReadSet(readSet);
+        }
+      }
+
+      function syncReadFromStorage() {
+        var readSet = loadReadSet();
+        var buttons = document.querySelectorAll('[data-action="toggle-read"]');
+        for (var r = 0; r < buttons.length; r++) {
+          var sid = buttons[r].getAttribute("data-story-id");
+          setStoryRead(sid, Boolean(sid && readSet[sid]), false);
+        }
+      }
+
+      syncReadFromStorage();
+
+      var readButtons = document.querySelectorAll('[data-action="toggle-read"]');
+      for (var r = 0; r < readButtons.length; r++) {
+        readButtons[r].addEventListener("click", function () {
+          var sid = this.getAttribute("data-story-id");
+          var nextState = this.getAttribute("aria-pressed") !== "true";
+          setStoryRead(sid, nextState, true);
+        });
+      }
+
+      var markdownMap = {};
+      var markdownEl = document.getElementById("digest-markdown");
+      if (markdownEl && markdownEl.textContent) {
+        try {
+          markdownMap = JSON.parse(markdownEl.textContent);
+        } catch (e) {
+          markdownMap = {};
+        }
+      }
+
+      var copyTimers = new WeakMap();
+      var lastCopyMessage = "";
+
+      function legacyCopy(text) {
+        var previousFocus = document.activeElement;
+        var field = document.createElement("textarea");
+        field.value = text;
+        field.setAttribute("readonly", "");
+        field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+        document.body.appendChild(field);
+        field.select();
+        try {
+          return document.execCommand("copy");
+        } finally {
+          field.remove();
+          if (previousFocus && typeof previousFocus.focus === "function") {
+            previousFocus.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      function reportCopy(button, ok) {
+        var statusEl = button.nextElementSibling;
+        if (!statusEl) return;
+        clearTimeout(copyTimers.get(button));
+        button.removeAttribute("data-copied");
+        button.removeAttribute("data-failed");
+        var message = ok ? "Skopiowano jako Markdown" : "Nie udało się skopiować";
+        if (message === lastCopyMessage) {
+          message += "\u00A0";
+        }
+        lastCopyMessage = message;
+        statusEl.textContent = "";
+        button.setAttribute(ok ? "data-copied" : "data-failed", "");
+        requestAnimationFrame(function () {
+          statusEl.textContent = message;
+        });
+        copyTimers.set(
+          button,
+          setTimeout(function () {
+            button.removeAttribute("data-copied");
+            button.removeAttribute("data-failed");
+            statusEl.textContent = "";
+          }, 2500)
+        );
+      }
+
+      function copyMarkdown(button, storyId) {
+        var text = storyId && markdownMap[storyId] ? markdownMap[storyId] : "";
+        if (!text) {
+          reportCopy(button, false);
+          return;
+        }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(
+            function () {
+              reportCopy(button, true);
+            },
+            function () {
+              reportCopy(button, legacyCopy(text));
+            }
+          );
+          return;
+        }
+        reportCopy(button, legacyCopy(text));
+      }
+
+      if ("CommandEvent" in window) {
+        document.addEventListener(
+          "command",
+          function (event) {
+            if (event.command === "--copy-markdown" && event.source) {
+              var sid = event.source.getAttribute("data-story-id") || (event.target ? event.target.id : "");
+              copyMarkdown(event.source, sid);
+            }
+          },
+          true
+        );
+      } else {
+        document.addEventListener("click", function (event) {
+          if (event.defaultPrevented) return;
+          var btn = event.target.closest('button[command="--copy-markdown"]');
+          if (!btn) return;
+          var sid = btn.getAttribute("data-story-id") || btn.getAttribute("commandfor") || "";
+          copyMarkdown(btn, sid);
+        });
+      }
+
+      function setClosedState(isClosed, persist) {
+        if (completeBtn) completeBtn.hidden = isClosed;
+        if (donePanel) donePanel.hidden = !isClosed;
+        if (isClosed) {
+          var cards = document.querySelectorAll(".topic-card");
+          for (var k = 0; k < cards.length; k++) {
+            cards[k].open = false;
+          }
+          var morePanel = document.getElementById("more-stories-panel");
+          if (morePanel) {
+            morePanel.open = false;
+          }
+          syncToggleAllState();
+        }
+        if (persist && storageKey) {
+          try {
+            if (isClosed) {
+              localStorage.setItem(storageKey, "1");
+            } else {
+              localStorage.removeItem(storageKey);
+            }
+          } catch (e) {}
+        }
+      }
+
+      if (storageKey) {
+        try {
+          if (localStorage.getItem(storageKey) === "1") {
+            setClosedState(true, false);
+          }
+        } catch (e) {}
+      }
+
+      if (completeBtn) {
+        completeBtn.addEventListener("click", function () {
+          setClosedState(true, true);
+        });
+      }
+
+      if (undoBtn) {
+        undoBtn.addEventListener("click", function () {
+          setClosedState(false, true);
+        });
+      }
+
+      /* Content muting filter (B3) */
+      var MUTE_STORAGE_KEY = "wd_muted_keywords";
+      var muteForm = document.getElementById("mute-form");
+      var muteInput = document.getElementById("mute-keyword-input");
+      var muteChips = document.getElementById("mute-chips");
+      var muteCount = document.getElementById("mute-count");
+      var muteStatus = document.getElementById("mute-status");
+      var muteUndoBtn = document.getElementById("mute-undo-btn");
+      var previousMutedKeywords = null;
+      var revealedMutedStories = {};
+
+      function loadMutedKeywords() {
+        try {
+          var raw = localStorage.getItem(MUTE_STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          var clean = [];
+          for (var m = 0; m < parsed.length; m++) {
+            if (typeof parsed[m] === "string") {
+              var kw = parsed[m].trim().toLowerCase();
+              if (kw && clean.indexOf(kw) === -1) clean.push(kw);
+            }
+          }
+          return clean;
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveMutedKeywords(keywords) {
+        try {
+          localStorage.setItem(MUTE_STORAGE_KEY, JSON.stringify(keywords));
+        } catch (e) {}
+      }
+
+      function renderMuteChips(keywords) {
+        if (!muteChips) return;
+        muteChips.innerHTML = "";
+        for (var m = 0; m < keywords.length; m++) {
+          (function (kw) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "mute-chip";
+            btn.setAttribute("data-mute-remove", kw);
+            btn.setAttribute("aria-label", "Usuń wyciszone słowo: " + kw);
+            btn.textContent = kw + " ×";
+            btn.addEventListener("click", function () {
+              var current = loadMutedKeywords();
+              previousMutedKeywords = current.slice();
+              var next = current.filter(function (item) { return item !== kw; });
+              applyMuteFilter(next, true);
+              if (muteStatus) muteStatus.textContent = "Usunięto filtr: " + kw;
+              if (muteUndoBtn) muteUndoBtn.hidden = false;
+            });
+            muteChips.appendChild(btn);
+          })(keywords[m]);
+        }
+        if (muteCount) {
+          muteCount.textContent = keywords.length ? "(" + keywords.length + ")" : "";
+        }
+      }
+
+      function applyMuteFilter(keywords, persist) {
+        if (persist) saveMutedKeywords(keywords);
+        renderMuteChips(keywords);
+
+        var stories = document.querySelectorAll(".story");
+        for (var s = 0; s < stories.length; s++) {
+          var article = stories[s];
+          var sid = article.getAttribute("data-story-id") || article.id;
+          var body = article.querySelector(".story-body");
+          var shield = article.querySelector(".story-mute-shield");
+          var matchSpan = article.querySelector(".mute-match-word");
+          if (!body || !shield) continue;
+
+          var haystack = (body.textContent || "").toLowerCase();
+          var matched = "";
+          for (var k = 0; k < keywords.length; k++) {
+            if (keywords[k] && haystack.indexOf(keywords[k]) !== -1) {
+              matched = keywords[k];
+              break;
+            }
+          }
+
+          if (matched && !revealedMutedStories[sid]) {
+            article.setAttribute("data-muted", "true");
+            shield.hidden = false;
+            if (matchSpan) matchSpan.textContent = matched;
+          } else {
+            article.removeAttribute("data-muted");
+            shield.hidden = true;
+          }
+        }
+      }
+
+      var revealButtons = document.querySelectorAll('[data-action="reveal-muted"]');
+      for (var rv = 0; rv < revealButtons.length; rv++) {
+        revealButtons[rv].addEventListener("click", function () {
+          var sid = this.getAttribute("data-story-id");
+          if (sid) {
+            revealedMutedStories[sid] = true;
+            applyMuteFilter(loadMutedKeywords(), false);
+          }
+        });
+      }
+
+      if (muteForm && muteInput) {
+        muteForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var rawVal = muteInput.value.trim().toLowerCase();
+          if (!rawVal) return;
+          var parts = rawVal.split(",");
+          var current = loadMutedKeywords();
+          var next = current.slice();
+          var added = [];
+          for (var p = 0; p < parts.length; p++) {
+            var kw = parts[p].trim();
+            if (kw && next.indexOf(kw) === -1) {
+              next.push(kw);
+              added.push(kw);
+            }
+          }
+          muteInput.value = "";
+          if (!added.length) {
+            if (muteStatus) muteStatus.textContent = "To słowo jest już na liście.";
+            return;
+          }
+          previousMutedKeywords = current.slice();
+          applyMuteFilter(next, true);
+          if (muteStatus) muteStatus.textContent = "Wyciszono: " + added.join(", ");
+          if (muteUndoBtn) muteUndoBtn.hidden = false;
+        });
+      }
+
+      if (muteUndoBtn) {
+        muteUndoBtn.addEventListener("click", function () {
+          if (previousMutedKeywords === null) return;
+          var restored = previousMutedKeywords.slice();
+          previousMutedKeywords = null;
+          applyMuteFilter(restored, true);
+          muteUndoBtn.hidden = true;
+          if (muteStatus) muteStatus.textContent = "Przywrócono poprzednią listę filtrów.";
+        });
+      }
+
+      applyMuteFilter(loadMutedKeywords(), false);
+
+      /* Keyboard navigation (B4) */
+      var activeStoryIndex = -1;
+      var prefersReducedMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function isStoryInsideClosedDetails(el) {
+        return Boolean(el && typeof el.closest === "function" && el.closest("details:not([open])"));
+      }
+
+      function getAllStories() {
+        var nodes = document.querySelectorAll(".story");
+        var visible = [];
+        for (var i = 0; i < nodes.length; i++) {
+          if (!isStoryInsideClosedDetails(nodes[i])) {
+            visible.push(nodes[i]);
+          }
+        }
+        return visible;
+      }
+
+      var moreStoriesPanel = document.getElementById("more-stories-panel");
+      if (moreStoriesPanel) {
+        moreStoriesPanel.addEventListener("toggle", function () {
+          if (!moreStoriesPanel.open) {
+            var activeEls = moreStoriesPanel.querySelectorAll('.story[data-active="true"]');
+            for (var a = 0; a < activeEls.length; a++) {
+              activeEls[a].removeAttribute("data-active");
+            }
+            if (activeEls.length) {
+              activeStoryIndex = -1;
+            }
+          }
+        });
+      }
+
+      function setActiveStory(index) {
+        var stories = getAllStories();
+        if (!stories.length) return;
+        var clamped = Math.max(0, Math.min(stories.length - 1, index));
+        for (var i = 0; i < stories.length; i++) {
+          if (i === clamped) {
+            stories[i].setAttribute("data-active", "true");
+          } else {
+            stories[i].removeAttribute("data-active");
+          }
+        }
+        activeStoryIndex = clamped;
+        if (typeof stories[clamped].scrollIntoView === "function") {
+          stories[clamped].scrollIntoView({
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+            block: "center"
+          });
+        }
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.isComposing) return;
+        var target = event.target;
+        if (target && target.tagName) {
+          var tag = target.tagName.toUpperCase();
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable) {
+            return;
+          }
+        }
+
+        var stories = getAllStories();
+        if (!stories.length) return;
+        var key = event.key;
+
+        if (key === "j" || key === "J") {
+          event.preventDefault();
+          setActiveStory(activeStoryIndex < 0 ? 0 : activeStoryIndex + 1);
+          return;
+        }
+        if (key === "k" || key === "K") {
+          event.preventDefault();
+          setActiveStory(activeStoryIndex < 0 ? 0 : activeStoryIndex - 1);
+          return;
+        }
+        if (key === "r" || key === "R") {
+          if (activeStoryIndex < 0 || !stories[activeStoryIndex]) return;
+          event.preventDefault();
+          var activeEl = stories[activeStoryIndex];
+          var sid = activeEl.getAttribute("data-story-id") || activeEl.id;
+          var isRead = activeEl.getAttribute("data-read") === "true";
+          setStoryRead(sid, !isRead, true);
+          return;
+        }
+        if (key === "Enter") {
+          if (activeStoryIndex < 0 || !stories[activeStoryIndex]) return;
+          if (target && typeof target.closest === "function" && target.closest("a, button, summary, input, select, textarea")) {
+            return;
+          }
+          event.preventDefault();
+          var currentStory = stories[activeStoryIndex];
+          if (currentStory.getAttribute("data-muted") === "true") {
+            var currentId = currentStory.getAttribute("data-story-id") || currentStory.id;
+            revealedMutedStories[currentId] = true;
+            applyMuteFilter(loadMutedKeywords(), false);
+            return;
+          }
+          var details = currentStory.querySelector(".topic-card");
+          if (details) {
+            details.open = !details.open;
+            syncToggleAllState();
+          }
+        }
+      });
+
+      /* Audio briefing via Web Speech API (B5) */
+      var audioBar = document.getElementById("audio-bar");
+      var speechSupported =
+        "speechSynthesis" in window &&
+        window.speechSynthesis &&
+        typeof window.SpeechSynthesisUtterance === "function";
+
+      if (audioBar && speechSupported) {
+        audioBar.hidden = false;
+        var synth = window.speechSynthesis;
+        var playBtn = audioBar.querySelector('[data-action="audio-play"]');
+        var pauseBtn = audioBar.querySelector('[data-action="audio-pause"]');
+        var stopBtn = audioBar.querySelector('[data-action="audio-stop"]');
+        var rateSelect = document.getElementById("audio-rate");
+        var audioStatus = document.getElementById("audio-status");
+        var speechQueue = [];
+        var speechIndex = 0;
+        var isPaused = false;
+        var isPlaying = false;
+
+        function setAudioStatus(text) {
+          if (audioStatus) audioStatus.textContent = text;
+        }
+
+        function buildSpeechQueue() {
+          var queue = [];
+          var stories = document.querySelectorAll(".story");
+          for (var i = 0; i < stories.length; i++) {
+            var article = stories[i];
+            if (article.getAttribute("data-muted") === "true") continue;
+            if (isStoryInsideClosedDetails(article)) continue;
+            var headlineEl = article.querySelector(".story-headline");
+            var whatsNewEl = article.querySelector(".story-whats-new");
+            var leadEl = article.querySelector(".story-lead");
+            var parts = [];
+            if (headlineEl && headlineEl.textContent) parts.push(headlineEl.textContent.trim());
+            if (whatsNewEl && whatsNewEl.textContent) parts.push(whatsNewEl.textContent.trim());
+            if (leadEl && leadEl.textContent) parts.push(leadEl.textContent.trim());
+            if (parts.length) {
+              queue.push(parts.join(". "));
+            }
+          }
+          return queue;
+        }
+
+        function resetAudioState(message) {
+          isPlaying = false;
+          isPaused = false;
+          speechQueue = [];
+          speechIndex = 0;
+          if (pauseBtn) pauseBtn.setAttribute("aria-pressed", "false");
+          setAudioStatus(message || "");
+        }
+
+        function speakNext() {
+          if (!isPlaying) return;
+          if (speechIndex >= speechQueue.length) {
+            resetAudioState("Zakończono odsłuch.");
+            return;
+          }
+          var utter = new window.SpeechSynthesisUtterance(speechQueue[speechIndex]);
+          utter.lang = "pl-PL";
+          var parsedRate = rateSelect ? parseFloat(rateSelect.value) : 1.0;
+          utter.rate = isNaN(parsedRate) ? 1.0 : parsedRate;
+          setAudioStatus("Czytanie wątku " + (speechIndex + 1) + " z " + speechQueue.length);
+          utter.onend = function () {
+            if (!isPlaying || isPaused) return;
+            speechIndex += 1;
+            speakNext();
+          };
+          utter.onerror = function () {
+            resetAudioState("Nie udało się odtworzyć dźwięku.");
+          };
+          synth.speak(utter);
+        }
+
+        if (playBtn) {
+          playBtn.addEventListener("click", function () {
+            if (isPaused) {
+              synth.resume();
+              isPaused = false;
+              if (pauseBtn) pauseBtn.setAttribute("aria-pressed", "false");
+              setAudioStatus("Czytanie wątku " + (speechIndex + 1) + " z " + speechQueue.length);
+              return;
+            }
+            synth.cancel();
+            speechQueue = buildSpeechQueue();
+            if (!speechQueue.length) {
+              resetAudioState("Brak widocznych wątków do odsłuchu.");
+              return;
+            }
+            speechIndex = 0;
+            isPlaying = true;
+            isPaused = false;
+            if (pauseBtn) pauseBtn.setAttribute("aria-pressed", "false");
+            speakNext();
+          });
+        }
+
+        if (pauseBtn) {
+          pauseBtn.addEventListener("click", function () {
+            if (!isPlaying) return;
+            if (!isPaused) {
+              synth.pause();
+              isPaused = true;
+              pauseBtn.setAttribute("aria-pressed", "true");
+              setAudioStatus("Wstrzymano.");
+            } else {
+              synth.resume();
+              isPaused = false;
+              pauseBtn.setAttribute("aria-pressed", "false");
+              setAudioStatus("Czytanie wątku " + (speechIndex + 1) + " z " + speechQueue.length);
+            }
+          });
+        }
+
+        if (stopBtn) {
+          stopBtn.addEventListener("click", function () {
+            synth.cancel();
+            resetAudioState("Zatrzymano.");
+          });
+        }
+
+        window.addEventListener("beforeunload", function () {
+          try {
+            synth.cancel();
+          } catch (e) {}
+        });
+      }
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      }
+    })();
+  </script>
+</body>
+</html>

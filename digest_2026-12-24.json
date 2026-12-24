@@ -1,0 +1,418 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-24T07:04:55.024612Z",
+  "window_hours": 24,
+  "stage1_model": "gemini-3.5-flash-lite",
+  "stage2_model": "gemini-3.8-flash",
+  "input_article_count": 96,
+  "selected_cluster_count": 8,
+  "is_valid": true,
+  "issues": [],
+  "feed_statuses": [
+    {
+      "id": "bbc_world",
+      "name": "BBC News (World)",
+      "role": "FAKT",
+      "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "http_status": 200,
+      "total_entries": 29,
+      "last_24h": 21,
+      "avg_chars": 116,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "dw_world",
+      "name": "Deutsche Welle (DW)",
+      "role": "FAKT",
+      "rss_url": "https://rss.dw.com/xml/rss-en-world",
+      "http_status": 200,
+      "total_entries": 12,
+      "last_24h": 5,
+      "avg_chars": 182,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "osw",
+      "name": "Ośrodek Studiów Wschodnich (OSW)",
+      "role": "FAKT",
+      "rss_url": "https://www.osw.waw.pl/rss.xml",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 0,
+      "avg_chars": 436,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "demagog",
+      "name": "Demagog",
+      "role": "FAKT",
+      "rss_url": "https://demagog.org.pl/feed/",
+      "http_status": 200,
+      "total_entries": 30,
+      "last_24h": 4,
+      "avg_chars": 3402,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "krytyka_polityczna",
+      "name": "Krytyka Polityczna",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://krytykapolityczna.pl/feed/",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 9,
+      "avg_chars": 300,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "oko_press",
+      "name": "OKO.press",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://oko.press/feed",
+      "http_status": 200,
+      "total_entries": 108,
+      "last_24h": 16,
+      "avg_chars": 335,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "guardian_world",
+      "name": "The Guardian (World)",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://www.theguardian.com/world/rss",
+      "http_status": 200,
+      "total_entries": 45,
+      "last_24h": 34,
+      "avg_chars": 550,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "jacobin",
+      "name": "Jacobin",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://jacobin.com/feed",
+      "http_status": 200,
+      "total_entries": 20,
+      "last_24h": 7,
+      "avg_chars": 16834,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    }
+  ],
+  "digest": {
+    "topics": [
+      {
+        "topic_headline_pl": "Rozejm świąteczny i eskalacja starć między Rosją a Ukrainą",
+        "summary_pl": "W środę wszedł w życie dwudniowy rozejm świąteczny uzgodniony między Rosją a Ukrainą, poprzedzony zmasowanymi atakami rakietowymi i dronowymi na Kijów, Zaporoże oraz inne regiony. W wyniku wcześniejszych uderzeń zginęło co najmniej 19 osób, a dziesiątki zostały ranne, co wywołało głęboką sceptyczność ukraińskiej opinii publicznej co do trwałego wstrzymania ognia.",
+        "context_pl": "Zawieszenie broni ma objąć trzy 48-godzinne okresy w okresie świątecznym i noworocznym, jednak mieszkańcy oraz obserwatorzy wskazują na niewielkie szanse na trwałe zakończenie konfliktu.",
+        "facts": [
+          {
+            "text": "Rozejm rozpoczął się w środę o godzinie 23:00 czasu lokalnego i stanowi pierwszy z trzech zaplanowanych 48-godzinnych okresów wstrzymania ognia.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "W atakach poprzedzających rozejm zginęło co najmniej 19 osób w całej Ukrainie, w tym 9 osób w Zaporożu i 6 w Kijowie.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Ataki uszkodziły budynki mieszkalne, szkołę oraz infrastrukturę energetyczną, co doprowadziło do zawieszenia miejskiego transportu elektrycznego w Kijowie.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-zaatakowala-kijow-rakietami-tuz-przed-swiatecznym-rozejmem",
+            "source_name": "OKO.press"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Organizacje społeczne i mieszkańcy zwracają uwagę na skrajne wyczerpanie ludności cywilnej, która od lat żyje w ciągłym zagrożeniu, nie wierząc w długofalowe intencje strony rosyjskiej.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-zaatakowala-kijow-rakietami-tuz-przed-swiatecznym-rozejmem",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "I expect both sides to fully honour their commitments, and hope that we can build on this progress with the upcoming New Year's and Orthodox Christmas ceasefires and, ultimately, bring this terrible War to an end",
+            "source_url": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "It is important that the world not remain silent about yet another Russian war crime – killings and destruction ahead of Christmas",
+            "source_url": "https://www.bbc.co.uk/news/videos/cwlyylmzlme2o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "Rosja przeprowadziła zmasowane ataki rakietowe i dronowe na ukraińskie miasta, powodując liczne ofiary śmiertelne.",
+          "W środę o godzinie 23:00 czasu lokalnego wszedł w życie pierwszy dwudniowy rozejm świąteczny.",
+          "Strony zapowiedziały przestrzeganie rozejmu, planując kolejne przerwy na Nowy Rok oraz prawosławne Boże Narodzenie."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Wprowadzono uzgodniony rozejm świąteczny po wcześniejszych intensywnych bombardowaniach ukraińskich miast.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Przedłużenie amerykańsko-chińskiego rozejmu handlowego",
+        "summary_pl": "Stany Zjednoczone i Chiny zgodziły się na przedłużenie dotychczasowego rozejmu handlowego o kolejne sześć miesięcy, co pozwoli uniknąć zakłóceń w gospodarce i utrzymać obniżone stawki ceł oraz złagodzone restrykcje eksportowe. Decyzja została ogłoszona przez amerykańskiego sekretarza skarbu Scotta Bessenta i przedstawiciela ds. handlu Jamiesona Greera, a także potwierdzona przez chińskie Ministerstwo Handlu.",
+        "context_pl": "Porozumienie ma na celu złagodzenie napięć gospodarczych między dwoma mocarstwami, choć w tle pozostają spory wokół amerykańskich restrykcji eksportowych na zaawansowane chipy oraz chińskiej dominacji w dostawach metali ziem rzadkich.",
+        "facts": [
+          {
+            "text": "Strony uzgodniły przedłużenie porozumienia handlowego zawartego w październiku 2025 roku w Korei Południowej do co najmniej 10 lipca kolejnego roku.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "W ubiegłym roku Stany Zjednoczone kupiły od Chin o ponad 200 miliardów dolarów więcej towarów, niż im sprzedały, co stanowi spadek o połowę w porównaniu z szczytem z 2018 roku.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Chiny kontrolują rafinację 90 procent światowych dostaw metali ziem rzadkich, które są kluczowe dla przemysłu technologicznego.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Chińska Republika Ludowa rozważa wprowadzenie nowych restrykcji na eksport metali ziem rzadkich, w tym potencjalny całkowity zakaz, w ramach retelacji za amerykańskie ograniczenia dostępu do zaawansowanych chipów sztucznej inteligencji.",
+            "source_url": "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips",
+            "source_name": "The Guardian (World)"
+          },
+          {
+            "text": "Porozumienie z Busan z października 2025 roku utrzymało niskie stawki celne oraz złagodziło restrykcje eksportowe, w tym na chińskie produkty ziem rzadkich, co pozwala unikać natychmiastowej eskalacji pomimo tarć technologicznych.",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/23/us-china-extend-trade-truce",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "The extension avoids unnecessary disruption to the economy, while we intensify our efforts to restore critical industries.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "We will continue to work with our Chinese counterparts to deliver a trading relationship that brings more production back to the US, while safeguarding our national security.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "W październiku 2025 roku USA i Chiny zawarły porozumienie handlowe w Korei Południowej, obniżając cła i zawieszając wybrane restrykcje.",
+          "W grudniu 2026 roku amerykańska administracja ogłosiła decyzję o przedłużeniu tego rozejmu handlowego o kolejne sześć miesięcy.",
+          "Porozumienie przesunęło termin wygaśnięcia dotychczasowych warunków handlowych na co najmniej 10 lipca następnego roku."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Oficjalnie ogłoszono przedłużenie dotychczasowego amerykańsko-chińskiego rozejmu handlowego o kolejne sześć miesięcy w celu uniknięcia zakłóceń gospodarczych.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Ograniczenie prędkości usługi Starlink w Ukrainie przez SpaceX",
+        "summary_pl": "Firma SpaceX potwierdziła nałożenie limitów prędkości na satelitarny internet Starlink w Ukrainie w październiku, uzasadniając to nieautoryzowanym wykorzystaniem dronów wojskowych. Ograniczenia nadal obowiązują na terytoriach ukraińskich okupowanych przez Rosję, co wywołało spór z władzami w Kijowie i Kongresem USA.",
+        "context_pl": "Sprawa naświetla napięcia wokół granic wykorzystania komercyjnej technologii satelitarnej w konfliktach zbrojnych oraz relacji między prywatnymi dostawcami a rządami.",
+        "facts": [
+          {
+            "text": "SpaceX potwierdziło wprowadzenie limitów prędkości usługi Starlink w Ukrainie w październiku z powodu naruszenia warunków kontraktu z rządem USA.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Ograniczenia prędkości wciąż pozostają w mocy na terenach Ukrainy kontrolowanych przez Rosję, aby zapobiec ofensywnym operacjom z użyciem dronów.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Amerykański senator Richard Blumenthal wszczął w październiku śledztwo w sprawie uzależnienia rządu USA od SpaceX po tym, jak ograniczenia utrudniły operacje ukraińskie.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Wątpliwości budzi rozróżnienie między komercyjną usługą internetową Starlink a militarnym systemem Starshield w kontekście suwerenności i bezpieczeństwa Ukrainy.",
+            "source_url": "https://www.theguardian.com/science/2026/dec/23/spacex-starlink-ukraine-drone-use",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "The Ukrainian side has also expressed its readiness to engage in immediate consultations should any contractual or technical adjustments be necessary.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "W październiku SpaceX nałożyło limity prędkości na system Starlink w Ukrainie.",
+          "Prezydent Wołodymyr Zełenski wskazał, że ograniczenia utrudniły działania operacyjne, a senator Richard Blumenthal zainicjował inquiry.",
+          "W grudniu SpaceX przedstawiło wyjaśnienia i utrzymało restrykcje na obszarach okupowanych przez Rosję."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Śmierć Clinta Eastwooda, wybitnego amerykańskiego aktora i reżysera",
+        "summary_pl": "Amerykański aktor i reżyser Clint Eastwood zmarł z przyczyn naturalnych w wieku 96 lat na swoim ranchu w Kalifornii. W trakcie siedmiodniowej kariery wystąpił w ponad 60 filmach, zyskując globalną sławę jako odtwórca ról w spaghetti westernach oraz jako twórca nagrodzonych Oscarami filmów takich jak Bez przebaczenia i Za wszelką cenę. Hołdy zmarłemu twórcy złożyli liczni przedstawiciele Hollywood oraz politycy, w tym Donald Trump i Arnold Schwarzenegger.",
+        "context_pl": "Postać Clinta Eastwooda przez dziesięciolecia stanowiła istotny punkt odniesienia w amerykańskiej kulturze masowej, łącząc wizerunek konserwatywnego indywidualisty z artystyczną niezależnością w kinie.",
+        "facts": [
+          {
+            "text": "Clint Eastwood zmarł w wieku 96 lat z przyczyn naturalnych na swoim ranchu w Kalifornii.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Artysta zdobył cztery konkurencyjne nagrody Oskar, w tym za najlepszą reżyserję i najlepszy film dla obrazów Bez przebaczenia z 1992 roku oraz Za wszelką cenę z 2004 roku.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Międzynarodową rozpoznawalność przyniosła mu rola w trylogii spaghetti westernów włoskiego reżysera Sergia Leone w latach sześćdziesiątych.",
+            "source_url": "https://www.dw.com/en/clint-eastwood-hollywood-star-and-director-dies-at-96/a-80283173?maca=en-rss-en-world-4025-xml-mrss",
+            "source_name": "Deutsche Welle (DW)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Krytycy lewicowi, tacy jak Pauline Kael, w przeszłości mocno krytykowali filmy z cyklu Brudny Harry za ich potencjał faszyzujący oraz usprawiedliwianie przemocy i samosądów w konwencji policyjnego kina akcji.",
+            "source_url": "https://jacobin.com/2026/12/clint-eastwood-obit",
+            "source_name": "Jacobin"
+          },
+          {
+            "text": "Komentatorzy publicystyki społecznej zwracają uwagę na ideologiczne sprzeczności w karierze Eastwooda, który z jednej strony ucieleśniał konserwatywny etos i krytykował poprawność polityczną, a z drugiej w późniejszych wypowiedziach popierał ruch MeToo i dystansował się od Donalda Trumpa.",
+            "source_url": "https://jacobin.com/2026/12/clint-eastwood-obit",
+            "source_name": "Jacobin"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "They say you should never meet your heroes. They never met Clint.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Eastwood had two expressions, with or without cigar.",
+            "source_url": "https://jacobin.com/2026/12/clint-eastwood-obit",
+            "source_name": "Jacobin"
+          }
+        ],
+        "timeline": [
+          "W latach sześćdziesiątych Eastwood zyskał globalną popularność dzięki roli w spaghetti westernach Sergia Leone.",
+          "W latach siedemdziesiątych stworzył ikoniczną kreację inspektora policji w serii filmów o Brudnym Harrym.",
+          "W 1993 oraz 2005 roku odebrał nagrody Oskar za reżyserię filmów Bez przebaczenia oraz Za wszelką cenę."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Strzelanina w Singapurze i atak kierowcy autobusu",
+        "summary_pl": "W Singapurze policja zastrzeliła 40-letniego kierowcę autobusu, który staranował 45 pojazdów na autostradach. W wyniku incydentu rannych zostało 21 osób, a zatrzymany mężczyzna wykazywał objawy zaburzeń psychicznych.",
+        "context_pl": "Śmiertelne użycie broni palnej przez policję jest w Singapurze rzadkim zjawiskiem ze względu na ścisłe ograniczenia dotyczące dostępu do broni i bardzo niski poziom przestępczości z użyciem przemocy.",
+        "facts": [
+          {
+            "text": "Incydent wydarzył się w środę wieczorem na autostradach w Singapurze, gdzie kierowca autobusu taranował napotkane pojazdy.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "W wyniku zdarzenia uszkodzonych zostało 45 pojazdów, a 21 osób trafiło do szpitala z obrażeniami zagrażającymi życiu.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Pracodawca kierowcy zgłosił wcześniej służbom obawy o stan psychiczny pracownika, który twierdził, że chce jechać, aby zobaczyć kosmitów.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Sprawcą okazał się 40-letni obywatelem Indii posiadający historię choroby psychicznej.",
+            "source_url": "https://www.theguardian.com/world/2026/dec/24/singapore-police-fatally-shoot-bus-driver-after-expressway-rampage",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Wydarzenie to uwypukla rzadkość użycia śmiertelnej siły przez policję w Singapurze, państwie-mieście powszechnie znanym z wysokiego poziomu bezpieczeństwa publicznego.",
+            "source_url": "https://www.theguardian.com/world/2026/dec/24/singapore-police-fatally-shoot-bus-driver-after-expressway-rampage",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "I have told the police that public safety comes first - and if anyone threatens public safety, police should use lethal force as necessary and justified under the law.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "Pracodawca kierowcy skontaktował się z władzami, zgłaszając obawy dotyczące stanu psychicznego mężczyzny.",
+          "Kierowca wjechał pustym autobusem na autostrady, taranując pojazdy przez około dwie godziny pomimo wezwań policji do zatrzymania.",
+          "Policja oddała strzały w kierunku pojazdu, po czym ranny mężczyzna został przewieziony do szpitala, gdzie zmarł."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      }
+    ],
+    "secondary_topics": [
+      {
+        "topic_headline_pl": "Wizyta izraelskiego premiera i brak planów działań w Iranie według USA",
+        "summary_pl": "Spotkanie administracji USA z nowym izraelskim premierem i deklaracje dotyczące braku natychmiastowych planów militarnych wobec Iranu.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
+            "role": "PERSPEKTYWA"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/23/gadi-eisenkot-donald-trump-meeting-netanyahu-israel",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Sytuacja uwięzionego w Hong Kongu wydawcy Jimmy'ego Laia",
+        "summary_pl": "Apel brytyjskich władz i rodziny o uwolnienie oraz opiekę medyczną dla uwięzionego twórcy mediów demokratycznych Jimmy'ego Laia.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cw8rrdmrgkzxo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/22/andy-burnham-urged-to-act-jimmy-lai-hong-kong-media-tycoon-hospital",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Zapowiedź powrotu do kraju obalonej premier Bangladeszu Sheikh Hasiny",
+        "summary_pl": "Kontrowersje wokół planowanego powrotu do Bangladeszu skazanej na karę śmierci w orzeczeniu zaocznego sądu byłem premier Sheikh Hasiny.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/crn44yd9q1d5o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/24/ousted-bangladesh-pm-sheikh-hasina-to-return-home",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      }
+    ]
+  }
+}
