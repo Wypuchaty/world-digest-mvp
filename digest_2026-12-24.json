@@ -1,62 +1,13 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-24T07:08:32.277958Z",
+  "generated_at_utc": "2026-12-24T12:43:42.636177Z",
   "window_hours": 24,
   "stage1_model": "gemini-3.5-flash-lite",
   "stage2_model": "gemini-3.8-flash",
-  "input_article_count": 96,
+  "input_article_count": 87,
   "selected_cluster_count": 35,
-  "is_valid": false,
-  "issues": [
-    {
-      "severity": "error",
-      "code": "UNKNOWN_SOURCE_URL",
-      "message": "Wątek 0: nieznany source_url w facts: https://www.dw.com/en/could-russia-ukraine-christmas-truce-lead-to-longer-ceasefire/a-80281193?maca=en-rss-en-world-4025-xml-mrss",
-      "topic_index": 0
-    },
-    {
-      "severity": "error",
-      "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE",
-      "message": "Wątek 0: źródło https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.",
-      "topic_index": 0
-    },
-    {
-      "severity": "error",
-      "code": "UNKNOWN_SOURCE_URL",
-      "message": "Wątek 1: nieznany source_url w left_perspective: https://www.guardian.co.uk/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips",
-      "topic_index": 1
-    },
-    {
-      "severity": "error",
-      "code": "UNKNOWN_SOURCE_URL",
-      "message": "Wątek 1: nieznany source_url w left_perspective: https://www.guardian.co.uk/guardian/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips",
-      "topic_index": 1
-    },
-    {
-      "severity": "error",
-      "code": "LEFT_PERSPECTIVE_MUST_BE_NULL",
-      "message": "Wątek 1: brak poprawnych źródeł PERSPEKTYWA — nadpisano left_perspective na null.",
-      "topic_index": 1
-    },
-    {
-      "severity": "error",
-      "code": "UNKNOWN_SOURCE_URL",
-      "message": "Wątek 3: nieznany source_url w facts: https://www.guardian.co.uk/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
-      "topic_index": 3
-    },
-    {
-      "severity": "error",
-      "code": "UNKNOWN_SOURCE_URL",
-      "message": "Wątek 3: nieznany source_url w left_perspective: https://www.guardian.co.uk/world/2026/dec/23/gadi-eisenkot-donald-trump-meeting-netanyahu-israel",
-      "topic_index": 3
-    },
-    {
-      "severity": "error",
-      "code": "LEFT_PERSPECTIVE_MUST_BE_NULL",
-      "message": "Wątek 3: brak poprawnych źródeł PERSPEKTYWA — nadpisano left_perspective na null.",
-      "topic_index": 3
-    }
-  ],
+  "is_valid": true,
+  "issues": [],
   "feed_statuses": [
     {
       "id": "bbc_world",
@@ -64,8 +15,8 @@
       "role": "FAKT",
       "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
       "http_status": 200,
-      "total_entries": 29,
-      "last_24h": 21,
+      "total_entries": 28,
+      "last_24h": 20,
       "avg_chars": 116,
       "coverage_status": "SNIPPET_ONLY",
       "error": null
@@ -77,7 +28,7 @@
       "rss_url": "https://rss.dw.com/xml/rss-en-world",
       "http_status": 200,
       "total_entries": 12,
-      "last_24h": 5,
+      "last_24h": 3,
       "avg_chars": 182,
       "coverage_status": "SNIPPET_ONLY",
       "error": null
@@ -101,8 +52,8 @@
       "rss_url": "https://demagog.org.pl/feed/",
       "http_status": 200,
       "total_entries": 30,
-      "last_24h": 4,
-      "avg_chars": 3402,
+      "last_24h": 1,
+      "avg_chars": 3406,
       "coverage_status": "FULL_TEXT",
       "error": null
     },
@@ -113,7 +64,7 @@
       "rss_url": "https://krytykapolityczna.pl/feed/",
       "http_status": 200,
       "total_entries": 10,
-      "last_24h": 9,
+      "last_24h": 8,
       "avg_chars": 300,
       "coverage_status": "SNIPPET_ONLY",
       "error": null
@@ -124,8 +75,8 @@
       "role": "PERSPEKTYWA",
       "rss_url": "https://oko.press/feed",
       "http_status": 200,
-      "total_entries": 108,
-      "last_24h": 16,
+      "total_entries": 113,
+      "last_24h": 15,
       "avg_chars": 335,
       "coverage_status": "SNIPPET_ONLY",
       "error": null
@@ -137,8 +88,8 @@
       "rss_url": "https://www.theguardian.com/world/rss",
       "http_status": 200,
       "total_entries": 45,
-      "last_24h": 34,
-      "avg_chars": 546,
+      "last_24h": 31,
+      "avg_chars": 579,
       "coverage_status": "SNIPPET_ONLY",
       "error": null
     },
@@ -149,8 +100,8 @@
       "rss_url": "https://jacobin.com/feed",
       "http_status": 200,
       "total_entries": 20,
-      "last_24h": 7,
-      "avg_chars": 16834,
+      "last_24h": 9,
+      "avg_chars": 15551,
       "coverage_status": "FULL_TEXT",
       "error": null
     }
@@ -158,228 +109,179 @@
   "digest": {
     "topics": [
       {
-        "topic_headline_pl": "Świąteczny rozejm między Ukrainą a Rosją oraz zmasowane ataki",
-        "summary_pl": "Ukraina i Rosja wdrożyły dwudniowy rozejm bożonarodzeniowy, który jest pierwszą z trzech zaplanowanych 48-godzinnych przerw w walce w okresie świąteczno-noworocznym. Rozejm nastąpił po zmasowanych rosyjskich atakach rakietowych i dronowych na Kijów, Zaporoże oraz inne regiony, w których zginęło co najmniej 19 osób. Porozumienie zostało poparte przez prezydenta USA Donalda Trumpa, jednak obserwatorzy i mieszkańcy wyrażają głęboką sceptyczność co do jego trwałości.",
-        "context_pl": "Inicjatywa rozejmu wpisuje się w wysiłki mediacyjne Stanów Zjednoczonych, choć eksperci wojskowi wskazują, że obie strony mogą wykorzystać przerwę na przegrupowanie sił i ewakuację rannych przed spodziewaną eskalacją walk.",
+        "topic_headline_pl": "Przedłużenie rozejmu handlowego między Stanami Zjednoczonymi a Chinami",
+        "summary_pl": "Stany Zjednoczone i Chiny uzgodniły przedłużenie porozumienia handlowego zawartego w październiku 2025 roku w Pusan o kolejne sześć miesięcy, do 10 lipca 2027 roku. Decyzja ma na celu uniknięcie zakłóceń gospodarczych i eskalacji sporów celnych, mimo równoległych napięć wokół przyjętej przez Kongres USA ustawy zaostrzającej kontrolę eksportu zaawansowanych chipów sztucznej inteligencji.",
+        "context_pl": "Porozumienie ma kluczowe znaczenie dla stabilizacji globalnych łańcuchów dostaw, jednakże pozostaje pod presją polityczną ze względu na rywalizację technologiczno-militarną obu supermocarstw w obszarze zaawansowanych półprzewodników.",
         "facts": [
           {
-            "text": "Weszło w życie pierwsze z trzech zaplanowanych 48-godzinnych zawieszeń broni między Ukrainą a Rosją, obejmujące okres Bożego Narodzenia.",
-            "source_url": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
+            "text": "Stany Zjednoczone i Chiny uzgodniły przedłużenie rozejmu handlowego o sześć miesięcy, co potwierdzili sekretarz skarbu Scott Bessent i przedstawiciel ds. handlu Jamieson Greer.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           },
           {
-            "text": "Przed rozpoczęciem rozejmu w wyniku rosyjskich uderzeń rakietowych i dronowych na Kijów, Zaporoże oraz inne miasta zginęło co najmniej 19 osób, a dziesiątki zostały ranne.",
-            "source_url": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
-            "source_name": "The Guardian (World)"
+            "text": "Przedłużone porozumienie z Pusan utrzymuje niskie stawki celne i zapobiega wygaśnięciu dotychczasowej umowy zaplanowanemu na 10 stycznia.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
           },
           {
-            "text": "Władze w Kijowie informowały, że uderzenia uszkodziły budynki mieszkalne, szkołę oraz infrastrukturę energetyczną, co wymusiło m.in. zawieszenie publicznego transportu elektrycznego w stolicy.",
-            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-zaatakowala-kijow-rakietami-tuz-przed-swiatecznym-rozejmem",
+            "text": "Kongres USA przyjął ustawę zaostrzającą kontrolę eksportu zaawansowanych chipów AI, co spotkało się z krytyką Pekinu i groźbami wprowadzenia działań odwetowych, w tym ograniczeń eksportu metali ziem rzadkich.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/przedluzenie-rozejmu-handlowego-usa-chiny",
             "source_name": "OKO.press"
           }
         ],
         "left_perspective": [
           {
-            "text": "Krytycy i komentatorzy społeczni podkreślają, że regularne nasilanie bombardowań tuż przed ogłoszeniem symbolicznych przerw świątecznych pogłębia kryzys humanitarny i pozostawia ludność cywilną bez dachu nad głową oraz podstawowych mediów, takich jak prąd czy ogrzewanie.",
-            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-zaatakowala-kijow-rakietami-tuz-przed-swiatecznym-rozejmem",
+            "text": "Komentatorzy zwracają uwagę, że mimo dyplomatycznego rozejmu handlowego, amerykańskie korporacje wciąż napotykają trudności w pozyskiwaniu z Chin wystarczających ilości surowców krytycznych, takich jak metale ziem rzadkich niezbędne w nowoczesnej produkcji.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/przedluzenie-rozejmu-handlowego-usa-chiny",
             "source_name": "OKO.press"
+          },
+          {
+            "text": "Eksperci wskazują, że Chiny posiadają dominującą pozycję w zakresie wydobycia i rafinacji surowców krytycznych, co wykorzystują jako instrument nacisku i potencjalnego odwetu gospodarczego wobec restrykcji technologicznych nakładanych przez Waszyngton.",
+            "source_url": "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips",
+            "source_name": "The Guardian (World)"
           }
         ],
         "quotes": [
           {
-            "text": "I expect both sides to fully honour their commitments, and hope that we can build on this progress with the upcoming New Year's and Orthodox Christmas ceasefires and, ultimately, bring this terrible War to an end",
-            "source_url": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
-            "source_name": "BBC News (World)"
+            "text": "Naszym priorytetem zawsze pozostanie bezpieczeństwo Stanów Zjednoczonych, odporność naszych łańcuchów dostaw oraz dobrobyt gospodarczy naszych obywateli.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/przedluzenie-rozejmu-handlowego-usa-chiny",
+            "source_name": "OKO.press"
           },
-          {
-            "text": "It is important that the world not remain silent about yet another Russian war crime – killings and destruction ahead of Christmas",
-            "source_url": "https://www.bbc.co.uk/news/videos/cwlyylmzlme2o?at_medium=RSS&at_campaign=rss",
-            "source_name": "BBC News (World)"
-          }
-        ],
-        "timeline": [
-          "W nocy z wtorku na środę Rosja przeprowadziła zmasowany atak rakietami balistycznymi i dronami na Kijów, Zaporoże oraz inne regiony Ukrainy.",
-          "W środę o godzinie 23:00 czasu lokalnego weszło w życie pierwsze dwudobowe zawieszenie broni uzgodnione na okres świąteczny.",
-          "Strony zadeklarowały przestrzeganie rozejmu, jednocześnie zapowiadając przygotowania do kolejnych przerw zaplanowanych na Nowy Rok oraz prawosławne Boże Narodzenie."
-        ],
-        "is_continuation": true,
-        "whats_new_pl": "Wprowadzono w życie uzgodniony z udziałem amerykańskich mediatorów dwudniowy rozejm bożonarodzeniowy, poprzedzony falą intensywnych rosyjskich bombardowań.",
-        "coverage_status": "FULL_TEXT"
-      },
-      {
-        "topic_headline_pl": "Przedłużenie rozejmu handlowego między Stanami Zjednoczonymi a Chinami",
-        "summary_pl": "Stany Zjednoczone i Chiny uzgodniły przedłużenie obowiązującego porozumienia handlowego o kolejne sześć miesięcy, co pozwoli utrzymać niskie stawki celne do lipca 2027 roku. Decyzja ma na celu uniknięcie zakłóceń gospodarczych i eskalacji napięć w obliczu nowych amerykańskich restrykcji eksportowych na chipy sztucznej inteligencji. Porozumienie poparli zarówno prezydent Donald Trump, jak i chińskie Ministerstwo Handlu.",
-        "context_pl": "Decyzja zapada w momencie narastających napięć wokół technologicznej rywalizacji o półprzewodniki oraz planów amerykańskiego Kongresu dotyczących zaostrzenia kontroli eksportu zaawansowanych komponentów.",
-        "facts": [
-          {
-            "text": "Stany Zjednoczone i Chiny przedłużyły rozejm handlowy zawarty pierwotnie w październiku 2025 roku w Korei Południowej o dodatkowe sześć miesięcy, do co najmniej 10 lipca.",
-            "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
-            "source_name": "BBC News (World)"
-          },
-          {
-            "text": "Sekretarz skarbu Scott Bessent i przedstawiciel ds. handlu Jamieson Greer ogłosili, że przedłużenie ma na celu uniknięcie zbędnych zakłóceń gospodarczych.",
-            "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
-            "source_name": "BBC News (World)"
-          },
-          {
-            "text": "W ramach wcześniejszych ustaleń Pekin zobowiązał się do zakupu amerykańskich produktów rolnych oraz zawieszenia restrykcji eksportowych na metale ziem rzadkich.",
-            "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
-            "source_name": "BBC News (World)"
-          }
-        ],
-        "left_perspective": null,
-        "quotes": [
           {
             "text": "The extension avoids unnecessary disruption to the economy, while we intensify our efforts to restore critical industries.",
             "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
-          },
-          {
-            "text": "We will continue to work with our Chinese counterparts to deliver a trading relationship that brings more production back to the US, while safeguarding our national security.",
-            "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
-            "source_name": "BBC News (World)"
           }
         ],
         "timeline": [
-          "W październiku 2025 roku Stany Zjednoczone i Chiny zawarły porozumienie handlowe w Korei Południowej.",
-          "W grudniu 2026 roku amerykański Kongres uchwalił ustawę zaostrzającą kontrolę eksportu zaawansowanych chipów AI.",
-          "W grudniu 2026 roku ogłoszono przedłużenie dotychczasowego rozejmu handlowego o kolejne sześć miesięcy."
+          "W październiku 2025 roku Donald Trump i Xi Jinping zawarli w Pusan porozumienie handlowe obniżające cła i ograniczające restrykcje eksportowe.",
+          "W grudniu 2026 roku Kongres USA przyjął ustawę zaostrzającą kontrolę eksportu zaawansowanych chipów sztucznej inteligencji.",
+          "W grudniu 2026 roku administracja USA i ministerstwo handlu Chin ogłosiły przedłużenie dotychczasowego rozejmu handlowego o kolejne sześć miesięcy."
         ],
-        "is_continuation": false,
-        "whats_new_pl": null,
+        "is_continuation": true,
+        "whats_new_pl": "Oficjalnie potwierdzono półroczne przedłużenie rozejmu handlowego, mimo że niedawne przyjęcie przez Kongres USA restrykcji na chipy AI wywołało nowe napięcia i groźby odwetowe ze strony Chin.",
         "coverage_status": "FULL_TEXT"
       },
       {
-        "topic_headline_pl": "Ograniczenie działania sieci Starlink w Ukrainie przez SpaceX",
-        "summary_pl": "Firma SpaceX potwierdziła wprowadzenie ograniczeń prędkości dla usług Starlink w Ukrainie w październiku, uzasadniając to nieautoryzowanym użyciem systemu do operacji dronowych. Decyzja ta wywołała spór polityczny obejmujący prezydenta Wołodymyra Zełenskiego, Biały Dom oraz Elona Muska w kwestii zgodności działań z kontraktem rządowym.",
-        "context_pl": "Sprawa naświetla napięcia wokół statusu prawnego komercyjnych usług satelitarnych w konfliktach zbrojnych oraz podziału odpowiedzialności między prywatnymi dostawcami a rządem USA.",
+        "topic_headline_pl": "Policja w Singapurze śmiertelnie postrzeliła kierowcę autobusu po pościgu",
+        "summary_pl": "Policja w Singapurze zastrzeliła 40-letniego kierowcę autobusu, który taranował dziesiątki pojazdów na autostradzie, powodując obrażenia u 21 osób. Wstępne dochodzenie wykazało, że mężczyzna miał historię chorób psychicznych. Incydent doprowadził do uszkodzenia 45 pojazdów.",
+        "context_pl": "Śmiertelne interwencje policji z użyciem broni palnej są w Singapurze niezwykle rzadkie ze względu na surowe ograniczenia dotyczące dostępu do broni i bardzo niski poziom przestępczości z użyciem przemocy.",
         "facts": [
           {
-            "text": "SpaceX nałożyło limity prędkości na usługę Starlink w Ukrainie w październiku z powodu rzekomego naruszenia warunków kontraktu przez nieautoryzowaną aktywność dronów.",
-            "source_url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+            "text": "W incydencie uszkodzonych zostało 45 pojazdów, a 21 osób trafiło do szpitala z obrażeniami niezagrażającymi życiu.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           },
           {
-            "text": "Ograniczenia zostały utrzymane na terenach ukraińskich okupowanych przez Rosję, aby zapobiec wykorzystaniu sieci do operacji ofensywnych.",
-            "source_url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+            "text": "Pracodawca kierowcy zgłosił służbom obawy dotyczące stanu psychicznego 40-latka, który twierdził, że chce jechać zobaczyć kosmitów.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           },
           {
-            "text": "Amerykański senator Richard Blumenthal wszczął dochodzenie w sprawie zależności rządu USA od SpaceX po tym, jak ograniczenia spowolniły operacje ukraińskie.",
-            "source_url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
-            "source_name": "BBC News (World)"
+            "text": "Sprawcą był 40-letni obywatel Indii, który kierował pustym autobusem należącym do firmy YYX Transport.",
+            "source_url": "https://www.theguardian.com/world/2026/dec/24/singapore-police-fatally-shoot-bus-driver-after-expressway-rampage",
+            "source_name": "The Guardian (World)"
           }
         ],
         "left_perspective": [
           {
-            "text": "Spór uwydatnia kluczową różnicę strukturalną między komercyjną usługą internetową Starlink a wojskowym systemem Starshield, co stawia pod zapytanie stabilność cyfrowej infrastruktury wsparcia dla państw objętych wojną.",
-            "source_url": "https://www.theguardian.com/science/2026/dec/23/spacex-starlink-ukraine-drone-use",
+            "text": "Zdarzenie uwypukla rzadkość użycia śmiertelnej siły przez policję w Singapurze, kraju znanym z wysokiego poziomu bezpieczeństwa publicznego.",
+            "source_url": "https://www.theguardian.com/world/2026/dec/24/singapore-police-fatally-shoot-bus-driver-after-expressway-rampage",
             "source_name": "The Guardian (World)"
           }
         ],
         "quotes": [
           {
-            "text": "The Ukrainian side has also expressed its readiness to engage in immediate consultations should any contractual or technical adjustments be necessary.",
-            "source_url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+            "text": "I have told the police that public safety comes first - and if anyone threatens public safety, police should use lethal force as necessary and justified under the law.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           }
         ],
         "timeline": [
-          "W październiku SpaceX wprowadziło niespodziewane limity prędkości systemu Starlink w Ukrainie.",
-          "Prezydent Wołodymyr Zełenski wskazał, że ograniczenia utrudniły operacje obronne, co doprowadziło do wszczęcia dochodzenia w Kongresie USA.",
-          "W grudniu SpaceX oficjalnie potwierdziło wprowadzenie restrykcji i odbyło odprawy dla członków komisji kongresowych."
+          "Pracodawca kierowcy zgłosił na policję obawy dotyczące stanu psychicznego mężczyzny.",
+          "Kierowca taranował pojazdy na autostradach w Singapurze, uciekając przed policją przez około dwie godziny.",
+          "Funkcjonariusze oddali strzały, zatrzymując pojazd, a kierowca zmarł w szpitalu w wyniku odniesionych ran."
         ],
         "is_continuation": false,
         "whats_new_pl": null,
         "coverage_status": "FULL_TEXT"
       },
       {
-        "topic_headline_pl": "Spotkanie Donalda Trumpa z Gadi Eisenkotem a sytuacja w Iranie",
-        "summary_pl": "Prezydent USA Donald Trump spotkał się na Florydzie z nowym premierem Izraela Gadim Eisenkotem, deklarując brak natychmiastowych planów działań militarnych przeciwko Iranowi. Rozmowy te wpłynęły na rynki finansowe, doprowadzając do spadku cen ropy naftowej Brent o około 3% do poziomu 91,01 USD za baryłkę.",
-        "context_pl": "Spotkanie w Mar-a-Lago oznacza potencjalną zmianę w polityce zagranicznej USA i odejście od bliskiej relacji z byłym premierem Benjaminem Netanjahu, którego dotychczasowe działania przyczyniły się do eskalacji konfliktów na Bliskim Wschodzie.",
+        "topic_headline_pl": "SpaceX ogranicza prędkość satelitów w Ukrainie z powodu obaw dotyczących dronów",
+        "summary_pl": "Firma SpaceX potwierdziła, że w październiku nałożyła limity prędkości na usługi satelitarne w Ukrainie, zarzucając Kijowowi naruszenie kontraktu poprzez nieautoryzowane użycie technologii do celów wojskowych. Ograniczenia ograniczyły prędkość systemu Starshield do 161 km/h, co według władz w Kijowie utrudniło obronę przed rosyjskimi dronami Shahed. SpaceX utrzymało restrykcje na terytoriach okupowanych przez Rosję, aby zapobiec ofensywnym operacjom dronowym.",
+        "context_pl": "Sytuacja wywołała napięcia i pytania o kontrolę nad prywatną infrastrukturą satelitarną w strefie działań wojennych, a amerykańscy parlamentarzyści zapowiedzieli kontrole w tej sprawie.",
         "facts": [
           {
-            "text": "Prezydent USA Donald Trump spotkał się z nowym premierem Izraela Gadim Eisenkotem w ośrodku Mar-a-Lago na Florydzie.",
-            "source_url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
+            "text": "SpaceX wprowadziło ograniczenia prędkości internetu satelitarnego w Ukrainie w październiku, powołując się na nieautoryzowane użycie dronów.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           },
           {
-            "text": "Gadi Eisenkot oświadczył, że jego priorytetem jest powstrzymanie Iranu przed pozyskaniem broni juklearnej, a uczynienie zmiany reżimu celem militarnym było błędem strategicznym.",
-            "source_url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
+            "text": "Prezydent Wołodymyr Zełenski poinformował, że prędkość systemu Starshield została ograniczona do 161 km/h, przez co ukraińskie drony interceptorowe nie nadążały za rosyjskimi bezzałogowcami Shahed.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "SpaceX posiada kontrakt z amerykańskimi siłami powietrznymi na około 3500 linii roamingowych Starshield dla Ukrainy.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           }
         ],
         "left_perspective": null,
         "quotes": [
           {
-            "text": "We're not looking for anything immediate.",
-            "source_url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
-            "source_name": "BBC News (World)"
-          },
-          {
-            "text": "I would like to thank you for your contribution to our national security and to our prosperity.",
-            "source_url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
+            "text": "You expect your enemy to interfere with your activities - you do not expect your allies to regulate what you are doing in the heat of the moment",
+            "source_url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           }
         ],
         "timeline": [
-          "Wspólny atak USA i Iranu w lutym doprowadził do śmierci ajatollaha Alego Chameneiego i wybuchu wojny.",
-          "Benjamin Netanjahu przekazał władzę w Izraelu Gadiemu Eisenkotowi.",
-          "Donald Trump i Gadi Eisenkot przeprowadzili pierwsze dwustronne spotkanie w Mar-a-Lago."
+          "W październiku SpaceX nałożyło limity prędkości na usługi satelitarne w Ukrainie.",
+          "Strona ukraińska zgłosiła problemy z koordynacją działań obronnych i poinformowała o spadku efektywności dronów interceptorowych.",
+          "W grudniu SpaceX opublikowało oświadczenie potwierdzające ograniczenia i przeprowadziło briefing dla amerykańskiego Kongresu."
         ],
-        "is_continuation": true,
-        "whats_new_pl": "Podczas wtorkowego spotkania w Mar-a-Lago Donald Trump i nowy premier Izraela omówili kwestie bezpieczeństwa i planów wobec Iranu, co bezpośrednio przełożyło się na uspokojenie sytuacji na rynkach paliwowych.",
+        "is_continuation": false,
+        "whats_new_pl": null,
         "coverage_status": "FULL_TEXT"
       },
       {
-        "topic_headline_pl": "Śmierć Clinta Eastwooda – wspomnienia i dziedzictwo",
-        "summary_pl": "Amerykański aktor, reżyser i producent Clint Eastwood zmarł we wtorek w wieku 96 lat z przyczyn naturalnych na swoim ranczu w Kalifornii. W trakcie trwającej ponad siedem dekad kariery wystąpił w ponad 60 filmach oraz zdobył cztery Oscary, w tym za reżyserię i najlepszy film produkcji takich jak \"Unforgiven\" oraz \"Million Dollar Baby\".",
-        "context_pl": "Kariera Eastwooda stronnicała przez dekady przez kontradykcje amerykańskiego życia politycznego i kulturowego, przechodząc od ról bezkompromisowych twardzieli i poparcia dla konserwatywnych poglądów do niezależnych artystycznych wyborów reżyserskich.",
+        "topic_headline_pl": "Holenderski sąd zakazał sprzedaży inteligentnych okularów Meta",
+        "summary_pl": "Sąd Okręgowy w Amsterdamie nakazał firmie Meta natychmiastowe wstrzymanie sprzedaży inteligentnych okularów w Holandii z powodu niedostatecznej ochrony prywatności. Decizja zabrania również wykorzystywania nagrań mieszkańców Holandii do trenowania sztucznej inteligencji, a od 18 stycznia koncernowi grożą kary finansowe w wysokości do 100 tysięcy euro dziennie.",
+        "context_pl": "W ostatnich miesiącach holenderski organ ochrony prywatności oraz grupy konsumenckie wielokrotnie ostrzegały przed zagrożeniami związanymi z urządzeniami wyposażonymi w kamery i sztuczną inteligencję, które mogą być wykorzystywane do potajemnego nagrywania w miejscach publicznych i prywatnych.",
         "facts": [
           {
-            "text": "Clint Eastwood zmarł w wieku 96 lat na swoim ranczu w Kalifornii z przyczyn naturalnych.",
-            "source_url": "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss",
+            "text": "Sąd Okręgowy w Amsterdamie uznał firmę Meta za odpowiedzialną za oferowanie okularów bez wystarczających zabezpieczeń chroniących prywatność innych osób.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           },
           {
-            "text": "Zdobył cztery konkurencyjne Oscary – za reżyserię i najlepszy film za \"Unforgiven\" z 1992 roku oraz \"Million Dollar Baby\" z 2004 roku.",
-            "source_url": "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss",
+            "text": "Pozew przeciwko koncernowi złożyła holenderska organizacja konsumencka Consumentenbond oraz grupy prawne Offlimits i The Firewall.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
           },
           {
-            "text": "Międzynarodową rozpoznawalność zyskał w latach 60. dzięki roli Człowieka Bez Imienia w spaghetti westernach reżyserowanych przez Sergia Leone.",
-            "source_url": "https://www.dw.com/en/clint-eastwood-hollywood-star-and-director-dies-at-96/a-80283173?maca=en-rss-en-world-4025-xml-mrss",
-            "source_name": "Deutsche Welle (DW)"
-          }
-        ],
-        "left_perspective": [
-          {
-            "text": "Krytycy lewicowi, tacy jak Pauline Kael, w przeszłości mocno krytykowali filmy takie jak \"Dirty Harry\" za promowanie hipermasulinowej przemocy i potencjał faszyzujący w kinie gatunkowym.",
-            "source_url": "https://jacobin.com/2026/12/clint-eastwood-obit",
-            "source_name": "Jacobin"
+            "text": "Meta zapowiedziała apelację od decyzji sądu, twierdząc, że jej produkty spełniają wymogi unijnego rozporządzenia RODO.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
           },
           {
-            "text": "Rewizjonistyczne westerny z udziałem Eastwooda ukazywały brutalną przemoc białego osadnictwa i rdzennie antykomercyjny wymiar walki o ziemię, stanowiąc korektę dotychczasowego mitu pionierów.",
-            "source_url": "https://jacobin.com/2026/12/clint-eastwood-obit",
-            "source_name": "Jacobin"
+            "text": "W przypadku braku zgodności z wyrokiem od 18 stycznia Meta może zostać obarczona karami do 100 tysięcy euro dziennie, maksymalnie do kwoty 10 milionów euro.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
           }
         ],
+        "left_perspective": null,
         "quotes": [
           {
-            "text": "\"They say you should never meet your heroes. They never met Clint.\"",
-            "source_url": "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss",
+            "text": "Our glasses were built with privacy safeguards that go way beyond what any smartphone offers and comply with applicable regulations, including GDPR.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
             "source_name": "BBC News (World)"
-          },
-          {
-            "text": "\"Eastwood had two expressions, with or without cigar.\"",
-            "source_url": "https://jacobin.com/2026/12/clint-eastwood-obit",
-            "source_name": "Jacobin"
           }
         ],
         "timeline": [
-          "W latach 60. XX wieku Eastwood zyskał globalną sławę dzięki trylogii spaghetti westernów Sergia Leone.",
-          "W latach 70. stworzył ikoniczną rolę inspektora Harry'ego Callahana w serii filmów \"Dirty Harry\".",
-          "W 1993 oraz 2005 roku zdobył Oscary za reżyserię filmów \"Unforgiven\" oraz \"Million Dollar Baby\"."
+          "Holenderski organ ochrony prywatności wydał ostrzeżenie dla konsumentów przed zakupem inteligentnych okularów z AI.",
+          "Organizacja Consumentenbond oraz grupy Offlimits i The Firewall wniosły sprawę do sądu w Amsterdamie.",
+          "Sąd wydał tymczasową decyzję zakazującą sprzedaży urządzeń Meta oraz wykorzystywania danych mieszkańców do trenowania AI."
         ],
         "is_continuation": false,
         "whats_new_pl": null,
@@ -388,122 +290,116 @@
     ],
     "secondary_topics": [
       {
-        "topic_headline_pl": "Napływ środków z KPO do Polski",
-        "summary_pl": "Do Polski wpłynęła siódma, ostatnia płatność z Krajowego Planu Odbudowy, zamykając kluczowy etap rozliczeń unijnych funduszy strukturalnych.",
-        "sources": [
-          {
-            "source_name": "OKO.press",
-            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/127-mld-euro-wlasnie-trafilo-do-polski",
-            "role": "PERSPEKTYWA"
-          }
-        ]
-      },
-      {
-        "topic_headline_pl": "Spór w polskim rządzie dotyczący bazy wojskowej w USA",
-        "summary_pl": "Na posiedzeniu Rady Ministrów doszło do ostrej wymiany zdań między wicepremierami Radosławem Sikorskim a Władysławem Kosiniakiem-Kamyszem w sprawie amerykańskiej obecności wojskowej.",
-        "sources": [
-          {
-            "source_name": "OKO.press",
-            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/ostro-na-posiedzeniu-rzadu-sikorski-staral-sie-z-kosiniakiem",
-            "role": "PERSPEKTYWA"
-          }
-        ]
-      },
-      {
-        "topic_headline_pl": "Weto prezydenta wobec ustawy sankcyjnej a lex Gazprom",
-        "summary_pl": "Prezydenckie weto rykoszetem uderzyło w przepisy mające na celu ściągnięcie wielomilionowych kar od rosyjskiego giganta energetycznego Gazprom.",
-        "sources": [
-          {
-            "source_name": "OKO.press",
-            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/weto-prezydenta-zablokuje-odzyskanie-1745-mln-zl-od-gazpromu",
-            "role": "PERSPEKTYWA"
-          }
-        ]
-      },
-      {
-        "topic_headline_pl": "Eskalacja napięć wokół Trybunału Konstytucyjnego",
-        "summary_pl": "Próba ustawienia kontenerów mieszkalnych i przepychanki z policją pod siedzibą Trybunału Konstytucyjnego doprowadziły do eskalacji konfliktów politycznych i społecznych.",
-        "sources": [
-          {
-            "source_name": "OKO.press",
-            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/eskalacja-pod-trybunalem-konstytucyjnym-szarpanina-z-policja",
-            "role": "PERSPEKTYWA"
-          },
-          {
-            "source_name": "OKO.press",
-            "source_url": "https://oko.press/bedzie-dziewiaty-nowy-sedzia-tk-to-sedzia-administracyjna-z-lodzi",
-            "role": "PERSPEKTYWA"
-          }
-        ]
-      },
-      {
-        "topic_headline_pl": "Warunki pracy w marketach przed wolną Wigilią",
-        "summary_pl": "Wprowadzenie ustawowo wolnej Wigilii skłoniło sieci handlowe do wydłużenia godzin otwarcia sklepów w przeddzień, co wywołało debatę o obciążeniu pracowników.",
-        "sources": [
-          {
-            "source_name": "OKO.press",
-            "source_url": "https://oko.press/wolna-wigilia-odbija-sie-pracownikom-marketow-czkawka-czy-musza-tak-cierpiec-rozmowa",
-            "role": "PERSPEKTYWA"
-          }
-        ]
-      },
-      {
-        "topic_headline_pl": "Zdarzenie z udziałem kierowcy autobusu w Singapurze",
-        "summary_pl": "Dramatyczny pościg policyjny za autobusem na autostradzie w Singapurze zakończył się śmiercią kierowcy i licznymi zniszczeniami oraz rannymi.",
+        "topic_headline_pl": "Trudne warunki pogodowe i zakłócenia podróży w USA i na świecie",
+        "summary_pl": "Intensywne opady deszczu, burze i zagrożenia powodziowe powodują masowe opóźnienia i odwołania lotów w Ameryce Północnej w okresie świątecznym.",
         "sources": [
           {
             "source_name": "BBC News (World)",
-            "source_url": "https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckgjj77x61neo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rzadkie opady śniegu w Australii i anomalia pogodowe",
+        "summary_pl": "Część Australii przygotowuje się na rzadkie, letnie opady śniegu oraz trudne warunki meteorologiczne podczas świąt Bożego Narodzenia.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cq399ndx0wwzo?at_medium=RSS&at_campaign=rss",
             "role": "FAKT"
           },
           {
             "source_name": "The Guardian (World)",
-            "source_url": "https://www.theguardian.com/world/2026/dec/24/singapore-police-fatally-shoot-bus-driver-after-expressway-rampage",
+            "source_url": "https://www.theguardian.com/australia-news/2026/dec/24/australia-christmas-day-weather-forecast-sydney-storms-tasmania-bushfire",
             "role": "PERSPEKTYWA"
           }
         ]
       },
       {
-        "topic_headline_pl": "Zagrożenia związane z wewnętrznymi agentami AI",
-        "summary_pl": "Niezależni badacze zwrócili uwagę na teoretyczne ryzyka związane z omijaniem zabezpieczeń przez zaawansowane systemy sztucznej inteligencji.",
+        "topic_headline_pl": "Finał rozwodu i rekordowy podział majątku w Korei Południowej",
+        "summary_pl": "Sąd w Korei Południowej zatwierdził ugodę rozwodową o wartości 700 milionów dolarów, kończąc wieloletni spór prawny szefa SK Group.",
         "sources": [
           {
             "source_name": "BBC News (World)",
-            "source_url": "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&at_campaign=rss",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmn44v8jndqvo?at_medium=RSS&at_campaign=rss",
             "role": "FAKT"
           }
         ]
       },
       {
-        "topic_headline_pl": "Zmiany polityczne i wybór premiera w Serbii",
-        "summary_pl": "Serbski ruch studencki wskazał kandydata na szefa rządu po wcześniejszych przetasowaniach politycznych w kraju.",
+        "topic_headline_pl": "Ofiary śmiertelne osuwisk błotnych w Peru",
+        "summary_pl": "Intensywne opady deszczu wywołały niszczycielskie osuwiska błotne w Peru, powodując liczne ofiary śmiertelne oraz niszcząc infrastrukturę drogową i domy.",
         "sources": [
           {
             "source_name": "BBC News (World)",
-            "source_url": "https://www.bbc.co.uk/news/articles/cm4ggdqgv0e1o?at_medium=RSS&at_campaign=rss",
+            "source_url": "https://www.bbc.co.uk/news/articles/c84gg2pgvzgzo?at_medium=RSS&at_campaign=rss",
             "role": "FAKT"
           }
         ]
       },
       {
-        "topic_headline_pl": "Sytuacja zdrowotna i prawne wyzwania Jimmy'ego Laia",
-        "summary_pl": "Wielka Brytania ponawia apele o uwolnienie uwięzionego w Hongkongu wydawcy i opozycjonisty w obliczu doniesień o pogarszającym się stanie zdrowia.",
+        "topic_headline_pl": "Zestrzelenie niezidentyfikowanego obiektu na granicy Finlandii i Rosji",
+        "summary_pl": "Fińskie służby poinformowały o zestrzeleniu bezzałogowego obiektu, który naruszył wschodnią granicę kraju od strony Rosji.",
         "sources": [
           {
             "source_name": "BBC News (World)",
-            "source_url": "https://www.bbc.co.uk/news/articles/cw8rrdmrgkzxo?at_medium=RSS&at_campaign=rss",
+            "source_url": "https://www.bbc.co.uk/news/articles/cw200m0pekdro?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wspomnienie zmarłego Clinta Eastwooda",
+        "summary_pl": "Świat filmu i polityki żegna legendarnego amerykańskiego aktora i reżysera Clinta Eastwooda, który zmarł w wieku 96 lat.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/videos/crlyyg4q7xd2o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "Jacobin",
+            "source_url": "https://jacobin.com/2026/12/clint-eastwood-obit",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Spotkanie Donalda Trumpa z premierem Izraela i sytuacja wokół Iranu",
+        "summary_pl": "Po spotkaniu z nowym szefem rządu Izraela prezydent USA Donald Trump zadeklarował brak natychmiastowych planów działań militarnych przeciwko Iranowi, co wpłynęło na spadek cen ropy naftowej.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
             "role": "FAKT"
           },
           {
             "source_name": "The Guardian (World)",
-            "source_url": "https://www.theguardian.com/world/2026/dec/22/andy-burnham-urged-to-act-jimmy-lai-hong-kong-media-tycoon-hospital",
+            "source_url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
             "role": "PERSPEKTYWA"
           }
         ]
       },
       {
-        "topic_headline_pl": "Zapowiedź powrotu do kraju przez byłą premier Bangladeszu Sheikh Hasinę",
-        "summary_pl": "Plany powrotu z wygnania byłą szefową rządu Bangladeszu, skazaną na karę śmierci, wywołują silne podziały polityczne i społeczne.",
+        "topic_headline_pl": "Protesty zwolenników Hezbollachu w Bejrucie",
+        "summary_pl": "Demonstracje przeciwko rozbrojeniu Hezbollachu doprowadziły do blokady dróg i utrudnień w dostępie do lotniska w Bejrucie.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cme33zrnk2ero?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Plany powrotu do kraju obalonej premier Bangladeszu Sheikh Hasiny",
+        "summary_pl": "Obalona szefowa rządu Bangladeszu Sheikh Hasina zapowiada powrót z wygnania mimo ciążącego na niej wyroku śmierci za zbrodnie przeciwko ludzkości.",
         "sources": [
           {
             "source_name": "BBC News (World)",
@@ -518,8 +414,8 @@
         ]
       },
       {
-        "topic_headline_pl": "Wyzwania górnicze i inwestycyjne w Pakistanie",
-        "summary_pl": "Ataki i niestabilność w regionie Beludżystanu zagrażają ambicjom gospodarczym Pakistanu na globalnym rynku surowców mineralnych.",
+        "topic_headline_pl": "Wyzwania bezpieczeństwa i rozwój górnictwa w Pakistanie",
+        "summary_pl": "Ataki i niestabilność w prowincji Beludżystan zagrażają planom wydobywczym surowców mineralnych i miedzi w Pakistanie.",
         "sources": [
           {
             "source_name": "Deutsche Welle (DW)",
@@ -529,8 +425,8 @@
         ]
       },
       {
-        "topic_headline_pl": "Walka z epidemią Eboli w Demokratycznej Republice Konga",
-        "summary_pl": "Trwający konflikt zbrojny w regionie utrudnia działania humanitarne i powstrzymanie rozprzestrzeniania się wirusa Ebola.",
+        "topic_headline_pl": "Epidemia eboli w Demokratycznej Republice Konga a konflikt zbrojny",
+        "summary_pl": "Trwające walki zbrojne we wschodniej części DR Konga utrudniają działania humanitarne i powstrzymywanie rozprzestrzeniania się wirusa ebola.",
         "sources": [
           {
             "source_name": "Deutsche Welle (DW)",
@@ -540,61 +436,96 @@
         ]
       },
       {
-        "topic_headline_pl": "Analiza dezinformacji i fake newsów w sieci",
-        "summary_pl": "Serwisy faktcheckingowe analizują kolejne kampanie dezinformacyjne, w tym fałszywe materiały wideo dotyczące polityków oraz zmyślone doniesienia.",
+        "topic_headline_pl": "Sprostowanie fałszywych doniesień o rzekomym aresztowaniu papieża",
+        "summary_pl": "Serwis Demagog analizuje i dementuje viralową dezinformację pochodzącą z Wietnamu, według której papież miał zostać uprowadzony lub aresztowany.",
         "sources": [
           {
             "source_name": "Demagog",
             "source_url": "https://demagog.org.pl/fake_news/papieza-nie-aresztowano-po-raz-kolejny-trop-prowadzi-do-wietnamu/",
             "role": "FAKT"
-          },
-          {
-            "source_name": "Demagog",
-            "source_url": "https://demagog.org.pl/fake_news/wegierska-poslanka-z-pekiem-czosnku-to-przerobione-nagranie/",
-            "role": "FAKT"
-          },
-          {
-            "source_name": "Demagog",
-            "source_url": "https://demagog.org.pl/fake_news/scam-czy-dezinformacja-brazylijczyk-po-amputacji-i-piotr-panasiuk/",
-            "role": "FAKT"
           }
         ]
       },
       {
-        "topic_headline_pl": "Kryzys żywnościowy i globalne prognozy na 2027 rok",
-        "summary_pl": "Raporty i analizy wskazują na rosnącą skalę problemu niedożywienia i marnowania żywności w ujęciu globalnym w nadchodzących latach.",
+        "topic_headline_pl": "Przesunięcie terminów wyborów prezydenckich we Francji",
+        "summary_pl": "Prezydent Emmanuel Macron ogłosił zmianę terminów wyborów prezydenckich we Francji, które odbędą się w kwietniu 2027 roku.",
         "sources": [
-          {
-            "source_name": "Krytyka Polityczna",
-            "source_url": "https://krytykapolityczna.pl/swiat/glod-na-swiecie-2027-kryzys-zywnosciowy/",
-            "role": "PERSPEKTYWA"
-          }
-        ]
-      },
-      {
-        "topic_headline_pl": "Sytuacja osób w kryzysie bezdomności w okresie świątecznym",
-        "summary_pl": "Publikacje poruszają problematykę braku systemowego wsparcia dla osób bezdomnych, ze szczególnym uwzględnieniem sytuacji kobiet oraz warunków życia w schroniskach.",
-        "sources": [
-          {
-            "source_name": "Krytyka Polityczna",
-            "source_url": "https://krytykapolityczna.pl/kraj/bezdomnosc-kobiet-w-polsce-zycie-w-noclegowni/",
-            "role": "PERSPEKTYWA"
-          },
           {
             "source_name": "OKO.press",
-            "source_url": "https://oko.press/chodzilem-i-widzialem-te-cala-magie-swiat-patrzylem-i-plakalem-a-potem-szedlem-na-klatke-swieta-w-bezdomnosci",
-            "role": "PERSPEKTYWA"
-          },
-          {
-            "source_name": "The Guardian (World)",
-            "source_url": "https://www.theguardian.com/society/2026/dec/24/burnham-homelessness-pledge-first-christmas-message",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/wybory-prezydenckie-we-francji-przesuniete-o-tydzien",
             "role": "PERSPEKTYWA"
           }
         ]
       },
       {
-        "topic_headline_pl": "Decyzje sądowe dotyczące polityki migracyjnej w USA",
-        "summary_pl": "Amerykańskie sądy blokują niektóre działania administracji rządowej w zakresie deportacji imigrantów oraz uchodźców.",
+        "topic_headline_pl": "Kara KRRiTV dla TV Republika za ukryty przekaz reklamowy",
+        "summary_pl": "Krajowa Rada Radiofonii i Telewizji nałożyła karę finansową na nadawcę TV Republika za emisję materiału o partnerze reklamowym w programie informacyjnym.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/kara-dla-tv-republika-za-ukryty-przekaz-reklamowy",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wybór nowej sędzi do Trybunału Konstytucyjnego w Polsce",
+        "summary_pl": "Sejm zdecydował o wyborze prof. Agnieszki Krawczyk na sędzię Trybunału Konstytucyjnego na miejsce zajmowane dotychczas przez tzw. dublera.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/bedzie-dziewiaty-nowy-sedzia-tk-to-sedzia-administracyjna-z-lodzi",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Starcie w rządzie ws. amerykańskiej bazy wojskowej w Polsce",
+        "summary_pl": "Media poinformowały o ostrym sporze na posiedzeniu Rady Ministrów między wicepremierami Władysławem Kosiniakiem-Kamyszem a Radosławem Sikorskim dotyczącym kwestii bazy USA.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/ostro-na-posiedzeniu-rzadu-sikorski-staral-sie-z-kosiniakiem",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Szarpanina i protesty przed Trybunałem Konstytucyjnym",
+        "summary_pl": "Próba ustawienia kontenerów mieszkalnych i protesty środowisk narodowych przed siedzibą TK doprowadziły do interwencji policji i eskalacji napięcia.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/eskalacja-pod-trybunalem-konstytucyjnym-szarpanina-z-policja",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Zmiany w kontrolach na granicach Niemiec",
+        "summary_pl": "Niemieckie MSW zapowiedziało ograniczenie liczby stacjonarnych kontroli granicznych od początku nowego roku.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/niemcy-zmieniaja-sposob-przeprowadzania-kontroli-na-granicy",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wpływ ostatniej puli środków z KPO do Polski",
+        "summary_pl": "Do Polski wpłynęła ostatnia płatność w ramach KPO o wartości 12,7 mld euro, pomniejszona o potrącenia związane z opóźnieniami w projektach energetycznych.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/127-mld-euro-wlasnie-trafilo-do-polski",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Amerykański sąd blokuje deportacje somalijskich uchodźców",
+        "summary_pl": "Federalny sędzia w Bostonie wstrzymał plan administracji USA dotyczący deportacji tysięcy imigrantów z Somalii przyjętych jako uchodźcy.",
         "sources": [
           {
             "source_name": "The Guardian (World)",
@@ -604,13 +535,13 @@
         ]
       },
       {
-        "topic_headline_pl": "Katastrofy naturalne i skutki zjawiska El Niño w Ameryce Południowej",
-        "summary_pl": "Intensywne opady i powodzie wywołane przez El Niño powodują ofiary i zniszczenia w Boliwii, Peru oraz Paragwaju.",
+        "topic_headline_pl": "Skutki zjawiska El Niño i powodzie w Boliwii oraz Paragwaju",
+        "summary_pl": "Gwałtowne powodziowe ulewy wywołane przez El Niño doprowadziły do uwięzienia i ratunku górników w Boliwii oraz ogłoszenia stanu klęski żywiołowej w Paragwaju.",
         "sources": [
           {
-            "source_name": "BBC News (World)",
-            "source_url": "https://www.bbc.co.uk/news/articles/c84gg2pgvzgzo?at_medium=RSS&at_campaign=rss",
-            "role": "FAKT"
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/24/bolivian-miners-trapped-by-el-nino-floods-rescued-after-two-days-underground",
+            "role": "PERSPEKTYWA"
           },
           {
             "source_name": "The Guardian (World)",
@@ -620,8 +551,19 @@
         ]
       },
       {
-        "topic_headline_pl": "Kontrowersje wokół licencji miedziowej w Chile",
-        "summary_pl": "Władze lokalne w Chile domagają się cofnięcia licencji dla koncernu górniczego po skażeniu wód w regionie stołecznym.",
+        "topic_headline_pl": "Aresztowania w Panamie w związku z zabójstwem amerykańskich kobiet",
+        "summary_pl": "Sześć osób zostało zatrzymanych przez policję w Panamie w ramach śledztwa dotyczącego morderstwa dwóch obywatelek USA na farmie kakaowej.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/23/six-arrests-american-deaths-panama",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Żądanie odebrania licencji górniczej spółce Anglo American w Chile",
+        "summary_pl": "Gubernator Santiago domaga się cofnięcia koncesji wydobywczej dla Anglo American po katastrofalnym zanieczyszczeniu rzeki toksycznymi substancjami.",
         "sources": [
           {
             "source_name": "The Guardian (World)",
@@ -631,8 +573,8 @@
         ]
       },
       {
-        "topic_headline_pl": "Operacje wojskowe USA na Karaibach",
-        "summary_pl": "Kontynuacja amerykańskich działań wymierzonych w domniemanych przemytników narkotyków w regionie Karaibów budzi dyskusje prawne i międzynarodowe.",
+        "topic_headline_pl": "Atak amerykańskiej armii na łódź na Karaibach",
+        "summary_pl": "Pentagon potwierdził zabicie dwóch osób w operacji wymierzonej w domniemanych przemytników narkotyków na Morzu Karaibskim.",
         "sources": [
           {
             "source_name": "The Guardian (World)",
@@ -642,30 +584,19 @@
         ]
       },
       {
-        "topic_headline_pl": "Aresztowanie autora horroru w Meksyku",
-        "summary_pl": "Sprawa zatrzymania meksykańskiego pisarza oskarżonego o inspirowanie zbrodni porusza kwestie wolności twórczej i odpowiedzialności autorów.",
+        "topic_headline_pl": "Przejęcie grupy Imperial Brands przez Altria i Japan Tobacco",
+        "summary_pl": "Tytoniowy gigant Imperial Brands rozważa przyjęcie wielomiliardowej oferty przejęcia ze strony amerykańskich i japońskich konkurentów.",
         "sources": [
           {
             "source_name": "The Guardian (World)",
-            "source_url": "https://www.theguardian.com/world/2026/dec/23/vampire-horror-author-charged-inciting-murder-sergio-jesus-rodriguez-mexico",
+            "source_url": "https://www.theguardian.com/business/2026/dec/24/imperial-brands-takeover-offer-altria-japanese-tobacco-ftse",
             "role": "PERSPEKTYWA"
           }
         ]
       },
       {
-        "topic_headline_pl": "Cyberataki i wycieki danych w australijskich instytucjach",
-        "summary_pl": "Seria cyberataków na australijskich dostawców usług rządowych doprowadziła do wycieku wrażliwych danych osobowych i medycznych poszukujących pracy.",
-        "sources": [
-          {
-            "source_name": "The Guardian (World)",
-            "source_url": "https://www.theguardian.com/technology/2026/dec/24/cyber-breach-matchworks-job-services-provider-medical-data-hacked",
-            "role": "PERSPEKTYWA"
-          }
-        ]
-      },
-      {
-        "topic_headline_pl": "Duński model polityki klimatycznej a rozwój gospodarczy",
-        "summary_pl": "Władze Danii podkreślają, że ambitne cele redukcji emisji nie stanowią przeszkody dla wzrostu gospodarczego i wysokiego poziomu zatrudnienia.",
+        "topic_headline_pl": "Polityka klimatyczna Danii a wzrost gospodarczy",
+        "summary_pl": "Duński minister oświadczył, że ambitne i agresywne cele klimatyczne kraju nie hamują wzrostu gospodarczego ani wysokiego poziomu zatrudnienia.",
         "sources": [
           {
             "source_name": "The Guardian (World)",
@@ -675,30 +606,8 @@
         ]
       },
       {
-        "topic_headline_pl": "Skandal podsłuchowy w Grecji i decyzje sądu",
-        "summary_pl": "Grecki wymiar sprawiedliwości wydał nakaz aresztowania byłego urzędnika administracji premiera w związku z nierozstrzygniętym skandalem wokół inwigilacji.",
-        "sources": [
-          {
-            "source_name": "The Guardian (World)",
-            "source_url": "https://www.theguardian.com/world/2026/dec/23/greece-pm-wiretapping-scandal-grigoris-dimitriadis-court-order-detention",
-            "role": "PERSPEKTYWA"
-          }
-        ]
-      },
-      {
-        "topic_headline_pl": "Wizyta amerykańskiego aktywisty w Irlandii a kwestie ekstradycji",
-        "summary_pl": "Prawnicy amerykańskiego darczyńcy domagają się uznania przez sąd w Dublinie nalotu na jego dom za niezgodny z prawem w kontekście wniosku ekstradycyjnego.",
-        "sources": [
-          {
-            "source_name": "The Guardian (World)",
-            "source_url": "https://www.theguardian.com/world/2026/dec/23/james-fergie-chambers-dublin-raid-extradition",
-            "role": "PERSPEKTYWA"
-          }
-        ]
-      },
-      {
-        "topic_headline_pl": "Działania humanitarne w Strefie Gazy i ograniczenia importowe",
-        "summary_pl": "Organizacje humanitarne apelują do nowego rządu Izraela o złagodzenie restrykcji utrudniających dostarczanie żywności i pomocy potrzebującym w Gazie.",
+        "topic_headline_pl": "Apel o złagodzenie restrykcji importowych w Strefie Gazy",
+        "summary_pl": "Szef organizacji World Central Kitchen wezwał nowy rząd Izraela do poluzowania restrykcji blokujących pomoc humanitarną i żywnościową dla Strefy Gazy.",
         "sources": [
           {
             "source_name": "The Guardian (World)",
@@ -708,66 +617,34 @@
         ]
       },
       {
-        "topic_headline_pl": "Brytyjska scena polityczna: dochodzenia podatkowe i oświadczenia polityków",
-        "summary_pl": "Doniesienia o problemach podatkowych liderów partii politycznych oraz dochodzenia wokół finansów i oświadczeń poselskich budzą zainteresowanie opinii publicznej w Wielkiej Brytanii.",
+        "topic_headline_pl": "Ochrona policyjna dla Nigela Farage'a w Wielkiej Brytanii",
+        "summary_pl": "Lider Reform UK Nigel Farage po raz pierwszy otrzyma finansowaną z budżetu państwa zbrojną ochronę w związku z poważnymi groźbami.",
         "sources": [
           {
             "source_name": "The Guardian (World)",
-            "source_url": "https://www.theguardian.com/politics/2026/dec/23/nigel-farage-tax-authorities-hmrc-investigation-speculation",
-            "role": "PERSPEKTYWA"
-          },
-          {
-            "source_name": "The Guardian (World)",
-            "source_url": "https://www.theguardian.com/politics/2026/dec/23/former-labour-aide-sentenced-for-expenses",
-            "role": "PERSPEKTYWA"
-          },
-          {
-            "source_name": "The Guardian (World)",
-            "source_url": "https://www.theguardian.com/politics/2026/dec/23/mps-second-jobs-freelance-work-earnings-8m",
+            "source_url": "https://www.theguardian.com/politics/2026/dec/24/nigel-farage-tax-payer-funded-armed-security",
             "role": "PERSPEKTYWA"
           }
         ]
       },
       {
-        "topic_headline_pl": "Inicjatywy spółdzielcze taksówkarzy w Nowym Jorku",
-        "summary_pl": "Kierowcy taksówek w Nowym Jorku organizują własne struktury ubezpieczeniowe w odpowiedzi na rosnące koszty utrzymania i kryzys ekonomiczny.",
+        "topic_headline_pl": "Zawalenie się budowanego magazynu w Teksasie",
+        "summary_pl": "W katastrofie budowlanej w Teksasie niedaleko granicy z Meksykiem zginęły trzy osoby, a kolejne zostały ranne.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/23/texas-warehouse-collapses",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Nowa inicjatywa spółdzielcza nowojorskich taksówkarzy",
+        "summary_pl": "Kierowcy taksówek w Nowym Jorku łączą siły, aby utworzyć pierwszą w kraju spółdzielczą firmę ubezpieczeniową reagującą na kryzys kosztów utrzymania.",
         "sources": [
           {
             "source_name": "Jacobin",
             "source_url": "https://jacobin.com/2026/12/nyc-taxi-driver-cooperative-insurance",
-            "role": "PERSPEKTYWA"
-          }
-        ]
-      },
-      {
-        "topic_headline_pl": "Kryzys ochrony zdrowia i koszty ubezpieczeń w USA",
-        "summary_pl": "Rosnące koszty opieki medycznej oraz zmiany w programach ubezpieczeniowych stają się kluczowym tematem debat przed nadchodzącymi wyborami w Stanach Zjednoczonych.",
-        "sources": [
-          {
-            "source_name": "Jacobin",
-            "source_url": "https://jacobin.com/2026/12/health-care-costs-presidency-democrats",
-            "role": "PERSPEKTYWA"
-          }
-        ]
-      },
-      {
-        "topic_headline_pl": "Krytyka polityki unijnej wobec organizacji ratunkowych na morzu",
-        "summary_pl": "Krytyczne głosy zwracają uwagę na presję i działania prawne wymierzone w cywilne misje ratunkowe prowadzące operacje humanitarne na Morzu Śródziemnym.",
-        "sources": [
-          {
-            "source_name": "Jacobin",
-            "source_url": "https://jacobin.com/2026/12/mediterranean-migrant-rescue-surveillance-repression",
-            "role": "PERSPEKTYWA"
-          }
-        ]
-      },
-      {
-        "topic_headline_pl": "Rozwój transportu kolejowego i problemy z tłokiem w Polsce",
-        "summary_pl": "Popularność połączeń kolejowych w okresach świątecznych prowadzi do problemów z miejscami siedzącymi, co stawia wyzwania przed operatorem PKP Intercity.",
-        "sources": [
-          {
-            "source_name": "OKO.press",
-            "source_url": "https://oko.press/intercity-tlok-w-pociagach",
             "role": "PERSPEKTYWA"
           }
         ]
