@@ -705,7 +705,7 @@ def test_run_pipeline_splits_primary_and_secondary_from_stage1() -> None:
         articles,
         client=client,
         max_topics=5,
-        max_secondary_topics=20,
+        max_secondary_topics=30,
         enrich_full_text=False,
         now_utc=FIXED_NOW,
     )

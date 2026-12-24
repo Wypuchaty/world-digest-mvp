@@ -33,7 +33,7 @@ DEFAULT_OUTPUT_DIR = ROOT / "output"
 DEFAULT_STAGE1_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_STAGE2_MODEL = "gemini-3.8-flash"
 DEFAULT_MAX_TOPICS = 5
-DEFAULT_MAX_SECONDARY_TOPICS = 20
+DEFAULT_MAX_SECONDARY_TOPICS = 30
 STAGE1_SNIPPET_CHARS = 400
 STAGE2_MAX_ARTICLE_CHARS = 6000
 _PLACEHOLDER_API_KEY = "your_gemini_api_key_here"
@@ -46,9 +46,12 @@ STAGE1_SYSTEM_INSTRUCTION = (
     "Twoje zadanie: wybrać najważniejsze wątki z ostatnich 24 godzin i pogrupować "
     "powiązane artykuły (łącząc źródła FAKT oraz PERSPEKTYWA).\n"
     "Zasady krytyczne:\n"
-    "- Wybierz do max_topics wątków społeczno-politycznych, gospodarczych, prawnych "
-    "i regulacyjnych, uporządkowanych malejąco według wagi (najważniejsze pierwsze — "
-    "pierwsze wątki trafią na górę wydania, kolejne do sekcji dodatkowej).\n"
+    "- Dąż do zwrócenia pełnej liczby max_topics odrębnych klastrów (o ile pozwala na to "
+    "liczba unikalnych wydarzeń w danych wejściowych), uporządkowanych malejąco według wagi: "
+    "pierwsze 5 to absolutnie najważniejsze wątki dnia (trafią na górę wydania z pełną syntezą), "
+    "a kolejne (aż do max_topics) to szeroki przegląd pozostałych istotnych i ciekawych "
+    "wiadomości ze świata, Europy i Polski z ostatnich 24 godzin (trafią do zwiniętej sekcji "
+    "„Więcej ze świata”). Nie zatrzymuj się na 5–8 klastrach, jeśli w danych są inne ciekawe tematy.\n"
     "- TWARDA REGUŁA: 1 klaster = 1 konkretne, spójne wydarzenie lub temat. "
     "Nie wolno łączyć dwóch niepowiązanych wydarzeń z różnych krajów w jeden klaster.\n"
     "- Preferuj klastry mające co najmniej jedno źródło FAKT oraz uwzględniaj istotne "
@@ -207,7 +210,7 @@ def select_and_group_topics(
     client: Any,
     model: str = DEFAULT_STAGE1_MODEL,
     max_topics: int = DEFAULT_MAX_TOPICS,
-    call_timeout_sec: Optional[float] = 60.0,
+    call_timeout_sec: Optional[float] = 90.0,
     max_retries: int = 0,
     retry_delay_sec: float = 3.0,
 ) -> Stage1Selection:
