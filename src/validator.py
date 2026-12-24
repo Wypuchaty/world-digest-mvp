@@ -13,7 +13,7 @@ from src.models import (
 )
 
 MAX_TOPICS = 5
-MAX_SECONDARY_TOPICS = 7
+MAX_SECONDARY_TOPICS = 20
 
 _ALL_CAPS_RE = re.compile(r"\b[A-ZĄĆĘŁŃÓŚŹŻ]{5,}\b")
 _ACRONYM_ALLOWLIST = {
