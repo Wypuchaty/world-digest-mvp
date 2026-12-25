@@ -1,0 +1,753 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-25T12:31:14.471811Z",
+  "window_hours": 24,
+  "stage1_model": "gemini-3.5-flash-lite",
+  "stage2_model": "gemini-3.8-flash",
+  "input_article_count": 63,
+  "selected_cluster_count": 35,
+  "is_valid": true,
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "MICROCOPY_ALL_CAPS",
+      "message": "Wątek dodatkowy 8: wykryto słowo ALL CAPS (NORAD) w tekście (zasada AuDHD).",
+      "topic_index": null
+    },
+    {
+      "severity": "warning",
+      "code": "MICROCOPY_ALL_CAPS",
+      "message": "Wątek dodatkowy 8: wykryto słowo ALL CAPS (NORAD) w tekście (zasada AuDHD).",
+      "topic_index": null
+    },
+    {
+      "severity": "warning",
+      "code": "MICROCOPY_ALL_CAPS",
+      "message": "Wątek dodatkowy 11: wykryto słowo ALL CAPS (LGBTQ) w tekście (zasada AuDHD).",
+      "topic_index": null
+    }
+  ],
+  "feed_statuses": [
+    {
+      "id": "bbc_world",
+      "name": "BBC News (World)",
+      "role": "FAKT",
+      "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "http_status": 200,
+      "total_entries": 26,
+      "last_24h": 19,
+      "avg_chars": 114,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "dw_world",
+      "name": "Deutsche Welle (DW)",
+      "role": "FAKT",
+      "rss_url": "https://rss.dw.com/xml/rss-en-world",
+      "http_status": 200,
+      "total_entries": 12,
+      "last_24h": 5,
+      "avg_chars": 179,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "osw",
+      "name": "Ośrodek Studiów Wschodnich (OSW)",
+      "role": "FAKT",
+      "rss_url": "https://www.osw.waw.pl/rss.xml",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 0,
+      "avg_chars": 436,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "demagog",
+      "name": "Demagog",
+      "role": "FAKT",
+      "rss_url": "https://demagog.org.pl/feed/",
+      "http_status": 200,
+      "total_entries": 30,
+      "last_24h": 0,
+      "avg_chars": 3418,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "krytyka_polityczna",
+      "name": "Krytyka Polityczna",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://krytykapolityczna.pl/feed/",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 0,
+      "avg_chars": 300,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "oko_press",
+      "name": "OKO.press",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://oko.press/feed",
+      "http_status": 200,
+      "total_entries": 108,
+      "last_24h": 13,
+      "avg_chars": 337,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "guardian_world",
+      "name": "The Guardian (World)",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://www.theguardian.com/world/rss",
+      "http_status": 200,
+      "total_entries": 45,
+      "last_24h": 24,
+      "avg_chars": 563,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "jacobin",
+      "name": "Jacobin",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://jacobin.com/feed",
+      "http_status": 200,
+      "total_entries": 20,
+      "last_24h": 2,
+      "avg_chars": 15551,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    }
+  ],
+  "digest": {
+    "topics": [
+      {
+        "topic_headline_pl": "Świąteczne zawieszenie broni i sytuacja na froncie w Ukrainie",
+        "summary_pl": "Rosja i Ukraina przestrzegają 48-godzinnego rozejmu bożonarodzeniowego wynegocjowanego z udziałem USA, mimo wzajemnych oskarżeń o drobne naruszenia na linii frontu. Kremlin odrzucił apele Kijowa oraz europejskich sojuszników o przedłużenie zawieszenia broni na cały okres świąteczny, podczas gdy Donald Trump zapowiedział pomoc w pozyskaniu dodatkowych pocisków Patriot dla Ukrainy.",
+        "context_pl": "Krótkoterminowe rozejmy świąteczne nakładają się na głęboki kryzys w obronie powietrznej Ukrainy oraz impas dyplomatyczny wokół warunków pokojowych stawianych przez Moskwę.",
+        "facts": [
+          {
+            "text": "Rozejm bożonarodzeniowy trwa przez 48 godzin i ma zakończyć się w piątek o godzinie 21:01 GMT, a kolejne przerwy zaplanowano na Nowy Rok oraz prawosławne Boże Narodzenie 7 stycznia.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "W przeddzień rozejmu Rosja przeprowadziła zmasowany atak z użyciem ponad 80 rakiet i 200 dronów, w wyniku którego zginęła jedna osoba w Dnieprze, a biura Międzynarodowego Komitetu Czerwonego Krzyża w Kijowie zostały podpalone.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmd77n2q87qno?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Prezydent USA Donald Trump zadeklarował 24 grudnia, że Waszyngton pomoże Ukrainie w uzyskaniu dodatkowych pocisków przeciwlotniczych Patriot za pośrednictwem europejskich sojuszników z NATO.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/trump-dostarczy-troche-patriotow-ukrainie",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Rosja i Ukraina dokonały wymiany ciał żołnierzy na granicy z Białorusią, w ramach której Kijów odzyskał 251 ciał poległych żołnierzy, a strona rosyjska 22.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmd77n2q87qno?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Komentatorzy zwracają uwagę, że Moskwa wykorzystuje propagandowo czasowe rozejmy, jednocześnie stawiając bezkompromisowe warunki polityczne i uzależniając jakikolwiek trwały pokój od przywrócenia prorosyjskich władz w Ukrainie.",
+            "source_url": "https://oko.press/putin-zabija-w-ukrainie-z-szacunku-dla-trumpa-mowi-to-w-wigilie",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Organizacja i monitorowanie przerw w walkach obnażają brak stabilnych mechanizmów ochrony ludności cywilnej oraz permanentne zagrożenie dla infrastruktury krytycznej i energetycznej w Ukrainie.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-lamie-swiateczne-zawieszenie-broni",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "For now, we are adhering to the ceasefire, and we intend to continue doing so in accordance with existing agreements.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "The silence frightens us, we're already afraid of the quiet because we understand that after a lull there will be very heavy shelling.",
+            "source_url": "https://www.bbc.co.uk/news/videos/c37004k7zk2ro?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "W przeddzień rozejmu Rosja przeprowadziła zmasowane ataki rakietowe i dronowe na ukraińskie miasta i obiekty energetyczne.",
+          "W środę wieczorem czasu lokalnego weszło w życie 48-godzinne świąteczne zawieszenie broni wynegocjowane przy udziale USA.",
+          "Władze w Moskwie odrzuciły apele Ukrainy i państw europejskich o przedłużenie rozejmu na dłuższy okres świąteczno-noworoczny."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Wprowadzono 48-godzinne świąteczne zawieszenie broni, jednak Kreml odrzucił apele o jego wydłużenie pomimo lokalnego spadku intensywności walk.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Zimowe burze i chaos komunikacyjny w USA oraz Kanadzie",
+        "summary_pl": "Gwałtowne burze śnieżne i opady deszczu sparaliżowały ruch lotniczy oraz drogowy w Stanach Zjednoczonych w okresie świątecznym. Serwis FlightAware odnotował ponad 1,200 odwołanych lotów i przeszło 6,800 opóźnień, a bez prądu pozostało około 185,000 odbiorców. Służby meteorologiczne wydały ostrzeżenia przed powodziami i zamieciami również w wielu regionach Kanady.",
+        "context_pl": "Ekstremalne zjawiska pogodowe zbiegły się z najintensywniejszym od 20-u lat sezonem podróży świątecznych w Ameryce Północnej, dotykając ponad 120 milionów przemieszczających się obywateli.",
+        "facts": [
+          {
+            "text": "W czwartek odwołano ponad 1,200 lotów wewnątrz, do lub z USA, a ponad 6,800 połączeń uległo opóźnieniom.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Około 185,000 klientów w Stanach Zjednoczonych straciło zasilanie energetyczne do godziny 20:00 czasu EST.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Samolot linii Delta Air Lines przewożący 190 pasażerów ześlizgnął się z oblodzonej drogi kołowania na lotnisku Minneapolis-St Paul bez zgłoszonych obrażeń.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Amerykańskie stowarzyszenie motoryzacyjne AAA szacowało, że w okresie świątecznym 121 milionów Amerykanów będzie podróżować na odległość co najmniej 50 mil od domów.",
+            "source_url": "https://www.dw.com/en/storms-spark-us-holiday-travel-chaos/a-80293334?maca=en-rss-en-world-4025-xml-mrss",
+            "source_name": "Deutsche Welle (DW)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Podróżni w centralnej i wschodniej części Stanów Zjednoczonych napotkali poważne utrudnienia i niebezpieczne warunki drogowe w trakcie jednego z najbardziej intensywnych okresów przemieszczania się w roku.",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/24/christmas-storm-us",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "The safest option this Christmas Eve is to stay off the roads during the storm. If you can wait until Christmas Day to travel, please do so.",
+            "source_url": "https://www.dw.com/en/storms-spark-us-holiday-travel-chaos/a-80293334?maca=en-rss-en-world-4025-xml-mrss",
+            "source_name": "Deutsche Welle (DW)"
+          },
+          {
+            "text": "If you live in a basement apartment, move to a higher floor ahead of heavy rain and flooding.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "Służby meteorologiczne NWS i Environment Canada wydały ostrzeżenia przed burzami, powodziami i zamieciami w USA oraz Kanadzie.",
+          "W czwartek silny wiatr, ulewy i śnieżyce doprowadziły do tysięcy opóźnień i odwołań lotów na kluczowych amerykańskich lotniskach.",
+          "Lokalne władze w stanach takich jak Nowy Jork, New Jersey czy Connecticut zmobilizowały dodatkowe ekipy ratunkowe i energetyczne w obliczu przerw w dostawie prądu."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Zakaz sprzedaży okularów Meta z kamerami w Niderlandach",
+        "summary_pl": "Sąd Okręgowy w Amsterdamie nakazał firmie Meta natychmiastowe wstrzymanie sprzedaży inteligentnych okularów z wbudowanymi kamerami na terenie Niderlandów z powodu braku wystarczających zabezpieczeń prywatności. Decizja sądu zakazuje również wykorzystywania wizerunku mieszkańców Holandii do treningu sztucznej inteligencji, a od 18 stycznia Meta może zostać objęta karami do 100 000 euro dziennie za nieprzestrzeganie przepisów.",
+        "context_pl": "Sprawa została skierowana do sądu przez holenderskie stowarzyszenie konsumenckie Consumentenbond oraz organizacje prawne Offlimits i The Firewall, co wpisuje się w rosnący sprzeciw opinii publicznej wobec urządzeń naruszających prywatność w przestrzeni publicznej.",
+        "facts": [
+          {
+            "text": "Sąd Okręgowy w Amsterdamie orzekł, że Meta ponosi odpowiedzialność za oferowanie okularów bez odpowiednich zabezpieczeń chroniących prywatność innych osób.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Od 18 stycznia Meta może napotkać kary w wysokości 100 000 euro dziennie za brak zgodności z wyrokiem, do maksymalnej kwoty 10 milionów euro.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "W listopadzie holenderski urząd ds. ochrony prywatności apelował do obywateli, aby nie kupowali inteligentnych okularów ze względu na liczne zastrzeżenia dotyczące ich działania.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Aktywiści i organizacje prawne z entuzjazmem przyjęły decyzję sądu, uznając ją za istotne zwycięstwo w walce o prawo obywateli do życia bez ciągłego zagrożenia byciem potajemnie sfilmowanym lub śledzonym.",
+            "source_url": "https://www.theguardian.com/technology/2026/dec/24/netherlands-dutch-court-bans-meta-smart-glasses-sales-privacy-concerns",
+            "source_name": "The Guardian (World)"
+          },
+          {
+            "text": "Wyniki badań opinii publicznej pokazują, że technologia wyposażonych w kamery okularów budzi powszechny dyskomfort społeczny, a większość obywateli czuje się niezagospodarowana w obliczu wszechobecnej, cyfrowej inwigilacji ze strony sąsiadów czy klientów sklepów.",
+            "source_url": "https://www.theguardian.com/world/2026/dec/25/most-britons-uncomfortable-over-use-of-smart-glasses-poll-finds",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "It tells us that the camera glasses are a threat to society, to the privacy of everybody",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Our glasses were built with privacy safeguards that go way beyond what any smartphone offers and comply with applicable regulations, including GDPR.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "W listopadzie holenderski urząd ochrony prywatności ostrzegł konsumentów przed zakupem inteligentnych okularów.",
+          "Sąd Okręgowy w Amsterdamie wydał decyzję zakazującą sprzedaży okularów Meta i wykorzystywania nagrań mieszkańców do trenowania AI.",
+          "Meta zapowiedziała odwołanie się od tymczasowego orzeczenia sądu."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Holenderski sąd wydał formalny zakaz sprzedaży inteligentnych okularów Meta oraz używania wizerunku mieszkańców do trenowania sztucznej inteligencji.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Przedłużenie rozejmu handlowego między USA a Chinami oraz restrykcje na chipy AI",
+        "summary_pl": "Stany Zjednoczone i Chiny uzgodniły przedłużenie obowiązującego rozejmu handlowego o kolejne sześć miesięcy, do 10 lipca, aby uniknąć zakłóceń w gospodarce. Decyzja zapadła w obliczu planów zatwierdzenia przez prezydenta Donalda Trumpa nowej ustawy Kongresu zaostrzającej ograniczenia eksportu zaawansowanych amerykańskich chipów AI. Porozumienie ma na celu zapewnienie stabilności rynkom oraz kontynuację rozmów dotyczących ceł i technologii.",
+        "context_pl": "Semikonduktory oraz zaawansowane technologie sztucznej inteligencji stanowią kluczowy element rywalizacji gospodarczej i wojskowej między Stanami Zjednoczonymi a Chinami.",
+        "facts": [
+          {
+            "text": "Stany Zjednoczone i Chiny uzgodniły przedłużenie rozejmu handlowego o sześć miesięcy, do 10 lipca przyszłego roku.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Decyzja zapadła po czterech spotkaniach między prezydentem Donaldem Trumpem a prezydentem Xi Jinpingiem w tym miesiącu.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "W zeszłym roku deficyt handlowy USA w handlu towarami z Chinami wyniósł ponad 200 miliardów dolarów.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Nowe restrykcje eksportowe dotyczące zaawansowanych chipów sztucznej inteligencji zostały jednogłośnie zatwierdzone przez Kongres po skandalu związanym z prezesem Nvidii Jensenem Huangiem.",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "avoids unnecessary disruption to the economy, while we intensify our efforts to restore critical industries",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "We will continue to work with our Chinese counterparts to deliver a trading relationship that brings more production back to the US, while safeguarding our national security",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "Zawarcie rozejmu handlowego w Korei Południowej w październiku 2025 roku.",
+          "Osiągnięcie konsensusu między głowami państw podczas spotkań w Miami.",
+          "Ogłoszenie przez sekretarza skarbu Scotta Bessenta i przedstawiciela ds. handlu Jamiesona Greera sześciomiesięcznego przedłużenia rozejmu."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Stany Zjednoczone i Chiny formalnie przedłużyły rozejm handlowy do lipca, podczas gdy prezydent Trump zapowiedział podpisanie nowej ustawy Kongresu ograniczającej dostęp Chin do technologii AI.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Napięcia wokół Kuby i rosnąca presja polityczno-gospodarcza ze strony Stanów Zjednoczonych",
+        "summary_pl": "Administracja USA pod wodzą Donalda Trumpa nasila presję na Kubę w ramach kampanii maksymalnej presji, co wywołało kryzys energetyczny i humanitarny na wyspie. Prezydent USA zapowiedział, że w ciągu najbliższych tygodni podejmie decyzję odnośnie ewentualnych działań militarnych, podczas gdy Hawana aktualizuje swoje plany obronne.",
+        "context_pl": "Wieloletni konflikt polityczny i gospodarczy między USA a Kubą uległ zaostrzeniu po styczniowej operacji amerykańskich sił w Wenezueli. Ograniczenie dostaw paliwa oraz sankcje pogłębiają trudną sytuację gospodarczą i humanitarną ludności wyspy.",
+        "facts": [
+          {
+            "text": "Stany Zjednoczone nałożyły w styczniu blokadę na dostawy ropy na Kubę w ramach kampanii maksymalnej presji.",
+            "source_url": "https://www.bbc.co.uk/news/videos/ckedd9l0edl9o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Prezydent Donald Trump oświadczył, że w ciągu najbliższych tygodni zweryfikuje potrzebę podjęcia działań militarnych wobec Kuby.",
+            "source_url": "https://www.bbc.co.uk/news/videos/ckedd9l0edl9o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Kubańskie władze przystąpiły do aktualizacji planów obronnych i zintensyfikowały przygotowania wojskowe w obliczu napiętej sytuacji.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/trump-zwieksza-presje-na-kube-hawana-wzmacnia-obrone",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Niedobory paliwa i przerwy w dostawach prądu wynikające z sankcji negatywnie wpływają na transport publiczny, szpitale oraz dostępność leków na wyspie.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/trump-zwieksza-presje-na-kube-hawana-wzmacnia-obrone",
+            "source_name": "OKO.press"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Polityka maksymalnej presji i blokada paliwowa ze strony USA uderzają bezpośrednio w najuboższych mieszkańców Kuby, pogłębiając kryzys humanitarny, problemy w ochronie zdrowia oraz braki w zaopatrzeniu podstawowych towarów.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/trump-zwieksza-presje-na-kube-hawana-wzmacnia-obrone",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [],
+        "timeline": [
+          "W styczniu Stany Zjednoczone nałożyły na Kubę blokadę na dostawy ropy naftowej w ramach zaostrzonej polityki sankcyjnej.",
+          "W grudniu amerykańskie wojsko przeprowadziło ćwiczenia morskie i desantowe na Karaibach, a media informowały o przygotowaniach do potencjalnych uderzeń.",
+          "Władze w Hawanie rozpoczęły prace nad aktualizacją planów obronnych, a prezydent USA zapowiedział decyzję odnośnie działań militarnych w ciągu kilku tygodni."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      }
+    ],
+    "secondary_topics": [
+      {
+        "topic_headline_pl": "Sytuacja polityczna i powrót obalonej liderki w Bangladeszu",
+        "summary_pl": "Deklaracje powrotu skazanej na śmierć byłą premier wywołują obawy przed eskalacją przemocy i destabilizacją kraju.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqj33m7vg8exo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/crn44yd9q1d5o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Skutki zjawiska El Niño w Ameryce Południowej",
+        "summary_pl": "Katastrofalne powodzie i osuwiska ziemi wywołane przez El Niño dotknęły Paragwaj oraz uwięziły górników w Boliwii, wymuszając operacje ratunkowe.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/c84gg2pgvzgzo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/el-nino-sieje-spustoszenie-w-paragwaju",
+            "role": "PERSPEKTYWA"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/24/bolivian-miners-trapped-by-el-nino-floods-rescued-after-two-days-underground",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rzadkie anomalie pogodowe w Australii",
+        "summary_pl": "Wystąpienie letnich opadów śniegu w Nowej Południowej Walii oraz trudne warunki meteorologiczne przyciągają uwagę naukowców i mediów.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cq399ndx0wwzo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/videos/cm799zrlxxx2o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/environment/2026/dec/25/mainland-australia-rare-christmas-snow-summer",
+            "role": "PERSPEKTYWA"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/australia-news/2026/dec/25/christmas-day-warnings-issued-to-avoid-dangerous-surf-on-nsw-beaches-amid-windy-wet-weather",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Atak terrorystyczny w Pakistanie",
+        "summary_pl": "Zamach samobójczy podczas pogrzebu w prowincji Chajber Pachtunchwa pociągnął za sobą liczne ofiary śmiertelne.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/c3j44v14x8wzo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wzrost zapotrzebowania na gotówkę w Kanadzie po ostrzeżeniach o cyberatakach",
+        "summary_pl": "Rządowe rekomendacje dotyczące posiadania fizycznej gotówki na wypadek awarii cyfrowej wywołały widoczną reakcję obywateli.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm5yyxqy7nrwo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kryzys polityczny w Belgii",
+        "summary_pl": "Orędzie króla Filipa wzywające do przezwyciężenia impasu po dymisji premiera rzuca światło na stabilność instytucjonalną kraju.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/c65yyrjn18vno?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Problemy techniczne podczas spaceru kosmicznego na ISS",
+        "summary_pl": "Awaria złącza na pompie chłodzącej zmusiła astronautów do interwencji w trudnych warunkach orbitujących.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6999rjzyrnlo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Zabójstwo działacza w RPA",
+        "summary_pl": "Śmierć znanego zimbabweńskiego aktywisty antyankcyjnego w Republice Południowej Afryki budzi napięcia regionalne.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cw0779pndgngo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Tradycyjna akcja śledzenia Mikołaja przez NORAD",
+        "summary_pl": "Udział prezydenta USA w tradycyjnym połączeniu z dziećmi w ramach programu NORAD Tracks Santa.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/videos/cmd99ngq5yz0o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rozwój przemysłu surogacji w Gruzji",
+        "summary_pl": "Gwałtowny wzrost liczby cirogacji po eskalacji konfliktu w Ukrainie stawia pytania o etyczne i prawne koszty procederu.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/georgia-s-surrogacy-industry-is-booming-but-at-what-cost/a-79629971?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Relacje Indii i Pakistanu pod koniec roku",
+        "summary_pl": "Wzajemne oskarżenia i dawne spory między Nowym Delhi a Islamabadem grożą eskalacją napięć w nadchodzącym roku.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/india-and-pakistan-close-2026-with-old-rows-new-accusations/a-80292177?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Sytuacja społeczna osób LGBTQ+ w Japonii",
+        "summary_pl": "Kampanie na rzecz praw mniejszości seksualnych w jedynym kraju G7 bez legalnych małżeństw jednopłciowych.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/why-japan-s-lgbtq-campaigners-see-resistance-as-progress/a-80292315?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Spadek pozycji irańskich uniwersytetów w rankingach",
+        "summary_pl": "Pogarszająca się jakość i izolacja akademicka w Iranie na tle politycznego zamrożenia perspektyw kraju.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/why-are-iran-s-top-universities-slipping-in-the-rankings/a-80270011?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Ograniczenia Starlink w Ukrainie a relacje z USA",
+        "summary_pl": "Przyznanie się SpaceX do ograniczeń w działaniu systemów łączności w Ukrainie w tle politycznych nacisków.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/spacex-przyznaje-ograniczylismy-starlink-w-ukrainie",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Perspektywy demokratyczne w Iranie w świetle analiz i głosów lokalnych aktywistów",
+        "summary_pl": "Krytyczne spojrzenie na ewentualne interwencje zbrojne oraz sytuację wewnętrzną opozycji w Iranie.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/abdollah-momeni-iranski-aktywista-z-iranu-dla-oko-press-wojna-nie-przyniesie-demokracji-wywiad-2",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Sytuacja społeczna rdzennych mieszkańców w USA",
+        "summary_pl": "Reportaż o problemach z dostępem do mieszkań, infrastruktury i opieki zdrowotnej w społecznościach rdzennych Amerykanów.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/obcy-u-siebie-reportaz-z-indianskiej-ameryki",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Prawa rodzin tęczowych i rozwój in vitro w Polsce",
+        "summary_pl": "Przełomowe orzeczenia sądowe w Polsce dotyczące uznawania zagranicznych małżeństw i aktów urodzenia par jednopłciowych.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/jak-zalozyc-rodzine-w-polsce-moj-tekst-roku",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Analiza sondaży wyborczych w Polsce",
+        "summary_pl": "Weryfikacja danych dotyczących poparcia dla koalicji rządzącej i stabilności politycznej w polskim parlamencie.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/wedlug-sondazu-wp-koalicja-zachowa-wladze-po-wyborach-tego-sobie-zyczy-tusk-my-sprawdzamy",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Problem niealimentacji i ochrony praw dzieci w Polsce",
+        "summary_pl": "Raporty na temat skali uchylania się od płacenia alimentów oraz systemowych zaniedbań państwa wobec potrzebujących dzieci.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/alimenty-to-obowiazek-nie-dobra-wola",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Tragiczny wypadek drogowy w Krzczonowie i tymczasowy areszt",
+        "summary_pl": "Reakcja wymiaru sprawiedliwości na przestępstwo popełnione przez kierowcę pod wpływem alkoholu, który złamał zakaz prowadzenia pojazdów.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/sad-zdecydowal-o-trzymiesiecznym-areszcie-dla-22-latka-po-tragedii-w-krzczonowie",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Odkrycie rzadkiej odmiany białej pandy w Chinach",
+        "summary_pl": "Dokumentacja unikalnego egzemplarza gigantycznej pandy pozbawionej czarnego umaszczenia, która dożyła dorosłości.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/25/rare-all-white-giant-panda-china-survival-adulthood",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Katastrofa łodzi u wybrzeży Tasmanii",
+        "summary_pl": "Tragiczny bilans poszukiwań zaginionych w wypadku morskim osób i dzieci na wschodnim wybrzeżu Tasmanii.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/australia-news/2026/dec/25/brothers-dead-bodies-of-three-children-located-search-missing-boat-bicheno-tasmania-ntwnfb",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Debata nad podatkiem od wyjazdu najbogatszych we Włoszech",
+        "summary_pl": "Propozycje rządu Giorgii Meloni dotyczące opodatkowania najbogatszych jednostek w obliczu rosnących nierówności społecznych.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/25/italy-exit-tax-super-rich-giorgia-meloni",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kontrowersje wokół budowy ambasady USA w Jerozolimie",
+        "summary_pl": "Krytyka amerykańskich inwestycji dyplomatycznych na spornym terytorium palestyńskim na Zachodnim Brzegu.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/25/alarm-at-us-building-new-jerusalem-embassy-on-palestinian-land",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Powolna odbudowa po powodziach w Nepalu",
+        "summary_pl": "Niezadowolenie mieszkańców z tempa pomocy rządowej dla ofiar katastrofalnych powodzi z ubiegłych miesięcy.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/25/nepal-flood-survivors-depair-slow-progress",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Opóźnienia płatności podatkowych w Wielkiej Brytanii",
+        "summary_pl": "Dane HMRC o miliardowych zaległościach podatkowych firm odzwierciedlają presję gospodarczą w kraju.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/politics/2026/dec/25/hmrc-overdue-tax-vat-paye",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rola sztucznej inteligencji w modernizacji administracji państwowej w UK",
+        "summary_pl": "Apole byłych urzędników państwowych o wykorzystanie sztucznej inteligencji do transformacji przestarzałych systemów IT w Whitehall.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/politics/2026/dec/25/gus-o-donnell-whitehall-civil-service-ai",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kontynuacja skandalu wokół Epsteina i perspektywy polityczne",
+        "summary_pl": "Oczekiwane napięcia polityczne w USA w 2027 roku wokół ujawniania akt związanych z Jeffreyem Epsteinem.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/25/epstein-scandal-2027-democrats-republicans",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wsparcie Pentagonu dla operacji deportacyjnych w USA",
+        "summary_pl": "Zatwierdzenie przez sekretarza obrony Pete'a Hegsetha wsparcia logistycznego wojska dla lotów deportacyjnych agencji ICE.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/24/hegseth-pentagon-support-for-ice-deportation-flights",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Apetyt na regulacje i nadzór nad rynkiem sztucznej inteligencji",
+        "summary_pl": "Wypowiedzi szefa OpenAI Sama Altmana wzywające do pilnych ram prawnych i federalnego nadzoru nad zaawansowanymi systemami AI.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/technology/2026/dec/24/openai-sam-altman-ai",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      }
+    ]
+  }
+}
