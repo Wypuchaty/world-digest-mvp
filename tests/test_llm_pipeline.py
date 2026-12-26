@@ -720,3 +720,40 @@ def test_run_pipeline_splits_primary_and_secondary_from_stage1() -> None:
     assert artifact.digest.secondary_topics[0].sources[0].source_url == articles[5].url
     assert artifact.digest.secondary_topics[0].sources[0].role == articles[5].role
     assert artifact.is_valid is True
+
+
+def test_run_pipeline_records_fallback_stage2_model() -> None:
+    art = _article("https://bbc.test/fb", title="Temat z fallbackiem")
+    stage1_resp = Stage1Selection(
+        clusters=[
+            TopicCluster(
+                working_title_pl="Klaster fallback",
+                rationale_pl="Test zapisu modelu fallbackowego.",
+                article_urls=[art.url],
+            )
+        ]
+    ).model_dump_json()
+    stage2_resp = TopicSynthesis(
+        topic_headline_pl="Synteza z modelu fallbackowego",
+        facts=[
+            CitedPoint(
+                text="Fakt.",
+                source_url=art.url,
+                source_name=art.source_name,
+            )
+        ],
+        coverage_status="FULL_TEXT",
+    ).model_dump_json()
+
+    client = FakeGeminiClient([stage1_resp, RuntimeError("503 unavailable"), stage2_resp])
+    artifact = run_pipeline(
+        [art],
+        client=client,
+        stage1_model="gemini-3.5-flash-lite",
+        stage2_model="gemini-3.8-flash",
+        enrich_full_text=False,
+        now_utc=FIXED_NOW,
+    )
+    assert artifact.stage1_model == "gemini-3.5-flash-lite"
+    assert artifact.stage2_model == "gemini-3.5-flash-lite"
+    assert len(artifact.digest.topics) == 1

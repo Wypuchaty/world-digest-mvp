@@ -294,3 +294,61 @@ def test_validate_digest_secondary_topics_limit_urls_and_microcopy() -> None:
     assert len(res.digest.secondary_topics) == 2
     assert len(res.digest.secondary_topics[0].sources) == 1
     assert res.digest.secondary_topics[0].sources[0].source_url == "https://bbc.test/1"
+
+
+def test_validate_digest_normalizes_source_name_and_role() -> None:
+    articles = [
+        _article("https://bbc.test/1", role="FAKT", coverage="FULL_TEXT", source_name="BBC News (World)"),
+        _article("https://guardian.test/1", role="PERSPEKTYWA", coverage="FULL_TEXT", source_name="The Guardian (World)"),
+    ]
+    digest = DigestOutput(
+        topics=[
+            TopicSynthesis(
+                topic_headline_pl="Test normalizacji nazw źródeł",
+                facts=[
+                    CitedPoint(
+                        text="Fakt testowy.",
+                        source_url="https://bbc.test/1",
+                        source_name="BBC",
+                    )
+                ],
+                left_perspective=[
+                    CitedPoint(
+                        text="Perspektywa testowa.",
+                        source_url="https://guardian.test/1",
+                        source_name="Guardian",
+                    )
+                ],
+                quotes=[
+                    CitedPoint(
+                        text="Dosłowny cytat.",
+                        source_url="https://bbc.test/1",
+                        source_name="Bbc News",
+                    )
+                ],
+                coverage_status="FULL_TEXT",
+            )
+        ],
+        secondary_topics=[
+            SecondaryTopic(
+                topic_headline_pl="Wątek dodatkowy",
+                summary_pl="Opis wątku.",
+                sources=[
+                    SecondarySource(
+                        source_name="Guardian UK",
+                        source_url="https://guardian.test/1",
+                        role="FAKT",
+                    )
+                ],
+            )
+        ],
+    )
+
+    res = validate_digest(digest, articles)
+    assert res.is_valid is True
+    assert res.digest.topics[0].facts[0].source_name == "BBC News (World)"
+    assert res.digest.topics[0].left_perspective is not None
+    assert res.digest.topics[0].left_perspective[0].source_name == "The Guardian (World)"
+    assert res.digest.topics[0].quotes[0].source_name == "BBC News (World)"
+    assert res.digest.secondary_topics[0].sources[0].source_name == "The Guardian (World)"
+    assert res.digest.secondary_topics[0].sources[0].role == "PERSPEKTYWA"

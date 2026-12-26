@@ -107,6 +107,7 @@ def validate_digest(
                     )
                 )
                 continue
+            point.source_name = art.source_name
             valid_facts.append(point)
             matched_articles.append(art)
         topic.facts = valid_facts
@@ -141,6 +142,7 @@ def validate_digest(
                         )
                     )
                     continue
+                point.source_name = art.source_name
                 valid_perspective.append(point)
                 matched_articles.append(art)
 
@@ -177,6 +179,7 @@ def validate_digest(
                         )
                     )
                     continue
+                point.source_name = art.source_name
                 valid_quotes.append(point)
                 matched_articles.append(art)
             topic.quotes = valid_quotes
@@ -248,6 +251,8 @@ def validate_digest(
                     )
                 )
                 continue
+            src.source_name = art.source_name
+            src.role = art.role
             valid_sources.append(src)
         sec_topic.sources = valid_sources
 

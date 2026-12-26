@@ -355,6 +355,7 @@ def synthesize_digest(
     retry_delay_sec: float = 1.5,
     call_timeout_sec: Optional[float] = 60.0,
     previous_context: Optional[list[dict[str, Any]]] = None,
+    model_tracker: Optional[dict[str, str]] = None,
 ) -> DigestOutput:
     if not selection.clusters:
         return DigestOutput(topics=[])
@@ -488,6 +489,9 @@ def synthesize_digest(
     if not topics and last_error is not None:
         raise last_error
 
+    if model_tracker is not None:
+        model_tracker["stage2_model"] = active_model
+
     return DigestOutput(topics=topics)
 
 
@@ -598,6 +602,7 @@ def run_pipeline(
             before_date=generated_at.date(),
         )
 
+    stage2_tracker: dict[str, str] = {}
     raw_digest = synthesize_digest(
         Stage1Selection(clusters=primary_clusters),
         pipeline_articles,
@@ -605,6 +610,7 @@ def run_pipeline(
         model=resolved_stage2,
         fallback_model=resolved_stage1,
         previous_context=resolved_previous_context,
+        model_tracker=stage2_tracker,
     )
     raw_digest.secondary_topics = _build_secondary_topics(
         secondary_clusters,
@@ -627,7 +633,7 @@ def run_pipeline(
         generated_at_utc=generated_at,
         window_hours=window_hours,
         stage1_model=resolved_stage1,
-        stage2_model=resolved_stage2,
+        stage2_model=stage2_tracker.get("stage2_model", resolved_stage2),
         input_article_count=len(articles),
         selected_cluster_count=len(selection.clusters),
         is_valid=validation.is_valid,

@@ -1,4 +1,4 @@
-var CACHE_NAME = "world-digest-v1";
+var CACHE_NAME = "world-digest-v2";
 var PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -41,12 +41,14 @@ self.addEventListener("fetch", function (event) {
   var url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  var isHtml =
+  var isNetworkFirst =
     request.mode === "navigate" ||
     url.pathname.endsWith(".html") ||
-    url.pathname.endsWith("/");
+    url.pathname.endsWith("/") ||
+    url.pathname.endsWith(".xml") ||
+    url.pathname.endsWith(".webmanifest");
 
-  if (isHtml) {
+  if (isNetworkFirst) {
     event.respondWith(
       fetch(request).then(function (response) {
         if (response && response.ok) {

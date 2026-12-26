@@ -505,8 +505,8 @@ def test_read_toggle_and_copy_markdown_markup_and_payload() -> None:
     assert 'aria-pressed="false"' in rendered
     assert "Przeczytane" in rendered
     assert 'data-action="copy-markdown"' in rendered
-    assert 'command="--copy-markdown"' in rendered
-    assert 'commandfor="story-1"' in rendered
+    assert 'command="--copy-markdown"' not in rendered
+    assert 'commandfor="story-1"' not in rendered
     assert "Kopiuj jako Markdown" in rendered
     assert '<span class="copy-status" role="status"></span>' in rendered
     assert "wd_read_" in rendered
@@ -885,7 +885,7 @@ def test_newsletter_export_cli_and_audhd(tmp_path: Path) -> None:
     assert render_newsletter_html(artifact) == content
 
 
-def test_typography_matches_kalkulator_wolnosci(tmp_path: Path) -> None:
+def test_mobile_first_audhd_typography(tmp_path: Path) -> None:
     html_path = save_digest_html(_sample_artifact(), output_dir=tmp_path)
     index_path = tmp_path / "index.html"
     assert index_path.is_file()
@@ -893,12 +893,62 @@ def test_typography_matches_kalkulator_wolnosci(tmp_path: Path) -> None:
     for page_path in (html_path, index_path):
         page_html = page_path.read_text(encoding="utf-8")
         css = _extract_style_block(page_html)
-        assert "font-size: 23px;" in css
-        assert "Plus Jakarta Sans" in css
+        assert "font-size: 100%;" in css
+        assert "font-size: 1.125rem;" in css
+        assert "font-size: 23px;" not in css
+        assert "Plus Jakarta Sans" not in css
+        assert "fonts.googleapis.com" not in page_html
         assert "Google Sans" in css
         assert re.search(r"font-style\s*:\s*italic", css, flags=re.IGNORECASE) is None
         assert "data-text-scale-pick" not in page_html
         assert "text-scale" not in page_html
+
+
+def test_rss_feed_limit_and_env_site_url(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    from datetime import timedelta
+    from src.renderer import IssueEntry, render_rss_feed
+
+    monkeypatch.setenv("WORLD_DIGEST_SITE_URL", "https://example.org/digest")
+    base_date = datetime(2026, 11, 1, tzinfo=timezone.utc).date()
+    entries = [
+        IssueEntry(
+            date_iso=(base_date + timedelta(days=offset)).isoformat(),
+            filename=f"digest_{(base_date + timedelta(days=offset)).isoformat()}.html",
+            path=tmp_path / f"digest_{(base_date + timedelta(days=offset)).isoformat()}.html",
+        )
+        for offset in range(35)
+    ]
+
+    rss_xml = render_rss_feed(entries)
+    root = ET.fromstring(rss_xml)
+    channel = root.find("channel")
+    assert channel is not None
+    assert channel.findtext("link") == "https://example.org/digest/"
+    items = channel.findall("item")
+    assert len(items) == 30
+    assert items[0].findtext("title") == f"World Digest — {(base_date + timedelta(days=34)).isoformat()}"
+
+
+def test_run_cli_handles_timeout_error(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setattr(run_cli, "load_sources", lambda _path: [])
+    monkeypatch.setattr(
+        run_cli,
+        "fetch_all_feeds",
+        lambda _sources, **_kwargs: (_ for _ in ()).throw(TimeoutError("Limit czasu RSS")),
+    )
+
+    exit_code = run_cli.main(["--output-dir", str(tmp_path), "--no-open"])
+    assert exit_code == 1
+    captured = capsys.readouterr()
+    assert "Błąd uruchomienia:" in captured.err
+    assert "Limit czasu RSS" in captured.err
 
 
 def test_render_more_stories_section_audhd_and_newsletter() -> None:

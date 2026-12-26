@@ -26,8 +26,8 @@ Lokalny agregator i syntezator wiadomości ze świata po polsku (MVP), zaprojekt
 ## Architektura docelowa (Wariant A)
 Statyczny HTML generowany lokalnym skryptem Pythona (`output/digest_YYYY-MM-DD.html`) i otwierany w domyślnej przeglądarce.
 - LLM: Google Gemini API (`google-genai`), zmienna `GEMINI_API_KEY` w `.env`.
-  - Etap 1 (selekcja): `gemini-2.5-flash-lite`
-  - Etap 2 (synteza + JSON Schema): `gemini-2.5-flash` (lub `gemini-2.5-pro`)
+  - Etap 1 (selekcja): `gemini-3.5-flash-lite`
+  - Etap 2 (synteza + JSON Schema): `gemini-3.8-flash` (konfigurowalne przez `.env`)
 
 ## Status faz
 - **Faza 0 / Proof of Concept:** weryfikacja 8 kanałów RSS (`FULL_TEXT` vs `SNIPPET_ONLY`) + 1 testowe przejście lejka LLM z walidacją `JSON Schema` i blokadą `left_perspective: null`.

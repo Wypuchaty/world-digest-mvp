@@ -6,6 +6,8 @@ import webbrowser
 from pathlib import Path
 from typing import Optional
 
+import httpx
+
 from src.fetcher import SOURCES_PATH, fetch_all_feeds, load_sources
 from src.llm_pipeline import (
     DEFAULT_MAX_SECONDARY_TOPICS,
@@ -151,9 +153,15 @@ def main(argv: Optional[list[str]] = None) -> int:
         if not args.no_open:
             webbrowser.open(html_path.resolve().as_uri())
         return 0
-    except (RuntimeError, FileNotFoundError, ValueError) as exc:
+    except (RuntimeError, FileNotFoundError, ValueError, TimeoutError, OSError, httpx.HTTPError) as exc:
         print(f"Błąd uruchomienia: {exc}", file=sys.stderr)
         return 1
+    except Exception as exc:
+        exc_module = type(exc).__module__
+        if exc_module.startswith("google.genai"):
+            print(f"Błąd uruchomienia: {exc}", file=sys.stderr)
+            return 1
+        raise
 
 
 if __name__ == "__main__":

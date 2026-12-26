@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import shutil
 import xml.etree.ElementTree as ET
@@ -20,6 +21,11 @@ DEFAULT_ARCHIVE_TEMPLATE_PATH = ROOT / "templates" / "index.html"
 DEFAULT_PWA_DIR = ROOT / "templates" / "pwa"
 DEFAULT_OUTPUT_DIR = ROOT / "output"
 DEFAULT_SITE_URL = "https://wypuchaty.github.io/world-digest-mvp/"
+DEFAULT_RSS_MAX_ITEMS = 30
+
+
+def _resolve_site_url(site_url: Optional[str] = None) -> str:
+    return (site_url or os.getenv("WORLD_DIGEST_SITE_URL", "")).strip() or DEFAULT_SITE_URL
 
 _PWA_ASSET_FILES = (
     "manifest.webmanifest",
@@ -458,9 +464,8 @@ def _render_story(
         '<button type="button" class="story-action-btn" data-action="toggle-read" '
         f'data-story-id="{story_id}" aria-pressed="false">Przeczytane</button>'
         '<span class="copy-control">'
-        '<button type="button" class="story-action-btn" command="--copy-markdown" '
-        f'commandfor="{story_id}" data-action="copy-markdown" '
-        f'data-story-id="{story_id}">Kopiuj jako Markdown</button>'
+        '<button type="button" class="story-action-btn" '
+        f'data-action="copy-markdown" data-story-id="{story_id}">Kopiuj jako Markdown</button>'
         '<span class="copy-status" role="status"></span>'
         "</span>"
         "</div>"
@@ -1021,9 +1026,11 @@ def _load_artifact_for_issue(entry: IssueEntry) -> Optional[DigestArtifact]:
 def render_rss_feed(
     issues: list[IssueEntry],
     *,
-    site_url: str = DEFAULT_SITE_URL,
+    site_url: Optional[str] = None,
+    max_items: int = DEFAULT_RSS_MAX_ITEMS,
 ) -> str:
-    base_url = site_url if site_url.endswith("/") else f"{site_url}/"
+    resolved_site_url = _resolve_site_url(site_url)
+    base_url = resolved_site_url if resolved_site_url.endswith("/") else f"{resolved_site_url}/"
     feed_url = urljoin(base_url, "feed.xml")
     atom_ns = "http://www.w3.org/2005/Atom"
     ET.register_namespace("atom", atom_ns)
@@ -1043,6 +1050,8 @@ def render_rss_feed(
     )
 
     ordered = sorted(issues, key=lambda item: item.date_iso, reverse=True)
+    if max_items > 0:
+        ordered = ordered[:max_items]
     if ordered:
         latest_dt = datetime.strptime(ordered[0].date_iso, "%Y-%m-%d").replace(
             hour=6, minute=30, tzinfo=timezone.utc
@@ -1094,12 +1103,13 @@ def write_rss_feed(
     issues: list[IssueEntry],
     output_dir: Path,
     *,
-    site_url: str = DEFAULT_SITE_URL,
+    site_url: Optional[str] = None,
+    max_items: int = DEFAULT_RSS_MAX_ITEMS,
 ) -> Path:
     output_dir.mkdir(parents=True, exist_ok=True)
     feed_path = output_dir / "feed.xml"
     feed_path.write_text(
-        render_rss_feed(issues, site_url=site_url),
+        render_rss_feed(issues, site_url=site_url, max_items=max_items),
         encoding="utf-8",
     )
     return feed_path
@@ -1267,7 +1277,8 @@ def sync_archive_and_navigation(
     *,
     archive_template_path: Path = DEFAULT_ARCHIVE_TEMPLATE_PATH,
     pwa_dir: Path = DEFAULT_PWA_DIR,
-    site_url: str = DEFAULT_SITE_URL,
+    site_url: Optional[str] = None,
+    max_rss_items: int = DEFAULT_RSS_MAX_ITEMS,
 ) -> Path:
     output_dir.mkdir(parents=True, exist_ok=True)
     issues = scan_digest_issues(output_dir)
@@ -1300,7 +1311,7 @@ def sync_archive_and_navigation(
     index_path = output_dir / "index.html"
     index_html = render_archive_index_html(issues, template_path=archive_template_path)
     index_path.write_text(index_html, encoding="utf-8")
-    write_rss_feed(issues, output_dir, site_url=site_url)
+    write_rss_feed(issues, output_dir, site_url=site_url, max_items=max_rss_items)
     _copy_pwa_assets(output_dir, pwa_dir=pwa_dir)
     return index_path
 
