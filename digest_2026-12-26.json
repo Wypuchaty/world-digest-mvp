@@ -1,0 +1,635 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-26T07:08:14.460818Z",
+  "window_hours": 24,
+  "stage1_model": "gemini-3.5-flash-lite",
+  "stage2_model": "gemini-3.5-flash-lite",
+  "input_article_count": 51,
+  "selected_cluster_count": 30,
+  "is_valid": true,
+  "issues": [],
+  "feed_statuses": [
+    {
+      "id": "bbc_world",
+      "name": "BBC News (World)",
+      "role": "FAKT",
+      "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "http_status": 200,
+      "total_entries": 23,
+      "last_24h": 11,
+      "avg_chars": 112,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "dw_world",
+      "name": "Deutsche Welle (DW)",
+      "role": "FAKT",
+      "rss_url": "https://rss.dw.com/xml/rss-en-world",
+      "http_status": 200,
+      "total_entries": 12,
+      "last_24h": 5,
+      "avg_chars": 184,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "osw",
+      "name": "Ośrodek Studiów Wschodnich (OSW)",
+      "role": "FAKT",
+      "rss_url": "https://www.osw.waw.pl/rss.xml",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 0,
+      "avg_chars": 436,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "demagog",
+      "name": "Demagog",
+      "role": "FAKT",
+      "rss_url": "https://demagog.org.pl/feed/",
+      "http_status": 200,
+      "total_entries": 30,
+      "last_24h": 0,
+      "avg_chars": 3428,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "krytyka_polityczna",
+      "name": "Krytyka Polityczna",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://krytykapolityczna.pl/feed/",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 0,
+      "avg_chars": 300,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "oko_press",
+      "name": "OKO.press",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://oko.press/feed",
+      "http_status": 200,
+      "total_entries": 96,
+      "last_24h": 13,
+      "avg_chars": 343,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "guardian_world",
+      "name": "The Guardian (World)",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://www.theguardian.com/world/rss",
+      "http_status": 200,
+      "total_entries": 45,
+      "last_24h": 20,
+      "avg_chars": 579,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "jacobin",
+      "name": "Jacobin",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://jacobin.com/feed",
+      "http_status": 200,
+      "total_entries": 20,
+      "last_24h": 2,
+      "avg_chars": 15540,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    }
+  ],
+  "digest": {
+    "topics": [
+      {
+        "topic_headline_pl": "Wznowienie rosyjskich ataków na Ukrainę po wygaśnięciu świątecznego rozejmu",
+        "summary_pl": "Po wygaśnięciu dwudniowego świątecznego zawieszenia broni Rosja przeprowadziła zmasowane ataki rakietowe i dronowe na Ukrainę, uszkadzając infrastrukturę krytyczną. W Kijowie w wyniku uderzeń rannych zostało co najmniej 11 osób, a wschodnia część miasta została pozbawiona dostaw wody.",
+        "context_pl": "Władze w Moskwie odrzuciły apele Kijowa oraz europejskich sojuszników o przedłużenie świątecznego rozejmu wynegocjowanego przy udziale Stanów Zjednoczonych, co prowadzi do natychmiastowej eskalacji działań wojennych.",
+        "facts": [
+          {
+            "text": "W nocnym ataku rakietowym na Kijów rannych zostało co najmniej 11 osób, a w uszkodzonym obiekcie infrastrukturalnym przerwano dostawy wody na całej lewej stronie Dniepru.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Prezydent Władimir Putin odrzucił w wywiadzie ukraińską propozycję przedłużenia świątecznego zawieszenia broni, powołując się na wcześniejsze ustalenia z Donaldem Trumpem.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwie-osoby-zginely-w-rosyjskich-atakach-na-ukraine-w-wigilie",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "W trakcie trwania rozejmu w obwodach donieckim i zaporoskim odnotowano ofiary śmiertelne w wyniku rosyjskich ataków dronowych na cywilów.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Mieszkańcy ukraińskich miast, takich jak Cherson, zmagają się z dramatycznymi warunkami humanitarnymi, gdy rosyjskie wojska kontynuują uderzenia w budynki mieszkalne nawet w okresie świątecznym, pozostawiając ludność cywilną w ciągłym poczuciu zagrożenia.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwie-osoby-zginely-w-rosyjskich-atakach-na-ukraine-w-wigilie",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "Specialists are working to restore water supply to Kyiv residents",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Jaki rozejm? (...) [Putin] mówi o zawieszeniu broni, a zaraz potem zaczyna bombardować. Jestem w szoku",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/dwie-osoby-zginely-w-rosyjskich-atakach-na-ukraine-w-wigilie",
+            "source_name": "OKO.press"
+          }
+        ],
+        "timeline": [
+          "Wprowadzenie dwudniowego świątecznego zawieszenia broni wynegocjowanego przez Stany Zjednoczone.",
+          "Wzajemne oskarżenia obu stron o liczne naruszenia rozejmu na linii frontu oraz odrzucenie przez Moskwę propozycji przedłużenia przerwy w walkach.",
+          "Wygaśnięcie rozejmu i natychmiastowe wznowienie zmasowanych ataków rakietowych oraz dronowych na Kijów i inne regiony Ukrainy."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Świąteczny rozejm oficjalnie wygasł, co doprowadziło do natychmiastowego wznowienia zmasowanych uderzeń rakietowych na Kijów i odcięcia dostaw wody.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Konsekwencje naruszenia fińskiej przestrzeni powietrznej i reakcja NATO",
+        "summary_pl": "Prezydent Finlandii Alexander Stubb poinformował, że obiekt, który naruszył fińską przestrzeń powietrzną, to z dużym prawdopodobieństwem rosyjski pocisk manewrujący Ch-101. W odpowiedzi na incydent Sekretarz Generalny NATO Mark Rutte zapowiedział dalsze wzmacnianie wschodniej flanki sojuszu.",
+        "context_pl": "Incydent w Finlandii wpisuje się w serię naruszeń przestrzeni powietrznej państw NATO przez obiekty powiązane z rosyjską wojną w Ukrainie oraz rosnącą aktywność rosyjskich służb wywiadowczych w Europie.",
+        "facts": [
+          {
+            "text": "Obiekt, który naruszył fińską przestrzeń powietrzną, to z dużym prawdopodobieństwem rosyjski pocisk manewrujący Ch-101 zawierający materiały wybuchowe.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosyjska-rakieta-nad-finlandia-to-byl-najpewniej-ch-101",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Fińskie siły powietrzne zestrzeliły bezzałogowy obiekt w regionie Ostrobotni, a myśliwce F/A-18 Hornet śledziły go przez cały czas pobytu w przestrzeni powietrznej kraju.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosyjska-rakieta-nad-finlandia-to-byl-najpewniej-ch-101",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Sekretarz generalny NATO Mark Rutte zadeklarował solidarność z Finlandią oraz zapowiedział dalsze wzmacnianie obrony wzdłuż wschodniej flanki sojuszu.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosyjska-rakieta-nad-finlandia-to-byl-najpewniej-ch-101",
+            "source_name": "OKO.press"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Prezydent Finlandii Alexander Stubb podkreślił, że rosyjska wojna napastnicza przeciwko Ukrainie prowadzi do nieodpowiedzialnych i niebezpiecznych incydentów, a ryzyko niezamierzonej eskalacji w Europie jest realne.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosyjska-rakieta-nad-finlandia-to-byl-najpewniej-ch-101",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Zachodnie służby wywiadowcze ostrzegają przed nasileniem rosyjskich działań hybrydowych i aktów sabotażu wymierzonych w europejskie państwa wspierające Ukrainę.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosyjska-rakieta-nad-finlandia-to-byl-najpewniej-ch-101",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "Finlandia nie stoi w obliczu zagrożenia militarnego. Niemniej jednak incydent ten był niezwykle poważny i bezprecedensowy",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosyjska-rakieta-nad-finlandia-to-byl-najpewniej-ch-101",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Chociaż fińskie siły powietrzne bezpiecznie i skutecznie przechwyciły to zagrożenie, jest to kolejny niebezpieczny incydent wynikający z wojny prowadzonej przez Rosję przeciwko Ukrainie.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosyjska-rakieta-nad-finlandia-to-byl-najpewniej-ch-101",
+            "source_name": "OKO.press"
+          }
+        ],
+        "timeline": [
+          "Fińskie siły powietrzne śledziły obiekt w przestrzeni powietrznej i zestrzeliły go w regionie Ostrobotni.",
+          "Prezydent Finlandii Alexander Stubb poinformował, że zestrzelony obiekt to rosyjski pocisk Ch-101.",
+          "Sekretarz generalny NATO zapowiedział wzmocnienie bezpieczeństwa wzdłuż wschodniej flanki."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Ostrzeżenia polityków i przywódców religijnych przed zagrożeniami ze strony sztucznej inteligencji",
+        "summary_pl": "Papież Leon oraz król Karol III w swoich świątecznych wystąpieniach publicznych wyrazili obawy dotyczące zagrożeń etycznych i społecznych wynikających z rozwoju sztucznej inteligencji. Papież zwrócił uwagę na problem w trakcie przemówienia do około 25 000 wiernych na placu Świętego Piotra, natomiast brytyjski monarcha nagrał swoje orędzie w Highgrove House.",
+        "context_pl": "Wypowiedzi przywódców wpisują się w globalną debatę nad regulacją technologii oraz granicami jej wykorzystania kosztem wartości ludzkich.",
+        "facts": [
+          {
+            "text": "Papież Leon poruszył kwestię zagrożeń ze strony sztucznej inteligencji podczas tradycyjnego orędzia bożonarodzeniowego.",
+            "source_url": "https://www.theguardian.com/world/2026/dec/25/pope-leo-laments-darkness-of-wars-warns-ai-risks-christmas-message",
+            "source_name": "The Guardian (World)"
+          },
+          {
+            "text": "W wystąpieniu papieża na placu Świętego Piotra wzięło udział szacunkowo 25 000 osób.",
+            "source_url": "https://www.theguardian.com/world/2026/dec/25/pope-leo-laments-darkness-of-wars-warns-ai-risks-christmas-message",
+            "source_name": "The Guardian (World)"
+          },
+          {
+            "text": "Król Karol III w świątecznym orędziu stwierdził, że sztuczna inteligencja niesie ze sobą potencjał zarówno wielkiego dobra, jak i wielkiej szkody.",
+            "source_url": "https://www.theguardian.com/uk-news/2026/dec/25/kings-christmas-address-warns-against-letting-white-heat-of-ai-eclipse-light-of-humanity",
+            "source_name": "The Guardian (World)"
+          },
+          {
+            "text": "Brytyjski monarcha nagrał swoje pierwsze orędzie sezonowe w Highgrove House.",
+            "source_url": "https://www.theguardian.com/uk-news/2026/dec/25/kings-christmas-address-warns-against-letting-white-heat-of-ai-eclipse-light-of-humanity",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Wypowiedzi przywódców religijnych i państwowych akcentują konieczność ochrony godności ludzkiej oraz wartości społecznych przed dominacją bezosobowych algorytmów i technologii.",
+            "source_url": "https://www.theguardian.com/uk-news/2026/dec/25/kings-christmas-address-warns-against-letting-white-heat-of-ai-eclipse-light-of-humanity",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "The king has said artificial intelligence has the potential for “tremendous good and also for great harm”",
+            "source_url": "https://www.theguardian.com/uk-news/2026/dec/25/kings-christmas-address-warns-against-letting-white-heat-of-ai-eclipse-light-of-humanity",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "timeline": [],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "SNIPPET_ONLY"
+      },
+      {
+        "topic_headline_pl": "Zimowe burze paraliżują Stany Zjednoczone w okresie świątecznym",
+        "summary_pl": "Potężne zimowe burze nawiedziły środkową i wschodnią część Stanów Zjednoczonych w okresie świątecznym, powodując odcięcie prądu dla setek tysięcy domów oraz masowe opóźnienia i odwołania lotów. Służby meteorologiczne i operatorzy energetyczni skierowali dodatkowe ekipy do usuwania awarii, podczas gdy linie lotnicze zmagały się z największym ruchem od dwóch dekad.",
+        "context_pl": "Gwałtowne zjawiska pogodowe zbiegły się z najintensywniejszym sezonem podróżnych w USA od dwudziestu lat, co doprowadziło do poważnych zakłóceń transportowych i zmusiło miliony obywateli do zmiany planów.",
+        "facts": [
+          {
+            "text": "Około 150 000 klientów na Wschodnim Wybrzeżu USA pozostało bez zasilania elektrycznego w czwartek po południu.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Więcej niż 2 600 lotów zostało opóźnionych, a 400 odwołanych w skali całego kraju.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Samolot linii Delta Air Lines z 190 pasażerami na pokładzie zszedł z drogi kołowania na lotnisku w Minneapolis-St. Paul z powodu warunków zamieciowych.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Wskazano na trudne warunki bytowe setek tysięcy gospodarstw domowych w północno-wschodnich stanach, które w okresie świątecznym zostały pozbawione zasilania oraz zmierziły się z zagrożeniem powodziowym i gwałtownym spadkiem temperatur.",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/25/us-winter-storm-christmas",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "Strong thunderstorms through Christmas",
+            "source_url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "Przewoźnicy i agencje federalne odnotowały rekordowy ruch lotniczy obejmujący ponad 300 tysięcy planowanych lotów w okresie świątecznym.",
+          "Front burzowy przyniósł gwałtowne opady śniegu, deszczu i silny wiatr, wywołując masowe przerwy w dostawach prądu oraz incydenty transportowe.",
+          "Służby meteorologiczne wydały ostrzeżenia przed powodziami i nagłym załamaniem pogody, a prognozy zaczęły zapowiadać spadek temperatur poniżej średniej dla miliona mieszkańców."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Sytuacja pogodowa w USA uległa dalszemu zaostrzeniu w dzień świąteczny, powodując wzrost liczby przerw w dostawie prądu i dalsze zakłócenia w komunikacji lotniczej.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Kongres USA odrzucił weto prezydenta w sprawie ustawy o jawności akt dotyczących Epsteina",
+        "summary_pl": "Kongres Stanów Zjednoczonych odrzucił weto prezydenta Donalda Trumpa wobec ustawy Epstein Files Transparency Act II. Izba Reprezentantów głosowała w stosunku 415 do 5, a Senat 98 do 1, co oznacza największe przełamanie weta w nowoczesnej historii USA.",
+        "context_pl": "Eksperci polityczni i prawni wskazują, że wyborcy oczekują konkretnych rezultatów po uchwaleniu ustawy, a spór wokół ujawnienia dokumentów będzie kontynuowany w 2027 roku.",
+        "facts": [
+          {
+            "text": "Prezydent Donald Trump zawetował ustawę nakazującą ujawnienie kolejnych akt śledczych w sprawie Jeffreya Epsteina 16 grudnia.",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/25/epstein-scandal-2027-democrats-republicans",
+            "source_name": "The Guardian (World)"
+          },
+          {
+            "text": "Izba Reprezentantów odrzuciła weto prezydenta większością 415 głosów przeciwko 5.",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/25/epstein-scandal-2027-democrats-republicans",
+            "source_name": "The Guardian (World)"
+          },
+          {
+            "text": "Senat przegłosował odrzucenie weta stosunkiem głosów 98 do 1.",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/25/epstein-scandal-2027-democrats-republicans",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Demokraci przechodzą do ofensywy politycznej, podczas gdy Republikanie potencjalnie odrzucają postawę Donalda Trumpa, który wydaje się zdeterminowany, aby blokować publikację kolejnych akt.",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/25/epstein-scandal-2027-democrats-republicans",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "quotes": [],
+        "timeline": [
+          "16 grudnia prezydent Donald Trump zawetował ustawę Epstein Files Transparency Act II.",
+          "Kongres USA przeprowadził głosowanie nad przełamaniem weta prezydenta.",
+          "Izba Reprezentantów i Senat odrzuciły weto w głosowaniach ponadpartyjnych."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "SNIPPET_ONLY"
+      }
+    ],
+    "secondary_topics": [
+      {
+        "topic_headline_pl": "Chińskie ostrzeżenie przed globalnym chaosem gospodarczym z powodu amerykańskich przepisów o chipach",
+        "summary_pl": "Krytyka amerykańskiego ustawodawstwa półprzewodnikowego przez Chiny podnosi ryzyko eskalacji handlowej i pogłębienia napięć technologicznych na linii Waszyngton-Pekin.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Tragiczny pożar domu opieki w Brazylii",
+        "summary_pl": "Śmierć kilkunastu starszych osób w pożarze na południu kraju wywołała lokalną żałobę oraz śledztwo w sprawie przestrzegania norm bezpieczeństwa w placówkach opiekuńczych.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmy5530nvexxo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/26/deadly-retirement-home-fire-brazil",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Śledztwo w sprawie śmierci japońskiego żołnierza i przyznanie się do błędów komunikacyjnych",
+        "summary_pl": "Przypadek śmierci wojskowego podczas treningu ujawnił poważne problemy strukturalne i komunikacyjne w japońskich siłach zbrojnych.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwy88y54lv9jo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Ofiary śmiertelne i poszukiwania zaginionych po osunięciach ziemi w Ekwadorze",
+        "summary_pl": "Ekstremalne opady deszczu doprowadziły do katastrofalnych lawin błotnych w prowincji Esmeraldas, co zmusiło władze do podjęcia szerokich działań ratunkowych.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/videos/cklyyvr00yvpo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Eskalacja napięć w relacjach amerykańsko-kubańskich",
+        "summary_pl": "Nowe sankcje gospodarcze oraz groźby działań militarnych ze strony administracji USA doprowadziły do gwałtownego pogorszenia sytuacji dyplomatycznej z Kubą.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Państwowe finansowanie popkultury w Arabii Saudyjskiej a kwestia legitymizacji władz",
+        "summary_pl": "Rozwój saudyjskiej sceny muzycznej w ramach strategii Vision 2030 budzi pytania o instrumentalne wykorzystywanie kultury do ocieplania wizerunku autorytarnego państwa.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/saudi-pop-music-is-thriving-but-for-the-right-reasons/a-80036013?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kontrowersyjna polityka antyaborcyjna w Rosji w obliczu spadku wskaźników urodzeń",
+        "summary_pl": "Ogromne inwestycje państwowe w projekty antyaborcyjne stanowią odpowiedź Moskwy na najniższy wskaźnik urodzeń w kraju od dwóch stuleci.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/falling-birth-rates-russia-s-controversial-anti-abortion-drive/a-80111404?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Napięcia w Bangladeszu w obliczu spekulacji o powrocie byłej premier Sheikh Hasina",
+        "summary_pl": "Perspektywa powrotu polityk do kraju wywołała falę protestów i społecznych niepokojów, szczególnie w jej tradycyjnym bastione politycznym.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/bangladesh-braces-for-possible-return-of-ex-pm-sheikh-hasina/a-80295739?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Brak rozliczeń i sprawiedliwości dla ofiar protestów w Iranie",
+        "summary_pl": "Upływający rok od krwawego stłumienia masowych protestów w Iranie przypomina o trwającym bezprawiu i brutalnej represji ze strony reżimu.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/iran-victims-without-justice-one-year-after-protests/a-80295560?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/abdollah-momeni-iranski-aktywista-z-iranu-dla-oko-press-wojna-nie-przyniesie-demokracji-wywiad-2",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rozwój przemysłu surogacji w Gruzji i jego społeczne koszty",
+        "summary_pl": "Przekształcenie Gruzji w regionalny hub surogacji po 2022 roku rodzi poważne pytania natury etycznej, prawnej i społecznej.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/georgia-s-surrogacy-industry-is-booming-but-at-what-cost/a-79629971?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Ujawnienie roli Mariusza Patrowicza w aferze giełdy kryptowalut zondacrypto",
+        "summary_pl": "Dziennikarskie śledztwo odkrywa mechanizmy finansowe i przepływy kapitałowe stojące za transakcjami udziałowymi w polskiej giełdzie kryptowalutowej.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/w-mediach-opowiada-ze-nie-sprowadzil-rosjan-do-zondacrypto-ujawniamy-prawdziwa-role-patrowicza-2",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Obecność dawnych członków grup neonazistowskich we władzach Saksonii-Anhalt",
+        "summary_pl": "Kontrowersje wokół personalnych decyzji nowego rządu landowego w Niemczech oraz usuwania kluczowych deklaracji lojalności konstytucyjnej.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/byli-czlonkowie-neonazistowskich-grup-w-rzadzie-saksonii-anhalt",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Katastrofa infrastrukturalna w Dudince za kołem polarnym w Rosji",
+        "summary_pl": "Zamarznięcie i popękanie rur po awarii zasilania w syberyjskim mieście doprowadziło do ogłoszenia stanu wyjątkowego i zaangażowania centralnych władz.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/katastrofa-w-dudince-za-kolem-polarnym-w-rosji-pekly-rury",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kryzys kordonu sanitarnego i relacje demokratycznych partii ze skrajną prawicą w Europie",
+        "summary_pl": "Debata nad dopuszczalnością współpracy ze skrajną prawicą dotyka fundamentów stabilności systemów demokratycznych w Europie i Polsce.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/czy-mozna-wspolrzadzic-ze-skrajna-prawica-czym-jest-kordon-sanitarny-i-dlaczego-sie-kruszy",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rekordowe zarobki lekarskie w polskim szpitalu publicznym w Kaliszu",
+        "summary_pl": "Ujawnienie wielomilionowych rocznych zarobków kadry medycznej na kontraktach stawia na nowo problem efektywności wydatkowania środków w publicznej służbie zdrowia.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/4-mln-zl-w-ciagu-roku-tyle-zarobil-lekarz-w-kaliszu",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kryzys klimatyczny i humanitarny w Paragwaju wywołany zjawiskiem El Niño",
+        "summary_pl": "Ogłoszenie stanu katastrofy przez prezydenta Paragwaju i dotknięcie setek tysięcy obywateli pokazuje skalę globalnych skutków anomalii pogodowych.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/el-nino-sieje-spustoszenie-w-paragwaju",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Ograniczenie działania systemów Starlink w Ukrainie w tle sporów politycznych",
+        "summary_pl": "Przyznanie się SpaceX do restrykcji w dostępie do terminali ukazuje podatność infrastruktury krytycznej na naciski polityczne i relacje dyplomatyczne.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/spacex-przyznaje-ograniczylismy-starlink-w-ukrainie",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Ograniczone wznowienie ruchu samochodowego przez most krymski",
+        "summary_pl": "Moskwa przywraca ruch wyłącznie dla aut osobowych na specjalnych zasadach, co nie rozwiązuje problemów z logistycznym zaopatrzeniem okupowanego półwyspu.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/moskwa-wznowila-tymczasowo-ruch-samochodowy-przez-most-krymski",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Ekstremalne zjawiska pogodowe i anomalie klimatyczne w Australii",
+        "summary_pl": "Zbieg rzadkich opadów śniegu w środku lata, rekordowo chłodnych dni oraz zagrożenia cyklonowego w stanie Queensland wskazuje na nasilenie niestabilności pogodowej.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/australia-news/2026/dec/26/more-wild-weather-on-way-for-australias-south-east-as-queensland-braces-for-cyclone",
+            "role": "PERSPEKTYWA"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/environment/2026/dec/25/mainland-australia-rare-christmas-snow-summer",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wzajemne uznanie marynarki wojennej Australii za organizację terrorystyczną przez Iran",
+        "summary_pl": "Dyplomatyczna retorsja Teheranu w odpowiedzi na sankcje przeciwko Gwardii Rewolucyjnej pogłębia kryzys w relacjach międzynarodowych.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/australia-news/2026/dec/26/iran-designates-australian-navy-as-terrorist-organisation-in-political-retaliation-ntwnfb",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Regulacje cyfrowe i wyzwania technologiczne w Australii",
+        "summary_pl": "Doświadczenia Australii z pierwszym na świecie zakazem korzystania z mediów społecznościowych przez niepełnoletnich oraz rosnąca fala cyberataków wyznaczają globalne trendy regulacyjne.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/australia-news/2026/dec/26/from-world-first-teen-social-media-ban-to-ai-fuelled-cyber-attacks-australia-faces-2027-in-tech-turmoil",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Włoskie miasto przyznaje pszczołom status czujących istot prawnych",
+        "summary_pl": "Pionierska inicjatywa gminna w Europie, wzorowana na projektach z Ameryki Południowej, zmienia podejście do praw zwierząt i ochrony ekosystemów.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/environment/2026/dec/25/italy-town-votes-bees-rights-first-europe",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kryzys w brytyjskiej służbie zdrowia NHS i masowe opóźnienia w leczeniu onkologicznym",
+        "summary_pl": "Niewywiązanie się zdecydowanej większości szpitali w Anglii z kluczowych wskaźników czasu oczekiwania na leczenie raka wywołało debatę o kondycji publicznej opieki zdrowotnej.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/society/2026/dec/25/hospitals-england-missing-key-cancer-target",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Przedłużenie moratoria na nowe centra danych w stanie Nowy Jork",
+        "summary_pl": "Decyzja gubernator Kathy Hochul o wstrzymaniu budowy wielkich centrów danych do końca 2027 roku stanowi odpowiedź na ogromne zapotrzebowanie energetyczne branży AI.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/25/new-york-kathy-hochul-datacenters",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kontrowersyjna nominacja w Pentagonie dotycząca polityki religijnej",
+        "summary_pl": "Decyzja sekretarza obrony Pete'a Hegsetha o powołaniu działacza obwinianego o kontrowersyjne wypowiedzi na stanowisko w resorcie wywołała oskarżenia o nadużycie władzy.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/25/hegseth-pentagon-religious-affairs",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      }
+    ]
+  }
+}
