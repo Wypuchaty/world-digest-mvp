@@ -1,0 +1,2283 @@
+<!doctype html>
+<html lang="pl" data-theme="light-soft" data-density="full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var VALID = ["light-soft", "light-high", "dark-soft", "dark-high"];
+      var META_BG = {
+        "light-soft": "#FAF7F2",
+        "light-high": "#F7F4EE",
+        "dark-soft": "#1A1E22",
+        "dark-high": "#121518"
+      };
+      var theme = "light-soft";
+      try {
+        var stored = localStorage.getItem("wd_theme");
+        if (stored && VALID.indexOf(stored) !== -1) {
+          theme = stored;
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          theme = "dark-soft";
+        }
+      } catch (e) {
+        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          theme = "dark-soft";
+        }
+      }
+      var isDark = theme.indexOf("dark") === 0;
+      document.documentElement.dataset.theme = theme;
+      var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+      if (schemeMeta) schemeMeta.content = isDark ? "dark" : "light";
+      var colorMeta = document.querySelector('meta[name="theme-color"]');
+      if (colorMeta) colorMeta.content = META_BG[theme];
+
+      var density = "full";
+      try {
+        var storedDensity = localStorage.getItem("wd_density");
+        if (storedDensity === "full" || storedDensity === "scan") {
+          density = storedDensity;
+        }
+      } catch (e) {}
+      document.documentElement.dataset.density = density;
+    })();
+  </script>
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="World Digest RSS" href="feed.xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FAF7F2'/%3E%3Crect x='5' y='7' width='22' height='4' rx='2' fill='%233D5A73'/%3E%3Crect x='5' y='14' width='16' height='3' rx='1.5' fill='%233D5A73' opacity='0.75'/%3E%3Crect x='5' y='20' width='19' height='3' rx='1.5' fill='%233D5A73' opacity='0.55'/%3E%3C/svg%3E">
+  <title>World Digest — 2026-12-27</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --font-sans: "Google Sans", "Google Sans Text", system-ui, -apple-system, Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --bg: #FAF7F2;
+      --surface: #F2EDE4;
+      --surface-soft: #F5F1EA;
+      --surface-elevated: #EAE3D7;
+      --text: #1F2428;
+      --text-secondary: #394047;
+      --text-muted: #555D66;
+      --border: #DDD5C7;
+      --border-strong: #C9BFAE;
+      --accent-slate: #36526A;
+      --accent-slate-bg: #EBF0F4;
+      --accent-amber: #825E1D;
+      --accent-amber-bg: #F4EDE0;
+      --focus: #2D5A7B;
+      --link: #294D6B;
+      --btn-bg: #EFE9DE;
+      --btn-hover: #E5DDCE;
+      --btn-active-bg: #36526A;
+      --btn-active-text: #FAF7F2;
+    }
+
+    html[data-theme="light-soft"] {
+      color-scheme: light;
+      --bg: #FAF7F2;
+      --surface: #F2EDE4;
+      --surface-soft: #F5F1EA;
+      --surface-elevated: #EAE3D7;
+      --text: #1F2428;
+      --text-secondary: #394047;
+      --text-muted: #555D66;
+      --border: #DDD5C7;
+      --border-strong: #C9BFAE;
+      --accent-slate: #36526A;
+      --accent-slate-bg: #EBF0F4;
+      --accent-amber: #825E1D;
+      --accent-amber-bg: #F4EDE0;
+      --focus: #2D5A7B;
+      --link: #294D6B;
+      --btn-bg: #EFE9DE;
+      --btn-hover: #E5DDCE;
+      --btn-active-bg: #36526A;
+      --btn-active-text: #FAF7F2;
+    }
+
+    html[data-theme="light-high"] {
+      color-scheme: light;
+      --bg: #F7F4EE;
+      --surface: #EDE7DC;
+      --surface-soft: #F1ECE3;
+      --surface-elevated: #E3DBCD;
+      --text: #14181B;
+      --text-secondary: #242A2F;
+      --text-muted: #3A4249;
+      --border: #8B8376;
+      --border-strong: #635D52;
+      --accent-slate: #1E3B54;
+      --accent-slate-bg: #E1E9F0;
+      --accent-amber: #684910;
+      --accent-amber-bg: #EFE5D0;
+      --focus: #1B3B54;
+      --link: #1D3D59;
+      --btn-bg: #E3DBCD;
+      --btn-hover: #D6CCB9;
+      --btn-active-bg: #1E3B54;
+      --btn-active-text: #F7F4EE;
+    }
+
+    html[data-theme="dark-soft"] {
+      color-scheme: dark;
+      --bg: #1A1E22;
+      --surface: #22282E;
+      --surface-soft: #1F242A;
+      --surface-elevated: #2A3138;
+      --text: #E6E2D8;
+      --text-secondary: #CEC9BE;
+      --text-muted: #ACA79C;
+      --border: #333B44;
+      --border-strong: #46505B;
+      --accent-slate: #8FB2D1;
+      --accent-slate-bg: #222E3A;
+      --accent-amber: #D4AE6A;
+      --accent-amber-bg: #30291D;
+      --focus: #9CC0DF;
+      --link: #9CC0DF;
+      --btn-bg: #262D34;
+      --btn-hover: #303841;
+      --btn-active-bg: #8FB2D1;
+      --btn-active-text: #1A1E22;
+    }
+
+    html[data-theme="dark-high"] {
+      color-scheme: dark;
+      --bg: #121518;
+      --surface: #1A1F24;
+      --surface-soft: #161A1E;
+      --surface-elevated: #22282F;
+      --text: #F2EFE9;
+      --text-secondary: #DEDAD0;
+      --text-muted: #C2BEB4;
+      --border: #687079;
+      --border-strong: #8B939C;
+      --accent-slate: #A8CBEB;
+      --accent-slate-bg: #1C2936;
+      --accent-amber: #E2BE78;
+      --accent-amber-bg: #2C2416;
+      --focus: #B8D8F5;
+      --link: #B8D8F5;
+      --btn-bg: #22282F;
+      --btn-hover: #2E363F;
+      --btn-active-bg: #A8CBEB;
+      --btn-active-text: #121518;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      text-rendering: optimizeLegibility;
+    }
+
+    em, i, cite, address, dfn, var, blockquote {
+      font-style: normal;
+    }
+
+    p {
+      margin-block: 0 2em;
+    }
+
+    p:last-child {
+      margin-block-end: 0;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    :where(a, button, summary, input, select):focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-inline-start: -9999px;
+      inset-block-start: 0.5rem;
+      padding: 0.75rem 1rem;
+      background-color: var(--surface-elevated);
+      color: var(--text);
+      border: 2px solid var(--focus);
+      border-radius: 6px;
+      z-index: 100;
+    }
+
+    .skip-link:focus-visible {
+      inset-inline-start: 0.75rem;
+    }
+
+    .page-shell {
+      max-inline-size: 52rem;
+      margin-inline: auto;
+      padding: 1.5rem 1.125rem 4rem;
+      overflow-wrap: break-word;
+    }
+
+    /* Masthead */
+    .masthead {
+      padding-block-end: 1.75rem;
+      margin-block-end: 0.5rem;
+      border-block-end: 2px solid var(--border-strong);
+    }
+
+    .masthead-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-block-end: 1.25rem;
+    }
+
+    .masthead-date {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .masthead h1 {
+      font-size: 2rem;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-block: 0 0.625rem;
+      font-weight: 700;
+      color: var(--text);
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+
+    .masthead-subtitle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.625rem;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+      margin: 0;
+    }
+
+    .meta-dot {
+      color: var(--border-strong);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+    }
+
+    /* Buttons */
+    button {
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      line-height: 1.4;
+      color: var(--text);
+      background-color: var(--btn-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5625rem 0.9375rem;
+      min-block-size: 44px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: var(--btn-hover);
+    }
+
+    button[aria-pressed="true"] {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--btn-active-bg);
+      font-weight: 600;
+    }
+
+    /* Compact masthead controls */
+    .masthead-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .density-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.1875rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+    }
+
+    .density-switch button {
+      min-block-size: 44px;
+      padding: 0.375rem 0.8125rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .density-switch button:hover {
+      background-color: var(--btn-hover);
+    }
+
+    .density-switch button[aria-pressed="true"] {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--btn-active-bg);
+    }
+
+    /* Compact theme switcher pill */
+    .theme-panel {
+      position: relative;
+    }
+
+    .theme-panel > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.875rem;
+      min-block-size: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .theme-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .theme-panel > summary::before {
+      content: "";
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+    }
+
+    .theme-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .theme-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-block-start: 0.625rem;
+      padding: 0.75rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      summary::before {
+        transition: transform 0.16s ease;
+      }
+    }
+
+    /* Toolbar */
+    .section-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-block: 1rem 0.5rem;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .toggle-all-btn {
+      font-size: 0.875rem;
+      padding: 0.5rem 0.875rem;
+      background-color: transparent;
+      border: 1px solid var(--border);
+    }
+
+    .toggle-all-btn:hover {
+      background-color: var(--surface-soft);
+    }
+
+    .toggle-all-btn[aria-expanded="true"] .label-expand,
+    .toggle-all-btn[aria-expanded="false"] .label-collapse {
+      display: none;
+    }
+
+    /* Audio briefing bar (B5) */
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.625rem 0.875rem;
+      margin-block: 0.25rem 0.75rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent-slate);
+      border-radius: 8px;
+      background-color: var(--surface-soft);
+    }
+
+    .audio-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--accent-slate);
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .audio-btn {
+      min-block-size: 44px;
+      padding: 0.4375rem 0.875rem;
+      font-size: 0.875rem;
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .audio-rate-label {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-inline-start: 0.25rem;
+    }
+
+    .audio-rate-select {
+      min-block-size: 44px;
+      padding: 0.375rem 0.625rem;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--text);
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+    }
+
+    .audio-status {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .audio-status:empty {
+      display: none;
+    }
+
+    /* Content muting filter (B3) */
+    .mute-panel {
+      margin-block: 0.25rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--surface-soft);
+    }
+
+    .mute-panel > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 44px;
+      padding: 0.5rem 0.9375rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .mute-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .mute-panel > summary::before {
+      content: "";
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+      flex-shrink: 0;
+    }
+
+    .mute-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .mute-count {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--accent-slate);
+    }
+
+    .mute-panel-body {
+      padding: 0.75rem 1rem 1rem;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .mute-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .mute-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .mute-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .mute-input {
+      flex: 1 1 14rem;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      min-block-size: 44px;
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      color: var(--text);
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+    }
+
+    .mute-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .mute-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      min-block-size: 44px;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background-color: var(--accent-slate-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-slate);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .mute-chip:hover {
+      background-color: var(--surface-elevated);
+    }
+
+    .mute-status {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .mute-status:empty {
+      display: none;
+    }
+
+    .story-mute-shield {
+      margin-block: 0;
+    }
+
+    .story-mute-reveal {
+      inline-size: 100%;
+      text-align: start;
+      min-block-size: 44px;
+      padding: 0.875rem 1.125rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent-slate);
+      background-color: var(--surface-soft);
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .story-mute-reveal:hover {
+      background-color: var(--surface);
+    }
+
+    .mute-match-word {
+      font-weight: 700;
+      color: var(--accent-slate);
+    }
+
+    .story[data-muted="true"] .story-body {
+      display: none;
+    }
+
+    /* Editorial story flow */
+    .stories-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story {
+      padding-block: 2rem;
+      border-block-end: 1px solid var(--border);
+      overflow-wrap: break-word;
+    }
+
+    .story:last-child {
+      border-block-end: none;
+    }
+
+    /* Keyboard navigation active story (B4) */
+    .story[data-active="true"] {
+      outline: 3px solid var(--focus);
+      outline-offset: 6px;
+      border-radius: 8px;
+    }
+
+    .shortcuts-panel {
+      margin-block-start: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--bg);
+    }
+
+    .shortcuts-panel > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 44px;
+      padding: 0.5rem 0.9375rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .shortcuts-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .shortcuts-panel > summary::before {
+      content: "";
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+      flex-shrink: 0;
+    }
+
+    .shortcuts-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .shortcuts-list {
+      list-style: none;
+      margin: 0;
+      padding: 0.75rem 1rem 1rem;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      font-style: normal;
+      padding: 0.125rem 0.4375rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .story-eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+      margin-block-end: 0.75rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .story-number {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-slate);
+      font-size: 0.875rem;
+    }
+
+    .badge-slate {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 4px;
+      background-color: var(--accent-slate-bg);
+      color: var(--accent-slate);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .story-sources {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    .story-read-time {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .story-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+      margin-block: 0 1.125rem;
+    }
+
+    .story-action-btn {
+      font-size: 0.875rem;
+      padding: 0.4375rem 0.8125rem;
+      min-block-size: 44px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .story-action-btn:hover {
+      background-color: var(--surface);
+    }
+
+    .story-action-btn[aria-pressed="true"] {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--btn-active-bg);
+    }
+
+    .copy-control {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .copy-status {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent-slate);
+      opacity: 0;
+    }
+
+    .story-action-btn[data-copied] + .copy-status {
+      color: var(--accent-slate);
+      opacity: 1;
+    }
+
+    .story-action-btn[data-failed] + .copy-status {
+      color: var(--accent-amber);
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .copy-status {
+        transition: opacity 0.16s ease;
+      }
+    }
+
+    .story[data-read="true"] .story-eyebrow {
+      opacity: 0.75;
+    }
+
+    .story[data-read="true"] .story-headline,
+    .story[data-read="true"] .story-lead,
+    .story[data-read="true"] .story-coverage,
+    .story[data-read="true"] .story-details,
+    .story[data-read="true"] .secondary-sources {
+      opacity: 0.62;
+    }
+
+    .story[data-read="true"] .story-actions {
+      opacity: 1;
+    }
+
+    html[data-density="scan"] .story {
+      padding-block: 1.375rem;
+    }
+
+    html[data-density="scan"] .story--secondary {
+      padding-block: 1rem;
+    }
+
+    html[data-density="scan"] .story-coverage,
+    html[data-density="scan"] .story-details,
+    html[data-density="scan"] .toggle-all-btn {
+      display: none;
+    }
+
+    .story-headline {
+      font-size: 1.4375rem;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      font-weight: 700;
+      color: var(--text);
+      margin-block: 0 0.875rem;
+      max-inline-size: 42rem;
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+
+    .story-lead {
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin-block: 0 1.25rem;
+      max-inline-size: 44rem;
+      text-wrap: pretty;
+    }
+
+    /* Topic continuity (B1) */
+    .badge-continuation {
+      border: 1px solid var(--border-strong);
+    }
+
+    .story-whats-new {
+      margin-block: 0 1.125rem;
+      padding: 0.6875rem 1rem;
+      background-color: var(--accent-slate-bg);
+      border-inline-start: 3px solid var(--accent-slate);
+      border-radius: 0 6px 6px 0;
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      max-inline-size: 44rem;
+    }
+
+    .story-whats-new-label {
+      font-weight: 700;
+      color: var(--accent-slate);
+    }
+
+    /* Source coverage bar and blindspot badge */
+    .story-coverage {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.875rem;
+      margin-block: 0 1.125rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .coverage-bar {
+      display: inline-flex;
+      gap: 2px;
+      inline-size: 6.5rem;
+      block-size: 0.5rem;
+      border-radius: 999px;
+      overflow: hidden;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .coverage-segment {
+      flex-basis: 0;
+      min-inline-size: 0.375rem;
+    }
+
+    .coverage-segment--fact {
+      background-color: var(--accent-slate);
+    }
+
+    .coverage-segment--perspective {
+      background-color: var(--accent-amber);
+    }
+
+    .coverage-counts {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.375rem 0.75rem;
+    }
+
+    .coverage-label {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .coverage-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    .coverage-dot {
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .coverage-dot--fact {
+      background-color: var(--accent-slate);
+    }
+
+    .coverage-dot--perspective {
+      background-color: var(--accent-amber);
+    }
+
+    .badge-blindspot {
+      display: inline-block;
+      padding: 0.1875rem 0.625rem;
+      border-radius: 0 4px 4px 0;
+      background-color: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      border-inline-start: 3px solid var(--accent-amber);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    /* Inline progressive disclosure */
+    .story-details > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      min-block-size: 44px;
+      padding: 0.5rem 0.875rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+      color: var(--accent-slate);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .story-details > summary:hover {
+      background-color: var(--surface);
+    }
+
+    .story-details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .story-details > summary::before {
+      content: "";
+      flex-shrink: 0;
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+    }
+
+    .story-details[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .story-expanded {
+      margin-block-start: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .story-context {
+      padding: 0.875rem 1.125rem;
+      background-color: var(--surface-soft);
+      border-inline-start: 3px solid var(--border-strong);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .story-context-label {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-block: 0 0.375rem;
+    }
+
+    .story-context p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.96875rem;
+      line-height: 1.6;
+    }
+
+    .story-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .story-col {
+      padding: 1.125rem 1.25rem;
+      border-radius: 8px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .story-col--perspective {
+      background-color: var(--accent-slate-bg);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent-slate);
+    }
+
+    .story-col h3 {
+      font-size: 0.9375rem;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--text);
+      margin-block: 0 0.875rem;
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .story-col--perspective h3 {
+      color: var(--accent-slate);
+    }
+
+    .point-list {
+      margin: 0;
+      padding-inline-start: 1.125rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+      color: var(--text-secondary);
+      font-size: 0.96875rem;
+      line-height: 1.6;
+    }
+
+    .point-source {
+      display: block;
+      margin-block-start: 0.25rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .perspective-empty {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* Quotes & timeline (B2) */
+    .story-quotes,
+    .story-timeline {
+      padding: 1.125rem 1.25rem;
+      border-radius: 8px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .story-quotes h3,
+    .story-timeline h3 {
+      font-size: 0.9375rem;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--text);
+      margin-block: 0 0.875rem;
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .quotes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    .quote-item {
+      margin: 0;
+      padding: 0.75rem 1rem;
+      border-inline-start: 3px solid var(--accent-slate);
+      background-color: var(--bg);
+      border-radius: 0 6px 6px 0;
+      font-style: normal;
+    }
+
+    .quote-item p {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.96875rem;
+      line-height: 1.6;
+    }
+
+    .quote-attribution {
+      margin-block-start: 0.375rem;
+    }
+
+    .timeline-list {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      color: var(--text-secondary);
+      font-size: 0.96875rem;
+      line-height: 1.6;
+    }
+
+    /* Calm notices */
+    .notice-slate,
+    .notice-amber {
+      border-radius: 6px;
+      padding: 0.875rem 1.125rem;
+    }
+
+    .notice-slate {
+      background-color: var(--accent-slate-bg);
+      border-inline-start: 4px solid var(--accent-slate);
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+    }
+
+    .notice-amber {
+      background-color: var(--accent-amber-bg);
+      border-inline-start: 4px solid var(--accent-amber);
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+    }
+
+    /* More from the world (secondary Stage 1 topics) */
+    .more-stories-panel {
+      margin-block-start: 2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent-slate);
+      background-color: var(--surface-soft);
+      padding: 0;
+    }
+
+    .more-stories-panel > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1.125rem;
+      min-block-size: 44px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .more-stories-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .more-stories-panel > summary::before {
+      content: "";
+      flex-shrink: 0;
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+    }
+
+    .more-stories-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .more-summary-text {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+      align-items: baseline;
+    }
+
+    .more-summary-meta {
+      font-weight: 400;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .more-stories-body {
+      padding: 0.25rem 1.125rem 0.75rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .story--secondary {
+      padding-block: 1.5rem;
+    }
+
+    .story-headline--secondary {
+      font-size: 1.25rem;
+      line-height: 1.32;
+      margin-block: 0 0.625rem;
+    }
+
+    .secondary-sources {
+      list-style: none;
+      margin: 0 0 1rem;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+    }
+
+    .secondary-sources li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .secondary-source-role {
+      display: inline-block;
+      padding: 0.125rem 0.4375rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .secondary-source-role--fact {
+      background-color: var(--accent-slate-bg);
+      color: var(--accent-slate);
+    }
+
+    .secondary-source-role--perspective {
+      background-color: var(--accent-amber-bg);
+      color: var(--accent-amber);
+    }
+
+    /* Status panel */
+    .status-panel {
+      margin-block-start: 2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+      padding: 0;
+    }
+
+    .status-panel.notice-slate {
+      border-inline-start: 4px solid var(--accent-slate);
+    }
+
+    .status-panel.notice-amber {
+      border-inline-start: 4px solid var(--accent-amber);
+    }
+
+    .status-panel > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1.125rem;
+      min-block-size: 44px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .status-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .status-panel > summary::before {
+      content: "";
+      flex-shrink: 0;
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+    }
+
+    .status-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .status-summary-text {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+      align-items: baseline;
+    }
+
+    .status-summary-meta {
+      font-weight: 400;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .status-body {
+      padding: 0.75rem 1.125rem 1.25rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .status-body h3 {
+      font-size: 0.9375rem;
+      margin-block: 0 0.625rem;
+      font-weight: 700;
+    }
+
+    .status-block {
+      margin-block-start: 1.25rem;
+    }
+
+    .status-list {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.9375rem;
+    }
+
+    .status-meta {
+      margin-block-start: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    /* Closure ritual */
+    .closure-footer {
+      margin-block-start: 2.5rem;
+      padding: 1.75rem 1.25rem;
+      border-block-start: 2px solid var(--border-strong);
+      background-color: var(--surface-soft);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .closure-footer h2 {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      margin-block: 0 0.5rem;
+    }
+
+    .closure-footer p {
+      color: var(--text-secondary);
+      margin-block: 0 1.25rem;
+    }
+
+    .closure-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .closure-done-panel {
+      margin-block-start: 1rem;
+      padding: 1rem 1.125rem;
+      background-color: var(--accent-slate-bg);
+      border-inline-start: 4px solid var(--accent-slate);
+      border-radius: 6px;
+    }
+
+    .closure-done-panel p {
+      margin-block: 0 0.875rem;
+    }
+
+    /* Time Travel navigation */
+    .issue-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+    }
+
+    .issue-nav--header {
+      margin-block-start: 1.25rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .issue-nav--footer {
+      margin-block-start: 1.5rem;
+      padding-block-start: 1.25rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .issue-nav-link,
+    .issue-nav-disabled {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      min-block-size: 44px;
+      padding: 0.4375rem 0.875rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .issue-nav-link {
+      color: var(--link);
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .issue-nav-link:hover {
+      background-color: var(--surface);
+      border-color: var(--border-strong);
+      text-decoration: underline;
+    }
+
+    .issue-nav-link--archive {
+      color: var(--accent-slate);
+      background-color: var(--accent-slate-bg);
+      border-color: var(--border);
+    }
+
+    .issue-nav-disabled {
+      color: var(--text-muted);
+      background-color: transparent;
+      border: 1px dashed var(--border);
+      opacity: 0.72;
+      cursor: default;
+    }
+
+    .issue-nav-date {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    [hidden] {
+      display: none;
+    }
+
+    @media (min-width: 720px) {
+      .page-shell {
+        padding: 2.25rem 2rem 5rem;
+      }
+
+      .masthead h1 {
+        font-size: 2.5rem;
+      }
+
+      .story {
+        padding-block: 2.25rem;
+      }
+
+      .story-headline {
+        font-size: 1.625rem;
+      }
+
+      .theme-options {
+        position: absolute;
+        inset-inline-end: 0;
+        inset-block-start: calc(100% + 0.25rem);
+        min-inline-size: 18rem;
+        max-inline-size: calc(100vw - 2rem);
+        z-index: 20;
+        flex-direction: column;
+        margin-block-start: 0;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .story-columns {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Przejdź do treści przeglądu</a>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead-topbar"><span class="masthead-date">Wydanie 2026-12-27 • 11:58 UTC</span><div class="masthead-controls"><div class="density-switch" role="group" aria-label="Tryb czytania"><button type="button" data-density-choice="full" aria-pressed="true">Pełne wydanie</button><button type="button" data-density-choice="scan" aria-pressed="false">Szybki skan</button></div><details class="theme-panel"><summary>Wygląd</summary><div class="theme-options" role="group" aria-label="Wybór motywu kontrastu"><button type="button" data-theme-choice="light-soft" aria-pressed="false">Jasny miękki</button><button type="button" data-theme-choice="light-high" aria-pressed="false">Jasny wysoki kontrast</button><button type="button" data-theme-choice="dark-soft" aria-pressed="false">Ciemny miękki</button><button type="button" data-theme-choice="dark-high" aria-pressed="false">Ciemny wysoki kontrast</button></div></details></div></div><h1>World Digest</h1><p class="masthead-subtitle"><span>Przegląd dnia 2026-12-27</span><span class="meta-dot" aria-hidden="true">•</span><span>Wybrane wątki: 3</span><span class="meta-dot" aria-hidden="true">•</span><span>Więcej ze świata: +30</span><span class="meta-dot" aria-hidden="true">•</span><span>ok. 4 min czytania</span><span class="meta-dot" aria-hidden="true">•</span><span>ostatnie 24 godzin</span></p><!-- WD_NAV_HEADER_START --><nav class="issue-nav issue-nav--header" aria-label="Wydania — góra"><a class="issue-nav-link issue-nav-link--prev" href="digest_2026-12-26.html" rel="prev"><span aria-hidden="true">←</span> Poprzednie <span class="issue-nav-date">(2026-12-26)</span></a><a class="issue-nav-link issue-nav-link--archive" href="index.html">Archiwum</a><span class="issue-nav-disabled issue-nav-link--next">Następne <span aria-hidden="true">→</span></span></nav><!-- WD_NAV_HEADER_END -->
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="topics-section" aria-label="Wybrane wątki"><div class="section-toolbar"><span class="section-label">Najważniejsze wydarzenia</span><button type="button" class="toggle-all-btn" data-action="toggle-all-topics" aria-expanded="false"><span class="label-expand">Rozwiń wszystkie</span><span class="label-collapse">Zwiń wszystkie</span></button></div><section class="audio-bar" id="audio-bar" aria-label="Poranny briefing do słuchania" hidden><span class="audio-label">Poranny briefing do słuchania</span><div class="audio-controls"><button type="button" class="audio-btn" data-action="audio-play">Odtwórz</button><button type="button" class="audio-btn" data-action="audio-pause" aria-pressed="false">Pauza</button><button type="button" class="audio-btn" data-action="audio-stop">Stop</button><label class="audio-rate-label" for="audio-rate">Tempo</label><select id="audio-rate" class="audio-rate-select"><option value="0.9">0.9x</option><option value="1.0" selected>1.0x</option><option value="1.2">1.2x</option></select></div><span class="audio-status" id="audio-status" role="status"></span></section><details class="mute-panel" id="mute-panel"><summary>Filtr tematów <span class="mute-count" id="mute-count"></span></summary><div class="mute-panel-body"><form class="mute-form" id="mute-form"><label class="mute-label" for="mute-keyword-input">Wycisz wątki zawierające słowo lub frazę</label><div class="mute-input-row"><input id="mute-keyword-input" class="mute-input" type="text" autocomplete="off" placeholder="np. wybory, cła"><button type="submit" class="mute-submit-btn">Dodaj</button><button type="button" class="mute-undo-btn" data-action="undo-mute" id="mute-undo-btn" hidden>Cofnij</button></div></form><div class="mute-chips" id="mute-chips" aria-label="Wyciszone słowa-klucze"></div><p class="mute-status" id="mute-status" role="status"></p></div></details><div class="stories-list"><article class="story" id="story-1" data-story-id="story-1"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="story-1">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">01</span><span class="badge-slate">Pełny tekst</span><span class="story-read-time">ok. 1 min czytania</span><span class="story-sources">BBC News (World) • Deutsche Welle (DW) • OKO.press</span></div><h2 class="story-headline">Zabójstwo dowódcy Hezbollahu i eskalacja konfliktu na Bliskim Wschodzie</h2><p class="story-lead">Izraelskie siły zbrojne przeprowadziły nalot na południe od Bejrutu, w którym zginął szef sztabu Hezbollahu Bilal Abu Issa. Wydarzenie to stanowi najpoważniejszy cios dla organizacji od czasu zawarcia czerwcowego zawieszenia broni i doprowadziło do gwałtownego wzrostu napięcia w regionie oraz kolejnych ataków w Libanie.</p><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--fact" style="flex-grow: 2"></span><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 2</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 1</span></span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-1" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" data-action="copy-markdown" data-story-id="story-1">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (3)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Atak nastąpił w obliczu politycznych zmian w Izraelu pod rządami premiera Gadiego Eisenkota oraz nieudanych prób libańskich władz dotyczących rozbrojenia Hezbollahu, co pogłębia wewnętrzny kryzys w Libanie.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>W izraelskim nalocie na południe od Bejrutu zginął szef sztabu Hezbollahu Bilal Abu Issa.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Izrael przeprowadził również uderzenia w wschodnim Libanie w rejonie Nabi Chit po wydaniu ostrzeżeń o ewakuacji.<span class="point-source"><a href="https://www.dw.com/en/israel-hits-east-lebanon-after-strike-kills-hezbollah-leader/a-80300556?maca=en-rss-en-world-4025-xml-mrss" target="_blank" rel="noopener noreferrer">Deutsche Welle (DW)</a></span></li><li>Bilal Abu Issa był trzecim dowódcą wojskowym Hezbollahu zabitym przez Izrael od października 2023 roku.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Libańska armia pozostaje niedofinansowana i słabsza od Hezbollahu, który zyskuje poparcie części społeczeństwa przedstawiając się jako siła zdolna bronić kraju przed izraelską agresją.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/szef-sztabu-hezbollahu-zabity-w-libanie" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>W Libanie pogłębia się kryzys humanitarny, a w wyniku wznowionych ataków od marca zginęły tysiące osób, a ponad milion musiało opuścić swoje domy.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/szef-sztabu-hezbollahu-zabity-w-libanie" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div></div><div class="story-quotes"><h3>Kluczowe cytaty</h3><div class="quotes-list"><blockquote class="quote-item"><p>„Izraelskie siły zbrojne poinformowały w mediach społecznościowych, że uderzyły w Bilala Abu Issę &quot;w kryjówce w rejonie góry Liban, aby usunąć bezpośrednie zagrożenie&quot;.”</p><footer class="quote-attribution"><span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></footer></blockquote><blockquote class="quote-item"><p>„Libański prezydent Joseph Aoun określił weekendowe ataki jako &quot;niebezpieczną eskalację i rażące naruszenie suwerenności oraz nienaruszalności terytorialnej Libanu&quot;.”</p><footer class="quote-attribution"><span class="point-source"><a href="https://www.dw.com/en/israel-hits-east-lebanon-after-strike-kills-hezbollah-leader/a-80300556?maca=en-rss-en-world-4025-xml-mrss" target="_blank" rel="noopener noreferrer">Deutsche Welle (DW)</a></span></footer></blockquote></div></div><div class="story-timeline"><h3>Jak do tego doszło</h3><ol class="timeline-list"><li>W czerwcu Izrael, Liban i Stany Zjednoczone uzgodniły ramy zawieszenia broni przewidujące stopniowe wycofywanie sił izraelskich.</li><li>W sobotę izraelski nalot koło Bejrutu eliminował szefa sztabu Hezbollahu Bilala Abu Issę.</li><li>W niedzielę Izrael przeprowadził kolejne uderzenia w wschodnim Libanie po wcześniejszych ostrzeżeniach o ewakuacji.</li></ol></div></div></details></div></article><article class="story" id="story-2" data-story-id="story-2"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="story-2">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">02</span><span class="badge-slate">Pełny tekst</span><span class="story-read-time">ok. 1 min czytania</span><span class="story-sources">OKO.press</span></div><h2 class="story-headline">Naruszenie polskiej przestrzeni powietrznej przez rosyjski dron w okolicach Hrubieszowa</h2><p class="story-lead">Rosyjski dron typu Geran-5 naruszył polską przestrzeń powietrzną w okolicach Hrubieszowa i przebywał w niej przez około 2,5 minuty. Prokuratura Okręgowa w Lublinie przekazała, że na miejscu upadku ujawniono ślady wskazujące na to, że mogło dojść do eksplozji materiału wybuchowego.</p><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 0</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 1</span></span><span class="badge-blindspot">Martwe pole: tylko koszyk Perspektywa (brak źródeł Fakt)</span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-2" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" data-action="copy-markdown" data-story-id="story-2">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (3)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Incydent w Polsce nastąpił w trakcie zmasowanych rosyjskich ataków na Ukrainę, które wznowiono tuż po zakończeniu świątecznego zawieszenia broni. Podobne incydenty z udziałem dronów odnotowano w tym samym czasie także w Mołdawii.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>Rosyjski dron przebywał w polskiej przestrzeni powietrznej około 2,5 minuty i był obserwowany przez polskie systemy obrony powietrznej.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-w-polsce-moglo-dojsc-do-eksplozji" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>W miejscowości Miętkie-Kolonia na Lubelszczyźnie zespół dochodzeniowo-śledczy przeprowadził oględziny terenu wokół miejsca upadku obiektu.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-w-polsce-moglo-dojsc-do-eksplozji" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>W związku z atakiem na Lubelszczyźnie i Podkarpaciu ogłoszone zostały alerty RCB, które zostały odwołane przed godziną 23.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-naruszyl-polska-przestrzen-powietrzna-kolo-hrubieszowa" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Eksperci i przedstawiciele służb zwracają uwagę, że naruszenie przestrzeni powietrznej wiąże się bezpośrednio z trwającymi nalotami na Ukrainę, a podobne prowokacje dotykają także państwa ościenne, takie jak Mołdawia.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-w-polsce-moglo-dojsc-do-eksplozji" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div></div><div class="story-quotes"><h3>Kluczowe cytaty</h3><div class="quotes-list"><blockquote class="quote-item"><p>„Ujawniono ślady wskazujące na to, że mogło dojść do eksplozji materiału wybuchowego”</p><footer class="quote-attribution"><span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-w-polsce-moglo-dojsc-do-eksplozji" target="_blank" rel="noopener noreferrer">OKO.press</a></span></footer></blockquote><blockquote class="quote-item"><p>„Rosjanie po raz kolejny prowokują naszą obronę powietrzną”</p><footer class="quote-attribution"><span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/polskie-mysliwce-przechwycily-rosyjskiego-prowokatora" target="_blank" rel="noopener noreferrer">OKO.press</a></span></footer></blockquote></div></div><div class="story-timeline"><h3>Jak do tego doszło</h3><ol class="timeline-list"><li>Rosyjski dron naruszył polską przestrzeń powietrzną i spadł w okolicach Hrubieszowa.</li><li>Premier Donald Tusk oraz Ministerstwo Obrony Narodowej poinformowały o incydencie, a na Lubelszczyźnie i Podkarpaciu uruchomiono alerty RCB.</li><li>Prokuratura Okręgowa w Lublinie rozpoczęła oględziny miejsca upadku i ujawniła ślady wskazujące na możliwą eksplozję materiału wybuchowego.</li></ol></div></div></details></div></article><article class="story" id="story-3" data-story-id="story-3"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="story-3">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">03</span><span class="badge-slate">Pełny tekst</span><span class="badge-slate badge-continuation">Kontynuacja</span><span class="story-read-time">ok. 1 min czytania</span><span class="story-sources">BBC News (World) • OKO.press</span></div><h2 class="story-headline">Atak Boko Haram na żołnierzy w Czadzie</h2><p class="story-lead">Bojownicy Boko Haram przeprowadzili atak na czadyjskich żołnierzy w rejonie jeziora Czad, w pobliżu granicy z Nigrem, zabijając 56 wojskowych i rany 145 kolejnych. Rzecznik armii Czadu przekazał, że w trwających pięć godzin starciach zginęło również ponad 200 bojowników, a prezydent Mahamat Idriss Déby zapowiedział kontynuowanie operacji militarnych.</p><div class="story-whats-new"><span class="story-whats-new-label">Co się zmieniło:</span> <span>Podano oficjalny, wyższy bilans ofiar oraz informacje o działaniach pościgowych prowadzonych przez siły zbrojne Czadu.</span></div><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--fact" style="flex-grow: 1"></span><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 1</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 1</span></span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-3" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" data-action="copy-markdown" data-story-id="story-3">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (2)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Region jeziora Czad od ponad dekady pozostaje bastionem dżihadystów, a niedawne wycofanie się Nigru z Wielonarodowej Połączonej Grupy Zadaniowej wpłynęło na lokalne bezpieczeństwo.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>W starciach z Boko Haram w rejonie jeziora Czad zginęło 56 czadyjskich żołnierzy, a 145 zostało rannych.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Czadzka armia podała, że w walkach zginęło ponad 200 bojowników Boko Haram, w tym czterech wysokich rangą dowódców.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/boko-haram-zaatakowalo-patrol-w-czadzie-zginelo-56-zolnierzy" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>Prezydent Czadu Mahamat Idriss Déby poinformował, że napastnicy uciekli do sąsiedniego Nigru i trwa ich poszukiwanie.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Eksperci i relacje prasowe wskazują, że mokradła jeziora Czad oraz wyspy po stronie Nigru od lat stanowią schronienie dla radykalnych ugrupowań, takich jak Boko Haram oraz frakcja ISWAP, co stawia wyzwanie strukturom bezpieczeństwa całego regionu.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/boko-haram-zaatakowalo-patrol-w-czadzie-zginelo-56-zolnierzy" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div></div><div class="story-quotes"><h3>Kluczowe cytaty</h3><div class="quotes-list"><blockquote class="quote-item"><p>„We mourn 56 martyrs who fell in the field of honour and 145 wounded, three of them seriously”</p><footer class="quote-attribution"><span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></footer></blockquote><blockquote class="quote-item"><p>„Terrorism strikes Chad once again”</p><footer class="quote-attribution"><span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></footer></blockquote></div></div><div class="story-timeline"><h3>Jak do tego doszło</h3><ol class="timeline-list"><li>W czwartek bojownicy Boko Haram zaatakowali czadyjski patrol wojskowy w pobliżu granicy z Nigrem.</li><li>W piątek dowództwo armii Czadu ogłosiło oficjalny bilans ofiar, informując o 56 zabitych żołnierzach.</li><li>W sobotę prezydent Mahamat Idriss Déby odwiedził rannych żołnierzy w szpitalu i zapowiedział dalsze działania pościgu za napastnikami.</li></ol></div></div></details></div></article></div></section><details class="more-stories-panel" id="more-stories-panel"><summary><span class="more-summary-text"><span>Więcej ze świata</span><span class="more-summary-meta">+30 wątków — krótkie streszczenia i linki źródłowe</span></span></summary><div class="more-stories-body"><div class="stories-list stories-list--secondary"><article class="story story--secondary" id="more-story-1" data-story-id="more-story-1" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-1">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">01</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World)</span></div><h3 class="story-headline story-headline--secondary">Napięcia na linii USA–Kuba i spekulacje o działaniach militarnych</h3><p class="story-lead">Ostrzeżenia amerykańskich dyplomatów dotyczące reżimu na Kubie oraz rosnące sankcje gospodarcze sygnalizują potencjalną eskalację konfliktów w Ameryce Łacińskiej.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-1" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-2" data-story-id="more-story-2" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-2">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">02</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World) • The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Planowany powrót i groźba aresztowania byłą premier Bangladeszu</h3><p class="story-lead">Zapowiedź powrotu z wygnania skazanej polityk wywołuje falę niepokojów społecznych i starć w regionie granicznym Bangladeszu.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/cqrkk011ggjno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/world/2026/dec/27/bangladesh-sheikh-hasina-return-immediate-arrest-prosecutor" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-2" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-3" data-story-id="more-story-3" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-3">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">03</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">Jacobin</span></div><h3 class="story-headline story-headline--secondary">Kryzys przemysłowy w Europie i zagrożenie dla miejsc pracy</h3><p class="story-lead">Dane o trudnej sytuacji finansowej połowy europejskich firm przemysłowych pokazują głęboki kryzys konkurencyjności unijnej gospodarki wobec Chin.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://jacobin.com/2026/12/europe-china-manufacturing-auto-tech" target="_blank" rel="noopener noreferrer">Jacobin</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-3" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-4" data-story-id="more-story-4" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-4">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">04</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">OKO.press • The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Sondaże i kryzys zaufania publicznego wobec sztucznej inteligencji</h3><p class="story-lead">Brak zaufania obywateli Zachodu do firm technologicznych i organów regulacyjnych rzuca światło na społeczne bariery adopcji sztucznej inteligencji.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://oko.press/na-zywo/na-zywo-relacja/brak-zaufania-do-firm-tworzacych-ai-sondaz-yougov" target="_blank" rel="noopener noreferrer">OKO.press</a></li><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-4" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-5" data-story-id="more-story-5" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-5">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">05</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Unijne plany wycofania klatek dla macior i reformy dobrostanu zwierząt</h3><p class="story-lead">Projektowane przez Komisję Europejską zakazy hodowli klatkowej stanowią istotną zmianę regulacyjną dla unijnego sektora rolnego.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/world/2026/dec/27/pig-farrowing-crates-phased-out-eu-legislation-animals-hens-cages" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-5" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-6" data-story-id="more-story-6" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-6">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">06</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Najkrwawszy rok w historii amerykańskich aresztów imigracyjnych ICE</h3><p class="story-lead">Rekordowa liczba zgonów w amerykańskich ośrodkach zatrzymania migrantów budzi poważne kontrowersje wokół polityki praw człowieka w USA.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/us-news/2026/dec/26/ice-custody-three-people-die-four-days" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-6" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-7" data-story-id="more-story-7" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-7">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">07</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Zakaz działalności Al Jazairy w Pakistanie po relacjach z zamachu</h3><p class="story-lead">Decyzja władz w Islamabadze o zamknięciu biura stacji uderza w wolność prasy i standardy niezależnego dziennikarstwa w Azji Południowej.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/world/2026/dec/26/pakistan-shuts-al-jazeeras-islamabad-bureau-after-taking-issue-with-separatist-attack-coverage" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-7" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-8" data-story-id="more-story-8" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-8">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">08</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">Deutsche Welle (DW)</span></div><h3 class="story-headline story-headline--secondary">Wybory prezydenckie w Serbii w cieniu protestów</h3><p class="story-lead">Głosowanie w Serbii odbywa się w atmosferze napięć społecznych i politycznych, z silną pozycją kandydatów wywodzących się z ruchów studenckich.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.dw.com/en/serbia-votes-for-president-in-shadow-of-factory-blasts/a-80299723?maca=en-rss-en-world-4025-xml-mrss" target="_blank" rel="noopener noreferrer">Deutsche Welle (DW)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-8" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-9" data-story-id="more-story-9" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-9">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">09</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">Deutsche Welle (DW)</span></div><h3 class="story-headline story-headline--secondary">Atak na wolność mediów w Egipcie i proces portalu Mada Masr</h3><p class="story-lead">Wyroki więzienia dla dziennikarzy i próby likwidacji niezależnych mediów przez egipskie władze to element szerszego ograniczania swobód obywatelskich.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.dw.com/en/mada-masr-case-puts-press-freedom-on-trial-in-egypt/a-80285705?maca=en-rss-en-world-4025-xml-mrss" target="_blank" rel="noopener noreferrer">Deutsche Welle (DW)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-9" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-10" data-story-id="more-story-10" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-10">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">10</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World)</span></div><h3 class="story-headline story-headline--secondary">Fińska obrona bada nowe naruszenie przestrzeni powietrznej przez Rosję</h3><p class="story-lead">Kolejne podejrzenia naruszenia fińskiej granicy przez Rosję zwiększają napięcia w regionie nordyckim i na wschodniej flancie NATO.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-10" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-11" data-story-id="more-story-11" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-11">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">11</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World)</span></div><h3 class="story-headline story-headline--secondary">Podejrzenia o spisek i ochronę liderów Hamasu w Turcji</h3><p class="story-lead">Doniesienia o otoczeniu ochroną czołowych przedstawicieli Hamasu przez tureckie służby rzucają światło na dyplomatyczne i wywiadowcze kulisy bliskowschodniego konfliktu.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-11" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-12" data-story-id="more-story-12" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-12">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">12</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">The Guardian (World) • BBC News (World)</span></div><h3 class="story-headline story-headline--secondary">Kryzys ekonomiczny a nastroje wyborcze w Nigerii</h3><p class="story-lead">Trudna sytuacja gospodarcza oraz rosnące niezadowolenie społeczne stanowią poważne wyzwanie dla administracji prezydenta boli Tinubu przed wyborami.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/world/2026/dec/26/nigera-election-economic-hardship-bola-tinubu" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/c98rrdk7p86yo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-12" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-13" data-story-id="more-story-13" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-13">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">13</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World)</span></div><h3 class="story-headline story-headline--secondary">Ofiary śmiertelne podczas masowych zgromadzeń humanitarnych w Nigerii i Kamerunie</h3><p class="story-lead">Tragiczne w skutkach napór tłumów i panika podczas dystrybucji pomocy oraz przed koncertem obnażają problemy z bezpieczeństwem masowych imprez.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/cwp883p2qeg5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-13" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-14" data-story-id="more-story-14" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-14">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">14</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">Deutsche Welle (DW)</span></div><h3 class="story-headline story-headline--secondary">Rosyjskie inwestycje mieszkaniowe na zniszczonych terenach okupowanego Mariupola</h3><p class="story-lead">Budowa nowych osiedli przez rosyjskie władze na ruinach ukraińskiego miasta wiąże się z kontrowersjami wokół zmian demograficznych i praw własności.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.dw.com/en/russians-snap-up-new-homes-built-on-ukraine-graveyard/a-78360176?maca=en-rss-en-world-4025-xml-mrss" target="_blank" rel="noopener noreferrer">Deutsche Welle (DW)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-14" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-15" data-story-id="more-story-15" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-15">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">15</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">Deutsche Welle (DW)</span></div><h3 class="story-headline story-headline--secondary">Turystyka w cieniu sankcji: otwarcie kurortu narciarskiego w Korei Północnej</h3><p class="story-lead">Zacieśnianie współpracy turystycznej i gospodarczej przez reżim w Pjongjangu z Rosją i Chinami służy omijaniu międzynarodowych sankcji.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.dw.com/en/north-korea-s-kim-opens-ski-resort-in-tourism-drive/a-80297900?maca=en-rss-en-world-4025-xml-mrss" target="_blank" rel="noopener noreferrer">Deutsche Welle (DW)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-15" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-16" data-story-id="more-story-16" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-16">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">16</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Huti przeprowadzają atak dronowy na szkołę w Jemenie</h3><p class="story-lead">Uderzenie w placówkę oświatową goszczącą uchodźców w Taiz pogłębia katastrofę humanitarną i zagrożenie dla cywilów w trwającym konflikcie.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-16" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-17" data-story-id="more-story-17" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-17">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">17</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Brytyjska debata nad reformą polityki imigracyjnej i zgodnością z Europą</h3><p class="story-lead">Krytyka rządowych planów zaostrzenia polityki azylowej przez organizacje humanitarne wskazuje na ryzyko politycznej izolacji Wielkiej Brytanii.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/uk-news/2026/dec/26/shabana-mahmood-immigration-uk-europe-chaity" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-17" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-18" data-story-id="more-story-18" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-18">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">18</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Masowe cyberataki i wycieki danych klientów w Australii</h3><p class="story-lead">Incyleenty naruszenia bezpieczeństwa danych w dużych sieciach handlowych i firmach AGD pokazują rosnące zagrożenia cybernetyczne dla konsumentów.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/australia-news/2026/dec/27/electrolux-online-payments-restored-on-australian-websites-after-malicious-script-discovered-in-cyber-attack" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-18" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-19" data-story-id="more-story-19" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-19">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">19</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Presja polityczna na ujawnienie pełnych akt w sprawie Epsteina w USA</h3><p class="story-lead">Działania amerykańskich polityków domagających się od Departamentu Sprawiedliwości publikacji ukrywanych dokumentów utrzymują temat w centrum debaty publicznej.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/us-news/2026/dec/26/democrats-doj-epstein-documents" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-19" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-20" data-story-id="more-story-20" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-20">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">20</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Wzrost nastrojów islamofobicznych i ataki na meczety w Teksasie</h3><p class="story-lead">Akty wandalizmu i podpalenia miejsc kultu muzułmańskiego w USA odzwierciedlają problem nietolerancji i niedostatecznej reakcji władz na przestępstwa z nienawiści.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/us-news/2026/dec/26/texas-muslims-islamphobia" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-20" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-21" data-story-id="more-story-21" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-21">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">21</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World)</span></div><h3 class="story-headline story-headline--secondary">Pożar w brazylijskim domu opieki i śmierć pensjonariuszy</h3><p class="story-lead">Tragedia w stanie Santa Catarina obnaża braki w systemowych zabezpieczeniach przeciwpożarowych obiektów opiekuńczych dla osób starszych.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/cmy5530nvexxo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-21" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-22" data-story-id="more-story-22" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-22">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">22</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Ekstremalne zjawiska pogodowe i zagrożenie pożarowe w Australii</h3><p class="story-lead">Nadejście cyklonu tropikalnego i katastrofalne zagrożenie pożarowe w południowych stanach stanowią poważne wyzwanie dla służb ratunkowych.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/australia-news/2026/dec/27/first-cyclone-of-the-season-heads-for-queensland-as-victoria-and-sa-brace-for-catastrophic-bushfire-danger" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-22" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-23" data-story-id="more-story-23" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-23">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">23</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Kryzys publicznych basenów i infrastruktury rekreacyjnej w Australii</h3><p class="story-lead">Rosnące koszty utrzymania obiektów sportowych i groźba ich zamykania uderzają w dostępność usług publicznych dla lokalnych społeczności.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/australia-news/2026/dec/27/up-to-88-per-swim-victorian-council-latest-to-consider-closing-or-scaling-back-public-pools-over-cost" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-23" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-24" data-story-id="more-story-24" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-24">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">24</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">OKO.press</span></div><h3 class="story-headline story-headline--secondary">Przełomowe terapie komórkowe CAR-T w leczeniu chorób neurodegeneracyjnych</h3><p class="story-lead">Rozwój kosztownych, lecz perspektywicznych terapii genowych i ich potencjalne zastosowanie w walce z Alzheimerem otwiera nowy rozdział w medycynie.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://oko.press/komorki-car-t-kosztuja-miliony-ale-lecza-byc-moze-takze-alzheimera" target="_blank" rel="noopener noreferrer">OKO.press</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-24" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-25" data-story-id="more-story-25" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-25">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">25</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">OKO.press</span></div><h3 class="story-headline story-headline--secondary">Rola niezależnych księgarń jako lokalnych centrów kulturowych</h3><p class="story-lead">Przetrwanie małych placówek handlowych w obliczu dominacji rynkowych gigantów wymaga ewolucji w kierunku animacji życia społecznego.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://oko.press/literatura-brydz-i-wino-by-przetrwac-niezalezne-ksiegarnie-musza-dzis-byc-domami-kultury" target="_blank" rel="noopener noreferrer">OKO.press</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-25" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-26" data-story-id="more-story-26" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-26">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">26</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Innowacyjne podejście sądu w Bristolu do unikania kar pozbawienia wolności dla kobiet</h3><p class="story-lead">Alternatywne wyroki i wsparcie resocjalizacyjne stosowane przez specjalistyczne sądy stanowią eksperyment społeczny w brytyjskim wymiarze sprawiedliwości.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/law/2026/dec/27/bristol-womens-court-prison-sentences-justice" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-26" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-27" data-story-id="more-story-27" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-27">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">27</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World)</span></div><h3 class="story-headline story-headline--secondary">Globalny fenomen kulinarny kuchni koreańskiej a kryzys tradycyjnych restauracji w kraju</h3><p class="story-lead">Kontrast między międzynarodową popularnością dań a zanikaniem tradycyjnych lokali w Korei Południowej ukazuje skutki przemian kulturowo-gospodarczych.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/videos/c62kkdd52l3go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/ck987736p3v4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-27" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-28" data-story-id="more-story-28" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-28">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">28</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Globalny renesans płyt winylowych i zmiana formatów muzycznych</h3><p class="story-lead">Wzrost sprzedaży winyli i perspektywa wyprzedzenia płyt kompaktowych odzwierciedlają trwałe zmiany w nawykach konsumenckich rynku muzycznego.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/music/2026/dec/27/vinyl-revival-uk-record-sales-cds-music-format" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-28" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-29" data-story-id="more-story-29" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-29">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">29</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Rocznica i rozwój obchodów święta Kwanzaa w Stanach Zjednoczonych</h3><p class="story-lead">Rosnąca popularność panafrykańskiego święta kulturowego odzwierciedla poszukiwanie tożsamości i integrację społeczności w USA.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/us-news/2026/dec/26/kwanzaa-60th-anniversary-celebration" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-29" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-30" data-story-id="more-story-30" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-30">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">30</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">Jacobin</span></div><h3 class="story-headline story-headline--secondary">Zasady solidarności pracowniczej a nowoczesne formy aktywizmu</h3><p class="story-lead">Rozważania nad historycznymi i współczesnymi podstawami ruchu związkowego rzucają światło na strategie walki o prawa pracownicze.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://jacobin.com/2026/12/solidarity-labor-organizing-individualism-allyship" target="_blank" rel="noopener noreferrer">Jacobin</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-30" aria-pressed="false">Przeczytane</button></div></div></article></div></div></details><details class="status-panel notice-amber"><summary><span class="status-summary-text"><span>Status źródeł i walidacji</span><span class="status-summary-meta">Kanały: 8 aktywnych, 0 z błędem | Uwagi walidacji: 1</span></span></summary><div class="status-body"><h3>Kanały RSS</h3><ul class="status-list"><li><strong>BBC News (World)</strong> (Fakt): Tylko skrót RSS, wpisy z okna: 18</li><li><strong>Deutsche Welle (DW)</strong> (Fakt): Tylko skrót RSS, wpisy z okna: 7</li><li><strong>Ośrodek Studiów Wschodnich (OSW)</strong> (Fakt): Tylko skrót RSS, wpisy z okna: 0</li><li><strong>Demagog</strong> (Fakt): Pełny tekst, wpisy z okna: 0</li><li><strong>Krytyka Polityczna</strong> (Perspektywa): Tylko skrót RSS, wpisy z okna: 0</li><li><strong>OKO.press</strong> (Perspektywa): Tylko skrót RSS, wpisy z okna: 10</li><li><strong>The Guardian (World)</strong> (Perspektywa): Tylko skrót RSS, wpisy z okna: 25</li><li><strong>Jacobin</strong> (Perspektywa): Pełny tekst, wpisy z okna: 3</li></ul><div class="status-block"><h3>Uwagi walidacji</h3><ul class="status-list"><li><strong>Uwaga</strong> (<span class="mono">MICROCOPY_ALL_CAPS</span>): Wątek 2: wykryto słowo ALL CAPS (ISWAP) w tekście (zasada AuDHD).</li></ul></div><p class="status-meta mono">Artykuły wejściowe: 63 | Klastry: 35 | Etap 1: gemini-3.5-flash-lite | Etap 2: gemini-3.5-flash-lite</p></div></details>
+    </main>
+
+    <footer class="closure-footer" id="closure-ritual" data-digest-date="2026-12-27">
+      <div data-closure-container data-date="2026-12-27"><h2>Koniec dzisiejszego przeglądu</h2><p>Koniec dzisiejszego przeglądu. To wszystkie wybrane wątki z ostatnich 24 godzin.</p><div class="closure-actions"><button type="button" data-action="complete-digest">Zakończ przegląd na dziś</button></div><div class="closure-done-panel" id="closure-done-panel" hidden><p>Przegląd został zamknięty na dziś. Możesz zamknąć tę kartę.</p><button type="button" data-action="undo-complete">Cofnij</button></div></div><details class="shortcuts-panel"><summary>Skróty klawiszowe</summary><ul class="shortcuts-list"><li><kbd>j</kbd> — następny wątek</li><li><kbd>k</kbd> — poprzedni wątek</li><li><kbd>Enter</kbd> — rozwiń lub zwiń szczegóły aktywnego wątku</li><li><kbd>r</kbd> — oznacz aktywny wątek jako przeczytany</li></ul></details><!-- WD_NAV_FOOTER_START --><nav class="issue-nav issue-nav--footer" aria-label="Wydania — dół"><a class="issue-nav-link issue-nav-link--prev" href="digest_2026-12-26.html" rel="prev"><span aria-hidden="true">←</span> Poprzednie <span class="issue-nav-date">(2026-12-26)</span></a><a class="issue-nav-link issue-nav-link--archive" href="index.html">Archiwum</a><span class="issue-nav-disabled issue-nav-link--next">Następne <span aria-hidden="true">→</span></span></nav><!-- WD_NAV_FOOTER_END -->
+    </footer>
+  </div>
+
+  <script id="digest-data" type="application/json">{"schema_version": "1.0", "generated_at_utc": "2026-12-27T11:58:48.257205Z", "window_hours": 24, "stage1_model": "gemini-3.5-flash-lite", "stage2_model": "gemini-3.5-flash-lite", "input_article_count": 63, "selected_cluster_count": 35, "is_valid": true, "issues": [{"severity": "warning", "code": "MICROCOPY_ALL_CAPS", "message": "Wątek 2: wykryto słowo ALL CAPS (ISWAP) w tekście (zasada AuDHD).", "topic_index": 2}], "feed_statuses": [{"id": "bbc_world", "name": "BBC News (World)", "role": "FAKT", "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml", "http_status": 200, "total_entries": 32, "last_24h": 18, "avg_chars": 113, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "dw_world", "name": "Deutsche Welle (DW)", "role": "FAKT", "rss_url": "https://rss.dw.com/xml/rss-en-world", "http_status": 200, "total_entries": 13, "last_24h": 7, "avg_chars": 180, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "osw", "name": "Ośrodek Studiów Wschodnich (OSW)", "role": "FAKT", "rss_url": "https://www.osw.waw.pl/rss.xml", "http_status": 200, "total_entries": 10, "last_24h": 0, "avg_chars": 436, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "demagog", "name": "Demagog", "role": "FAKT", "rss_url": "https://demagog.org.pl/feed/", "http_status": 200, "total_entries": 30, "last_24h": 0, "avg_chars": 3430, "coverage_status": "FULL_TEXT", "error": null}, {"id": "krytyka_polityczna", "name": "Krytyka Polityczna", "role": "PERSPEKTYWA", "rss_url": "https://krytykapolityczna.pl/feed/", "http_status": 200, "total_entries": 10, "last_24h": 0, "avg_chars": 300, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "oko_press", "name": "OKO.press", "role": "PERSPEKTYWA", "rss_url": "https://oko.press/feed", "http_status": 200, "total_entries": 98, "last_24h": 10, "avg_chars": 344, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "guardian_world", "name": "The Guardian (World)", "role": "PERSPEKTYWA", "rss_url": "https://www.theguardian.com/world/rss", "http_status": 200, "total_entries": 45, "last_24h": 25, "avg_chars": 600, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "jacobin", "name": "Jacobin", "role": "PERSPEKTYWA", "rss_url": "https://jacobin.com/feed", "http_status": 200, "total_entries": 20, "last_24h": 3, "avg_chars": 14618, "coverage_status": "FULL_TEXT", "error": null}], "digest": {"topics": [{"topic_headline_pl": "Zabójstwo dowódcy Hezbollahu i eskalacja konfliktu na Bliskim Wschodzie", "summary_pl": "Izraelskie siły zbrojne przeprowadziły nalot na południe od Bejrutu, w którym zginął szef sztabu Hezbollahu Bilal Abu Issa. Wydarzenie to stanowi najpoważniejszy cios dla organizacji od czasu zawarcia czerwcowego zawieszenia broni i doprowadziło do gwałtownego wzrostu napięcia w regionie oraz kolejnych ataków w Libanie.", "context_pl": "Atak nastąpił w obliczu politycznych zmian w Izraelu pod rządami premiera Gadiego Eisenkota oraz nieudanych prób libańskich władz dotyczących rozbrojenia Hezbollahu, co pogłębia wewnętrzny kryzys w Libanie.", "facts": [{"text": "W izraelskim nalocie na południe od Bejrutu zginął szef sztabu Hezbollahu Bilal Abu Issa.", "source_url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Izrael przeprowadził również uderzenia w wschodnim Libanie w rejonie Nabi Chit po wydaniu ostrzeżeń o ewakuacji.", "source_url": "https://www.dw.com/en/israel-hits-east-lebanon-after-strike-kills-hezbollah-leader/a-80300556?maca=en-rss-en-world-4025-xml-mrss", "source_name": "Deutsche Welle (DW)"}, {"text": "Bilal Abu Issa był trzecim dowódcą wojskowym Hezbollahu zabitym przez Izrael od października 2023 roku.", "source_url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}], "left_perspective": [{"text": "Libańska armia pozostaje niedofinansowana i słabsza od Hezbollahu, który zyskuje poparcie części społeczeństwa przedstawiając się jako siła zdolna bronić kraju przed izraelską agresją.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/szef-sztabu-hezbollahu-zabity-w-libanie", "source_name": "OKO.press"}, {"text": "W Libanie pogłębia się kryzys humanitarny, a w wyniku wznowionych ataków od marca zginęły tysiące osób, a ponad milion musiało opuścić swoje domy.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/szef-sztabu-hezbollahu-zabity-w-libanie", "source_name": "OKO.press"}], "quotes": [{"text": "Izraelskie siły zbrojne poinformowały w mediach społecznościowych, że uderzyły w Bilala Abu Issę \"w kryjówce w rejonie góry Liban, aby usunąć bezpośrednie zagrożenie\".", "source_url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Libański prezydent Joseph Aoun określił weekendowe ataki jako \"niebezpieczną eskalację i rażące naruszenie suwerenności oraz nienaruszalności terytorialnej Libanu\".", "source_url": "https://www.dw.com/en/israel-hits-east-lebanon-after-strike-kills-hezbollah-leader/a-80300556?maca=en-rss-en-world-4025-xml-mrss", "source_name": "Deutsche Welle (DW)"}], "timeline": ["W czerwcu Izrael, Liban i Stany Zjednoczone uzgodniły ramy zawieszenia broni przewidujące stopniowe wycofywanie sił izraelskich.", "W sobotę izraelski nalot koło Bejrutu eliminował szefa sztabu Hezbollahu Bilala Abu Issę.", "W niedzielę Izrael przeprowadził kolejne uderzenia w wschodnim Libanie po wcześniejszych ostrzeżeniach o ewakuacji."], "is_continuation": false, "whats_new_pl": null, "coverage_status": "FULL_TEXT"}, {"topic_headline_pl": "Naruszenie polskiej przestrzeni powietrznej przez rosyjski dron w okolicach Hrubieszowa", "summary_pl": "Rosyjski dron typu Geran-5 naruszył polską przestrzeń powietrzną w okolicach Hrubieszowa i przebywał w niej przez około 2,5 minuty. Prokuratura Okręgowa w Lublinie przekazała, że na miejscu upadku ujawniono ślady wskazujące na to, że mogło dojść do eksplozji materiału wybuchowego.", "context_pl": "Incydent w Polsce nastąpił w trakcie zmasowanych rosyjskich ataków na Ukrainę, które wznowiono tuż po zakończeniu świątecznego zawieszenia broni. Podobne incydenty z udziałem dronów odnotowano w tym samym czasie także w Mołdawii.", "facts": [{"text": "Rosyjski dron przebywał w polskiej przestrzeni powietrznej około 2,5 minuty i był obserwowany przez polskie systemy obrony powietrznej.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-w-polsce-moglo-dojsc-do-eksplozji", "source_name": "OKO.press"}, {"text": "W miejscowości Miętkie-Kolonia na Lubelszczyźnie zespół dochodzeniowo-śledczy przeprowadził oględziny terenu wokół miejsca upadku obiektu.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-w-polsce-moglo-dojsc-do-eksplozji", "source_name": "OKO.press"}, {"text": "W związku z atakiem na Lubelszczyźnie i Podkarpaciu ogłoszone zostały alerty RCB, które zostały odwołane przed godziną 23.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-naruszyl-polska-przestrzen-powietrzna-kolo-hrubieszowa", "source_name": "OKO.press"}], "left_perspective": [{"text": "Eksperci i przedstawiciele służb zwracają uwagę, że naruszenie przestrzeni powietrznej wiąże się bezpośrednio z trwającymi nalotami na Ukrainę, a podobne prowokacje dotykają także państwa ościenne, takie jak Mołdawia.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-w-polsce-moglo-dojsc-do-eksplozji", "source_name": "OKO.press"}], "quotes": [{"text": "Ujawniono ślady wskazujące na to, że mogło dojść do eksplozji materiału wybuchowego", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-w-polsce-moglo-dojsc-do-eksplozji", "source_name": "OKO.press"}, {"text": "Rosjanie po raz kolejny prowokują naszą obronę powietrzną", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/polskie-mysliwce-przechwycily-rosyjskiego-prowokatora", "source_name": "OKO.press"}], "timeline": ["Rosyjski dron naruszył polską przestrzeń powietrzną i spadł w okolicach Hrubieszowa.", "Premier Donald Tusk oraz Ministerstwo Obrony Narodowej poinformowały o incydencie, a na Lubelszczyźnie i Podkarpaciu uruchomiono alerty RCB.", "Prokuratura Okręgowa w Lublinie rozpoczęła oględziny miejsca upadku i ujawniła ślady wskazujące na możliwą eksplozję materiału wybuchowego."], "is_continuation": false, "whats_new_pl": null, "coverage_status": "FULL_TEXT"}, {"topic_headline_pl": "Atak Boko Haram na żołnierzy w Czadzie", "summary_pl": "Bojownicy Boko Haram przeprowadzili atak na czadyjskich żołnierzy w rejonie jeziora Czad, w pobliżu granicy z Nigrem, zabijając 56 wojskowych i rany 145 kolejnych. Rzecznik armii Czadu przekazał, że w trwających pięć godzin starciach zginęło również ponad 200 bojowników, a prezydent Mahamat Idriss Déby zapowiedział kontynuowanie operacji militarnych.", "context_pl": "Region jeziora Czad od ponad dekady pozostaje bastionem dżihadystów, a niedawne wycofanie się Nigru z Wielonarodowej Połączonej Grupy Zadaniowej wpłynęło na lokalne bezpieczeństwo.", "facts": [{"text": "W starciach z Boko Haram w rejonie jeziora Czad zginęło 56 czadyjskich żołnierzy, a 145 zostało rannych.", "source_url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Czadzka armia podała, że w walkach zginęło ponad 200 bojowników Boko Haram, w tym czterech wysokich rangą dowódców.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/boko-haram-zaatakowalo-patrol-w-czadzie-zginelo-56-zolnierzy", "source_name": "OKO.press"}, {"text": "Prezydent Czadu Mahamat Idriss Déby poinformował, że napastnicy uciekli do sąsiedniego Nigru i trwa ich poszukiwanie.", "source_url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}], "left_perspective": [{"text": "Eksperci i relacje prasowe wskazują, że mokradła jeziora Czad oraz wyspy po stronie Nigru od lat stanowią schronienie dla radykalnych ugrupowań, takich jak Boko Haram oraz frakcja ISWAP, co stawia wyzwanie strukturom bezpieczeństwa całego regionu.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/boko-haram-zaatakowalo-patrol-w-czadzie-zginelo-56-zolnierzy", "source_name": "OKO.press"}], "quotes": [{"text": "We mourn 56 martyrs who fell in the field of honour and 145 wounded, three of them seriously", "source_url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Terrorism strikes Chad once again", "source_url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}], "timeline": ["W czwartek bojownicy Boko Haram zaatakowali czadyjski patrol wojskowy w pobliżu granicy z Nigrem.", "W piątek dowództwo armii Czadu ogłosiło oficjalny bilans ofiar, informując o 56 zabitych żołnierzach.", "W sobotę prezydent Mahamat Idriss Déby odwiedził rannych żołnierzy w szpitalu i zapowiedział dalsze działania pościgu za napastnikami."], "is_continuation": true, "whats_new_pl": "Podano oficjalny, wyższy bilans ofiar oraz informacje o działaniach pościgowych prowadzonych przez siły zbrojne Czadu.", "coverage_status": "FULL_TEXT"}], "secondary_topics": [{"topic_headline_pl": "Napięcia na linii USA–Kuba i spekulacje o działaniach militarnych", "summary_pl": "Ostrzeżenia amerykańskich dyplomatów dotyczące reżimu na Kubie oraz rosnące sankcje gospodarcze sygnalizują potencjalną eskalację konfliktów w Ameryce Łacińskiej.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo?at_medium=RSS&at_campaign=rss", "role": "FAKT"}, {"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss", "role": "FAKT"}]}, {"topic_headline_pl": "Planowany powrót i groźba aresztowania byłą premier Bangladeszu", "summary_pl": "Zapowiedź powrotu z wygnania skazanej polityk wywołuje falę niepokojów społecznych i starć w regionie granicznym Bangladeszu.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/cqrkk011ggjno?at_medium=RSS&at_campaign=rss", "role": "FAKT"}, {"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/world/2026/dec/27/bangladesh-sheikh-hasina-return-immediate-arrest-prosecutor", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Kryzys przemysłowy w Europie i zagrożenie dla miejsc pracy", "summary_pl": "Dane o trudnej sytuacji finansowej połowy europejskich firm przemysłowych pokazują głęboki kryzys konkurencyjności unijnej gospodarki wobec Chin.", "sources": [{"source_name": "Jacobin", "source_url": "https://jacobin.com/2026/12/europe-china-manufacturing-auto-tech", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Sondaże i kryzys zaufania publicznego wobec sztucznej inteligencji", "summary_pl": "Brak zaufania obywateli Zachodu do firm technologicznych i organów regulacyjnych rzuca światło na społeczne bariery adopcji sztucznej inteligencji.", "sources": [{"source_name": "OKO.press", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/brak-zaufania-do-firm-tworzacych-ai-sondaz-yougov", "role": "PERSPEKTYWA"}, {"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Unijne plany wycofania klatek dla macior i reformy dobrostanu zwierząt", "summary_pl": "Projektowane przez Komisję Europejską zakazy hodowli klatkowej stanowią istotną zmianę regulacyjną dla unijnego sektora rolnego.", "sources": [{"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/world/2026/dec/27/pig-farrowing-crates-phased-out-eu-legislation-animals-hens-cages", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Najkrwawszy rok w historii amerykańskich aresztów imigracyjnych ICE", "summary_pl": "Rekordowa liczba zgonów w amerykańskich ośrodkach zatrzymania migrantów budzi poważne kontrowersje wokół polityki praw człowieka w USA.", "sources": [{"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/us-news/2026/dec/26/ice-custody-three-people-die-four-days", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Zakaz działalności Al Jazairy w Pakistanie po relacjach z zamachu", "summary_pl": "Decyzja władz w Islamabadze o zamknięciu biura stacji uderza w wolność prasy i standardy niezależnego dziennikarstwa w Azji Południowej.", "sources": [{"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/world/2026/dec/26/pakistan-shuts-al-jazeeras-islamabad-bureau-after-taking-issue-with-separatist-attack-coverage", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Wybory prezydenckie w Serbii w cieniu protestów", "summary_pl": "Głosowanie w Serbii odbywa się w atmosferze napięć społecznych i politycznych, z silną pozycją kandydatów wywodzących się z ruchów studenckich.", "sources": [{"source_name": "Deutsche Welle (DW)", "source_url": "https://www.dw.com/en/serbia-votes-for-president-in-shadow-of-factory-blasts/a-80299723?maca=en-rss-en-world-4025-xml-mrss", "role": "FAKT"}]}, {"topic_headline_pl": "Atak na wolność mediów w Egipcie i proces portalu Mada Masr", "summary_pl": "Wyroki więzienia dla dziennikarzy i próby likwidacji niezależnych mediów przez egipskie władze to element szerszego ograniczania swobód obywatelskich.", "sources": [{"source_name": "Deutsche Welle (DW)", "source_url": "https://www.dw.com/en/mada-masr-case-puts-press-freedom-on-trial-in-egypt/a-80285705?maca=en-rss-en-world-4025-xml-mrss", "role": "FAKT"}]}, {"topic_headline_pl": "Fińska obrona bada nowe naruszenie przestrzeni powietrznej przez Rosję", "summary_pl": "Kolejne podejrzenia naruszenia fińskiej granicy przez Rosję zwiększają napięcia w regionie nordyckim i na wschodniej flancie NATO.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss", "role": "FAKT"}]}, {"topic_headline_pl": "Podejrzenia o spisek i ochronę liderów Hamasu w Turcji", "summary_pl": "Doniesienia o otoczeniu ochroną czołowych przedstawicieli Hamasu przez tureckie służby rzucają światło na dyplomatyczne i wywiadowcze kulisy bliskowschodniego konfliktu.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss", "role": "FAKT"}]}, {"topic_headline_pl": "Kryzys ekonomiczny a nastroje wyborcze w Nigerii", "summary_pl": "Trudna sytuacja gospodarcza oraz rosnące niezadowolenie społeczne stanowią poważne wyzwanie dla administracji prezydenta boli Tinubu przed wyborami.", "sources": [{"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/world/2026/dec/26/nigera-election-economic-hardship-bola-tinubu", "role": "PERSPEKTYWA"}, {"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/c98rrdk7p86yo?at_medium=RSS&at_campaign=rss", "role": "FAKT"}]}, {"topic_headline_pl": "Ofiary śmiertelne podczas masowych zgromadzeń humanitarnych w Nigerii i Kamerunie", "summary_pl": "Tragiczne w skutkach napór tłumów i panika podczas dystrybucji pomocy oraz przed koncertem obnażają problemy z bezpieczeństwem masowych imprez.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss", "role": "FAKT"}, {"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/cwp883p2qeg5o?at_medium=RSS&at_campaign=rss", "role": "FAKT"}]}, {"topic_headline_pl": "Rosyjskie inwestycje mieszkaniowe na zniszczonych terenach okupowanego Mariupola", "summary_pl": "Budowa nowych osiedli przez rosyjskie władze na ruinach ukraińskiego miasta wiąże się z kontrowersjami wokół zmian demograficznych i praw własności.", "sources": [{"source_name": "Deutsche Welle (DW)", "source_url": "https://www.dw.com/en/russians-snap-up-new-homes-built-on-ukraine-graveyard/a-78360176?maca=en-rss-en-world-4025-xml-mrss", "role": "FAKT"}]}, {"topic_headline_pl": "Turystyka w cieniu sankcji: otwarcie kurortu narciarskiego w Korei Północnej", "summary_pl": "Zacieśnianie współpracy turystycznej i gospodarczej przez reżim w Pjongjangu z Rosją i Chinami służy omijaniu międzynarodowych sankcji.", "sources": [{"source_name": "Deutsche Welle (DW)", "source_url": "https://www.dw.com/en/north-korea-s-kim-opens-ski-resort-in-tourism-drive/a-80297900?maca=en-rss-en-world-4025-xml-mrss", "role": "FAKT"}]}, {"topic_headline_pl": "Huti przeprowadzają atak dronowy na szkołę w Jemenie", "summary_pl": "Uderzenie w placówkę oświatową goszczącą uchodźców w Taiz pogłębia katastrofę humanitarną i zagrożenie dla cywilów w trwającym konflikcie.", "sources": [{"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Brytyjska debata nad reformą polityki imigracyjnej i zgodnością z Europą", "summary_pl": "Krytyka rządowych planów zaostrzenia polityki azylowej przez organizacje humanitarne wskazuje na ryzyko politycznej izolacji Wielkiej Brytanii.", "sources": [{"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/uk-news/2026/dec/26/shabana-mahmood-immigration-uk-europe-chaity", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Masowe cyberataki i wycieki danych klientów w Australii", "summary_pl": "Incyleenty naruszenia bezpieczeństwa danych w dużych sieciach handlowych i firmach AGD pokazują rosnące zagrożenia cybernetyczne dla konsumentów.", "sources": [{"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/australia-news/2026/dec/27/electrolux-online-payments-restored-on-australian-websites-after-malicious-script-discovered-in-cyber-attack", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Presja polityczna na ujawnienie pełnych akt w sprawie Epsteina w USA", "summary_pl": "Działania amerykańskich polityków domagających się od Departamentu Sprawiedliwości publikacji ukrywanych dokumentów utrzymują temat w centrum debaty publicznej.", "sources": [{"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/us-news/2026/dec/26/democrats-doj-epstein-documents", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Wzrost nastrojów islamofobicznych i ataki na meczety w Teksasie", "summary_pl": "Akty wandalizmu i podpalenia miejsc kultu muzułmańskiego w USA odzwierciedlają problem nietolerancji i niedostatecznej reakcji władz na przestępstwa z nienawiści.", "sources": [{"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/us-news/2026/dec/26/texas-muslims-islamphobia", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Pożar w brazylijskim domu opieki i śmierć pensjonariuszy", "summary_pl": "Tragedia w stanie Santa Catarina obnaża braki w systemowych zabezpieczeniach przeciwpożarowych obiektów opiekuńczych dla osób starszych.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/cmy5530nvexxo?at_medium=RSS&at_campaign=rss", "role": "FAKT"}]}, {"topic_headline_pl": "Ekstremalne zjawiska pogodowe i zagrożenie pożarowe w Australii", "summary_pl": "Nadejście cyklonu tropikalnego i katastrofalne zagrożenie pożarowe w południowych stanach stanowią poważne wyzwanie dla służb ratunkowych.", "sources": [{"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/australia-news/2026/dec/27/first-cyclone-of-the-season-heads-for-queensland-as-victoria-and-sa-brace-for-catastrophic-bushfire-danger", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Kryzys publicznych basenów i infrastruktury rekreacyjnej w Australii", "summary_pl": "Rosnące koszty utrzymania obiektów sportowych i groźba ich zamykania uderzają w dostępność usług publicznych dla lokalnych społeczności.", "sources": [{"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/australia-news/2026/dec/27/up-to-88-per-swim-victorian-council-latest-to-consider-closing-or-scaling-back-public-pools-over-cost", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Przełomowe terapie komórkowe CAR-T w leczeniu chorób neurodegeneracyjnych", "summary_pl": "Rozwój kosztownych, lecz perspektywicznych terapii genowych i ich potencjalne zastosowanie w walce z Alzheimerem otwiera nowy rozdział w medycynie.", "sources": [{"source_name": "OKO.press", "source_url": "https://oko.press/komorki-car-t-kosztuja-miliony-ale-lecza-byc-moze-takze-alzheimera", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Rola niezależnych księgarń jako lokalnych centrów kulturowych", "summary_pl": "Przetrwanie małych placówek handlowych w obliczu dominacji rynkowych gigantów wymaga ewolucji w kierunku animacji życia społecznego.", "sources": [{"source_name": "OKO.press", "source_url": "https://oko.press/literatura-brydz-i-wino-by-przetrwac-niezalezne-ksiegarnie-musza-dzis-byc-domami-kultury", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Innowacyjne podejście sądu w Bristolu do unikania kar pozbawienia wolności dla kobiet", "summary_pl": "Alternatywne wyroki i wsparcie resocjalizacyjne stosowane przez specjalistyczne sądy stanowią eksperyment społeczny w brytyjskim wymiarze sprawiedliwości.", "sources": [{"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/law/2026/dec/27/bristol-womens-court-prison-sentences-justice", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Globalny fenomen kulinarny kuchni koreańskiej a kryzys tradycyjnych restauracji w kraju", "summary_pl": "Kontrast między międzynarodową popularnością dań a zanikaniem tradycyjnych lokali w Korei Południowej ukazuje skutki przemian kulturowo-gospodarczych.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/videos/c62kkdd52l3go?at_medium=RSS&at_campaign=rss", "role": "FAKT"}, {"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/ck987736p3v4o?at_medium=RSS&at_campaign=rss", "role": "FAKT"}]}, {"topic_headline_pl": "Globalny renesans płyt winylowych i zmiana formatów muzycznych", "summary_pl": "Wzrost sprzedaży winyli i perspektywa wyprzedzenia płyt kompaktowych odzwierciedlają trwałe zmiany w nawykach konsumenckich rynku muzycznego.", "sources": [{"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/music/2026/dec/27/vinyl-revival-uk-record-sales-cds-music-format", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Rocznica i rozwój obchodów święta Kwanzaa w Stanach Zjednoczonych", "summary_pl": "Rosnąca popularność panafrykańskiego święta kulturowego odzwierciedla poszukiwanie tożsamości i integrację społeczności w USA.", "sources": [{"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/us-news/2026/dec/26/kwanzaa-60th-anniversary-celebration", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Zasady solidarności pracowniczej a nowoczesne formy aktywizmu", "summary_pl": "Rozważania nad historycznymi i współczesnymi podstawami ruchu związkowego rzucają światło na strategie walki o prawa pracownicze.", "sources": [{"source_name": "Jacobin", "source_url": "https://jacobin.com/2026/12/solidarity-labor-organizing-individualism-allyship", "role": "PERSPEKTYWA"}]}]}}</script>
+  <script id="digest-markdown" type="application/json">{"story-1": "## Zabójstwo dowódcy Hezbollahu i eskalacja konfliktu na Bliskim Wschodzie\n\nIzraelskie siły zbrojne przeprowadziły nalot na południe od Bejrutu, w którym zginął szef sztabu Hezbollahu Bilal Abu Issa. Wydarzenie to stanowi najpoważniejszy cios dla organizacji od czasu zawarcia czerwcowego zawieszenia broni i doprowadziło do gwałtownego wzrostu napięcia w regionie oraz kolejnych ataków w Libanie.\n\n### Kontekst\nAtak nastąpił w obliczu politycznych zmian w Izraelu pod rządami premiera Gadiego Eisenkota oraz nieudanych prób libańskich władz dotyczących rozbrojenia Hezbollahu, co pogłębia wewnętrzny kryzys w Libanie.\n\n### Fakty\n- W izraelskim nalocie na południe od Bejrutu zginął szef sztabu Hezbollahu Bilal Abu Issa. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss))\n- Izrael przeprowadził również uderzenia w wschodnim Libanie w rejonie Nabi Chit po wydaniu ostrzeżeń o ewakuacji. ([Deutsche Welle (DW)](https://www.dw.com/en/israel-hits-east-lebanon-after-strike-kills-hezbollah-leader/a-80300556?maca=en-rss-en-world-4025-xml-mrss))\n- Bilal Abu Issa był trzecim dowódcą wojskowym Hezbollahu zabitym przez Izrael od października 2023 roku. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss))\n\n### Perspektywa progresywna\n- Libańska armia pozostaje niedofinansowana i słabsza od Hezbollahu, który zyskuje poparcie części społeczeństwa przedstawiając się jako siła zdolna bronić kraju przed izraelską agresją. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/szef-sztabu-hezbollahu-zabity-w-libanie))\n- W Libanie pogłębia się kryzys humanitarny, a w wyniku wznowionych ataków od marca zginęły tysiące osób, a ponad milion musiało opuścić swoje domy. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/szef-sztabu-hezbollahu-zabity-w-libanie))\n\n### Kluczowe cytaty\n- Izraelskie siły zbrojne poinformowały w mediach społecznościowych, że uderzyły w Bilala Abu Issę \"w kryjówce w rejonie góry Liban, aby usunąć bezpośrednie zagrożenie\". ([BBC News (World)](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss))\n- Libański prezydent Joseph Aoun określił weekendowe ataki jako \"niebezpieczną eskalację i rażące naruszenie suwerenności oraz nienaruszalności terytorialnej Libanu\". ([Deutsche Welle (DW)](https://www.dw.com/en/israel-hits-east-lebanon-after-strike-kills-hezbollah-leader/a-80300556?maca=en-rss-en-world-4025-xml-mrss))\n\n### Jak do tego doszło\n1. W czerwcu Izrael, Liban i Stany Zjednoczone uzgodniły ramy zawieszenia broni przewidujące stopniowe wycofywanie sił izraelskich.\n2. W sobotę izraelski nalot koło Bejrutu eliminował szefa sztabu Hezbollahu Bilala Abu Issę.\n3. W niedzielę Izrael przeprowadził kolejne uderzenia w wschodnim Libanie po wcześniejszych ostrzeżeniach o ewakuacji.", "story-2": "## Naruszenie polskiej przestrzeni powietrznej przez rosyjski dron w okolicach Hrubieszowa\n\nRosyjski dron typu Geran-5 naruszył polską przestrzeń powietrzną w okolicach Hrubieszowa i przebywał w niej przez około 2,5 minuty. Prokuratura Okręgowa w Lublinie przekazała, że na miejscu upadku ujawniono ślady wskazujące na to, że mogło dojść do eksplozji materiału wybuchowego.\n\n### Kontekst\nIncydent w Polsce nastąpił w trakcie zmasowanych rosyjskich ataków na Ukrainę, które wznowiono tuż po zakończeniu świątecznego zawieszenia broni. Podobne incydenty z udziałem dronów odnotowano w tym samym czasie także w Mołdawii.\n\n### Fakty\n- Rosyjski dron przebywał w polskiej przestrzeni powietrznej około 2,5 minuty i był obserwowany przez polskie systemy obrony powietrznej. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-w-polsce-moglo-dojsc-do-eksplozji))\n- W miejscowości Miętkie-Kolonia na Lubelszczyźnie zespół dochodzeniowo-śledczy przeprowadził oględziny terenu wokół miejsca upadku obiektu. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-w-polsce-moglo-dojsc-do-eksplozji))\n- W związku z atakiem na Lubelszczyźnie i Podkarpaciu ogłoszone zostały alerty RCB, które zostały odwołane przed godziną 23. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-naruszyl-polska-przestrzen-powietrzna-kolo-hrubieszowa))\n\n### Perspektywa progresywna\n- Eksperci i przedstawiciele służb zwracają uwagę, że naruszenie przestrzeni powietrznej wiąże się bezpośrednio z trwającymi nalotami na Ukrainę, a podobne prowokacje dotykają także państwa ościenne, takie jak Mołdawia. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-w-polsce-moglo-dojsc-do-eksplozji))\n\n### Kluczowe cytaty\n- Ujawniono ślady wskazujące na to, że mogło dojść do eksplozji materiału wybuchowego ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-w-polsce-moglo-dojsc-do-eksplozji))\n- Rosjanie po raz kolejny prowokują naszą obronę powietrzną ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/polskie-mysliwce-przechwycily-rosyjskiego-prowokatora))\n\n### Jak do tego doszło\n1. Rosyjski dron naruszył polską przestrzeń powietrzną i spadł w okolicach Hrubieszowa.\n2. Premier Donald Tusk oraz Ministerstwo Obrony Narodowej poinformowały o incydencie, a na Lubelszczyźnie i Podkarpaciu uruchomiono alerty RCB.\n3. Prokuratura Okręgowa w Lublinie rozpoczęła oględziny miejsca upadku i ujawniła ślady wskazujące na możliwą eksplozję materiału wybuchowego.", "story-3": "## Atak Boko Haram na żołnierzy w Czadzie\n\nBojownicy Boko Haram przeprowadzili atak na czadyjskich żołnierzy w rejonie jeziora Czad, w pobliżu granicy z Nigrem, zabijając 56 wojskowych i rany 145 kolejnych. Rzecznik armii Czadu przekazał, że w trwających pięć godzin starciach zginęło również ponad 200 bojowników, a prezydent Mahamat Idriss Déby zapowiedział kontynuowanie operacji militarnych.\n\n**Kontynuacja — co się zmieniło:** Podano oficjalny, wyższy bilans ofiar oraz informacje o działaniach pościgowych prowadzonych przez siły zbrojne Czadu.\n\n### Kontekst\nRegion jeziora Czad od ponad dekady pozostaje bastionem dżihadystów, a niedawne wycofanie się Nigru z Wielonarodowej Połączonej Grupy Zadaniowej wpłynęło na lokalne bezpieczeństwo.\n\n### Fakty\n- W starciach z Boko Haram w rejonie jeziora Czad zginęło 56 czadyjskich żołnierzy, a 145 zostało rannych. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss))\n- Czadzka armia podała, że w walkach zginęło ponad 200 bojowników Boko Haram, w tym czterech wysokich rangą dowódców. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/boko-haram-zaatakowalo-patrol-w-czadzie-zginelo-56-zolnierzy))\n- Prezydent Czadu Mahamat Idriss Déby poinformował, że napastnicy uciekli do sąsiedniego Nigru i trwa ich poszukiwanie. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss))\n\n### Perspektywa progresywna\n- Eksperci i relacje prasowe wskazują, że mokradła jeziora Czad oraz wyspy po stronie Nigru od lat stanowią schronienie dla radykalnych ugrupowań, takich jak Boko Haram oraz frakcja ISWAP, co stawia wyzwanie strukturom bezpieczeństwa całego regionu. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/boko-haram-zaatakowalo-patrol-w-czadzie-zginelo-56-zolnierzy))\n\n### Kluczowe cytaty\n- We mourn 56 martyrs who fell in the field of honour and 145 wounded, three of them seriously ([BBC News (World)](https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss))\n- Terrorism strikes Chad once again ([BBC News (World)](https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss))\n\n### Jak do tego doszło\n1. W czwartek bojownicy Boko Haram zaatakowali czadyjski patrol wojskowy w pobliżu granicy z Nigrem.\n2. W piątek dowództwo armii Czadu ogłosiło oficjalny bilans ofiar, informując o 56 zabitych żołnierzach.\n3. W sobotę prezydent Mahamat Idriss Déby odwiedził rannych żołnierzy w szpitalu i zapowiedział dalsze działania pościgu za napastnikami."}</script>
+  <script>
+    (function () {
+      var VALID_THEMES = ["light-soft", "light-high", "dark-soft", "dark-high"];
+      var META_BG = {
+        "light-soft": "#FAF7F2",
+        "light-high": "#F7F4EE",
+        "dark-soft": "#1A1E22",
+        "dark-high": "#121518"
+      };
+
+      function applyTheme(theme, persist) {
+        if (VALID_THEMES.indexOf(theme) === -1) return;
+        document.documentElement.dataset.theme = theme;
+        var isDark = theme.indexOf("dark") === 0;
+        var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+        if (schemeMeta) schemeMeta.content = isDark ? "dark" : "light";
+        var colorMeta = document.querySelector('meta[name="theme-color"]');
+        if (colorMeta) colorMeta.content = META_BG[theme];
+
+        var buttons = document.querySelectorAll("[data-theme-choice]");
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].setAttribute(
+            "aria-pressed",
+            buttons[i].getAttribute("data-theme-choice") === theme ? "true" : "false"
+          );
+        }
+
+        if (persist) {
+          try {
+            localStorage.setItem("wd_theme", theme);
+          } catch (e) {}
+        }
+      }
+
+      var initialTheme = document.documentElement.dataset.theme || "light-soft";
+      applyTheme(initialTheme, false);
+
+      var themeButtons = document.querySelectorAll("[data-theme-choice]");
+      for (var i = 0; i < themeButtons.length; i++) {
+        themeButtons[i].addEventListener("click", function () {
+          applyTheme(this.getAttribute("data-theme-choice"), true);
+        });
+      }
+
+      window.addEventListener("storage", function (event) {
+        if (event.key === "wd_theme" && event.newValue) {
+          applyTheme(event.newValue, false);
+        }
+        if (event.key === "wd_density" && event.newValue) {
+          applyDensity(event.newValue, false);
+        }
+        if (readStorageKey && event.key === readStorageKey) {
+          syncReadFromStorage();
+        }
+        if (event.key === "wd_muted_keywords") {
+          applyMuteFilter(loadMutedKeywords(), false);
+        }
+      });
+
+      var VALID_DENSITIES = ["full", "scan"];
+      function applyDensity(density, persist) {
+        if (VALID_DENSITIES.indexOf(density) === -1) return;
+        document.documentElement.dataset.density = density;
+        var buttons = document.querySelectorAll("[data-density-choice]");
+        for (var d = 0; d < buttons.length; d++) {
+          buttons[d].setAttribute(
+            "aria-pressed",
+            buttons[d].getAttribute("data-density-choice") === density ? "true" : "false"
+          );
+        }
+        if (persist) {
+          try {
+            localStorage.setItem("wd_density", density);
+          } catch (e) {}
+        }
+      }
+
+      var initialDensity = document.documentElement.dataset.density || "full";
+      applyDensity(initialDensity, false);
+
+      var densityButtons = document.querySelectorAll("[data-density-choice]");
+      for (var d = 0; d < densityButtons.length; d++) {
+        densityButtons[d].addEventListener("click", function () {
+          applyDensity(this.getAttribute("data-density-choice"), true);
+        });
+      }
+
+      var toggleAllBtn = document.querySelector('[data-action="toggle-all-topics"]');
+      function syncToggleAllState() {
+        if (!toggleAllBtn) return;
+        var cards = document.querySelectorAll(".topic-card");
+        if (!cards.length) return;
+        var allOpen = true;
+        for (var j = 0; j < cards.length; j++) {
+          if (!cards[j].open) {
+            allOpen = false;
+            break;
+          }
+        }
+        toggleAllBtn.setAttribute("aria-expanded", allOpen ? "true" : "false");
+      }
+
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener("click", function () {
+          var expand = toggleAllBtn.getAttribute("aria-expanded") !== "true";
+          var cards = document.querySelectorAll(".topic-card");
+          for (var j = 0; j < cards.length; j++) {
+            cards[j].open = expand;
+          }
+          syncToggleAllState();
+        });
+      }
+
+      document.addEventListener(
+        "toggle",
+        function (event) {
+          if (event.target && event.target.classList && event.target.classList.contains("topic-card")) {
+            syncToggleAllState();
+          }
+        },
+        true
+      );
+
+      var footer = document.getElementById("closure-ritual");
+      var completeBtn = document.querySelector('[data-action="complete-digest"]');
+      var undoBtn = document.querySelector('[data-action="undo-complete"]');
+      var donePanel = document.getElementById("closure-done-panel");
+      var digestDate = footer ? footer.getAttribute("data-digest-date") : "";
+      var storageKey = digestDate ? "wd_closed_" + digestDate : "";
+      var readStorageKey = digestDate ? "wd_read_" + digestDate : "";
+
+      function loadReadSet() {
+        var set = {};
+        if (!readStorageKey) return set;
+        try {
+          var raw = localStorage.getItem(readStorageKey);
+          if (!raw) return set;
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            for (var r = 0; r < parsed.length; r++) {
+              if (typeof parsed[r] === "string") set[parsed[r]] = true;
+            }
+          }
+        } catch (e) {}
+        return set;
+      }
+
+      function saveReadSet(set) {
+        if (!readStorageKey) return;
+        try {
+          localStorage.setItem(readStorageKey, JSON.stringify(Object.keys(set)));
+        } catch (e) {}
+      }
+
+      function setStoryRead(storyId, isRead, persist) {
+        if (!storyId) return;
+        var article = document.getElementById(storyId);
+        if (article) {
+          if (isRead) {
+            article.setAttribute("data-read", "true");
+          } else {
+            article.removeAttribute("data-read");
+          }
+        }
+        var btn = document.querySelector('[data-action="toggle-read"][data-story-id="' + storyId + '"]');
+        if (btn) {
+          btn.setAttribute("aria-pressed", isRead ? "true" : "false");
+        }
+        if (persist) {
+          var readSet = loadReadSet();
+          if (isRead) {
+            readSet[storyId] = true;
+          } else {
+            delete readSet[storyId];
+          }
+          saveReadSet(readSet);
+        }
+      }
+
+      function syncReadFromStorage() {
+        var readSet = loadReadSet();
+        var buttons = document.querySelectorAll('[data-action="toggle-read"]');
+        for (var r = 0; r < buttons.length; r++) {
+          var sid = buttons[r].getAttribute("data-story-id");
+          setStoryRead(sid, Boolean(sid && readSet[sid]), false);
+        }
+      }
+
+      syncReadFromStorage();
+
+      var readButtons = document.querySelectorAll('[data-action="toggle-read"]');
+      for (var r = 0; r < readButtons.length; r++) {
+        readButtons[r].addEventListener("click", function () {
+          var sid = this.getAttribute("data-story-id");
+          var nextState = this.getAttribute("aria-pressed") !== "true";
+          setStoryRead(sid, nextState, true);
+        });
+      }
+
+      var markdownMap = {};
+      var markdownEl = document.getElementById("digest-markdown");
+      if (markdownEl && markdownEl.textContent) {
+        try {
+          markdownMap = JSON.parse(markdownEl.textContent);
+        } catch (e) {
+          markdownMap = {};
+        }
+      }
+
+      var copyTimers = new WeakMap();
+      var lastCopyMessage = "";
+
+      function legacyCopy(text) {
+        var previousFocus = document.activeElement;
+        var field = document.createElement("textarea");
+        field.value = text;
+        field.setAttribute("readonly", "");
+        field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+        document.body.appendChild(field);
+        field.select();
+        try {
+          return document.execCommand("copy");
+        } finally {
+          field.remove();
+          if (previousFocus && typeof previousFocus.focus === "function") {
+            previousFocus.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      function reportCopy(button, ok) {
+        var statusEl = button.nextElementSibling;
+        if (!statusEl) return;
+        clearTimeout(copyTimers.get(button));
+        button.removeAttribute("data-copied");
+        button.removeAttribute("data-failed");
+        var message = ok ? "Skopiowano jako Markdown" : "Nie udało się skopiować";
+        if (message === lastCopyMessage) {
+          message += "\u00A0";
+        }
+        lastCopyMessage = message;
+        statusEl.textContent = "";
+        button.setAttribute(ok ? "data-copied" : "data-failed", "");
+        requestAnimationFrame(function () {
+          statusEl.textContent = message;
+        });
+        copyTimers.set(
+          button,
+          setTimeout(function () {
+            button.removeAttribute("data-copied");
+            button.removeAttribute("data-failed");
+            statusEl.textContent = "";
+          }, 2500)
+        );
+      }
+
+      function copyMarkdown(button, storyId) {
+        var text = storyId && markdownMap[storyId] ? markdownMap[storyId] : "";
+        if (!text) {
+          reportCopy(button, false);
+          return;
+        }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(
+            function () {
+              reportCopy(button, true);
+            },
+            function () {
+              reportCopy(button, legacyCopy(text));
+            }
+          );
+          return;
+        }
+        reportCopy(button, legacyCopy(text));
+      }
+
+      document.addEventListener("click", function (event) {
+        if (event.defaultPrevented) return;
+        var btn = event.target.closest('[data-action="copy-markdown"]');
+        if (!btn) return;
+        var sid = btn.getAttribute("data-story-id") || "";
+        copyMarkdown(btn, sid);
+      });
+
+      function setClosedState(isClosed, persist) {
+        if (completeBtn) completeBtn.hidden = isClosed;
+        if (donePanel) donePanel.hidden = !isClosed;
+        if (isClosed) {
+          var cards = document.querySelectorAll(".topic-card");
+          for (var k = 0; k < cards.length; k++) {
+            cards[k].open = false;
+          }
+          var morePanel = document.getElementById("more-stories-panel");
+          if (morePanel) {
+            morePanel.open = false;
+          }
+          syncToggleAllState();
+        }
+        if (persist && storageKey) {
+          try {
+            if (isClosed) {
+              localStorage.setItem(storageKey, "1");
+            } else {
+              localStorage.removeItem(storageKey);
+            }
+          } catch (e) {}
+        }
+      }
+
+      if (storageKey) {
+        try {
+          if (localStorage.getItem(storageKey) === "1") {
+            setClosedState(true, false);
+          }
+        } catch (e) {}
+      }
+
+      if (completeBtn) {
+        completeBtn.addEventListener("click", function () {
+          setClosedState(true, true);
+        });
+      }
+
+      if (undoBtn) {
+        undoBtn.addEventListener("click", function () {
+          setClosedState(false, true);
+        });
+      }
+
+      /* Content muting filter (B3) */
+      var MUTE_STORAGE_KEY = "wd_muted_keywords";
+      var muteForm = document.getElementById("mute-form");
+      var muteInput = document.getElementById("mute-keyword-input");
+      var muteChips = document.getElementById("mute-chips");
+      var muteCount = document.getElementById("mute-count");
+      var muteStatus = document.getElementById("mute-status");
+      var muteUndoBtn = document.getElementById("mute-undo-btn");
+      var previousMutedKeywords = null;
+      var revealedMutedStories = {};
+
+      function loadMutedKeywords() {
+        try {
+          var raw = localStorage.getItem(MUTE_STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          var clean = [];
+          for (var m = 0; m < parsed.length; m++) {
+            if (typeof parsed[m] === "string") {
+              var kw = parsed[m].trim().toLowerCase();
+              if (kw && clean.indexOf(kw) === -1) clean.push(kw);
+            }
+          }
+          return clean;
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveMutedKeywords(keywords) {
+        try {
+          localStorage.setItem(MUTE_STORAGE_KEY, JSON.stringify(keywords));
+        } catch (e) {}
+      }
+
+      function renderMuteChips(keywords) {
+        if (!muteChips) return;
+        muteChips.innerHTML = "";
+        for (var m = 0; m < keywords.length; m++) {
+          (function (kw) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "mute-chip";
+            btn.setAttribute("data-mute-remove", kw);
+            btn.setAttribute("aria-label", "Usuń wyciszone słowo: " + kw);
+            btn.textContent = kw + " ×";
+            btn.addEventListener("click", function () {
+              var current = loadMutedKeywords();
+              previousMutedKeywords = current.slice();
+              var next = current.filter(function (item) { return item !== kw; });
+              applyMuteFilter(next, true);
+              if (muteStatus) muteStatus.textContent = "Usunięto filtr: " + kw;
+              if (muteUndoBtn) muteUndoBtn.hidden = false;
+            });
+            muteChips.appendChild(btn);
+          })(keywords[m]);
+        }
+        if (muteCount) {
+          muteCount.textContent = keywords.length ? "(" + keywords.length + ")" : "";
+        }
+      }
+
+      function applyMuteFilter(keywords, persist) {
+        if (persist) saveMutedKeywords(keywords);
+        renderMuteChips(keywords);
+
+        var stories = document.querySelectorAll(".story");
+        for (var s = 0; s < stories.length; s++) {
+          var article = stories[s];
+          var sid = article.getAttribute("data-story-id") || article.id;
+          var body = article.querySelector(".story-body");
+          var shield = article.querySelector(".story-mute-shield");
+          var matchSpan = article.querySelector(".mute-match-word");
+          if (!body || !shield) continue;
+
+          var haystack = (body.textContent || "").toLowerCase();
+          var matched = "";
+          for (var k = 0; k < keywords.length; k++) {
+            if (keywords[k] && haystack.indexOf(keywords[k]) !== -1) {
+              matched = keywords[k];
+              break;
+            }
+          }
+
+          if (matched && !revealedMutedStories[sid]) {
+            article.setAttribute("data-muted", "true");
+            shield.hidden = false;
+            if (matchSpan) matchSpan.textContent = matched;
+          } else {
+            article.removeAttribute("data-muted");
+            shield.hidden = true;
+          }
+        }
+      }
+
+      var revealButtons = document.querySelectorAll('[data-action="reveal-muted"]');
+      for (var rv = 0; rv < revealButtons.length; rv++) {
+        revealButtons[rv].addEventListener("click", function () {
+          var sid = this.getAttribute("data-story-id");
+          if (sid) {
+            revealedMutedStories[sid] = true;
+            applyMuteFilter(loadMutedKeywords(), false);
+          }
+        });
+      }
+
+      if (muteForm && muteInput) {
+        muteForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var rawVal = muteInput.value.trim().toLowerCase();
+          if (!rawVal) return;
+          var parts = rawVal.split(",");
+          var current = loadMutedKeywords();
+          var next = current.slice();
+          var added = [];
+          for (var p = 0; p < parts.length; p++) {
+            var kw = parts[p].trim();
+            if (kw && next.indexOf(kw) === -1) {
+              next.push(kw);
+              added.push(kw);
+            }
+          }
+          muteInput.value = "";
+          if (!added.length) {
+            if (muteStatus) muteStatus.textContent = "To słowo jest już na liście.";
+            return;
+          }
+          previousMutedKeywords = current.slice();
+          applyMuteFilter(next, true);
+          if (muteStatus) muteStatus.textContent = "Wyciszono: " + added.join(", ");
+          if (muteUndoBtn) muteUndoBtn.hidden = false;
+        });
+      }
+
+      if (muteUndoBtn) {
+        muteUndoBtn.addEventListener("click", function () {
+          if (previousMutedKeywords === null) return;
+          var restored = previousMutedKeywords.slice();
+          previousMutedKeywords = null;
+          applyMuteFilter(restored, true);
+          muteUndoBtn.hidden = true;
+          if (muteStatus) muteStatus.textContent = "Przywrócono poprzednią listę filtrów.";
+        });
+      }
+
+      applyMuteFilter(loadMutedKeywords(), false);
+
+      /* Keyboard navigation (B4) */
+      var activeStoryIndex = -1;
+      var prefersReducedMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function isStoryInsideClosedDetails(el) {
+        return Boolean(el && typeof el.closest === "function" && el.closest("details:not([open])"));
+      }
+
+      function getAllStories() {
+        var nodes = document.querySelectorAll(".story");
+        var visible = [];
+        for (var i = 0; i < nodes.length; i++) {
+          if (!isStoryInsideClosedDetails(nodes[i])) {
+            visible.push(nodes[i]);
+          }
+        }
+        return visible;
+      }
+
+      var moreStoriesPanel = document.getElementById("more-stories-panel");
+      if (moreStoriesPanel) {
+        moreStoriesPanel.addEventListener("toggle", function () {
+          if (!moreStoriesPanel.open) {
+            var activeEls = moreStoriesPanel.querySelectorAll('.story[data-active="true"]');
+            for (var a = 0; a < activeEls.length; a++) {
+              activeEls[a].removeAttribute("data-active");
+            }
+            if (activeEls.length) {
+              activeStoryIndex = -1;
+            }
+          }
+        });
+      }
+
+      function setActiveStory(index) {
+        var stories = getAllStories();
+        if (!stories.length) return;
+        var clamped = Math.max(0, Math.min(stories.length - 1, index));
+        for (var i = 0; i < stories.length; i++) {
+          if (i === clamped) {
+            stories[i].setAttribute("data-active", "true");
+          } else {
+            stories[i].removeAttribute("data-active");
+          }
+        }
+        activeStoryIndex = clamped;
+        if (typeof stories[clamped].scrollIntoView === "function") {
+          stories[clamped].scrollIntoView({
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+            block: "center"
+          });
+        }
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.isComposing) return;
+        var target = event.target;
+        if (target && target.tagName) {
+          var tag = target.tagName.toUpperCase();
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable) {
+            return;
+          }
+        }
+
+        var stories = getAllStories();
+        if (!stories.length) return;
+        var key = event.key;
+
+        if (key === "j" || key === "J") {
+          event.preventDefault();
+          setActiveStory(activeStoryIndex < 0 ? 0 : activeStoryIndex + 1);
+          return;
+        }
+        if (key === "k" || key === "K") {
+          event.preventDefault();
+          setActiveStory(activeStoryIndex < 0 ? 0 : activeStoryIndex - 1);
+          return;
+        }
+        if (key === "r" || key === "R") {
+          if (activeStoryIndex < 0 || !stories[activeStoryIndex]) return;
+          event.preventDefault();
+          var activeEl = stories[activeStoryIndex];
+          var sid = activeEl.getAttribute("data-story-id") || activeEl.id;
+          var isRead = activeEl.getAttribute("data-read") === "true";
+          setStoryRead(sid, !isRead, true);
+          return;
+        }
+        if (key === "Enter") {
+          if (activeStoryIndex < 0 || !stories[activeStoryIndex]) return;
+          if (target && typeof target.closest === "function" && target.closest("a, button, summary, input, select, textarea")) {
+            return;
+          }
+          event.preventDefault();
+          var currentStory = stories[activeStoryIndex];
+          if (currentStory.getAttribute("data-muted") === "true") {
+            var currentId = currentStory.getAttribute("data-story-id") || currentStory.id;
+            revealedMutedStories[currentId] = true;
+            applyMuteFilter(loadMutedKeywords(), false);
+            return;
+          }
+          var details = currentStory.querySelector(".topic-card");
+          if (details) {
+            details.open = !details.open;
+            syncToggleAllState();
+          }
+        }
+      });
+
+      /* Audio briefing via Web Speech API (B5) */
+      var audioBar = document.getElementById("audio-bar");
+      var speechSupported =
+        "speechSynthesis" in window &&
+        window.speechSynthesis &&
+        typeof window.SpeechSynthesisUtterance === "function";
+
+      if (audioBar && speechSupported) {
+        audioBar.hidden = false;
+        var synth = window.speechSynthesis;
+        var playBtn = audioBar.querySelector('[data-action="audio-play"]');
+        var pauseBtn = audioBar.querySelector('[data-action="audio-pause"]');
+        var stopBtn = audioBar.querySelector('[data-action="audio-stop"]');
+        var rateSelect = document.getElementById("audio-rate");
+        var audioStatus = document.getElementById("audio-status");
+        var speechQueue = [];
+        var speechIndex = 0;
+        var isPaused = false;
+        var isPlaying = false;
+
+        function setAudioStatus(text) {
+          if (audioStatus) audioStatus.textContent = text;
+        }
+
+        function buildSpeechQueue() {
+          var queue = [];
+          var stories = document.querySelectorAll(".story");
+          for (var i = 0; i < stories.length; i++) {
+            var article = stories[i];
+            if (article.getAttribute("data-muted") === "true") continue;
+            if (isStoryInsideClosedDetails(article)) continue;
+            var headlineEl = article.querySelector(".story-headline");
+            var whatsNewEl = article.querySelector(".story-whats-new");
+            var leadEl = article.querySelector(".story-lead");
+            var parts = [];
+            if (headlineEl && headlineEl.textContent) parts.push(headlineEl.textContent.trim());
+            if (whatsNewEl && whatsNewEl.textContent) parts.push(whatsNewEl.textContent.trim());
+            if (leadEl && leadEl.textContent) parts.push(leadEl.textContent.trim());
+            if (parts.length) {
+              queue.push(parts.join(". "));
+            }
+          }
+          return queue;
+        }
+
+        function resetAudioState(message) {
+          isPlaying = false;
+          isPaused = false;
+          speechQueue = [];
+          speechIndex = 0;
+          if (pauseBtn) pauseBtn.setAttribute("aria-pressed", "false");
+          setAudioStatus(message || "");
+        }
+
+        function speakNext() {
+          if (!isPlaying) return;
+          if (speechIndex >= speechQueue.length) {
+            resetAudioState("Zakończono odsłuch.");
+            return;
+          }
+          var utter = new window.SpeechSynthesisUtterance(speechQueue[speechIndex]);
+          utter.lang = "pl-PL";
+          var parsedRate = rateSelect ? parseFloat(rateSelect.value) : 1.0;
+          utter.rate = isNaN(parsedRate) ? 1.0 : parsedRate;
+          setAudioStatus("Czytanie wątku " + (speechIndex + 1) + " z " + speechQueue.length);
+          utter.onend = function () {
+            if (!isPlaying || isPaused) return;
+            speechIndex += 1;
+            speakNext();
+          };
+          utter.onerror = function () {
+            resetAudioState("Nie udało się odtworzyć dźwięku.");
+          };
+          synth.speak(utter);
+        }
+
+        if (playBtn) {
+          playBtn.addEventListener("click", function () {
+            if (isPaused) {
+              synth.resume();
+              isPaused = false;
+              if (pauseBtn) pauseBtn.setAttribute("aria-pressed", "false");
+              setAudioStatus("Czytanie wątku " + (speechIndex + 1) + " z " + speechQueue.length);
+              return;
+            }
+            synth.cancel();
+            speechQueue = buildSpeechQueue();
+            if (!speechQueue.length) {
+              resetAudioState("Brak widocznych wątków do odsłuchu.");
+              return;
+            }
+            speechIndex = 0;
+            isPlaying = true;
+            isPaused = false;
+            if (pauseBtn) pauseBtn.setAttribute("aria-pressed", "false");
+            speakNext();
+          });
+        }
+
+        if (pauseBtn) {
+          pauseBtn.addEventListener("click", function () {
+            if (!isPlaying) return;
+            if (!isPaused) {
+              synth.pause();
+              isPaused = true;
+              pauseBtn.setAttribute("aria-pressed", "true");
+              setAudioStatus("Wstrzymano.");
+            } else {
+              synth.resume();
+              isPaused = false;
+              pauseBtn.setAttribute("aria-pressed", "false");
+              setAudioStatus("Czytanie wątku " + (speechIndex + 1) + " z " + speechQueue.length);
+            }
+          });
+        }
+
+        if (stopBtn) {
+          stopBtn.addEventListener("click", function () {
+            synth.cancel();
+            resetAudioState("Zatrzymano.");
+          });
+        }
+
+        window.addEventListener("beforeunload", function () {
+          try {
+            synth.cancel();
+          } catch (e) {}
+        });
+      }
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      }
+    })();
+  </script>
+</body>
+</html>

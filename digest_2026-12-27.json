@@ -1,0 +1,634 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-27T11:58:48.257205Z",
+  "window_hours": 24,
+  "stage1_model": "gemini-3.5-flash-lite",
+  "stage2_model": "gemini-3.5-flash-lite",
+  "input_article_count": 63,
+  "selected_cluster_count": 35,
+  "is_valid": true,
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "MICROCOPY_ALL_CAPS",
+      "message": "Wątek 2: wykryto słowo ALL CAPS (ISWAP) w tekście (zasada AuDHD).",
+      "topic_index": 2
+    }
+  ],
+  "feed_statuses": [
+    {
+      "id": "bbc_world",
+      "name": "BBC News (World)",
+      "role": "FAKT",
+      "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "http_status": 200,
+      "total_entries": 32,
+      "last_24h": 18,
+      "avg_chars": 113,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "dw_world",
+      "name": "Deutsche Welle (DW)",
+      "role": "FAKT",
+      "rss_url": "https://rss.dw.com/xml/rss-en-world",
+      "http_status": 200,
+      "total_entries": 13,
+      "last_24h": 7,
+      "avg_chars": 180,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "osw",
+      "name": "Ośrodek Studiów Wschodnich (OSW)",
+      "role": "FAKT",
+      "rss_url": "https://www.osw.waw.pl/rss.xml",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 0,
+      "avg_chars": 436,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "demagog",
+      "name": "Demagog",
+      "role": "FAKT",
+      "rss_url": "https://demagog.org.pl/feed/",
+      "http_status": 200,
+      "total_entries": 30,
+      "last_24h": 0,
+      "avg_chars": 3430,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "krytyka_polityczna",
+      "name": "Krytyka Polityczna",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://krytykapolityczna.pl/feed/",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 0,
+      "avg_chars": 300,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "oko_press",
+      "name": "OKO.press",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://oko.press/feed",
+      "http_status": 200,
+      "total_entries": 98,
+      "last_24h": 10,
+      "avg_chars": 344,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "guardian_world",
+      "name": "The Guardian (World)",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://www.theguardian.com/world/rss",
+      "http_status": 200,
+      "total_entries": 45,
+      "last_24h": 25,
+      "avg_chars": 600,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "jacobin",
+      "name": "Jacobin",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://jacobin.com/feed",
+      "http_status": 200,
+      "total_entries": 20,
+      "last_24h": 3,
+      "avg_chars": 14618,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    }
+  ],
+  "digest": {
+    "topics": [
+      {
+        "topic_headline_pl": "Zabójstwo dowódcy Hezbollahu i eskalacja konfliktu na Bliskim Wschodzie",
+        "summary_pl": "Izraelskie siły zbrojne przeprowadziły nalot na południe od Bejrutu, w którym zginął szef sztabu Hezbollahu Bilal Abu Issa. Wydarzenie to stanowi najpoważniejszy cios dla organizacji od czasu zawarcia czerwcowego zawieszenia broni i doprowadziło do gwałtownego wzrostu napięcia w regionie oraz kolejnych ataków w Libanie.",
+        "context_pl": "Atak nastąpił w obliczu politycznych zmian w Izraelu pod rządami premiera Gadiego Eisenkota oraz nieudanych prób libańskich władz dotyczących rozbrojenia Hezbollahu, co pogłębia wewnętrzny kryzys w Libanie.",
+        "facts": [
+          {
+            "text": "W izraelskim nalocie na południe od Bejrutu zginął szef sztabu Hezbollahu Bilal Abu Issa.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Izrael przeprowadził również uderzenia w wschodnim Libanie w rejonie Nabi Chit po wydaniu ostrzeżeń o ewakuacji.",
+            "source_url": "https://www.dw.com/en/israel-hits-east-lebanon-after-strike-kills-hezbollah-leader/a-80300556?maca=en-rss-en-world-4025-xml-mrss",
+            "source_name": "Deutsche Welle (DW)"
+          },
+          {
+            "text": "Bilal Abu Issa był trzecim dowódcą wojskowym Hezbollahu zabitym przez Izrael od października 2023 roku.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Libańska armia pozostaje niedofinansowana i słabsza od Hezbollahu, który zyskuje poparcie części społeczeństwa przedstawiając się jako siła zdolna bronić kraju przed izraelską agresją.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/szef-sztabu-hezbollahu-zabity-w-libanie",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "W Libanie pogłębia się kryzys humanitarny, a w wyniku wznowionych ataków od marca zginęły tysiące osób, a ponad milion musiało opuścić swoje domy.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/szef-sztabu-hezbollahu-zabity-w-libanie",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "Izraelskie siły zbrojne poinformowały w mediach społecznościowych, że uderzyły w Bilala Abu Issę \"w kryjówce w rejonie góry Liban, aby usunąć bezpośrednie zagrożenie\".",
+            "source_url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Libański prezydent Joseph Aoun określił weekendowe ataki jako \"niebezpieczną eskalację i rażące naruszenie suwerenności oraz nienaruszalności terytorialnej Libanu\".",
+            "source_url": "https://www.dw.com/en/israel-hits-east-lebanon-after-strike-kills-hezbollah-leader/a-80300556?maca=en-rss-en-world-4025-xml-mrss",
+            "source_name": "Deutsche Welle (DW)"
+          }
+        ],
+        "timeline": [
+          "W czerwcu Izrael, Liban i Stany Zjednoczone uzgodniły ramy zawieszenia broni przewidujące stopniowe wycofywanie sił izraelskich.",
+          "W sobotę izraelski nalot koło Bejrutu eliminował szefa sztabu Hezbollahu Bilala Abu Issę.",
+          "W niedzielę Izrael przeprowadził kolejne uderzenia w wschodnim Libanie po wcześniejszych ostrzeżeniach o ewakuacji."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Naruszenie polskiej przestrzeni powietrznej przez rosyjski dron w okolicach Hrubieszowa",
+        "summary_pl": "Rosyjski dron typu Geran-5 naruszył polską przestrzeń powietrzną w okolicach Hrubieszowa i przebywał w niej przez około 2,5 minuty. Prokuratura Okręgowa w Lublinie przekazała, że na miejscu upadku ujawniono ślady wskazujące na to, że mogło dojść do eksplozji materiału wybuchowego.",
+        "context_pl": "Incydent w Polsce nastąpił w trakcie zmasowanych rosyjskich ataków na Ukrainę, które wznowiono tuż po zakończeniu świątecznego zawieszenia broni. Podobne incydenty z udziałem dronów odnotowano w tym samym czasie także w Mołdawii.",
+        "facts": [
+          {
+            "text": "Rosyjski dron przebywał w polskiej przestrzeni powietrznej około 2,5 minuty i był obserwowany przez polskie systemy obrony powietrznej.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-w-polsce-moglo-dojsc-do-eksplozji",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "W miejscowości Miętkie-Kolonia na Lubelszczyźnie zespół dochodzeniowo-śledczy przeprowadził oględziny terenu wokół miejsca upadku obiektu.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-w-polsce-moglo-dojsc-do-eksplozji",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "W związku z atakiem na Lubelszczyźnie i Podkarpaciu ogłoszone zostały alerty RCB, które zostały odwołane przed godziną 23.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-naruszyl-polska-przestrzen-powietrzna-kolo-hrubieszowa",
+            "source_name": "OKO.press"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Eksperci i przedstawiciele służb zwracają uwagę, że naruszenie przestrzeni powietrznej wiąże się bezpośrednio z trwającymi nalotami na Ukrainę, a podobne prowokacje dotykają także państwa ościenne, takie jak Mołdawia.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-w-polsce-moglo-dojsc-do-eksplozji",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "Ujawniono ślady wskazujące na to, że mogło dojść do eksplozji materiału wybuchowego",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosyjski-dron-w-polsce-moglo-dojsc-do-eksplozji",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Rosjanie po raz kolejny prowokują naszą obronę powietrzną",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/polskie-mysliwce-przechwycily-rosyjskiego-prowokatora",
+            "source_name": "OKO.press"
+          }
+        ],
+        "timeline": [
+          "Rosyjski dron naruszył polską przestrzeń powietrzną i spadł w okolicach Hrubieszowa.",
+          "Premier Donald Tusk oraz Ministerstwo Obrony Narodowej poinformowały o incydencie, a na Lubelszczyźnie i Podkarpaciu uruchomiono alerty RCB.",
+          "Prokuratura Okręgowa w Lublinie rozpoczęła oględziny miejsca upadku i ujawniła ślady wskazujące na możliwą eksplozję materiału wybuchowego."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Atak Boko Haram na żołnierzy w Czadzie",
+        "summary_pl": "Bojownicy Boko Haram przeprowadzili atak na czadyjskich żołnierzy w rejonie jeziora Czad, w pobliżu granicy z Nigrem, zabijając 56 wojskowych i rany 145 kolejnych. Rzecznik armii Czadu przekazał, że w trwających pięć godzin starciach zginęło również ponad 200 bojowników, a prezydent Mahamat Idriss Déby zapowiedział kontynuowanie operacji militarnych.",
+        "context_pl": "Region jeziora Czad od ponad dekady pozostaje bastionem dżihadystów, a niedawne wycofanie się Nigru z Wielonarodowej Połączonej Grupy Zadaniowej wpłynęło na lokalne bezpieczeństwo.",
+        "facts": [
+          {
+            "text": "W starciach z Boko Haram w rejonie jeziora Czad zginęło 56 czadyjskich żołnierzy, a 145 zostało rannych.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Czadzka armia podała, że w walkach zginęło ponad 200 bojowników Boko Haram, w tym czterech wysokich rangą dowódców.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/boko-haram-zaatakowalo-patrol-w-czadzie-zginelo-56-zolnierzy",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Prezydent Czadu Mahamat Idriss Déby poinformował, że napastnicy uciekli do sąsiedniego Nigru i trwa ich poszukiwanie.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Eksperci i relacje prasowe wskazują, że mokradła jeziora Czad oraz wyspy po stronie Nigru od lat stanowią schronienie dla radykalnych ugrupowań, takich jak Boko Haram oraz frakcja ISWAP, co stawia wyzwanie strukturom bezpieczeństwa całego regionu.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/boko-haram-zaatakowalo-patrol-w-czadzie-zginelo-56-zolnierzy",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "We mourn 56 martyrs who fell in the field of honour and 145 wounded, three of them seriously",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Terrorism strikes Chad once again",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "W czwartek bojownicy Boko Haram zaatakowali czadyjski patrol wojskowy w pobliżu granicy z Nigrem.",
+          "W piątek dowództwo armii Czadu ogłosiło oficjalny bilans ofiar, informując o 56 zabitych żołnierzach.",
+          "W sobotę prezydent Mahamat Idriss Déby odwiedził rannych żołnierzy w szpitalu i zapowiedział dalsze działania pościgu za napastnikami."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Podano oficjalny, wyższy bilans ofiar oraz informacje o działaniach pościgowych prowadzonych przez siły zbrojne Czadu.",
+        "coverage_status": "FULL_TEXT"
+      }
+    ],
+    "secondary_topics": [
+      {
+        "topic_headline_pl": "Napięcia na linii USA–Kuba i spekulacje o działaniach militarnych",
+        "summary_pl": "Ostrzeżenia amerykańskich dyplomatów dotyczące reżimu na Kubie oraz rosnące sankcje gospodarcze sygnalizują potencjalną eskalację konfliktów w Ameryce Łacińskiej.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Planowany powrót i groźba aresztowania byłą premier Bangladeszu",
+        "summary_pl": "Zapowiedź powrotu z wygnania skazanej polityk wywołuje falę niepokojów społecznych i starć w regionie granicznym Bangladeszu.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqrkk011ggjno?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/27/bangladesh-sheikh-hasina-return-immediate-arrest-prosecutor",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kryzys przemysłowy w Europie i zagrożenie dla miejsc pracy",
+        "summary_pl": "Dane o trudnej sytuacji finansowej połowy europejskich firm przemysłowych pokazują głęboki kryzys konkurencyjności unijnej gospodarki wobec Chin.",
+        "sources": [
+          {
+            "source_name": "Jacobin",
+            "source_url": "https://jacobin.com/2026/12/europe-china-manufacturing-auto-tech",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Sondaże i kryzys zaufania publicznego wobec sztucznej inteligencji",
+        "summary_pl": "Brak zaufania obywateli Zachodu do firm technologicznych i organów regulacyjnych rzuca światło na społeczne bariery adopcji sztucznej inteligencji.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/brak-zaufania-do-firm-tworzacych-ai-sondaz-yougov",
+            "role": "PERSPEKTYWA"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Unijne plany wycofania klatek dla macior i reformy dobrostanu zwierząt",
+        "summary_pl": "Projektowane przez Komisję Europejską zakazy hodowli klatkowej stanowią istotną zmianę regulacyjną dla unijnego sektora rolnego.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/27/pig-farrowing-crates-phased-out-eu-legislation-animals-hens-cages",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Najkrwawszy rok w historii amerykańskich aresztów imigracyjnych ICE",
+        "summary_pl": "Rekordowa liczba zgonów w amerykańskich ośrodkach zatrzymania migrantów budzi poważne kontrowersje wokół polityki praw człowieka w USA.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/26/ice-custody-three-people-die-four-days",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Zakaz działalności Al Jazairy w Pakistanie po relacjach z zamachu",
+        "summary_pl": "Decyzja władz w Islamabadze o zamknięciu biura stacji uderza w wolność prasy i standardy niezależnego dziennikarstwa w Azji Południowej.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/26/pakistan-shuts-al-jazeeras-islamabad-bureau-after-taking-issue-with-separatist-attack-coverage",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wybory prezydenckie w Serbii w cieniu protestów",
+        "summary_pl": "Głosowanie w Serbii odbywa się w atmosferze napięć społecznych i politycznych, z silną pozycją kandydatów wywodzących się z ruchów studenckich.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/serbia-votes-for-president-in-shadow-of-factory-blasts/a-80299723?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Atak na wolność mediów w Egipcie i proces portalu Mada Masr",
+        "summary_pl": "Wyroki więzienia dla dziennikarzy i próby likwidacji niezależnych mediów przez egipskie władze to element szerszego ograniczania swobód obywatelskich.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/mada-masr-case-puts-press-freedom-on-trial-in-egypt/a-80285705?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Fińska obrona bada nowe naruszenie przestrzeni powietrznej przez Rosję",
+        "summary_pl": "Kolejne podejrzenia naruszenia fińskiej granicy przez Rosję zwiększają napięcia w regionie nordyckim i na wschodniej flancie NATO.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Podejrzenia o spisek i ochronę liderów Hamasu w Turcji",
+        "summary_pl": "Doniesienia o otoczeniu ochroną czołowych przedstawicieli Hamasu przez tureckie służby rzucają światło na dyplomatyczne i wywiadowcze kulisy bliskowschodniego konfliktu.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kryzys ekonomiczny a nastroje wyborcze w Nigerii",
+        "summary_pl": "Trudna sytuacja gospodarcza oraz rosnące niezadowolenie społeczne stanowią poważne wyzwanie dla administracji prezydenta boli Tinubu przed wyborami.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/26/nigera-election-economic-hardship-bola-tinubu",
+            "role": "PERSPEKTYWA"
+          },
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/c98rrdk7p86yo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Ofiary śmiertelne podczas masowych zgromadzeń humanitarnych w Nigerii i Kamerunie",
+        "summary_pl": "Tragiczne w skutkach napór tłumów i panika podczas dystrybucji pomocy oraz przed koncertem obnażają problemy z bezpieczeństwem masowych imprez.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwp883p2qeg5o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rosyjskie inwestycje mieszkaniowe na zniszczonych terenach okupowanego Mariupola",
+        "summary_pl": "Budowa nowych osiedli przez rosyjskie władze na ruinach ukraińskiego miasta wiąże się z kontrowersjami wokół zmian demograficznych i praw własności.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/russians-snap-up-new-homes-built-on-ukraine-graveyard/a-78360176?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Turystyka w cieniu sankcji: otwarcie kurortu narciarskiego w Korei Północnej",
+        "summary_pl": "Zacieśnianie współpracy turystycznej i gospodarczej przez reżim w Pjongjangu z Rosją i Chinami służy omijaniu międzynarodowych sankcji.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/north-korea-s-kim-opens-ski-resort-in-tourism-drive/a-80297900?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Huti przeprowadzają atak dronowy na szkołę w Jemenie",
+        "summary_pl": "Uderzenie w placówkę oświatową goszczącą uchodźców w Taiz pogłębia katastrofę humanitarną i zagrożenie dla cywilów w trwającym konflikcie.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Brytyjska debata nad reformą polityki imigracyjnej i zgodnością z Europą",
+        "summary_pl": "Krytyka rządowych planów zaostrzenia polityki azylowej przez organizacje humanitarne wskazuje na ryzyko politycznej izolacji Wielkiej Brytanii.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/uk-news/2026/dec/26/shabana-mahmood-immigration-uk-europe-chaity",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Masowe cyberataki i wycieki danych klientów w Australii",
+        "summary_pl": "Incyleenty naruszenia bezpieczeństwa danych w dużych sieciach handlowych i firmach AGD pokazują rosnące zagrożenia cybernetyczne dla konsumentów.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/australia-news/2026/dec/27/electrolux-online-payments-restored-on-australian-websites-after-malicious-script-discovered-in-cyber-attack",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Presja polityczna na ujawnienie pełnych akt w sprawie Epsteina w USA",
+        "summary_pl": "Działania amerykańskich polityków domagających się od Departamentu Sprawiedliwości publikacji ukrywanych dokumentów utrzymują temat w centrum debaty publicznej.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/26/democrats-doj-epstein-documents",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wzrost nastrojów islamofobicznych i ataki na meczety w Teksasie",
+        "summary_pl": "Akty wandalizmu i podpalenia miejsc kultu muzułmańskiego w USA odzwierciedlają problem nietolerancji i niedostatecznej reakcji władz na przestępstwa z nienawiści.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/26/texas-muslims-islamphobia",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Pożar w brazylijskim domu opieki i śmierć pensjonariuszy",
+        "summary_pl": "Tragedia w stanie Santa Catarina obnaża braki w systemowych zabezpieczeniach przeciwpożarowych obiektów opiekuńczych dla osób starszych.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmy5530nvexxo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Ekstremalne zjawiska pogodowe i zagrożenie pożarowe w Australii",
+        "summary_pl": "Nadejście cyklonu tropikalnego i katastrofalne zagrożenie pożarowe w południowych stanach stanowią poważne wyzwanie dla służb ratunkowych.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/australia-news/2026/dec/27/first-cyclone-of-the-season-heads-for-queensland-as-victoria-and-sa-brace-for-catastrophic-bushfire-danger",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kryzys publicznych basenów i infrastruktury rekreacyjnej w Australii",
+        "summary_pl": "Rosnące koszty utrzymania obiektów sportowych i groźba ich zamykania uderzają w dostępność usług publicznych dla lokalnych społeczności.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/australia-news/2026/dec/27/up-to-88-per-swim-victorian-council-latest-to-consider-closing-or-scaling-back-public-pools-over-cost",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Przełomowe terapie komórkowe CAR-T w leczeniu chorób neurodegeneracyjnych",
+        "summary_pl": "Rozwój kosztownych, lecz perspektywicznych terapii genowych i ich potencjalne zastosowanie w walce z Alzheimerem otwiera nowy rozdział w medycynie.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/komorki-car-t-kosztuja-miliony-ale-lecza-byc-moze-takze-alzheimera",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rola niezależnych księgarń jako lokalnych centrów kulturowych",
+        "summary_pl": "Przetrwanie małych placówek handlowych w obliczu dominacji rynkowych gigantów wymaga ewolucji w kierunku animacji życia społecznego.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/literatura-brydz-i-wino-by-przetrwac-niezalezne-ksiegarnie-musza-dzis-byc-domami-kultury",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Innowacyjne podejście sądu w Bristolu do unikania kar pozbawienia wolności dla kobiet",
+        "summary_pl": "Alternatywne wyroki i wsparcie resocjalizacyjne stosowane przez specjalistyczne sądy stanowią eksperyment społeczny w brytyjskim wymiarze sprawiedliwości.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/law/2026/dec/27/bristol-womens-court-prison-sentences-justice",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Globalny fenomen kulinarny kuchni koreańskiej a kryzys tradycyjnych restauracji w kraju",
+        "summary_pl": "Kontrast między międzynarodową popularnością dań a zanikaniem tradycyjnych lokali w Korei Południowej ukazuje skutki przemian kulturowo-gospodarczych.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/videos/c62kkdd52l3go?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/ck987736p3v4o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Globalny renesans płyt winylowych i zmiana formatów muzycznych",
+        "summary_pl": "Wzrost sprzedaży winyli i perspektywa wyprzedzenia płyt kompaktowych odzwierciedlają trwałe zmiany w nawykach konsumenckich rynku muzycznego.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/music/2026/dec/27/vinyl-revival-uk-record-sales-cds-music-format",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rocznica i rozwój obchodów święta Kwanzaa w Stanach Zjednoczonych",
+        "summary_pl": "Rosnąca popularność panafrykańskiego święta kulturowego odzwierciedla poszukiwanie tożsamości i integrację społeczności w USA.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/26/kwanzaa-60th-anniversary-celebration",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Zasady solidarności pracowniczej a nowoczesne formy aktywizmu",
+        "summary_pl": "Rozważania nad historycznymi i współczesnymi podstawami ruchu związkowego rzucają światło na strategie walki o prawa pracownicze.",
+        "sources": [
+          {
+            "source_name": "Jacobin",
+            "source_url": "https://jacobin.com/2026/12/solidarity-labor-organizing-individualism-allyship",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      }
+    ]
+  }
+}
