@@ -896,8 +896,8 @@ def test_mobile_first_audhd_typography(tmp_path: Path) -> None:
         assert "font-size: 143.75%;" in css
         assert "font-size: 1rem;" in css
         assert "font-size: 23px;" not in css
-        assert "Plus Jakarta Sans" not in css
-        assert "fonts.googleapis.com" not in page_html
+        assert "Plus Jakarta Sans" in css
+        assert 'media="(min-width: 900px)"' in page_html
         assert "Google Sans" in css
         assert re.search(r"font-style\s*:\s*italic", css, flags=re.IGNORECASE) is None
         assert "data-text-scale-pick" not in page_html
