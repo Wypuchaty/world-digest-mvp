@@ -893,8 +893,8 @@ def test_mobile_first_audhd_typography(tmp_path: Path) -> None:
     for page_path in (html_path, index_path):
         page_html = page_path.read_text(encoding="utf-8")
         css = _extract_style_block(page_html)
-        assert "font-size: 100%;" in css
-        assert "font-size: 1.125rem;" in css
+        assert "font-size: 143.75%;" in css
+        assert "font-size: 1rem;" in css
         assert "font-size: 23px;" not in css
         assert "Plus Jakarta Sans" not in css
         assert "fonts.googleapis.com" not in page_html
