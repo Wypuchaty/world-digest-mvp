@@ -1,0 +1,671 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-28T14:43:46.216632Z",
+  "window_hours": 24,
+  "stage1_model": "gemini-3.5-flash-lite",
+  "stage2_model": "gemini-3.5-flash-lite",
+  "input_article_count": 75,
+  "selected_cluster_count": 29,
+  "is_valid": false,
+  "issues": [
+    {
+      "severity": "error",
+      "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE",
+      "message": "Wątek 2: źródło https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.",
+      "topic_index": 2
+    },
+    {
+      "severity": "error",
+      "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE",
+      "message": "Wątek 4: źródło https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.",
+      "topic_index": 4
+    },
+    {
+      "severity": "error",
+      "code": "LEFT_PERSPECTIVE_MUST_BE_NULL",
+      "message": "Wątek 4: brak poprawnych źródeł PERSPEKTYWA — nadpisano left_perspective na null.",
+      "topic_index": 4
+    }
+  ],
+  "feed_statuses": [
+    {
+      "id": "bbc_world",
+      "name": "BBC News (World)",
+      "role": "FAKT",
+      "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "http_status": 200,
+      "total_entries": 23,
+      "last_24h": 15,
+      "avg_chars": 114,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "dw_world",
+      "name": "Deutsche Welle (DW)",
+      "role": "FAKT",
+      "rss_url": "https://rss.dw.com/xml/rss-en-world",
+      "http_status": 200,
+      "total_entries": 13,
+      "last_24h": 5,
+      "avg_chars": 180,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "osw",
+      "name": "Ośrodek Studiów Wschodnich (OSW)",
+      "role": "FAKT",
+      "rss_url": "https://www.osw.waw.pl/rss.xml",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 0,
+      "avg_chars": 436,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "demagog",
+      "name": "Demagog",
+      "role": "FAKT",
+      "rss_url": "https://demagog.org.pl/feed/",
+      "http_status": 200,
+      "total_entries": 30,
+      "last_24h": 0,
+      "avg_chars": 3431,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "krytyka_polityczna",
+      "name": "Krytyka Polityczna",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://krytykapolityczna.pl/feed/",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 2,
+      "avg_chars": 328,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "oko_press",
+      "name": "OKO.press",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://oko.press/feed",
+      "http_status": 200,
+      "total_entries": 109,
+      "last_24h": 17,
+      "avg_chars": 344,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "guardian_world",
+      "name": "The Guardian (World)",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://www.theguardian.com/world/rss",
+      "http_status": 200,
+      "total_entries": 45,
+      "last_24h": 34,
+      "avg_chars": 615,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "jacobin",
+      "name": "Jacobin",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://jacobin.com/feed",
+      "http_status": 200,
+      "total_entries": 20,
+      "last_24h": 2,
+      "avg_chars": 13209,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    }
+  ],
+  "digest": {
+    "topics": [
+      {
+        "topic_headline_pl": "Atak militarne Stanów Zjednoczonych na Kubę i reakcje międzynarodowe",
+        "summary_pl": "Prezydent Donald Trump ogłosił przeprowadzenie precyzyjnego uderzenia militarnego na cele na Kubie, które zniszczyło obiekt wojskowy i stocznię w Porcie w Hawanie. Operacja przeprowadzona przez myśliwce F-35 miała na celu zlikwidowanie ofensywnego programu dronów i pocisków rakietowych, co doprowadziło do zerwania stosunków dyplomatycznych przez Kubę z USA.",
+        "context_pl": "Atak stanowi drastyczną eskalację napięć w relacjach między Waszyngtonem a Hawaną po miesiącach presji politycznej i gospodarczej ze strony administracji USA.",
+        "facts": [
+          {
+            "text": "Siły zbrojne USA przeprowadziły precyzyjne uderzenie na obiekt wojskowy oraz stocznię marynarki wojennej w porcie w Hawanie w poniedziałek o godzinie 02:00 czasu EST.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Operacja została przeprowadzona przez myśliwce F-35 należące do Dowództwa Południowego USA, które zrzuciły 32 bomby.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Minister spraw zagranicznych Kuby Bruno Rodriguez Parrilla ogłosił zerwanie stosunków dyplomatycznych ze Stanami Zjednoczonymi oraz wydalenie amerykańskich dyplomatów.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/kuba-oficjalnie-zrywa-stosunki-dyplomatyczne-z-usa",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Prezydent Kuby Miguel Diaz-Canel poinformował, że w wyniku ataku została uszkodzona infrastruktura oraz ranna została jedna osoba.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Krytycy i politycy zwracają uwagę, że jednostronny atak USA nastąpił bez autoryzacji Kongresu oraz stanowi rażące złamanie prawa międzynarodowego i Karty Narodów Zjednoczonych.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/swiat-reaguje-na-atak-donalda-trumpa",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Wielu liderów międzynarodowych, w tym prezydent Francji Emmanuel Macron i prezydent Meksyku Claudia Sheinbaum Pardo, potępiło interwencję wojskową i wzywało do natychmiastowej deeskalacji oraz poszanowania suwerenności Kuby.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/swiat-reaguje-na-atak-donalda-trumpa",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "Na moje polecenie siły zbrojne Stanów Zjednoczonych oraz Dowództwo Południowe USA przeprowadziły precyzyjne uderzenie na Kubę w celu zlikwidowania jej ofensywnego programu rozwoju dronów i pocisków rakietowych",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/usa-zaatakowaly-kube",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Działania militarne Stanów Zjednoczonych przeciwko Kubie zostały podjęte z naruszeniem prawa międzynarodowego. Wyrażamy ubolewanie z tego powodu",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/swiat-reaguje-na-atak-donalda-trumpa",
+            "source_name": "OKO.press"
+          }
+        ],
+        "timeline": [
+          "Administracja USA wdrożyła sankcje gospodarcze oraz blokadę naftową i oskarżyła Kubę o stwarzanie zagrożenia dla bezpieczeństwa narodowego.",
+          "W nocy z 27 na 28 grudnia amerykańskie myśliwce F-35 przeprowadziły uderzenie bombowe na cele w porcie w Hawanie.",
+          "Kuba ogłosiła zerwanie stosunków dyplomatycznych z USA, a przywódcy światowi wyrazili potępienie dla działań Waszyngtonu."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Napięcia polityczne i gospodarcze między USA a Kubą przerodziły się w bezpośredni atak zbrojny na terytorium wyspy.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Zwycięstwo ruchu studenckiego w wyborach prezydenckich w Serbii",
+        "summary_pl": "Kandydat popierany przez ruch studencki Radomir Saičić odniósł zwycięstwo w wyborach prezydenckich w Serbii, zdobywając ponad 80 procent głosów we wstępnych szacunkach. Wybory przeprowadzono po tym, jak dotychczasowy przywódca Aleksandar Vučić zrezygnował z urzędu, a frekwencja wyniosła 33,2 procent.",
+        "context_pl": "Głosowanie odbyło się w cieniu niedawnej tragedii w fabryce materiałów wybuchowych w Bariču, w której zginęło 20 osób, co stanowi poważne wyzwanie dla nowego obozu władzy.",
+        "facts": [
+          {
+            "text": "Wstępne wyniki wskazują, że Radomir Saičić zdobył ponad 80 procent głosów w wyborach prezydenckich.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Organizacja pozarządowa CRTA oszacowała frekwencję wyborczą na poziomie 33,2 procent.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Były premier i lider socjalistów Ivica Dačić zajął drugie miejsce z wynikiem 9,2 procent głosów.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Ruch studencki wyrósł z fali protestów antykorupcyjnych, które rozpoczęły się po katastrofie budowlanej w Nowym Sadzie w listopadzie 2024 roku, w której zginęło 16 osób.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/kandydat-listy-studenckiej-radomir-saicic-wygrywa-wybory-prezydenckie-w-serbii",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Wygrana Listy Studenckiej oznacza ostateczny koniec 14 lat dominacji politycznej Serbskiej Partii Postępowej.",
+            "source_url": "https://www.theguardian.com/world/2026/dec/27/serbias-saicic-set-to-win-presidential-election-exit-polls-suggest",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "I sincerely believe that everyone who voted today, whether for me or another candidate, wanted a better and more beautiful Serbia.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Za swoje decyzje będę odpowiadał publicznie i tego samego będę wymagał od każdego, kto pełni funkcję państwową.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/kandydat-listy-studenckiej-radomir-saicic-wygrywa-wybory-prezydenckie-w-serbii",
+            "source_name": "OKO.press"
+          }
+        ],
+        "timeline": [
+          "Listopad 2024 roku: początek masowych protestów studenckich po katastrofie na dworcu w Nowym Sadzie.",
+          "25 października: Lista Studencka wygrywa wybory parlamentarne i kończy wieloletnie rządy dotychczasowej ekipy.",
+          "Niedziela: Radomir Saičić wygrywa wybory prezydenckie w Serbii."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Kandydat ruchu studenckiego Radomir Saičić wygrał wybory prezydenckie, co dopełnia zmianę władzy w kraju po niedawnym zwycięstwie parlamentarnym Listy Studenckiej.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Ukraiński atak rakietowy na obiekty wojskowe i przemysłowe w Rosji",
+        "summary_pl": "Prezydent Wołodymyr Zełeński poinformował o przeprowadzeniu pierwszego w historii ataku w głębi Rosji przy użyciu wyłącznie ukraińskich rakiet balistycznych i manewrujących. Operacja objęła m.in. zakład Elektrodetal w obwodzie briańskim, a także obiekty przemysłowe w obwodzie smoleńskim i Kraju Stawropolskim.",
+        "context_pl": "Atak następuje w okresie wygasania świątecznych rozejmów i intensyfikacji wzajemnych uderzeń powietrznych, a jego celem jest osłabienie rosyjskiego potencjału militarno-przemysłowego produkującego rakiety.",
+        "facts": [
+          {
+            "text": "W operacji wykorzystano wyłącznie krajowe systemy rakietowe, w tym pociski manewrujące FP-5 i Neptun oraz balistyczne Sapsan i FP-7.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Celem ataku w obwodzie briańskim był zakład Elektrodetal w Karaczewie, produkujący komponenty elektroniczne do rosyjskich pocisków.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Ukraińskie siły uderzyły również w smoleńską fabrykę lotniczą oraz zakład chemiczny w Kraju Stawropolskim produkujący komponenty dla przemysłu obronnego.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/ukraina-zaatakowala-obiekty-w-kilku-regionach-rosji",
+            "source_name": "OKO.press"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Ataki na rosyjskie zaplecze przemysłowe są wymierzone w zakłady objęte sankcjami międzynarodowymi za bezpośrednie wspieranie wojny i produkcję uzbrojenia służącego do ostrzału ukraińskich miast.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/ukraina-zaatakowala-obiekty-w-kilku-regionach-rosji",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "For the first time, Ukrainian warriors successfully struck a target on Russian territory using exclusively Ukraine's own missile and ballistic capabilities.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "To pierwszy udany atak na terytorium Rosji, w którym wykorzystaliśmy wyłącznie ukraiński potencjał rakietowy",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosyjska-fabryka-w-ogniu-zelenski-uzylismy-wlasnych-rakiet",
+            "source_name": "OKO.press"
+          }
+        ],
+        "timeline": [
+          "Prezydent Wołodymyr Zełeński zapowiedział dążenie do praktycznego wdrożenia własnych pocisków balistycznych.",
+          "Wydarzenia rozegrały się po wygaśnięciu pierwszego krótkiego zawieszenia broni i w przededniu kolejnych planowanych przerw w walce."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Ukraina po raz pierwszy skutecznie użyła wyłącznie własnych rakiet dalekiego zasięgu do uderzenia w obiekty na terytorium Rosji.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Tragiczna panika i napór tłumu na stadionie w Kamerunie",
+        "summary_pl": "Podczas koncertu francuskiego rapera Tiakola na stadionie w stolicy Kamerunu, Jaunde, doszło do masowego napóru tłumu przy wejściu, w wyniku czego zginęło 21 osób, a 31 zostało rannych. Władze zatrzymały organizatorów wydarzenia ze względu na podejrzenia dotyczące przekroczenia pojemności obiektu oraz nieoficjalnego systemu sprzedaży biletów. W odpowiedzi na tragedię wytwórnia muzyczna artysty odwołała pozostałą część jego afrykańskiej trasy koncertowej.",
+        "context_pl": "Tragedia na stadionie wojskowym w Jaunde obnażyła problemy z przestrzeganiem procedur bezpieczeństwa oraz kontrolą liczby uczestników masowych imprez kulturalnych w regionie.",
+        "facts": [
+          {
+            "text": "W zdarzeniu zginęło 21 osób, a 31 zostało rannych, przy czym większość ofiar to młode kobiety.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Minister komunikacji Rene Emmanuel Sadi poinformował o zatrzymaniu organizatorów w celu wyjaśnienia okoliczności tragedii.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Stadion wojskowy Ngoa-Ekelle ma pojemność wynoszącą 5000 miejsc, jednak na koncert sprzedano znacznie więcej wejściówek.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/zostali-stratowani-21-osob-zmarlo-przed-koncertem",
+            "source_name": "OKO.press"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Relacje świadków wskazują na chaotyczną organizację wejść oraz powolne sprawdzanie pojedynczych biletów, co wywołało irytację i napór tłumu zgromadzonego przed obiektem.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/zostali-stratowani-21-osob-zmarlo-przed-koncertem",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Wcześniejszy koncert artysty na Wybrzeżu Kości Słoniowej również został przerwany po zaledwie czterech utworach z powodu przepełnienia placu i fali omdleń w tłumie.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/zostali-stratowani-21-osob-zmarlo-przed-koncertem",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "This situation was caused by tensions between, on the one hand, the security arrangements put in place and, on the other, numerous spectators who had their entry tickets and were eager to gain access to the stadium.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Ludzie zaczęli się przepychać, napierać na siebie. Mdleli, dusili się.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/zostali-stratowani-21-osob-zmarlo-przed-koncertem",
+            "source_name": "OKO.press"
+          }
+        ],
+        "timeline": [
+          "uczestnicy gromadzili się przed wejściem na stadion wojskowy w Jaunde w sobotni wieczór",
+          "wzrost napięcia i napór tłumu doprowadziły do stratowania ludzi oraz omdleń przy wejściu",
+          "premier Kamerunu poinformował o wzrosku liczby ofiar śmiertelnych do 21, a władze zatrzymały organizatorów"
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Zablokowanie powrotu byłej premier Bangladeszu Sheikh Hasiny na granicy",
+        "summary_pl": "Była premier Bangladeszu Sheikh Hasina podjęła próbę powrotu z emigracji, lecz została zatrzymana na granicy przez zablokowane przejście z kontenerami i łańcuchami. 79-letnia polityk, która uciekła z kraju w 2024 roku i została skazana na karę śmierci, zapowiedziała kolejne próby powrotu, podczas gdy obecny rząd pod przewodnictwem premiera Tarique Rahmana zmobilizował siły bezpieczeństwa.",
+        "context_pl": "Próba powrotu obalonej premier pogłębia napięcia polityczne w kraju oraz stawia w trudnej sytuacji Indie, które udzieliły jej schronienia mimo żądań ekstradycji ze strony Dhaki.",
+        "facts": [
+          {
+            "text": "Sheikh Hasina przybyła na indyjską stronę granicy w poniedziałek, lecz została uniemożliwiona jej wjazd do Bangladeszu przez zamkniętą bramę z ciężkim łańcuchem i kontenery.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Szef prokuratury Międzynarodowego Trybunału ds. Zbrodni zapowiedział, że władze wykonają wyrok śmierci na Hasiny, jeśli wejdzie ona na terytorium Bangladeszu.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "W starciach i zamieszkach towarzyszących próbie powrotu byłej premier na południowym zachodzie kraju zginęło co najmniej sześć osób, a dziesiątki zostały ranne.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": null,
+        "quotes": [
+          {
+            "text": "Why can I not be allowed to enter my own country?",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "I don't know why this punishment was given to me. I don't have any documents related to this case. A false case was filed and punishment was given to me.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "Masowe protesty na tle rosnących kosztów życia i korupcji doprowadziły w 2024 roku do rezygnacji i ucieczki Sheikh Hasiny do Indii.",
+          "Międzynarodowy Trybunał ds. Zbrodni skazał byłą premier na karę śmierci w listopadzie 2025 roku.",
+          "Hasina przybyła w poniedziałek na granicę z Indiami, gdzie została powstrzymana przez służby i protestujących przeciwników."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      }
+    ],
+    "secondary_topics": [
+      {
+        "topic_headline_pl": "Deklaracja Donalda Trumpa w sprawie eksportu zaawansowanych chipów AI",
+        "summary_pl": "Prezydent USA zapowiedział, że nie podpisałby ustawy nakładającej restrykcyjne limity na eksport półprzewodników sztucznej inteligencji, ostrzegając przed uszczerbkiem w relacjach z Chinami.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Singapur stawia zarzuty w skandalu wokół przemytu chipów Nvidia",
+        "summary_pl": "Władze Singapuru podjęły pierwsze kroki prawne przeciwko firmie Megaspeed w ramach międzynarodowego śledztwa dotyczącego nielegalnego obrotu układami obliczeniowymi.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Eskalacja konfliktu na Bliskim Wschodzie i pogrzeb dowódcy Hezbollahu",
+        "summary_pl": "Izrael kontynuuje operacje militarne w Libanie, uderzając w cele Hezbollahu i eskalując napięcia pod wodzą nowego premiera Gadi Eisenkota.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah",
+            "role": "PERSPEKTYWA"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/27/protest-eisenkot-government-israel-violent",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Egzekucje w Japonii, w tym sprawcy masowego morderstwa w domu opieki",
+        "summary_pl": "Japonia przeprowadziła wyroki śmierci na dwóch skazanych, przypominając o egzekucji sprawcy jednej z najkrwawszych zbrodni w historii kraju.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cv5yyewknr3go?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Ekstremalne opady śniegu i zagrożenie lawinowe w regionie Himalajów",
+        "summary_pl": "Anomalie pogodowe powiązane z zjawiskiem El Niño przyniosły rekordowe opady śniegu w rejonie Kaszmiru i Himalajów, powodując liczne ofiary śmiertelne.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/28/extreme-snowfall-deaths-kashmir-india-japan",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Zamknięcie historycznego domu towarowego BHV w Paryżu",
+        "summary_pl": "Po 170 latach działalności kultowy paryski dom towarowy ostatecznie kończy funkcjonowanie z powodu długotrwałych trudności finansowych.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Naprawa awarii pompy na Międzynarodowej Stacji Kosmicznej",
+        "summary_pl": "Astronauci ukończyli wielogodzinny spacer kosmiczny dedykowany usunięciu usterki technicznej kluczowego systemu ISS.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/videos/cm700qxlwqylo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Standaryzacja sztucznej sztuki i kryzys wyobraźni pod wpływem AI",
+        "summary_pl": "Krytyczna refleksja nad wpływem algorytmów generatywnych na ujednolicanie kultury, muzyki oraz percepcji estetycznej.",
+        "sources": [
+          {
+            "source_name": "Krytyka Polityczna",
+            "source_url": "https://krytykapolityczna.pl/kultura/pragnienie-mimetyczne-standaryzacja-ai-kultura-jednakowosci/",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Społeczne oblicza wojny: realia randkowania i relacji w Ukrainie",
+        "summary_pl": "Cykl reportaży przedstawia skomplikowaną dynamikę relacji międzyludzkich, ról społecznych i sytuacji osób pozostających na tyłach w walczącej Ukrainie.",
+        "sources": [
+          {
+            "source_name": "Krytyka Polityczna",
+            "source_url": "https://krytykapolityczna.pl/swiat/randkowanie-ukraina-wojna-mobilizacja/",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rosyjskie groźby militarne pod adresem Polski i Rumunii w kontekście radarów",
+        "summary_pl": "Rosyjski wywiad zagraniczny SWR opublikował komunikat zawierający groźby w związku z planami rozmieszczenia niemieckich radarów w regionie.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/rosja-straszy-polske-i-rumunie-uderzeniami-odwetowymi",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Napięcia na granicy Sudanu i Etiopii a ryzyko nowego konfliktu w Rogu Afryki",
+        "summary_pl": "Starcia zbrojne na pograniczu sudańsko-etiopskim i oskarżenia o wspieranie bojówek RSF pogłębiają niestabilność w regionie.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/sudan-etiopia-wojna-w-rogu-afryki",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kontrowersyjny projekt nowelizacji polskiej ustawy o obywatelstwie",
+        "summary_pl": "Krytyczna analiza planowanych przez MSWiA przepisów dotyczących odbierania obywatelstwa pod kątem ich zgodności z Konstytucją.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/nowelizacja-ustawy-o-obywatelstwie-jak-z-marzen-nacjonalistow",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Incydent z oblaniem farbą Grzegorza Brauna na wiecu w Poznaniu",
+        "summary_pl": "Działacze związkowi zaatakowali polityka farbą podczas wiecu, protestując przeciwko jego poglądom gospodarczym uderzającym w pracowników.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/grzegorz-braun-oblany-farba-podczas-wiecu-w-poznaniu",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Zasolenie polskich rzek a unijne regulacje wodne",
+        "summary_pl": "Raport NIK alarmuje o gigantycznym zasoleniu Odry i Wisły, podczas gdy Komisja Europejska rozważa łagodzenie unijnych przepisów dotyczących czystości wód.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/ke-chce-ulatwic-trucie-rzek-a-te-w-polsce-juz-sa-dramatycznie-zasolone-alarmuje-nik",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wyzwania w egzekwowaniu prawa do aborcji w polskich szpitalach",
+        "summary_pl": "Lekarka Gizela Jagielska wskazuje na systemowe i strukturalne bariery w dostępie do legalnej aborcji w polskiej służbie zdrowia.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/gizela-jagielska-to-nie-jest-tak-ze-lekarze-nie-potrafia-wykonywac-aborcji",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Śledztwo w sprawie upadku rosyjskiego drona bojowego na Lubelszczyźnie",
+        "summary_pl": "Służby badają okoliczności i trajektorię lotu uzbrojonego bezzałogowca, który rozbił się w Polsce w okresie świątecznym.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/rosyjski-dron-nad-polska-przypadek-czy-prowokacja",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Finansowanie Polskiego Związku Łowieckiego ze środków publicznych",
+        "summary_pl": "Dziennikarskie śledztwo ujawnia skalę państwowego wsparcia finansowego przekazywanego na rzecz Polskiego Związku Łowieckiego.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/miliony-dla-mysliwych-sprawdzilam-jak-panstwo-wspiera-pzl-2",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kontynuacja kolonializmu poprzez międzynarodowy system zadłużenia",
+        "summary_pl": "Nowe publikacje książkowe analizują, w jaki sposób dawne mocarstwa imperialne utrzymują dominację gospodarczą nad uboższymi państwami.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/news/2026/dec/28/former-imperial-powers-accused-perpetuating-colonialism",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Ewolucja południowoafrykańskiego sportu motorowego typu 'spinning'",
+        "summary_pl": "Reportaż o przekształcaniu się nielegalnych i niebezpiecznych rajdów ulicznych w oficjalną, usystematyzowaną dyscyplinę sportową w RPA.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/28/south-africa-spinning-motorsport",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Katastrofalna fala upałów i zagrożenie pożarowe w Australii",
+        "summary_pl": "Południowe regiony Australii mierzą się z ekstremalnie wysokimi temperaturami i najwyższym zagrożeniem pożarowym, co wymusza odwoływanie imprez masowych.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/australia-news/2026/dec/28/extreme-heat-catastrophic-fire-danger-weather-forecast-australia",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Potencjalny wpływ leków odchudzających na procesy starzenia się organizmu",
+        "summary_pl": "Naukowcy badają właściwości leków z grupy GLP-1 pod kątem ich niezależnego od redukcji masy ciała wpływu na długość życia.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/science/2026/dec/28/weight-loss-drugs-could-slow-ageing-process-say-scientists",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Architektura demokracji a relokacja siedzib władz miejskich",
+        "summary_pl": "Rozważania nad symboliką i znaczeniem przestrzeni publicznych i biurowych wykorzystywanych przez władze wielkich metropolii.",
+        "sources": [
+          {
+            "source_name": "Jacobin",
+            "source_url": "https://jacobin.com/2026/12/palaces-of-democracy",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Zmiany na rynku kryptowalut a spadek wartości bitcoina w obliczu niepewności",
+        "summary_pl": "Podsumowanie roku na rynkach finansowych stawia pytanie o utratę statusu bezpiecznej przystani przez najpopularniejszą kryptowalutę.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/technology/nils-pratley-on-finance/2026/dec/28/was-2026-the-year-that-bitcoin-ran-out-of-hype",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Tragedie nad wodą i wypadki rekreacyjne w Australii",
+        "summary_pl": "Śmierć pływaków potrąconych przez skuter wodny w Melbourne skłania władze do zapowiedzi zaostrzenia przepisów bezpieczeństwa.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/australia-news/2026/dec/28/arrest-made-after-man-and-girl-die-in-jetski-collision-at-melbourne-beach-ntnfb",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      }
+    ]
+  }
+}
