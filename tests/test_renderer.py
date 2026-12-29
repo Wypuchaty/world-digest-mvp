@@ -142,8 +142,10 @@ def test_audhd_hci_invariants_in_rendered_html() -> None:
 
     assert "#FAF7F2" in css
     assert "#1F2428" in css
-    for theme in ("light-soft", "light-high", "dark-soft", "dark-high"):
-        assert f'data-theme="{theme}"' in css
+    assert "data-theme-choice" not in rendered
+    assert 'class="theme-panel"' not in rendered
+    for removed_theme in ("light-high", "dark-soft", "dark-high"):
+        assert removed_theme not in css
 
     assert re.search(r"#(?:fff(?:fff)?|000(?:000)?)\b", css, flags=re.IGNORECASE) is None
     assert re.search(r"font-style\s*:\s*italic", css, flags=re.IGNORECASE) is None
@@ -504,6 +506,13 @@ def test_read_toggle_and_copy_markdown_markup_and_payload() -> None:
     assert 'data-action="toggle-read"' in rendered
     assert 'aria-pressed="false"' in rendered
     assert "Przeczytane" in rendered
+    assert 'class="story-expanded-actions"' in rendered
+    assert rendered.count('data-action="toggle-read" data-story-id="story-1"') == 2
+    assert rendered.count('data-action="toggle-read" data-story-id="story-2"') == 2
+    assert (
+        'document.querySelectorAll(\'[data-action="toggle-read"][data-story-id="\' + storyId + \'"]\')'
+        in rendered
+    )
     assert 'data-action="copy-markdown"' in rendered
     assert 'command="--copy-markdown"' not in rendered
     assert 'commandfor="story-1"' not in rendered
@@ -656,8 +665,10 @@ def test_archive_index_audhd_invariants_and_empty_state(tmp_path: Path) -> None:
 
     assert "#FAF7F2" in css
     assert "#1F2428" in css
-    for theme in ("light-soft", "light-high", "dark-soft", "dark-high"):
-        assert f'data-theme="{theme}"' in css
+    assert "data-theme-choice" not in content
+    assert 'class="theme-panel"' not in content
+    for removed_theme in ("light-high", "dark-soft", "dark-high"):
+        assert removed_theme not in css
 
     assert re.search(r"#(?:fff(?:fff)?|000(?:000)?)\b", css, flags=re.IGNORECASE) is None
     assert re.search(r"font-style\s*:\s*italic", css, flags=re.IGNORECASE) is None

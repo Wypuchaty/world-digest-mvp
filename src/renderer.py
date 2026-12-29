@@ -486,6 +486,10 @@ def _render_story(
         "</div>"
         f"{quotes_html}"
         f"{timeline_html}"
+        '<div class="story-expanded-actions">'
+        '<button type="button" class="story-action-btn" data-action="toggle-read" '
+        f'data-story-id="{story_id}" aria-pressed="false">Przeczytane</button>'
+        "</div>"
         "</div>"
         "</details>"
         "</div>"
@@ -714,20 +718,6 @@ def _render_density_switch() -> str:
     )
 
 
-def _render_theme_panel() -> str:
-    return (
-        '<details class="theme-panel">'
-        "<summary>Wygląd</summary>"
-        '<div class="theme-options" role="group" aria-label="Wybór motywu kontrastu">'
-        '<button type="button" data-theme-choice="light-soft" aria-pressed="false">Jasny miękki</button>'
-        '<button type="button" data-theme-choice="light-high" aria-pressed="false">Jasny wysoki kontrast</button>'
-        '<button type="button" data-theme-choice="dark-soft" aria-pressed="false">Ciemny miękki</button>'
-        '<button type="button" data-theme-choice="dark-high" aria-pressed="false">Ciemny wysoki kontrast</button>'
-        "</div>"
-        "</details>"
-    )
-
-
 @dataclass(frozen=True)
 class IssueNavigation:
     prev_filename: Optional[str] = None
@@ -929,7 +919,6 @@ def render_archive_index_html(
     header_html = (
         '<div class="masthead-topbar">'
         '<span class="masthead-date">Archiwum wydań</span>'
-        f"{_render_theme_panel()}"
         "</div>"
         "<h1>World Digest</h1>"
         f'<p class="masthead-subtitle">{"".join(subtitle_parts)}</p>'
@@ -1344,7 +1333,6 @@ def render_digest_html(
         f'<span class="masthead-date">Wydanie {html.escape(date_iso)} • {html.escape(time_utc)}</span>'
         '<div class="masthead-controls">'
         f"{_render_density_switch()}"
-        f"{_render_theme_panel()}"
         "</div>"
         "</div>"
         "<h1>World Digest</h1>"

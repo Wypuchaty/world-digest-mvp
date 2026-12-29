@@ -1,38 +1,11 @@
 <!doctype html>
-<html lang="pl" data-theme="light-soft" data-density="full">
+<html lang="pl" data-density="full">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <script>
     (function () {
-      var VALID = ["light-soft", "light-high", "dark-soft", "dark-high"];
-      var META_BG = {
-        "light-soft": "#FAF7F2",
-        "light-high": "#F7F4EE",
-        "dark-soft": "#1A1E22",
-        "dark-high": "#121518"
-      };
-      var theme = "light-soft";
-      try {
-        var stored = localStorage.getItem("wd_theme");
-        if (stored && VALID.indexOf(stored) !== -1) {
-          theme = stored;
-        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-          theme = "dark-soft";
-        }
-      } catch (e) {
-        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-          theme = "dark-soft";
-        }
-      }
-      var isDark = theme.indexOf("dark") === 0;
-      document.documentElement.dataset.theme = theme;
-      var schemeMeta = document.querySelector('meta[name="color-scheme"]');
-      if (schemeMeta) schemeMeta.content = isDark ? "dark" : "light";
-      var colorMeta = document.querySelector('meta[name="theme-color"]');
-      if (colorMeta) colorMeta.content = META_BG[theme];
-
       var density = "full";
       try {
         var storedDensity = localStorage.getItem("wd_density");
@@ -55,7 +28,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" media="(min-width: 900px)">
   <style>
     :root {
-      color-scheme: light dark;
+      color-scheme: light;
       --font-sans: "Plus Jakarta Sans", "Google Sans", "Google Sans Text", Inter, system-ui, Roboto, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
@@ -78,98 +51,6 @@
       --btn-hover: #E5DDCE;
       --btn-active-bg: #36526A;
       --btn-active-text: #FAF7F2;
-    }
-
-    html[data-theme="light-soft"] {
-      color-scheme: light;
-      --bg: #FAF7F2;
-      --surface: #F2EDE4;
-      --surface-soft: #F5F1EA;
-      --surface-elevated: #EAE3D7;
-      --text: #1F2428;
-      --text-secondary: #394047;
-      --text-muted: #555D66;
-      --border: #DDD5C7;
-      --border-strong: #C9BFAE;
-      --accent-slate: #36526A;
-      --accent-slate-bg: #EBF0F4;
-      --accent-amber: #825E1D;
-      --accent-amber-bg: #F4EDE0;
-      --focus: #2D5A7B;
-      --link: #294D6B;
-      --btn-bg: #EFE9DE;
-      --btn-hover: #E5DDCE;
-      --btn-active-bg: #36526A;
-      --btn-active-text: #FAF7F2;
-    }
-
-    html[data-theme="light-high"] {
-      color-scheme: light;
-      --bg: #F7F4EE;
-      --surface: #EDE7DC;
-      --surface-soft: #F1ECE3;
-      --surface-elevated: #E3DBCD;
-      --text: #14181B;
-      --text-secondary: #242A2F;
-      --text-muted: #3A4249;
-      --border: #8B8376;
-      --border-strong: #635D52;
-      --accent-slate: #1E3B54;
-      --accent-slate-bg: #E1E9F0;
-      --accent-amber: #684910;
-      --accent-amber-bg: #EFE5D0;
-      --focus: #1B3B54;
-      --link: #1D3D59;
-      --btn-bg: #E3DBCD;
-      --btn-hover: #D6CCB9;
-      --btn-active-bg: #1E3B54;
-      --btn-active-text: #F7F4EE;
-    }
-
-    html[data-theme="dark-soft"] {
-      color-scheme: dark;
-      --bg: #1A1E22;
-      --surface: #22282E;
-      --surface-soft: #1F242A;
-      --surface-elevated: #2A3138;
-      --text: #E6E2D8;
-      --text-secondary: #CEC9BE;
-      --text-muted: #ACA79C;
-      --border: #333B44;
-      --border-strong: #46505B;
-      --accent-slate: #8FB2D1;
-      --accent-slate-bg: #222E3A;
-      --accent-amber: #D4AE6A;
-      --accent-amber-bg: #30291D;
-      --focus: #9CC0DF;
-      --link: #9CC0DF;
-      --btn-bg: #262D34;
-      --btn-hover: #303841;
-      --btn-active-bg: #8FB2D1;
-      --btn-active-text: #1A1E22;
-    }
-
-    html[data-theme="dark-high"] {
-      color-scheme: dark;
-      --bg: #121518;
-      --surface: #1A1F24;
-      --surface-soft: #161A1E;
-      --surface-elevated: #22282F;
-      --text: #F2EFE9;
-      --text-secondary: #DEDAD0;
-      --text-muted: #C2BEB4;
-      --border: #687079;
-      --border-strong: #8B939C;
-      --accent-slate: #A8CBEB;
-      --accent-slate-bg: #1C2936;
-      --accent-amber: #E2BE78;
-      --accent-amber-bg: #2C2416;
-      --focus: #B8D8F5;
-      --link: #B8D8F5;
-      --btn-bg: #22282F;
-      --btn-hover: #2E363F;
-      --btn-active-bg: #A8CBEB;
-      --btn-active-text: #121518;
     }
 
     *,
@@ -366,55 +247,6 @@
       background-color: var(--btn-active-bg);
       color: var(--btn-active-text);
       border-color: var(--btn-active-bg);
-    }
-
-    /* Compact theme switcher pill */
-    .theme-panel {
-      position: relative;
-    }
-
-    .theme-panel > summary {
-      list-style: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.5rem 0.875rem;
-      min-block-size: 44px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background-color: var(--surface-soft);
-      color: var(--text-secondary);
-      font-size: 0.875rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .theme-panel > summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .theme-panel > summary::before {
-      content: "";
-      inline-size: 0.5rem;
-      block-size: 0.5rem;
-      border-inline-end: 2px solid var(--accent-slate);
-      border-block-end: 2px solid var(--accent-slate);
-      transform: rotate(-45deg);
-    }
-
-    .theme-panel[open] > summary::before {
-      transform: rotate(45deg);
-    }
-
-    .theme-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-block-start: 0.625rem;
-      padding: 0.75rem;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -856,12 +688,14 @@
     .story[data-read="true"] .story-headline,
     .story[data-read="true"] .story-lead,
     .story[data-read="true"] .story-coverage,
-    .story[data-read="true"] .story-details,
+    .story[data-read="true"] .story-details > summary,
+    .story[data-read="true"] .story-expanded > :not(.story-expanded-actions),
     .story[data-read="true"] .secondary-sources {
       opacity: 0.62;
     }
 
-    .story[data-read="true"] .story-actions {
+    .story[data-read="true"] .story-actions,
+    .story[data-read="true"] .story-expanded-actions {
       opacity: 1;
     }
 
@@ -1049,6 +883,15 @@
       display: flex;
       flex-direction: column;
       gap: 1.25rem;
+    }
+
+    .story-expanded-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+      padding-block-start: 0.75rem;
+      border-block-start: 1px solid var(--border);
     }
 
     .story-context {
@@ -1528,17 +1371,6 @@
       .story-headline {
         font-size: 1.625rem;
       }
-
-      .theme-options {
-        position: absolute;
-        inset-inline-end: 0;
-        inset-block-start: calc(100% + 0.25rem);
-        min-inline-size: 18rem;
-        max-inline-size: calc(100vw - 2rem);
-        z-index: 20;
-        flex-direction: column;
-        margin-block-start: 0;
-      }
     }
 
     @media (min-width: 960px) {
@@ -1569,52 +1401,7 @@
   <script id="digest-markdown" type="application/json">{{DIGEST_MARKDOWN_JSON}}</script>
   <script>
     (function () {
-      var VALID_THEMES = ["light-soft", "light-high", "dark-soft", "dark-high"];
-      var META_BG = {
-        "light-soft": "#FAF7F2",
-        "light-high": "#F7F4EE",
-        "dark-soft": "#1A1E22",
-        "dark-high": "#121518"
-      };
-
-      function applyTheme(theme, persist) {
-        if (VALID_THEMES.indexOf(theme) === -1) return;
-        document.documentElement.dataset.theme = theme;
-        var isDark = theme.indexOf("dark") === 0;
-        var schemeMeta = document.querySelector('meta[name="color-scheme"]');
-        if (schemeMeta) schemeMeta.content = isDark ? "dark" : "light";
-        var colorMeta = document.querySelector('meta[name="theme-color"]');
-        if (colorMeta) colorMeta.content = META_BG[theme];
-
-        var buttons = document.querySelectorAll("[data-theme-choice]");
-        for (var i = 0; i < buttons.length; i++) {
-          buttons[i].setAttribute(
-            "aria-pressed",
-            buttons[i].getAttribute("data-theme-choice") === theme ? "true" : "false"
-          );
-        }
-
-        if (persist) {
-          try {
-            localStorage.setItem("wd_theme", theme);
-          } catch (e) {}
-        }
-      }
-
-      var initialTheme = document.documentElement.dataset.theme || "light-soft";
-      applyTheme(initialTheme, false);
-
-      var themeButtons = document.querySelectorAll("[data-theme-choice]");
-      for (var i = 0; i < themeButtons.length; i++) {
-        themeButtons[i].addEventListener("click", function () {
-          applyTheme(this.getAttribute("data-theme-choice"), true);
-        });
-      }
-
       window.addEventListener("storage", function (event) {
-        if (event.key === "wd_theme" && event.newValue) {
-          applyTheme(event.newValue, false);
-        }
         if (event.key === "wd_density" && event.newValue) {
           applyDensity(event.newValue, false);
         }
@@ -1731,9 +1518,9 @@
             article.removeAttribute("data-read");
           }
         }
-        var btn = document.querySelector('[data-action="toggle-read"][data-story-id="' + storyId + '"]');
-        if (btn) {
-          btn.setAttribute("aria-pressed", isRead ? "true" : "false");
+        var btns = document.querySelectorAll('[data-action="toggle-read"][data-story-id="' + storyId + '"]');
+        for (var b = 0; b < btns.length; b++) {
+          btns[b].setAttribute("aria-pressed", isRead ? "true" : "false");
         }
         if (persist) {
           var readSet = loadReadSet();
