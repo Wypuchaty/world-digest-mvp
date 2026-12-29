@@ -1,0 +1,664 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-29T13:51:10.294554Z",
+  "window_hours": 24,
+  "stage1_model": "gemini-3.5-flash-lite",
+  "stage2_model": "gemini-3.5-flash-lite",
+  "input_article_count": 71,
+  "selected_cluster_count": 32,
+  "is_valid": false,
+  "issues": [
+    {
+      "severity": "error",
+      "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE",
+      "message": "Wątek 0: źródło https://www.bbc.co.uk/news/articles/c6d99q3lgje4o?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.",
+      "topic_index": 0
+    },
+    {
+      "severity": "warning",
+      "code": "MICROCOPY_EXCLAMATION",
+      "message": "Wątek 0: wykryto wykrzyknik w tekście (zasada AuDHD).",
+      "topic_index": 0
+    },
+    {
+      "severity": "error",
+      "code": "UNKNOWN_SOURCE_URL",
+      "message": "Wątek 1: nieznany source_url w left_perspective: https://oko.press/na-zywo/na-zywo-relacja/putin-przeprosil-za-rakiete-nad-finlandia-wyparl-se-drona-nad-polska",
+      "topic_index": 1
+    },
+    {
+      "severity": "error",
+      "code": "UNKNOWN_SOURCE_URL",
+      "message": "Wątek 1: nieznany source_url w left_perspective: https://oko.press/na-zywo/na-zywo-relacja/putin-przeprosil-za-rakiete-nad-finlandia-wyparl-se-drona-nad-polska",
+      "topic_index": 1
+    },
+    {
+      "severity": "error",
+      "code": "LEFT_PERSPECTIVE_MUST_BE_NULL",
+      "message": "Wątek 1: brak poprawnych źródeł PERSPEKTYWA — nadpisano left_perspective na null.",
+      "topic_index": 1
+    },
+    {
+      "severity": "error",
+      "code": "UNKNOWN_SOURCE_URL",
+      "message": "Wątek 1: nieznany source_url w quotes: https://oko.press/na-zywo/na-zywo-relacja/putin-przeprosil-za-rakiete-nad-finlandia-wyparl-se-drona-nad-polska",
+      "topic_index": 1
+    }
+  ],
+  "feed_statuses": [
+    {
+      "id": "bbc_world",
+      "name": "BBC News (World)",
+      "role": "FAKT",
+      "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "http_status": 200,
+      "total_entries": 25,
+      "last_24h": 14,
+      "avg_chars": 113,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "dw_world",
+      "name": "Deutsche Welle (DW)",
+      "role": "FAKT",
+      "rss_url": "https://rss.dw.com/xml/rss-en-world",
+      "http_status": 200,
+      "total_entries": 12,
+      "last_24h": 5,
+      "avg_chars": 178,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "osw",
+      "name": "Ośrodek Studiów Wschodnich (OSW)",
+      "role": "FAKT",
+      "rss_url": "https://www.osw.waw.pl/rss.xml",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 0,
+      "avg_chars": 423,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "demagog",
+      "name": "Demagog",
+      "role": "FAKT",
+      "rss_url": "https://demagog.org.pl/feed/",
+      "http_status": 200,
+      "total_entries": 30,
+      "last_24h": 3,
+      "avg_chars": 3426,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "krytyka_polityczna",
+      "name": "Krytyka Polityczna",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://krytykapolityczna.pl/feed/",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 4,
+      "avg_chars": 352,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "oko_press",
+      "name": "OKO.press",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://oko.press/feed",
+      "http_status": 200,
+      "total_entries": 110,
+      "last_24h": 17,
+      "avg_chars": 342,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "guardian_world",
+      "name": "The Guardian (World)",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://www.theguardian.com/world/rss",
+      "http_status": 200,
+      "total_entries": 45,
+      "last_24h": 23,
+      "avg_chars": 632,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "jacobin",
+      "name": "Jacobin",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://jacobin.com/feed",
+      "http_status": 200,
+      "total_entries": 20,
+      "last_24h": 5,
+      "avg_chars": 13086,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    }
+  ],
+  "digest": {
+    "topics": [
+      {
+        "topic_headline_pl": "Amerykański atak z powietrza na Kubę i reakcja międzynarodowa",
+        "summary_pl": "Siły zbrojne Stanów Zjednoczonych przeprowadziły precyzyjny atak z powietrza na obiekt wojskowy i stocznię w porcie w Hawanie, niszcząc infrastrukturę oraz wywołując poważny kryzys dyplomatyczny. Prezydent Donald Trump uzasadnił operację zniszczeniem kubańskiego programu dronów i pocisków rakietowych stanowiących zagrożenie dla USA, czemu władze w Hawanie zaprzeczyły. W odpowiedzi na uderzenie Kuba ogłosiła zerwanie stosunków dyplomatycznych z Waszyngtonem.",
+        "context_pl": "Atak na Kubę stanowi eskalację wieloletniej konfrontacji gospodarczej i politycznej między obydwoma krajami, wpisując się w szerszą presję Waszyngtonu na zmianę władzy na wyspie po wcześniejszych działaniach wobec Wenezueli.",
+        "facts": [
+          {
+            "text": "Stany Zjednoczone przeprowadziły precyzyjne uderzenie na port w Hawanie w nocy z niedzieli na poniedziałek, zrzucając 32 bomby z myśliwców F-35.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Minister spraw zagranicznych Kuby Bruno Rodríguez ogłosił zerwanie stosunków dyplomatycznych z USA oraz wydalenie amerykańskich dyplomatów.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/kuba-oficjalnie-zrywa-stosunki-dyplomatyczne-z-usa",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Rada Bezpieczeństwa ONZ zwołała pilne posiedzenie na wniosek Chin i Rosji, które potępiły amerykański atak jako naruszenie prawa międzynarodowego.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/chiny-i-rosja-potepiaja-trumpa-pilne-posiedzenie-onz",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Demokraci w amerykańskim Kongresie zapowiedzieli wprowadzenie rezolucji w ramach uprawnień wojennych mającej na celu zakazanie dalszych działań militarnych przeciwko Kubie.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Krytycy zwracają uwagę, że bezprawne uderzenie wojskowe i trwające sankcje pogłębiają katastrofalny kryzys humanitarny i energetyczny na wyspie, uderzając bezpośrednio w codzienny byt zwykłych mieszkańców.",
+            "source_url": "https://krytykapolityczna.pl/swiat/kuba-reakcja-na-atak-usa/",
+            "source_name": "Krytyka Polityczna"
+          },
+          {
+            "text": "Działania administracji USA są opisywane jako klasyczny przykład kapitalizmu katastroficznego, w którym sztucznie wywołany kryzys gospodarczy i militarny ma służyć wymuszeniu skrajnych reform rynkowych oraz przejęciu kontroli nad gospodarką wyspy.",
+            "source_url": "https://jacobin.com/2026/12/cuba-havana-education-us-blockade",
+            "source_name": "Jacobin"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "In a one-hour call, no one from the Trump Administration could point to a shred of any direct or imminent threat to the US or our interests",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Nobody here surrenders, damn it!",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/29/first-thing-cuba-says-nobody-here-surrenders-as-trump-threatens-further-attacks",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "timeline": [
+          "W nocy z niedzieli na poniedziałek amerykańskie myśliwce F-35 przeprowadziły uderzenie z powietrza na port w Hawanie.",
+          "Prezydent Donald Trump ogłosił sukces operacji i oskarżył Kubę o rozwijanie programu ofensywnych dronów i pocisków.",
+          "Władze Kuby odrzuciły zarzuty, poinformowały o zerwaniu stosunków dyplomatycznych z USA, a Rada Bezpieczeństwa ONZ zwołała pilne posiedzenie."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Wprowadzony przez USA atak militarny na Kubę oraz oficjalne zerwanie stosunków dyplomatycznych przez Hawanę eskalowały trwający od dłuższego czasu kryzys polityczno-gospodarczy.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Wkroczenie rosyjskiej rakiety w fińską przestrzeń powietrzną i rozmowa Putin-Stubb",
+        "summary_pl": "Prezydent Rosji Władimir Putin przyznał w rozmowie telefonicznej z prezydentem Finlandii Alexandrem Stubbem, że rosyjski pocisk manewrujący Ch-101 naruszył fińską przestrzeń powietrzną w wyniku błędu technicznego. Stubb poinformował, że Putin przeprosił za incydent z 23 grudnia, podczas którego fińskie myśliwce F/A-18 Hornet zestrzeliły obiekt nad miejscowością Havukkamäki.",
+        "context_pl": "Fiński prezydent Alexander Stubb należy do nielicznych przywódców europejskich opowiadających się za bezpośrednimi rozmowami z Kremlem w celu poszukiwania rozwiązań dyplomatycznych i zapobiegania dalszej eskalacji w regionie.",
+        "facts": [
+          {
+            "text": "Rosyjski pocisk manewrujący Ch-101 naruszył fińską przestrzeń powietrzną 23 grudnia i został zestrzelony przez fińskie myśliwce F/A-18 Hornet over Havukkamäki.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Władimir Putin przekazał w rozmowie z Alexandrem Stubbem, że incursion była efektem błędu technicznego i zapowiedział przeprowadzenie dokładnego śledztwa.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Prezydent Finlandii zażądał od Rosji pełnego wyjaśnienia przebiegu zdarzeń oraz współpracy między stronami.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": null,
+        "quotes": [
+          {
+            "text": "Yes, it was a Kh-101 cruise missile, an air-launched missile. This is a powerful weapon, with a 400kg warhead and a range of 2,800km.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "23 grudnia rosyjski pocisk manewrujący naruszył fińską przestrzeń powietrzną i został zestrzelony przez myśliwce F/A-18 Hornet.",
+          "28 grudnia prezydent Rosji Władimir Putin przeprowadził rozmowę telefoniczną z prezydentem Finlandii Alexandrem Stubbem.",
+          "Podczas rozmowy Putin przyznał się do incydentu, wskazał na błąd techniczny i przeprosił za naruszenie granicy."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Nieudana próba powrotu Sheikh Hasiny do Bangladeszu a relacje z Indiami",
+        "summary_pl": "Była premier Bangladeszu Sheikh Hasina podjęła próbę powrotu do kraju przez granicę z Indiami, jednak została powstrzymana po tym, jak Dhaka odmówiła jej dokumentów podróżnych. Incydent wywołał napięcia dyplomatyczne, a Ministerstwo Spraw Zagranicznych Bangladeszu wezwało indyjskiego dyplomatę w celu wyrażenia zaniepokojenia rolą Nowego Delhi. Wydarzenie to wzmocniło polityczną pozycję Hasiny, która została skazana w 2025 roku na karę śmierci w absentia.",
+        "context_pl": "Sytuacja stawia Nowe Delhi w trudnym położeniu geopolitycznym, zmuszając do balansowania między relacjami z nowym rządem w Dhakze a udzielaniem schronienia obalonej premier.",
+        "facts": [
+          {
+            "text": "Sheikh Hasina podjęła próbę przekroczenia granicy na przejściu Petrapole, lecz musiała zawrócić po tym, jak władze w Bangladeszu uniemożliwiły jej wjazd.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c68jj8vmkvpko?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Bangladeskie MSZ wezwało indyjskiego wysłannika do Dhaki, wyrażając głębokie zaniepokojenie okolicznościami wydarzenia na granicy.",
+            "source_url": "https://www.dw.com/en/hasina-s-failed-return-poses-a-dilemma-for-india/a-80312937?maca=en-rss-en-world-4025-xml-mrss",
+            "source_name": "Deutsche Welle (DW)"
+          },
+          {
+            "text": "W listopadzie 2025 roku trybunał w Bangladeszu skazał 79-letnią Hasinę na karę śmierci w absentia za zbrodnie przeciwko ludzkości popełnione podczas stłumienia protestów w 2024 roku.",
+            "source_url": "https://www.dw.com/en/hasina-s-failed-return-poses-a-dilemma-for-india/a-80312937?maca=en-rss-en-world-4025-xml-mrss",
+            "source_name": "Deutsche Welle (DW)"
+          }
+        ],
+        "left_perspective": null,
+        "quotes": [
+          {
+            "text": "Why can I not be allowed to enter my own country?",
+            "source_url": "https://www.bbc.co.uk/news/articles/c68jj8vmkvpko?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "The circumstances surrounding this carefully staged event, including the extent of facilitation by the authorities on the Indian side, are a matter of grave concern to Bangladesh.",
+            "source_url": "https://www.dw.com/en/hasina-s-failed-return-poses-a-dilemma-for-india/a-80312937?maca=en-rss-en-world-4025-xml-mrss",
+            "source_name": "Deutsche Welle (DW)"
+          }
+        ],
+        "timeline": [
+          "Sheikh Hasina uciekła z Bangladeszu do Indii w sierpniu 2024 roku po fali protestów.",
+          "Trybunał w Bangladeszu skazał ją w listopadzie 2025 roku na karę śmierci w absentia.",
+          "Hasina podjęła próbę powrotu do kraju przez przejście graniczne, która została zablokowana przez władze w Dhakze."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Wprowadzenie nowych szczegółów dyplomatycznych dotyczących wezwania indyjskiego wysłannika do Dhaki oraz reakcji rządu na próbę powrotu byłem premier.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Podrobiony wywiad i sztuczna inteligencja w rosyjskiej dezinformacji",
+        "summary_pl": "W mediach społecznościowych rozpowszechniono fałszywy materiał wideo oraz sfałszowany wywiad z byłym ukraińskim ministrem obrony Mychajłem Fedorowem, w którym twierdzono, że zdefraudowano 40 procent pomocy dla Ukrainy. Analiza wykazała, że nagranie wygenerowano za pomocą sztucznej inteligencji, a za publikację odpowiada rosyjska sieć Storm-1516.",
+        "context_pl": "Kampanie dezinfekcyjne wykorzystujące fałszywe strony internetowe i technologie sztucznej inteligencji stanowią element systemowych działań propagandowych wymierzonych w zachodnie wsparcie dla Ukrainy.",
+        "facts": [
+          {
+            "text": "W mediach społecznościowych pojawiły się doniesienia o rzekomej wypowiedzi byłego ukraińskiego ministra obrony Mychajła Fedorowa na temat defraudacji 40 procent zagranicznej pomocy dla Ukrainy.",
+            "source_url": "https://demagog.org.pl/fake_news/byly-minister-nie-oskarzyl-zelenskiego-o-defraudacje-to-podrobiony-material/",
+            "source_name": "Demagog"
+          },
+          {
+            "text": "Fałszywy wywiad opublikowano na stronie internetowej podszywającej się pod portal Kyiv Independent z domeną zarejestrowaną 11 grudnia 2026 roku.",
+            "source_url": "https://demagog.org.pl/fake_news/byly-minister-nie-oskarzyl-zelenskiego-o-defraudacje-to-podrobiony-material/",
+            "source_name": "Demagog"
+          },
+          {
+            "text": "Analiza za pomocą narzędzia InVid oraz biuro prasowe BBC potwierdziły, że powiązane z materiałem wideo nagranie jest fałszywe, a jego ścieżkę dźwiękową wygenerowano przy użyciu sztucznej inteligencji.",
+            "source_url": "https://demagog.org.pl/fake_news/byly-minister-nie-oskarzyl-zelenskiego-o-defraudacje-to-podrobiony-material/",
+            "source_name": "Demagog"
+          },
+          {
+            "text": "Projekt Gnida wskazał, że za rozpowszechnianie fałszywych informacji odpowiadają konta powiązane z rosyjską siecią propagandową Storm-1516.",
+            "source_url": "https://demagog.org.pl/fake_news/byly-minister-nie-oskarzyl-zelenskiego-o-defraudacje-to-podrobiony-material/",
+            "source_name": "Demagog"
+          }
+        ],
+        "left_perspective": null,
+        "quotes": [],
+        "timeline": [
+          "W grudniu 2026 roku zarejestrowano fałszywą domenę podszywającą się pod portal Kyiv Independent.",
+          "W mediach społecznościowych opublikowano sfałszowany wywiad oraz wygenerowane przez sztuczną inteligencję nagranie wideo przypisane stacji BBC.",
+          "Organizacje fact-checkingowe oraz analitycy rosyjskiej propagandy zidentyfikowali materiał jako fałszerstwo powiązane z siecią Storm-1516."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Wybór sędziego Trybunału Konstytucyjnego w Polsce",
+        "summary_pl": "Kancelaria Sejmu zamknęła nabór kandydatur na sędziego Trybunału Konstytucyjnego, a w gronie kandydatów znaleźli się prof. Artur Kotowski oraz prof. Agnieszka Krawczyk. Ostateczną decyzję podejmie Sejm bezwzględną większością głosów, a nowo wybrano osoba zastąpi Jarosława Wyrembaka na dziewięcioletnią kadencję.",
+        "context_pl": "Wybór odbywa się w okresie zmian w Trybunale Konstytucyjnym po zawieszeniu prezesa Bogdana Święczkowskiego i wiceprezesa Bartłomieja Sochańskiego przez najstarszą stażem sędzię TK.",
+        "facts": [
+          {
+            "text": "Zgłoszony przez PiS prof. Artur Kotowski oraz kandydatka KO prof. Agnieszka Krawczyk to dwójka prawników ubiegających się o stanowisko sędziego TK.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/ostatni-sedzia-tk-sejm-wybierze-miedzy-dwoma-nazwiskami",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Kadencja nowo wybranej sędzi potrwa dziewięć lat, a na stanowisku zastąpi ona Jarosława Wyrembaka.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/ostatni-sedzia-tk-sejm-wybierze-miedzy-dwoma-nazwiskami",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Bogdan Święczkowski i Bartłomiej Sochański zostali odsunięci od obowiązków służbowych 30 października 2026 roku decyzją sędzi Anny Korwin-Piotrowskiej.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/ostatni-sedzia-tk-sejm-wybierze-miedzy-dwoma-nazwiskami",
+            "source_name": "OKO.press"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Zawieszenie dotychczasowych prezesów TK nastąpiło z powodu nieprawidłowego funkcjonowania instytucji pod ich kierownictwem, w tym manipulowania składami orzekającymi i niedopuszczania do orzekania sędziów wybranych przez nową większość sejmową.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/ostatni-sedzia-tk-sejm-wybierze-miedzy-dwoma-nazwiskami",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [],
+        "timeline": [
+          "30 października 2026 roku prezes TK Bogdan Święczkowski i wiceprezes Bartłomiej Sochański zostali zawieszeni w czynnościach służbowych.",
+          "Zgromadzenie Ogólne Sędziów TK uchyliło immunitety Święczkowskiemu i Sochańskiemu, co umożliwiło Prokuraturze Krajowej podjęcie dalszych kroków.",
+          "Kancelaria Sejmu zamknęła nabór kandydatur, pozostawiając w griedzeniu prof. Artura Kotowskiego i prof. Agnieszkę Krawczyk."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      }
+    ],
+    "secondary_topics": [
+      {
+        "topic_headline_pl": "Sytuacja humanitarna w Sudanie i ryzyko eskalacji przy granicy z Etiopią",
+        "summary_pl": "ONZ ostrzega przed alarmującymi doniesieniami o starciach i napływie uchodźców w rejonie przygranicznym, co zwiększa obawy o szerszy konflikt regionalny w Afryce.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Katastrofa lotnicza w Nigrze z udziałem ukraińskiego pilota",
+        "summary_pl": "Wypadek samolotowy w pobliżu nigeryjskiego lotniska, w którym zginęły cztery osoby, w tym obywatel Ukrainy.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cw200dg3jmzyo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kanadyjska polityka kulturalna jako narzędzie tzw. soft power",
+        "summary_pl": "Analiza strategii wykorzystywania sukcesów twórczych i artystycznych przez Kanadę do wzmacniania pozycji międzynarodowej i suwerenności.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckwy99w40rrjo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Globalne ryzyka gospodarcze na 2027 rok",
+        "summary_pl": "Przegląd wyzwań makroekonomicznych obejmujących kryzysy energetyczne, handel, inflację, zadłużenie państw oraz wpływ nowych technologii na rynki.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/5-global-economic-risks-in-2027/a-80260692?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Protesty studentów w Korei Południowej przeciwko władzom",
+        "summary_pl": "Niezadowolenie społeczne i demonstracje młodzieży akademickiej wywołane problemami gospodarczymi oraz obawami o niezależność sądownictwa.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/why-south-korea-s-students-have-lost-faith-in-another-leader/a-80306447?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rozwój technologii humanoidalnych robotów w Afryce",
+        "summary_pl": "Analiza rosnącej roli robotyki w krajach afrykańskich oraz pytań o lokalny rozwój technologiczny kontra import gotowych rozwiązań.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/can-africa-build-its-own-humanoid-robots/a-80288161?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Zmiany w rozkładzie jazdy kolei w Polsce i krytyka przesiadek",
+        "summary_pl": "Debata społeczna na temat reorganizacji transportu kolejowego w Polsce, rozwoju połączeń regionalnych oraz wyzwań związanych z likwidacją bezpośrednich kursów dalekobieżnych.",
+        "sources": [
+          {
+            "source_name": "Krytyka Polityczna",
+            "source_url": "https://krytykapolityczna.pl/kraj/kolej-nowy-rozklad-jazdy-przesiadki-koleje-regionalne/",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Debata wokół prawa do strajku w Polsce",
+        "summary_pl": "Inicjatywy obywatelskie i postulaty zmian prawnych mających na celu zniesienie rygorystycznych ograniczeń dotyczących strajków pracowniczych.",
+        "sources": [
+          {
+            "source_name": "Krytyka Polityczna",
+            "source_url": "https://krytykapolityczna.pl/kraj/praca-prawo-do-strajku-inicjatywa-dosc-zakazu-strajkow-przywrocmy-wolnosc-strajkowania-rozmowa/",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kontrowersyjne wypowiedzi Donalda Trumpa na temat Tajwanu",
+        "summary_pl": "Zmieniająca wieloletnią linię polityczną USA wypowiedź amerykańskiego prezydenta o statusie Tajwanu wywołała protesty w Tajpej i napięcia dyplomatyczne.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/trump-tajwan-chiny-tajwan-protestuje",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Incydent z oblaniem farbą Grzegorza Brauna w Poznaniu i reakcja wymiaru sprawiedliwości",
+        "summary_pl": "Sprawa postawienia zarzutów napastnikowi oraz dyskusja o tempie i równości działań organów ścigania w sprawach naruszeń nietykalności polityków.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/sa-zarzuty-dla-mezczyzny-ktory-oblal-brauna-w-poznaniu",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kontrowersje wokół Narodowego Programu Zdrowia i finansowania mleka modyfikowanego",
+        "summary_pl": "Krytyka decyzji Ministerstwa Zdrowia o pominięciu wsparcia dla karmienia piersią na rzecz finansowania sztucznych mieszanek w nowym programie zdrowotnym.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/karmienie-piersia-ministerstwo-zdrowia-woli-finansowac-mieszanki",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Ostrzeżenia Ukrainy przed zmasowanymi atakami rakietowymi ze strony Rosji",
+        "summary_pl": "Doniesienia ukraińskiego wywiadu o przygotowaniach Rosji do masywnych uderzeń powietrznych przy jednoczesnych obawach Kijowa o ograniczenie dostaw zachodniej obrony przeciwlotniczej.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/zelenski-rosjanie-szykuja-zmasowany-atak-planuja-wystrzelic-na-ukraine-ok-70-rakiet",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Spór polityczny wokół programu dofinansowania ogrzewania Czyste Powietrze",
+        "summary_pl": "Krajowa debata i konflikty na szczytach władzy dotyczące rozliczeń unijnych funduszy oraz drastycznego spadku liczby wniosków w programie ekologicznym.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/program-czyste-powietrze-henning-kloska-mniej-wnioskow-konflikt",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Zmiany w wypłatach świadczenia 800+ dla ukraińskich uchodźców",
+        "summary_pl": "Analiza danych rządowych dotyczących spadku liczby dzieci uchodźczych z Ukrainy objętych programem wsparcia finansowego po zaostrzeniu kryteriów.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/po-zmianach-znacznie-mniej-dzieci-uchodzczych-z-ukrainy-otrzymuje-800-jak-sobie-radza-inne-rodziny",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Krytyka samorządu lekarskiego i kwestie dyscyplinarne w środowisku medycznym",
+        "summary_pl": "Debata publiczna o skuteczności izb lekarskich w ściganiu poważnych przestępstw popełnianych przez członków korporacji przy jednoczesnym rygorystycznym egzekwowaniu składek.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/izby-lekarskie-poblazaja-przestepcom-w-kitlach-za-to-skladek-pilnuja",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Instrumentalizacja historii i kanonizacja carskich dowódców w Rosji",
+        "summary_pl": "Analiza polityki historycznej Kremlu i Rosyjskiej Cerkiew Prawosławnej, w tym rehabilitacji postaci historycznych budujących tożsamość imperialną.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/suworow-idzie-na-swieta-wojne-jak-rosyjska-cerkiew-odbudowuje-imperialny-panteon",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Poważny cyberatak na Urząd Miasta w Krakowie i paraliż usług",
+        "summary_pl": "Awarie systemów cyfrowych w krakowskim samorządzie sparaliżowały obsługę mieszkańców, wymuszając przejście na procedury analogowe.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/cyberatak-na-urzad-miasta-w-krakowie-do-dzis-nie-dziala-nic",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Ekstremalne zjawiska pogodowe i sztormy na wschodnim wybrzeżu USA",
+        "summary_pl": "Potężny sztorm przynoszący śnieg, deszcz i silny wiatr spowodował ofiary śmiertelne, przerwę w dostawach prądu oraz sparaliżował transport w regionie.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/28/us-weather-storm-rain-snow",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Strzelanina w świątyni sikhijskiej w Kalifornii",
+        "summary_pl": "Tragiczny incydent z użyciem broni palnej w ośrodku kultu religijnego w Stanach Zjednoczonych, w wyniku którego zginęła jedna osoba, a kilka zostało rannych.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/28/sikh-temple-shooting-northern-california",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rozwój energetyki odnawialnej w Ukrainie w czasie wojny",
+        "summary_pl": "Mimo trwających działań wojennych Ukraina notuje najwyższy w ostatnich latach przyrost nowych mocy wiatrowych i słonecznych.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/environment/2026/dec/29/ukraine-renewable-energy-wind-solar-power",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Iran odrzuca amerykańskie propozycje dialogu w cieniu napięć wokół Kuby",
+        "summary_pl": "Teheran uznaje ujawnione przez media USA sygnały o rozmowach dyplomatycznych za element presji politycznej i przygotowań do potencjalnych uderzeń wojskowych.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wpływ algorytmów mediów społecznościowych na zdrowie psychiczne dzieci",
+        "summary_pl": "Apelsy brytyjskiego koronera do rządu i regulatorów o zaostrzenie przepisów chroniących małoletnich przed szkodliwymi treściami online po tragicznej śmierci nastolatki.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/technology/2026/dec/29/coroner-urges-action-on-harmful-algorithms-after-death-of-girl-14",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Zmiany demograficzne w Wielkiej Brytanii: starzenie się społeczeństwa",
+        "summary_pl": "Przewidywane prognozy demograficzne wskazujące, że liczba osób starszych w UK po raz pierwszy przewyższy liczbę dzieci, co stawia wyzwania przed gospodarką i systemem emerytalnym.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/business/2026/dec/29/65s-and-over-projected-to-outnumber-children-uk-next-year-for-first-time",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Zawieszenie programu łączenia rodzin uchodźców w Wielkiej Brytanii",
+        "summary_pl": "Krytyka polityki migracyjnej po tragicznej śmierci dziecka na kanale La Manche, wiązana z zamknięciem legalnych ścieżek migracyjnych dla uchodźców.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/uk-news/2026/dec/29/suspension-of-refugee-family-reunions-cost-my-girl-her-life-father",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kłopoty finansowe sieci handlowej Poundstretcher w UK",
+        "summary_pl": "Zagrożenie tysięcy miejsc pracy na brytyjskim rynku detalicznym w związku z planami wprowadzenia zarządu komisarycznego przez właściciela sieci.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/business/2026/dec/29/poundstretcher-puts-administrators-on-notice-with-3000-jobs-at-risk",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Skutki zdrowotne i środowiskowe planowanego poluzowania norm metanowych w USA",
+        "summary_pl": "Analiza ekonomiczna i humanitarna rządowych planów cofnięcia regulacji dotyczących emisji metanu przez amerykańską Agencję Ochrony Środowiska (EPA).",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/29/trump-methane-epa-deaths",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kryzys rynku pracy i cyfrowe platformy rekrutacyjne",
+        "summary_pl": "Krytyczna analiza wpływu nowoczesnych platform poszukiwania pracy na proces rekrutacji oraz presję psychiczną wywieraną na poszukujących zatrudnienia.",
+        "sources": [
+          {
+            "source_name": "Jacobin",
+            "source_url": "https://jacobin.com/2026/12/platforms-job-hunting-linkedin-unemployment",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      }
+    ]
+  }
+}
