@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#FAF7F2">
+  <meta name="theme-color" content="#F4EFE6">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="World Digest RSS" href="feed.xml">
   <link rel="apple-touch-icon" href="icon-192.png">
@@ -19,22 +19,34 @@
       --font-sans: "Plus Jakarta Sans", "Google Sans", "Google Sans Text", Inter, system-ui, Roboto, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-      --bg: #FAF7F2;
-      --surface: #F2EDE4;
-      --surface-soft: #F5F1EA;
-      --surface-elevated: #EAE3D7;
+      --fs-h1: 1.625rem;
+      --fs-h2: 1.375rem;
+      --fs-h3: 1.125rem;
+      --fs-body: 1.125rem;
+      --fs-meta: 0.9375rem;
+      --fs-micro: 0.875rem;
+
+      --radius-card: 22px;
+      --radius-nested: 14px;
+      --radius-pill: 9999px;
+
+      --bg: #F4EFE6;
+      --surface: #FAF7F2;
+      --surface-soft: #EFEAE0;
+      --surface-elevated: #E4DDD0;
       --text: #1F2428;
       --text-secondary: #394047;
-      --text-muted: #555D66;
-      --border: #DDD5C7;
-      --border-strong: #C9BFAE;
-      --accent-slate: #36526A;
-      --accent-slate-bg: #EBF0F4;
-      --focus: #2D5A7B;
-      --link: #294D6B;
-      --btn-bg: #EFE9DE;
-      --btn-hover: #E5DDCE;
-      --btn-active-bg: #36526A;
+      --text-muted: #4B535C;
+      --border: rgba(31, 36, 40, 0.16);
+      --border-strong: rgba(31, 36, 40, 0.28);
+      --shadow-card: 0 2px 8px rgba(31, 36, 40, 0.06), 0 1px 2px rgba(31, 36, 40, 0.04);
+      --accent-slate: #2D5A88;
+      --accent-slate-bg: #DCE6F0;
+      --focus: #23496F;
+      --link: #23496F;
+      --btn-bg: #EFEAE0;
+      --btn-hover: #E4DDD0;
+      --btn-active-bg: #2D5A88;
       --btn-active-text: #FAF7F2;
     }
 
@@ -45,7 +57,7 @@
     }
 
     html {
-      font-size: 143.75%;
+      font-size: 100%;
     }
 
     @media (max-width: 899px) {
@@ -56,7 +68,7 @@
 
     body {
       font-family: var(--font-sans);
-      font-size: 1rem;
+      font-size: var(--fs-body);
       line-height: 1.6;
       color: var(--text);
       background-color: var(--bg);
@@ -112,14 +124,17 @@
     .page-shell {
       max-inline-size: 52rem;
       margin-inline: auto;
-      padding: 1.5rem 1.125rem 4rem;
+      padding: 1.25rem 1rem 4rem;
       overflow-wrap: break-word;
     }
 
     .masthead {
-      padding-block-end: 1.75rem;
-      margin-block-end: 1.5rem;
-      border-block-end: 2px solid var(--border-strong);
+      padding: 1.35rem 1.4rem;
+      margin-block-end: 1.35rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
     }
 
     .masthead-topbar {
@@ -128,22 +143,22 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      margin-block-end: 1.25rem;
+      margin-block-end: 1rem;
     }
 
     .masthead-date {
       font-family: var(--font-mono);
-      font-size: 0.875rem;
+      font-size: var(--fs-meta);
       color: var(--text-muted);
       letter-spacing: 0.02em;
     }
 
     .masthead h1 {
-      font-size: 2rem;
-      line-height: 1.18;
+      font-size: var(--fs-h1);
+      line-height: 1.2;
       letter-spacing: -0.02em;
-      margin-block: 0 0.625rem;
-      font-weight: 700;
+      margin-block: 0 0.55rem;
+      font-weight: 800;
       color: var(--text);
       text-wrap: balance;
     }
@@ -154,7 +169,7 @@
       gap: 0.25rem 0.625rem;
       align-items: center;
       color: var(--text-muted);
-      font-size: 0.9375rem;
+      font-size: var(--fs-meta);
       margin: 0;
     }
 
@@ -164,12 +179,13 @@
 
     button {
       font-family: var(--font-sans);
-      font-size: 0.9375rem;
+      font-size: var(--fs-meta);
+      font-weight: 600;
       line-height: 1.4;
       color: var(--text);
       background-color: var(--btn-bg);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: var(--radius-nested);
       padding: 0.5625rem 0.9375rem;
       min-block-size: 44px;
       cursor: pointer;
@@ -193,7 +209,7 @@
     }
 
     .archive-section h2 {
-      font-size: 1.25rem;
+      font-size: var(--fs-h2);
       line-height: 1.3;
       margin-block: 0 1rem;
       color: var(--text);
@@ -205,7 +221,7 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.85rem;
     }
 
     .archive-link {
@@ -214,18 +230,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem 1rem;
-      min-block-size: 44px;
-      padding: 1rem 1.25rem;
-      border-radius: 8px;
+      min-block-size: 52px;
+      padding: 1.1rem 1.35rem;
+      border-radius: var(--radius-card);
       border: 1px solid var(--border);
-      background-color: var(--surface-soft);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-card);
       color: var(--text);
       text-decoration: none;
       overflow-wrap: break-word;
     }
 
     .archive-link:hover {
-      background-color: var(--surface);
+      background-color: var(--surface-soft);
       border-color: var(--border-strong);
     }
 
@@ -238,52 +255,53 @@
 
     .archive-date {
       font-family: var(--font-mono);
-      font-size: 1.0625rem;
+      font-size: var(--fs-body);
       font-weight: 700;
       color: var(--link);
     }
 
     .badge-slate {
       display: inline-block;
-      padding: 0.125rem 0.5rem;
-      border-radius: 4px;
+      padding: 0.15rem 0.6rem;
+      border-radius: var(--radius-pill);
       background-color: var(--accent-slate-bg);
       color: var(--accent-slate);
-      font-size: 0.8125rem;
-      font-weight: 600;
+      font-size: var(--fs-micro);
+      font-weight: 700;
     }
 
     .archive-meta {
-      font-size: 0.875rem;
+      font-size: var(--fs-meta);
       color: var(--text-muted);
     }
 
     .notice-slate {
-      border-radius: 6px;
-      padding: 0.875rem 1.125rem;
+      border-radius: var(--radius-nested);
+      padding: 0.9rem 1.125rem;
       background-color: var(--accent-slate-bg);
       border-inline-start: 4px solid var(--accent-slate);
       color: var(--text-secondary);
-      font-size: 0.9375rem;
+      font-size: var(--fs-meta);
     }
 
     .closure-footer {
-      margin-block-start: 2.5rem;
-      padding: 1.5rem 1.25rem;
-      border-block-start: 2px solid var(--border-strong);
-      background-color: var(--surface-soft);
-      border-radius: 0 0 8px 8px;
+      margin-block-start: 1.75rem;
+      padding: 1.35rem 1.4rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
       color: var(--text-secondary);
-      font-size: 0.9375rem;
+      font-size: var(--fs-meta);
     }
 
     @media (min-width: 720px) {
-      .page-shell {
-        padding: 2.25rem 2rem 5rem;
+      :root {
+        --fs-h1: 1.875rem;
       }
 
-      .masthead h1 {
-        font-size: 2.5rem;
+      .page-shell {
+        padding: 2rem 1.75rem 5rem;
       }
     }
   </style>

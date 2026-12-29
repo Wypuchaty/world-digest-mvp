@@ -698,7 +698,7 @@ def test_pwa_assets_and_manifest_linked_in_output(tmp_path: Path) -> None:
     manifest = json.loads((tmp_path / "manifest.webmanifest").read_text(encoding="utf-8"))
     assert manifest["display"] == "standalone"
     assert manifest["start_url"] == "./index.html"
-    assert manifest["background_color"] == "#FAF7F2"
+    assert manifest["background_color"] == "#F4EFE6"
     icon_srcs = {icon["src"] for icon in manifest["icons"]}
     assert {"./icon-192.png", "./icon-512.png", "./icon.svg"} <= icon_srcs
 
@@ -904,8 +904,11 @@ def test_mobile_first_audhd_typography(tmp_path: Path) -> None:
     for page_path in (html_path, index_path):
         page_html = page_path.read_text(encoding="utf-8")
         css = _extract_style_block(page_html)
-        assert "font-size: 143.75%;" in css
-        assert "font-size: 1rem;" in css
+        assert "#F4EFE6" in css
+        assert "#FAF7F2" in css
+        assert "--shadow-card:" in css
+        assert "font-size: 100%;" in css
+        assert "--fs-body: 1.125rem;" in css
         assert "font-size: 23px;" not in css
         assert "Plus Jakarta Sans" in css
         assert 'media="(min-width: 900px)"' in page_html

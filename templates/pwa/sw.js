@@ -1,4 +1,4 @@
-var CACHE_NAME = "world-digest-v3";
+var CACHE_NAME = "world-digest-v4";
 var PRECACHE_URLS = [
   "./",
   "./index.html",
