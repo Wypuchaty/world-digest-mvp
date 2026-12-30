@@ -1,0 +1,765 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-30T13:03:35.108716Z",
+  "window_hours": 24,
+  "stage1_model": "gemini-3.5-flash-lite",
+  "stage2_model": "gemini-3.5-flash-lite",
+  "input_article_count": 89,
+  "selected_cluster_count": 35,
+  "is_valid": true,
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "MICROCOPY_EXCLAMATION",
+      "message": "Wątek 0: wykryto wykrzyknik w tekście (zasada AuDHD).",
+      "topic_index": 0
+    }
+  ],
+  "feed_statuses": [
+    {
+      "id": "bbc_world",
+      "name": "BBC News (World)",
+      "role": "FAKT",
+      "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "http_status": 200,
+      "total_entries": 34,
+      "last_24h": 25,
+      "avg_chars": 109,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "dw_world",
+      "name": "Deutsche Welle (DW)",
+      "role": "FAKT",
+      "rss_url": "https://rss.dw.com/xml/rss-en-world",
+      "http_status": 200,
+      "total_entries": 12,
+      "last_24h": 8,
+      "avg_chars": 191,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "osw",
+      "name": "Ośrodek Studiów Wschodnich (OSW)",
+      "role": "FAKT",
+      "rss_url": "https://www.osw.waw.pl/rss.xml",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 0,
+      "avg_chars": 423,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "demagog",
+      "name": "Demagog",
+      "role": "FAKT",
+      "rss_url": "https://demagog.org.pl/feed/",
+      "http_status": 200,
+      "total_entries": 30,
+      "last_24h": 4,
+      "avg_chars": 4486,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "krytyka_polityczna",
+      "name": "Krytyka Polityczna",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://krytykapolityczna.pl/feed/",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 3,
+      "avg_chars": 366,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "oko_press",
+      "name": "OKO.press",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://oko.press/feed",
+      "http_status": 200,
+      "total_entries": 109,
+      "last_24h": 18,
+      "avg_chars": 344,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "guardian_world",
+      "name": "The Guardian (World)",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://www.theguardian.com/world/rss",
+      "http_status": 200,
+      "total_entries": 45,
+      "last_24h": 25,
+      "avg_chars": 669,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "jacobin",
+      "name": "Jacobin",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://jacobin.com/feed",
+      "http_status": 200,
+      "total_entries": 20,
+      "last_24h": 6,
+      "avg_chars": 11196,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    }
+  ],
+  "digest": {
+    "topics": [
+      {
+        "topic_headline_pl": "Reakcja Rady Bezpieczeństwa ONZ na amerykański atak na Kubę",
+        "summary_pl": "Podczas nadzwyczajnego posiedzenia Rady Bezpieczeństwa ONZ sekretarz generalny António Guterres oraz przedstawiciele Rosji i Chin potępili amerykańskie ataki na stocznię w Hawanie jako naruszenie prawa międzynarodowego. Stany Zjednoczone znalazły się w dyplomatycznej izolacji, gdy nawet ich europejscy sojusznicy, tacy jak Wielka Brytania i Francja, odmówili poparcia interwencji z braku dowodów na realne zagrożenie.",
+        "context_pl": "Atak na Kubę stanowi kolejną operację wojskową administracji Donalda Trumpa w Ameryce Łacińskiej po wcześniejszych działaniach w Wenezueli, co budzi obawy o naruszanie suwerenności państw regionu.",
+        "facts": [
+          {
+            "text": "Stany Zjednoczone przeprowadziły precyzyjny atak z powietrza przy użyciu myśliwцев F-35 na obiekty wojskowe i stocznię w porcie w Hawanie, zrzucając 32 bomby.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "W odpowiedzi na amerykańską agresję prezydent Kuby Miguel Díaz-Canel ogłosił zerwanie stosunków dyplomatycznych z Waszyngtonem.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Sekretarz generalny ONZ António Guterres oraz przedstawiciele Rosji i Chin uznali nalot za naruszenie prawa międzynarodowego i niebezpieczną eskalację.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Brytyjska ambasadorka Sarah MacIntosh oraz przedstawiciel Francji oświadczyli w Radzie Bezpieczeństwa ONZ, że ich kraje nie widziały dowodów uzasadniających interwencję i nie mogą jej poprzeć.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/francja-i-wlk-brytania-odmowily-poparcia-usa-w-radzie-bezpieczenstwa",
+            "source_name": "OKO.press"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Krytycy zwracają uwagę, że działania administracji USA wobec Kuby wpisują się w szerszy imperialalny wzorzec traktowania Ameryki Łacińskiej jako strefy wpływu Waszyngtonu, przy jednoczesnym braku twardych dowodów na istnienie zagrożenia dla bezpieczeństwa narodowego.",
+            "source_url": "https://jacobin.com/2026/12/imperialism-europe-trump-cuba-attack",
+            "source_name": "Jacobin"
+          },
+          {
+            "text": "Komentatorzy lewicowi oraz część europejskich polityków wytykają Unii Europejskiej bezsilność i ambiwalencję w obronie prawa międzynarodowego w obliczu jednostronnych działań militarnych USA.",
+            "source_url": "https://jacobin.com/2026/12/imperialism-europe-trump-cuba-attack",
+            "source_name": "Jacobin"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "Nie widzieliśmy dowodów, które uzasadniłoby, zgodnie z prawem międzynarodowym, działania militarne podjęte 28 grudnia. W związku z tym nie możemy ich poprzeć.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/francja-i-wlk-brytania-odmowily-poparcia-usa-w-radzie-bezpieczenstwa",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Nikt się tutaj nie poddaje, do cholery!",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "Stany Zjednoczone przeprowadziły nocny nalot z użyciem myśliwców F-35 na stocznię w porcie w Hawanie.",
+          "Władze w Hawanie odpowiedziały zerwaniem stosunków dyplomatycznych z USA i zorganizowały wiec protestacyjny przed amerykańską ambasadą.",
+          "Rada Bezpieczeństwa ONZ zwołała nadzwyczajne posiedzenie, na którym potępiono amerykańską interwencję i skrytykowano brak dowodów na poparcie tez o kubańskim zagrożeniu."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Światowi przywódcy potępili amerykański atak na forum Rady Bezpieczeństwa ONZ, a Wielka Brytania i Francja oficjalnie odmówiły poparcia dla działań Waszyngtonu.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Eskalacja konfliktu w Ukrainie i rosyjskie ataki infrastrukturalne",
+        "summary_pl": "Rosja przeprowadziła zmasowane ataki rakietowe i dronowe na ukraińską infrastrukturę energetyczną, pozostawiając setki tysięcy osób bez prądu i wody oraz uwięzieniem ponad dwustu górników w kopalniach w Krzywym Rogu. W tym samym czasie w obwodzie kurskim odnotowano ukraiński uderzenie dronowe, w którym zginęło 10 osób, a obie strony przygotowują się do dwudniowego zawieszenia broni i wymiany 1400 jeńców wojennych. Premier Donald Tusk potwierdził, że obiektem, który naruszył polską przestrzeń powietrzną, był rosyjski dron uderzeniowy.",
+        "context_pl": "Intensyfikacja ataków następuje w obliczu amerykańskich wysiłków dyplomatycznych i zbliżającej się piątej rocznicy rosyjskiej inwazji, podczas gdy większość Ukraińców nie wierzy w trwały pokój w wyniku obecnych negocjacji.",
+        "facts": [
+          {
+            "text": "W wyniku rosyjskiego ataku na ukraińską infrastrukturę energetyczną w dziesięciu regionach przerwano dostawy prądu, a w Krzywym Rogu pod ziemią uwięzionych zostało ponad dwustu górników.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/setki-tysiecy-osob-bez-pradu-gornicy-uwiezieni-w-kopalni-to-skutki-rosyjskiego-ataku-na-ukraine",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Prezydent Wołodymyr Zełenski poinformował, że Rosja wystrzelili wtorkowej nocy 55 rakiet i prawie 350 dronów, celując głównie w obiekty energetyczne, grzewcze i wodociągowe.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Polskie służby i prokuratura potwierdziły, że obiekt, który 26 grudnia spadł w powiecie hrubieszowskim, to rosyjski dron uderzeniowy Gerań-5 Pelargonia wyposażony w głowicę bojową.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/tusk-do-putina-dron-byl-rosyjski-wyslemy-dowody-na-kreml",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Władze w Kursku poinformowały, że w wyniku ukraińskiego uderzenia dronowego w mieście Lgov zginęło 10 osób, a 27 zostało rannych.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Ataki na ukraińską sieć energetyczną uderzają bezpośrednio w podstawowe warunki egzystencji ludności cywilnej, odcinając setki tysięcy osób od ogrzewania, wody i transportu publicznego w okresie zimowym oraz stwarzając śmiertelne zagrożenie dla pracowników infrastruktury krytycznej, takich jak górnicy.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/setki-tysiecy-osob-bez-pradu-gornicy-uwiezieni-w-kopalni-to-skutki-rosyjskiego-ataku-na-ukraine",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Naruszenie polskiej przestrzeni powietrznej przez uzbrojony rosyjski dron i próby zaprzeczania temu faktowi przez władze w Moskwie stanowią bezpośrednie zagrożenie dla bezpieczeństwa obywateli państw sąsiadujących oraz wymagają transparentnego przedstawienia dowodów opinii publicznej.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/tusk-do-putina-dron-byl-rosyjski-wyslemy-dowody-na-kreml",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "Ten atak – przypominający ten, który poprzedził pierwszą fazę zawieszenia broni – jest skierowany przeciwko Ukrainie, samemu życiu oraz samej intencji społeczności międzynarodowej zakończyć tę wojnę dyplomatycznie.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Chcę powiedzieć jednoznacznie i zdecydowanie: nasze służby, a więc SKW, Prokuratura, ci wszyscy, którzy pracują nad tym zdarzeniem, potwierdziły jednoznacznie, że dron, który spadł na nasze terytorium, jest dronem rosyjskim.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/tusk-do-putina-dron-byl-rosyjski-wyslemy-dowody-na-kreml",
+            "source_name": "OKO.press"
+          }
+        ],
+        "timeline": [
+          "26 grudnia rosyjski dron uderzeniowy naruszył polską przestrzeń powietrzną w rejonie Hrubieszowa i spadł w powiecie hrubieszowskim.",
+          "W nocy z wtorku na środę Rosja przeprowadziła zmasowany atak rakietowy i dronowy na ukraińską infrastrukturę energetyczną, co wywołało przerwę w dostawach prądu w kilkunastu regionach.",
+          "W środę rano w związku z kontynuacją rosyjskich ostrzałów w Polsce ogłoszono alert informacyjny RCB dla województw lubelskiego i podkarpackiego oraz poderwano samoloty bojowe."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Konflikt eskaluje poprzez nowe zmasowane uderzenia w infrastrukturę energetyczną Ukrainy oraz oficjalne potwierdzenie przez polskie służby, że naruszający przestrzeń powietrzną dron był rosyjską maszyną uderzeniową.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Kryzys wokół sztucznej inteligencji: kradzież kodu Google, dezinformacja w mediach i kontrowersje literackie",
+        "summary_pl": "Hakerzy ukradli kody zaawansowanych modeli sztucznej inteligencji Google Gemini, co zmusiło firmę do współpracy z FBI. Tymczasem polskie media i serwisy informacyjne bez weryfikacji wykorzystały wygenerowane przez sztuczną inteligencję materiały wizualne dotyczące ataku na Kubę, a w Australii nagradzanego pisarza oskarżono o stosowanie narzędzi AI. Dodatkowo firma Anthropic przyznała, że jej aplikacja Claude Desktop potajemnie gromadziła dane użytkowników.",
+        "context_pl": "Dynamiczny rozwój technologii generatywnych wywołuje rosnące napięcia wokół bezpieczeństwa danych, rzetelności informacji oraz praw autorskich, stając się uniwersalnym wyzwaniem społeczno-gospodarczym.",
+        "facts": [
+          {
+            "text": "Hakerzy włamali się na platformę testową Google w okresie świątecznym i ukradli kody źródłowe modeli sztucznej inteligencji Gemini 4 Hydrogen oraz Gemini 4 Carbon.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Polskie portale, w tym Fakt, Radio ZET i TVN24, opublikowały jako autentyczny materiał z ataku na Kubę kadr z filmu wygenerowanego przez sztuczną inteligencję.",
+            "source_url": "https://demagog.org.pl/fake_news/grafika-ai-z-ataku-na-kube-polskie-media-nie-wyciagnely-wnioskow/",
+            "source_name": "Demagog"
+          },
+          {
+            "text": "Australijski wydawca wycofał opowiadania pisarza Kailuma Gravesa po oskarżeniach o wykorzystywanie sztucznej inteligencji przy tworzeniu nagradzanych tekstów literackich.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cjy55nv46xzpo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Firma Anthropic przyznała, że zainstalowany bez wiedzy użytkowników moduł Umber Finch w aplikacji Claude Desktop zbierał szczegółowe informacje o urządzeniach i aktywności.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/claude-po-cichu-zbieral-dane-uzytkownikow-anthropic-reaguje",
+            "source_name": "OKO.press"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Eksperci i krytycy wskazują, że rozwój sztucznej inteligencji w warunkach rynkowych pogłębia zjawisko dominacji korporacji nad pracownikami oraz obywatelami, którzy nie mają wpływu na decyzje technologiczne kształtujące ich codzienne życie.",
+            "source_url": "https://jacobin.com/2026/12/capitalism-market-domination-workplace-ai",
+            "source_name": "Jacobin"
+          },
+          {
+            "text": "Nieujawnione funkcje zbierania danych przez narzędzia takie jak Umber Finch firmy Anthropic pokazują, że użytkownicy są narażeni na naruszenia prywatności i brak przejrzystości ze strony dostawców oprogramowania.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/claude-po-cichu-zbieral-dane-uzytkownikow-anthropic-reaguje",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "Our products and operations continue to operate normally. We are working with law enforcement to investigate the incident and identify the attacker.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Chociaż naszym zamiarem było jedynie zebranie ograniczonych danych, które pomogłyby nam zapobiegać nadużyciom, kod ten miał szerszy zakres niż wymagał tego test i mógł umożliwić dostęp do danych, których nie gromadziliśmy.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/claude-po-cichu-zbieral-dane-uzytkownikow-anthropic-reaguje",
+            "source_name": "OKO.press"
+          }
+        ],
+        "timeline": [
+          "W okresie świątecznym hakerzy przeprowadzili włamanie do platformy testowej Google i uzyskali kody modeli Gemini.",
+          "W grudniu firma Anthropic wprowadziła po cichu moduł Umber Finch do aplikacji Claude Desktop, co wywołało krytykę po odkryciu praktyk zbierania danych.",
+          "W ostatnich dniach grudnia polskie media opublikowały wygenerowane przez sztuczną inteligencję materiały wizualne dotyczące wydarzeń na Kubie."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Prezydent Karol Nawrocki zawetował ustawę sankcyjną 3003",
+        "summary_pl": "Prezydent Karol Nawrocki zawetował ustawę o środkach ograniczających, znaną jako ustawa 3003, która miała uregulować stosowanie sankcji unijnych i krajowych. Wskazał on, że przepisy dające ministrowi spraw wewnętrznych prawo do natychmiastowego wpisania podmiotów na listę sankcyjną stwarzają zagrożenie dla wolności słowa i praw obywatelskich.",
+        "context_pl": "Ustawa miała na celu zaimplementowanie unijnej dyrektywy 2024/1226, której termin wdrożenia minął w maju 2025 roku, co w lipcu tego samego roku skłoniło Komisję Europejską do wszczęcia postępowania naruszeniowego wobec Polski.",
+        "facts": [
+          {
+            "text": "Prezydent Karol Nawrocki zawetował ustawę 3003 w dniu 22 grudnia.",
+            "source_url": "https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/",
+            "source_name": "Demagog"
+          },
+          {
+            "text": "Projekt przygotowany przez Ministerstwo Spraw Zagranicznych zakładał m.in. nakładanie krajowych sankcji oraz kar administracyjnych do 20 mln zł.",
+            "source_url": "https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/",
+            "source_name": "Demagog"
+          },
+          {
+            "text": "Komisja Europejska wszczęła postępowanie naruszeniowe wobec Polski w lipcu 2025 roku z powodu braku pełnego wdrożenia dyrektywy 2024/1226.",
+            "source_url": "https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/",
+            "source_name": "Demagog"
+          }
+        ],
+        "left_perspective": null,
+        "quotes": [
+          {
+            "text": "Walka z dezinformacją nie może być walką z wolnością słowa i prawami obywatelskimi, wprowadzanymi w roku wyborów parlamentarnych.",
+            "source_url": "https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/",
+            "source_name": "Demagog"
+          },
+          {
+            "text": "Powiem to zupełnie wprost: dziś to minister Kierwiński miałby decydować, czy dana treść jest właściwa, czy nie, czy jest prawdą, czy jest dezinformacją.",
+            "source_url": "https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/",
+            "source_name": "Demagog"
+          }
+        ],
+        "timeline": [
+          "20 maja 2025 roku minął unijny termin implementacji dyrektywy 2024/1226.",
+          "W lipcu 2025 roku Komisja Europejska wszczęła postępowanie naruszeniowe przeciwko Polsce.",
+          "22 grudnia prezydent Karol Nawrocki odmówił podpisania ustawy o środkach ograniczających."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Dymisja wiceszefa MSZ oraz uniewinnienie byłego wiceministra",
+        "summary_pl": "Premier Donald Tusk odwołał Teofila Bartoszewskiego z funkcji wiceszefa MSZ po tym, jak Sąd Apelacyjny w Warszawie wydał niekorzystny, prawomocny wyrok w sprawie przywłaszczenia milionów złotych. Równocześnie stołeczny sąd oczyścił z zarzutów Jacka Kapicę, byłego wiceministra finansów ściganego w poprzednich latach przez Prokuraturę Krajową.",
+        "context_pl": "Sprawy te ilustrują mechanizmy rozliczeń dawnych urzędników państwowych oraz działania prokuratury z poprzedniego okresu politycznego.",
+        "facts": [
+          {
+            "text": "Sąd Apelacyjny w Warszawie wydał niekorzystny, prawomocny wyrok uznający Teofila Bartoszewskiego za winnego przywłaszczenia milionów złotych.",
+            "source_url": "https://oko.press/dymisja-wiceszefa-msz-teofila-bartoszewskiego-sad-orzekl-ze-przywlaszczyl-miliony-zlotych",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Premier Donald Tusk odwołał Teofila Bartoszewskiego z funkcji wiceszefa MSZ 30 grudnia 2026 roku.",
+            "source_url": "https://oko.press/dymisja-wiceszefa-msz-teofila-bartoszewskiego-sad-orzekl-ze-przywlaszczyl-miliony-zlotych",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Stołeczny sąd uniewinnił Jacka Kapicę, urzędnika i byłego wiceministra finansów w rządzie Tuska z lat 2007-15.",
+            "source_url": "https://oko.press/porazka-swieczkowskiego-i-ziobry-sad-uniewinnil-sciganego-przez-nich-latami-wiceministra-tuska",
+            "source_name": "OKO.press"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Sprawa Jacka Kapicy oraz Wojciecha Kwaśniaka pokazują, jak prokuratura Zbigniewa Ziobry i Bogdana Święczkowskiego długotrwale obciążała ludzi bezpodstawnymi zarzutami karnymi.",
+            "source_url": "https://oko.press/porazka-swieczkowskiego-i-ziobry-sad-uniewinnil-sciganego-przez-nich-latami-wiceministra-tuska",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [],
+        "timeline": [
+          "W listopadzie 2026 roku Teofil Bartoszewski złożył rezygnację z funkcji wiceszefa MSZ po postawieniu mu zarzutów karnych przez Prokuraturę Krajową.",
+          "Sąd Apelacyjny w Warszawie wydał prawomocny wyrok w sprawie Bartoszewskiego.",
+          "30 grudnia 2026 roku premier Donald Tusk oficjalnie odwołał Teofila Bartoszewskiego ze stanowiska."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      }
+    ],
+    "secondary_topics": [
+      {
+        "topic_headline_pl": "Katastrofa budowlana w Niemczech",
+        "summary_pl": "Tragiczne zawalenie się budynku w Niemczech, w którym zginęło kilka osób, w tym dziecko.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Koniec zagranicznych adopcji w Korei Południowej",
+        "summary_pl": "Historyczna zmiana demograficzno-społeczna w kraju po siedmiu dekadach międzynarodowych adopcji.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqkggzx1818ro?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Incydenty i zamieszki w Nigerii",
+        "summary_pl": "Problemy z bezpieczeństwem publicznym wokół wydarzeń masowych i kampanii wyborczych w Nigerii.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmgee132pp40o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cq999vg4y8lpo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Przestępczość zorganizowana we Francji",
+        "summary_pl": "Zabójstwo znanej postaci ze świata przestępczego na Lazurowym Wybrzeżu.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/c64ggenxepklo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Dziedzictwo Philomeny Lee i prawa adopcyjne",
+        "summary_pl": "Śmierć znanej działaczki na rzecz praw adopcyjnych, której historia zainspirowała znany film.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cme33450xl04o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/society/2026/dec/30/philomena-lee-whose-search-for-her-son-inspired-oscar-nominated-film-dies-aged-93",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wybór nowego przywódcy duchowego w Mongolii",
+        "summary_pl": "Kontynuacja linii religijnych przywódców w Azji Centralnej i rola dziedzictwa Dalajlamy.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Incydent w Singapurze i reakcje społeczne",
+        "summary_pl": "Prokuratorskie zarzuty po pobiciu starszego sprzedawcy, które wywołało debatę o przemocy.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmwyyd0j8nndo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Ekstremalne zjawiska pogodowe w Stanach Zjednoczonych",
+        "summary_pl": "Ofiary śmiertelne i poważne zakłócenia infrastrukturalne wywołane przez gwałtowne burze na wschodnim i zachodnim wybrzeżu USA.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/29/east-coast-severe-storm-weather-deaths",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Strzelanina w świątyni sikhijskiej w Kalifornii",
+        "summary_pl": "Incydent z użyciem broni palnej w obiekcie kultu religijnego w USA.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Aktywność wulkaniczna na Hawajach",
+        "summary_pl": "Rekordowa liczba erupcji wulkanu Kilauea.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/videos/cjy55nglq72vo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Relacje Finlandii z Rosją i incydenty z rakietami",
+        "summary_pl": "Wypowiedzi fińskiego przywódcy na temat rzadkich przeprosin Moskwy za naruszenia przestrzeni powietrznej.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Przygotowania do misji kosmicznej Artemis",
+        "summary_pl": "Postępy w programie lotów załogowych NASA na Księżyc.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/c95yy5vpmmnlo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/science/2026/dec/29/international-space-station-repairs-spacewalk",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Konflikty korporacyjne w Indiach",
+        "summary_pl": "Spory zarządcze w największych konglomeratach gospodarczych Indii.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cqdr11k4ge82o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kulturowe więzi ponad granicami Indii i Pakistanu",
+        "summary_pl": "Rola muzyki i internetu w przełamywaniu barier dyplomatycznych między państwami.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/how-pakistani-music-transcends-political-borders/a-80320484?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Dwuulecie członkostwa Bułgarii i Rumunii w Unii Europejskiej",
+        "summary_pl": "Podsumowanie dwóch dekad integracji europejskiej krajów Europy Południowo-Wschodniej.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/how-has-20-years-in-the-eu-changed-bulgaria-and-romania/a-80264754?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Przemiany polityczne i ruchy studenckie w Serbii",
+        "summary_pl": "Wejście młodego ruchu protestu do struktur władzy po wyborach prezydenckich.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/after-sweeping-victories-serbia-s-student-list-must-now-get-to-work/a-80317128?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Działalność ugrupowań paramilitarnych na Bliskim Wschodzie",
+        "summary_pl": "Analiza działań struktur powiązanych z Iranem w Iraku i Libanie oraz ich wpływ na stabilność państwową.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/can-iraq-s-crackdown-on-kataib-hezbollah-help-lebanon/a-80316366?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wpływ imigracji tureckiej na kulturę Niemiec",
+        "summary_pl": "Rocznica obecności kulinarnej i kulturowej mniejszości tureckiej w Niemczech.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/more-than-just-doner-65-years-of-turkish-cuisine-in-germany/a-80135254?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Sytuacja polityczna w Bangladeszu po próbie powrotu byłej premier",
+        "summary_pl": "Napięcia wokół powrotu Sheikh Hasiny i jej wpływ na lokalną scenę polityczną.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/what-did-hasina-achieve-by-trying-to-enter-bangladesh/a-80315739?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Perspektywa narracji o Afryce w mediach międzynarodowych",
+        "summary_pl": "Debata na temat niezależności twórców z Afryki w przekazywaniu własnych historii globalnym odbiorcom.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/who-decides-which-african-stories-gain-global-visibility/a-80313074?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Statystyki dezinformacji i fake newsów w Polsce",
+        "summary_pl": "Raporty organizacji fact-checkingowych podsumowujące skalę manipulacji w wypowiedziach publicznych.",
+        "sources": [
+          {
+            "source_name": "Demagog",
+            "source_url": "https://demagog.org.pl/analizy_i_raporty/demagog-w-liczbach-ile-razy-politycy-mijali-sie-z-prawda-w-2026-roku/",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "Demagog",
+            "source_url": "https://demagog.org.pl/fake_news/byly-minister-nie-oskarzyl-zelenskiego-o-defraudacje-to-podrobiony-material/",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Problem samotności i ubóstwa seniorów w okresie świątecznym",
+        "summary_pl": "Społeczny wymiar biedy i braku wsparcia dla osób starszych w Polsce.",
+        "sources": [
+          {
+            "source_name": "Krytyka Polityczna",
+            "source_url": "https://krytykapolityczna.pl/kraj/ubostwo-i-samotnosc-seniorow/",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Historyczno-prawne uwarunkowania prawa do strajku w Polsce",
+        "summary_pl": "Analiza transformacji instytucjonalnej i ograniczeń praw pracowniczych od czasów PRL po współczesność.",
+        "sources": [
+          {
+            "source_name": "Krytyka Polityczna",
+            "source_url": "https://krytykapolityczna.pl/kraj/prawo-do-strajku-prl-transformacja-iii-rp/",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Trauma i powroty weteranów wojenni z Ukrainy",
+        "summary_pl": "Problemy psychologiczne, poczucie winy ocalałych i wyzwania związane z rehabilitacją żołnierzy.",
+        "sources": [
+          {
+            "source_name": "Krytyka Polityczna",
+            "source_url": "https://krytykapolityczna.pl/swiat/wojna-w-ukrainie-weterani-trauma-ptsd-terapia/",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Przemiany polityczne na prawicy i dynamika przedwyborcza w Polsce",
+        "summary_pl": "Komentarze i analizy dotyczące strategii partii opozycyjnych i rządzących w perspektywie kolejnych lat.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/konrad-berkowicz-w-partii-korwina-mikkego-powrot-do-domu",
+            "role": "PERSPEKTYWA"
+          },
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/pis-ratuje-sylwestra-z-tv-republika-sypie-milionami-i-handluje-miejscem-w-senacie",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rosyjska propaganda wewnętrzna a codzienne problemy infrastrukturalne",
+        "summary_pl": "Opis problemów komunalnych w Rosji i reakcji państwowych mediów w warunkach długotrwałego konfliktu.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/putinowska-teoria-incydentu-z-rur-sie-leje-a-mroz-trzaska-goworit-moskwa",
+            "role": "PERSPEKTYWA"
+          },
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-ponownie-domaga-sie-wyrzucenia-polski-z-nato",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Propozycje Ministerstwa Edukacji Narodowej dotyczące orzeczeń dla dzieci",
+        "summary_pl": "Reforma systemu diagnozowania specjalnych potrzeb edukacyjnych i krytyka nadmiernej biurokracji.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/autyzm-tak-adhd-nie-jak-wyjsc-z-pulapki-orzeczen-propozycja-men",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kontrowersje wokół funkcjonowania szpitali powiatowych i finansowania ochrony zdrowia",
+        "summary_pl": "Spór o zarobki personelu medycznego i zamykanie oddziałów szpitalnych.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/co-sie-stalo-w-szpitalu-w-tomaszowie-lubelskim-to-juz-ten-armagedon-czy-cyniczny-lekarski-szantaz",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kwestia Tajwanu w wypowiedzach przywódców USA",
+        "summary_pl": "Kontrowersyjne deklaracje Waszyngtonu dotyczące statusu politycznego Tajwanu i reakcje Pekinu.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/trump-tajwan-chiny-tajwan-protestuje",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kluczowe wydarzenia kulturalne i społeczne na świecie",
+        "summary_pl": "Przegląd istotnych informacji z zakresu kinematografii, muzyki oraz rynku dóbr luksusowych i hazardowych.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/30/dune-part-three-shows-china-despite-row-dalai-lama-remarks",
+            "role": "PERSPEKTYWA"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/music/2026/dec/30/russ-winstanley-pioneering-northern-soul-dj-wigan-casino-dies",
+            "role": "PERSPEKTYWA"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/business/live/2026/dec/30/uk-house-price-growth-interest-rates-stock-markets-latest-news-updates",
+            "role": "PERSPEKTYWA"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/business/2026/dec/30/bet365-boss-pay-dividends-earnings-denise-coates-gambling",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      }
+    ]
+  }
+}

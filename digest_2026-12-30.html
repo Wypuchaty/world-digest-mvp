@@ -1,0 +1,2107 @@
+<!doctype html>
+<html lang="pl" data-density="full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <script>
+    (function () {
+      var density = "full";
+      try {
+        var storedDensity = localStorage.getItem("wd_density");
+        if (storedDensity === "full" || storedDensity === "scan") {
+          density = storedDensity;
+        }
+      } catch (e) {}
+      document.documentElement.dataset.density = density;
+    })();
+  </script>
+  <meta name="theme-color" content="#F4EFE6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="World Digest RSS" href="feed.xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FAF7F2'/%3E%3Crect x='5' y='7' width='22' height='4' rx='2' fill='%233D5A73'/%3E%3Crect x='5' y='14' width='16' height='3' rx='1.5' fill='%233D5A73' opacity='0.75'/%3E%3Crect x='5' y='20' width='19' height='3' rx='1.5' fill='%233D5A73' opacity='0.55'/%3E%3C/svg%3E">
+  <title>World Digest — 2026-12-30</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" media="(min-width: 900px)">
+  <style>
+    :root {
+      color-scheme: light;
+      --font-sans: "Plus Jakarta Sans", "Google Sans", "Google Sans Text", Inter, system-ui, Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --fs-h1: 1.625rem;
+      --fs-h2: 1.375rem;
+      --fs-h3: 1.125rem;
+      --fs-body: 1.125rem;
+      --fs-meta: 0.9375rem;
+      --fs-micro: 0.875rem;
+
+      --radius-card: 22px;
+      --radius-nested: 14px;
+      --radius-pill: 9999px;
+
+      --bg: #F4EFE6;
+      --surface: #FAF7F2;
+      --surface-soft: #EFEAE0;
+      --surface-elevated: #E4DDD0;
+      --text: #1F2428;
+      --text-secondary: #394047;
+      --text-muted: #4B535C;
+      --border: rgba(31, 36, 40, 0.16);
+      --border-strong: rgba(31, 36, 40, 0.28);
+      --shadow-card: 0 2px 8px rgba(31, 36, 40, 0.06), 0 1px 2px rgba(31, 36, 40, 0.04);
+      --accent-slate: #2D5A88;
+      --accent-slate-bg: #DCE6F0;
+      --accent-amber: #6E470B;
+      --accent-amber-bg: #F4EAD6;
+      --focus: #23496F;
+      --link: #23496F;
+      --btn-bg: #EFEAE0;
+      --btn-hover: #E4DDD0;
+      --btn-active-bg: #2D5A88;
+      --btn-active-text: #FAF7F2;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 100%;
+    }
+
+    @media (max-width: 899px) {
+      :root {
+        --font-sans: "Google Sans", "Google Sans Text", system-ui, Roboto, sans-serif;
+      }
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      text-rendering: optimizeLegibility;
+    }
+
+    em, i, cite, address, dfn, var, blockquote {
+      font-style: normal;
+    }
+
+    p {
+      margin-block: 0 2em;
+    }
+
+    p:last-child {
+      margin-block-end: 0;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    :where(a, button, summary, input, select):focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-inline-start: -9999px;
+      inset-block-start: 0.5rem;
+      padding: 0.75rem 1rem;
+      background-color: var(--surface-elevated);
+      color: var(--text);
+      border: 2px solid var(--focus);
+      border-radius: 6px;
+      z-index: 100;
+    }
+
+    .skip-link:focus-visible {
+      inset-inline-start: 0.75rem;
+    }
+
+    .page-shell {
+      max-inline-size: 52rem;
+      margin-inline: auto;
+      padding: 1.25rem 1rem 4rem;
+      overflow-wrap: break-word;
+    }
+
+    /* Masthead */
+    .masthead {
+      padding: 1.35rem 1.4rem;
+      margin-block-end: 1.15rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    .masthead-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-block-end: 1rem;
+    }
+
+    .masthead-date {
+      font-family: var(--font-mono);
+      font-size: var(--fs-meta);
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .masthead h1 {
+      font-size: var(--fs-h1);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-block: 0 0.55rem;
+      font-weight: 800;
+      color: var(--text);
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+
+    .masthead-subtitle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.625rem;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: var(--fs-meta);
+      margin: 0;
+    }
+
+    .meta-dot {
+      color: var(--border-strong);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: var(--fs-meta);
+    }
+
+    /* Buttons */
+    button {
+      font-family: var(--font-sans);
+      font-size: var(--fs-meta);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text);
+      background-color: var(--btn-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-nested);
+      padding: 0.5625rem 0.9375rem;
+      min-block-size: 44px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: var(--btn-hover);
+    }
+
+    button[aria-pressed="true"] {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--btn-active-bg);
+      font-weight: 600;
+    }
+
+    /* Compact masthead controls */
+    .masthead-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .density-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.1875rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+    }
+
+    .density-switch button {
+      min-block-size: 44px;
+      padding: 0.375rem 0.875rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-size: var(--fs-meta);
+      font-weight: 600;
+    }
+
+    .density-switch button:hover {
+      background-color: var(--btn-hover);
+    }
+
+    .density-switch button[aria-pressed="true"] {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--btn-active-bg);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      summary::before {
+        transition: transform 0.16s ease;
+      }
+    }
+
+    /* Toolbar */
+    .section-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-block: 0.35rem 0.85rem;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: var(--fs-micro);
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .toggle-all-btn {
+      font-size: var(--fs-meta);
+      padding: 0.5rem 0.9375rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .toggle-all-btn:hover {
+      background-color: var(--surface-soft);
+    }
+
+    .toggle-all-btn[aria-expanded="true"] .label-expand,
+    .toggle-all-btn[aria-expanded="false"] .label-collapse {
+      display: none;
+    }
+
+    /* Audio briefing bar (B5) */
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.625rem 0.875rem;
+      margin-block: 0.25rem 0.95rem;
+      padding: 0.9rem 1.15rem;
+      border: 1px solid var(--border);
+      border-inline-start: 5px solid var(--accent-slate);
+      border-radius: var(--radius-card);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-card);
+    }
+
+    .audio-label {
+      font-size: var(--fs-meta);
+      font-weight: 700;
+      color: var(--accent-slate);
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .audio-btn {
+      min-block-size: 44px;
+      padding: 0.4375rem 0.875rem;
+      font-size: var(--fs-meta);
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .audio-rate-label {
+      font-size: var(--fs-meta);
+      color: var(--text-secondary);
+      margin-inline-start: 0.25rem;
+    }
+
+    .audio-rate-select {
+      min-block-size: 44px;
+      padding: 0.375rem 0.625rem;
+      font-family: var(--font-mono);
+      font-size: var(--fs-meta);
+      color: var(--text);
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-nested);
+    }
+
+    .audio-status {
+      font-size: var(--fs-meta);
+      color: var(--text-muted);
+    }
+
+    .audio-status:empty {
+      display: none;
+    }
+
+    /* Content muting filter (B3) */
+    .mute-panel {
+      margin-block: 0.25rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-card);
+    }
+
+    .mute-panel > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 48px;
+      padding: 0.55rem 1.15rem;
+      font-size: var(--fs-meta);
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .mute-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .mute-panel > summary::before {
+      content: "";
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+      flex-shrink: 0;
+    }
+
+    .mute-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .mute-count {
+      font-family: var(--font-mono);
+      font-size: var(--fs-micro);
+      color: var(--accent-slate);
+    }
+
+    .mute-panel-body {
+      padding: 0.85rem 1.15rem 1.15rem;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .mute-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .mute-label {
+      font-size: var(--fs-meta);
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .mute-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .mute-input {
+      flex: 1 1 14rem;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      min-block-size: 44px;
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      color: var(--text);
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-nested);
+    }
+
+    .mute-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .mute-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      min-block-size: 44px;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-slate-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-slate);
+      font-size: var(--fs-meta);
+      font-weight: 600;
+    }
+
+    .mute-chip:hover {
+      background-color: var(--surface-elevated);
+    }
+
+    .mute-status {
+      margin: 0;
+      font-size: var(--fs-meta);
+      color: var(--text-muted);
+    }
+
+    .mute-status:empty {
+      display: none;
+    }
+
+    .story-mute-shield {
+      margin-block: 0;
+    }
+
+    .story-mute-reveal {
+      inline-size: 100%;
+      text-align: start;
+      min-block-size: 44px;
+      padding: 0.875rem 1.125rem;
+      border-radius: var(--radius-nested);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent-slate);
+      background-color: var(--surface-soft);
+      color: var(--text-secondary);
+      font-size: var(--fs-meta);
+      font-weight: 500;
+    }
+
+    .story-mute-reveal:hover {
+      background-color: var(--surface-elevated);
+    }
+
+    .mute-match-word {
+      font-weight: 700;
+      color: var(--accent-slate);
+    }
+
+    .story[data-muted="true"] .story-body {
+      display: none;
+    }
+
+    /* Editorial story flow as distinct calm cards */
+    .stories-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .story {
+      padding: 1.35rem 1.4rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow-wrap: break-word;
+    }
+
+    /* Keyboard navigation active story (B4) */
+    .story[data-active="true"] {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    .shortcuts-panel {
+      margin-block-start: 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-nested);
+      background-color: var(--surface-soft);
+    }
+
+    .shortcuts-panel > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 44px;
+      padding: 0.5rem 0.9375rem;
+      font-size: var(--fs-meta);
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .shortcuts-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .shortcuts-panel > summary::before {
+      content: "";
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+      flex-shrink: 0;
+    }
+
+    .shortcuts-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .shortcuts-list {
+      list-style: none;
+      margin: 0;
+      padding: 0.75rem 1rem 1rem;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: var(--fs-meta);
+      color: var(--text-secondary);
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: var(--fs-micro);
+      font-weight: 600;
+      font-style: normal;
+      padding: 0.125rem 0.4375rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    .story-eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+      margin-block-end: 0.75rem;
+      font-size: var(--fs-meta);
+      color: var(--text-muted);
+    }
+
+    .story-number {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-slate);
+      font-size: var(--fs-meta);
+    }
+
+    .badge-slate {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-slate-bg);
+      color: var(--accent-slate);
+      font-size: var(--fs-micro);
+      font-weight: 700;
+    }
+
+    .story-sources {
+      color: var(--text-muted);
+      font-size: var(--fs-meta);
+    }
+
+    .story-read-time {
+      font-family: var(--font-mono);
+      font-size: var(--fs-micro);
+      color: var(--text-muted);
+    }
+
+    .story-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+      margin-block: 0 1.125rem;
+    }
+
+    .story-action-btn {
+      font-size: var(--fs-meta);
+      padding: 0.4375rem 0.875rem;
+      min-block-size: 44px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .story-action-btn:hover {
+      background-color: var(--surface-elevated);
+    }
+
+    .story-action-btn[aria-pressed="true"] {
+      background-color: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: var(--btn-active-bg);
+    }
+
+    .copy-control {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .copy-status {
+      font-size: var(--fs-meta);
+      font-weight: 600;
+      color: var(--accent-slate);
+      opacity: 0;
+    }
+
+    .story-action-btn[data-copied] + .copy-status {
+      color: var(--accent-slate);
+      opacity: 1;
+    }
+
+    .story-action-btn[data-failed] + .copy-status {
+      color: var(--accent-amber);
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .copy-status {
+        transition: opacity 0.16s ease;
+      }
+    }
+
+    .story[data-read="true"] .story-eyebrow {
+      opacity: 0.75;
+    }
+
+    .story[data-read="true"] .story-headline,
+    .story[data-read="true"] .story-lead,
+    .story[data-read="true"] .story-coverage,
+    .story[data-read="true"] .story-details > summary,
+    .story[data-read="true"] .story-expanded > :not(.story-expanded-actions),
+    .story[data-read="true"] .secondary-sources {
+      opacity: 0.62;
+    }
+
+    .story[data-read="true"] .story-actions,
+    .story[data-read="true"] .story-expanded-actions {
+      opacity: 1;
+    }
+
+    html[data-density="scan"] .story {
+      padding: 1.1rem 1.25rem;
+    }
+
+    html[data-density="scan"] .story--secondary {
+      padding: 1rem 0;
+    }
+
+    html[data-density="scan"] .story-coverage,
+    html[data-density="scan"] .story-details,
+    html[data-density="scan"] .toggle-all-btn {
+      display: none;
+    }
+
+    .story-headline {
+      font-size: var(--fs-h2);
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      font-weight: 700;
+      color: var(--text);
+      margin-block: 0 0.75rem;
+      max-inline-size: 42rem;
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+
+    .story-lead {
+      font-size: var(--fs-body);
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-block: 0 1.15rem;
+      max-inline-size: 44rem;
+      text-wrap: pretty;
+    }
+
+    /* Topic continuity (B1) */
+    .badge-continuation {
+      border: 1px solid var(--border-strong);
+    }
+
+    .story-whats-new {
+      margin-block: 0 1.125rem;
+      padding: 0.75rem 1rem;
+      background-color: var(--accent-slate-bg);
+      border-inline-start: 4px solid var(--accent-slate);
+      border-radius: 0 var(--radius-nested) var(--radius-nested) 0;
+      color: var(--text-secondary);
+      font-size: var(--fs-meta);
+      line-height: 1.55;
+      max-inline-size: 44rem;
+    }
+
+    .story-whats-new-label {
+      font-weight: 700;
+      color: var(--accent-slate);
+    }
+
+    /* Source coverage bar and blindspot badge */
+    .story-coverage {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.875rem;
+      margin-block: 0 1.125rem;
+      font-size: var(--fs-meta);
+      color: var(--text-muted);
+    }
+
+    .coverage-bar {
+      display: inline-flex;
+      gap: 2px;
+      inline-size: 6.5rem;
+      block-size: 0.5rem;
+      border-radius: 999px;
+      overflow: hidden;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .coverage-segment {
+      flex-basis: 0;
+      min-inline-size: 0.375rem;
+    }
+
+    .coverage-segment--fact {
+      background-color: var(--accent-slate);
+    }
+
+    .coverage-segment--perspective {
+      background-color: var(--accent-amber);
+    }
+
+    .coverage-counts {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.375rem 0.75rem;
+    }
+
+    .coverage-label {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .coverage-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-family: var(--font-mono);
+      font-size: var(--fs-micro);
+      color: var(--text-secondary);
+    }
+
+    .coverage-dot {
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .coverage-dot--fact {
+      background-color: var(--accent-slate);
+    }
+
+    .coverage-dot--perspective {
+      background-color: var(--accent-amber);
+    }
+
+    .badge-blindspot {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 0 8px 8px 0;
+      background-color: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      border-inline-start: 4px solid var(--accent-amber);
+      font-size: var(--fs-micro);
+      font-weight: 600;
+    }
+
+    /* Inline progressive disclosure */
+    .story-details > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      min-block-size: 44px;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-nested);
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+      color: var(--accent-slate);
+      font-size: var(--fs-meta);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .story-details > summary:hover {
+      background-color: var(--surface-elevated);
+    }
+
+    .story-details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .story-details > summary::before {
+      content: "";
+      flex-shrink: 0;
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+    }
+
+    .story-details[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .story-expanded {
+      margin-block-start: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .story-expanded-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+      padding-block-start: 0.75rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .story-context {
+      padding: 0.9rem 1.125rem;
+      background-color: var(--surface-soft);
+      border-inline-start: 4px solid var(--border-strong);
+      border-radius: 0 var(--radius-nested) var(--radius-nested) 0;
+    }
+
+    .story-context-label {
+      font-family: var(--font-mono);
+      font-size: var(--fs-micro);
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-block: 0 0.375rem;
+    }
+
+    .story-context p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: var(--fs-body);
+      line-height: 1.6;
+    }
+
+    .story-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    .story-col {
+      padding: 1.125rem 1.25rem;
+      border-radius: var(--radius-nested);
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .story-col--perspective {
+      background-color: var(--accent-slate-bg);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent-slate);
+    }
+
+    .story-col h3 {
+      font-size: var(--fs-h3);
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--text);
+      margin-block: 0 0.875rem;
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .story-col--perspective h3 {
+      color: var(--accent-slate);
+    }
+
+    .point-list {
+      margin: 0;
+      padding-inline-start: 1.125rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+      color: var(--text-secondary);
+      font-size: var(--fs-body);
+      line-height: 1.6;
+    }
+
+    .point-source {
+      display: block;
+      margin-block-start: 0.25rem;
+      font-size: var(--fs-meta);
+      color: var(--text-muted);
+    }
+
+    .perspective-empty {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: var(--fs-meta);
+      line-height: 1.6;
+    }
+
+    /* Quotes & timeline (B2) */
+    .story-quotes,
+    .story-timeline {
+      padding: 1.125rem 1.25rem;
+      border-radius: var(--radius-nested);
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .story-quotes h3,
+    .story-timeline h3 {
+      font-size: var(--fs-h3);
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--text);
+      margin-block: 0 0.875rem;
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .quotes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    .quote-item {
+      margin: 0;
+      padding: 0.8rem 1rem;
+      border-inline-start: 4px solid var(--accent-slate);
+      background-color: var(--surface);
+      border-radius: 0 var(--radius-nested) var(--radius-nested) 0;
+      font-style: normal;
+    }
+
+    .quote-item p {
+      margin: 0;
+      color: var(--text);
+      font-size: var(--fs-body);
+      line-height: 1.6;
+    }
+
+    .quote-attribution {
+      margin-block-start: 0.375rem;
+    }
+
+    .timeline-list {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      color: var(--text-secondary);
+      font-size: var(--fs-body);
+      line-height: 1.6;
+    }
+
+    /* Calm notices */
+    .notice-slate,
+    .notice-amber {
+      border-radius: var(--radius-nested);
+      padding: 0.9rem 1.125rem;
+    }
+
+    .notice-slate {
+      background-color: var(--accent-slate-bg);
+      border-inline-start: 4px solid var(--accent-slate);
+      color: var(--text-secondary);
+      font-size: var(--fs-meta);
+    }
+
+    .notice-amber {
+      background-color: var(--accent-amber-bg);
+      border-inline-start: 4px solid var(--accent-amber);
+      color: var(--text-secondary);
+      font-size: var(--fs-meta);
+    }
+
+    /* More from the world (secondary Stage 1 topics) */
+    .more-stories-panel {
+      margin-block-start: 1.5rem;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
+      border-inline-start: 5px solid var(--accent-slate);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-card);
+      padding: 0;
+    }
+
+    .more-stories-panel > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      min-block-size: 48px;
+      font-size: var(--fs-body);
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .more-stories-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .more-stories-panel > summary::before {
+      content: "";
+      flex-shrink: 0;
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+    }
+
+    .more-stories-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .more-summary-text {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+      align-items: baseline;
+    }
+
+    .more-summary-meta {
+      font-weight: 400;
+      font-size: var(--fs-meta);
+      color: var(--text-muted);
+    }
+
+    .more-stories-body {
+      padding: 0.35rem 1.25rem 0.9rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .story--secondary {
+      padding: 1.2rem 0;
+      background-color: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .story--secondary:last-child {
+      border-block-end: none;
+    }
+
+    .story-headline--secondary {
+      font-size: var(--fs-h3);
+      line-height: 1.35;
+      margin-block: 0 0.625rem;
+    }
+
+    .secondary-sources {
+      list-style: none;
+      margin: 0 0 1rem;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+    }
+
+    .secondary-sources li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: var(--fs-meta);
+      color: var(--text-secondary);
+    }
+
+    .secondary-source-role {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--radius-pill);
+      font-size: var(--fs-micro);
+      font-weight: 600;
+    }
+
+    .secondary-source-role--fact {
+      background-color: var(--accent-slate-bg);
+      color: var(--accent-slate);
+    }
+
+    .secondary-source-role--perspective {
+      background-color: var(--accent-amber-bg);
+      color: var(--accent-amber);
+    }
+
+    /* Status panel */
+    .status-panel {
+      margin-block-start: 1.5rem;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-card);
+      padding: 0;
+    }
+
+    .status-panel.notice-slate {
+      border-inline-start: 5px solid var(--accent-slate);
+    }
+
+    .status-panel.notice-amber {
+      border-inline-start: 5px solid var(--accent-amber);
+    }
+
+    .status-panel > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      min-block-size: 48px;
+      font-size: var(--fs-body);
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .status-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .status-panel > summary::before {
+      content: "";
+      flex-shrink: 0;
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-inline-end: 2px solid var(--accent-slate);
+      border-block-end: 2px solid var(--accent-slate);
+      transform: rotate(-45deg);
+    }
+
+    .status-panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    .status-summary-text {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+      align-items: baseline;
+    }
+
+    .status-summary-meta {
+      font-weight: 400;
+      font-size: var(--fs-meta);
+      color: var(--text-muted);
+    }
+
+    .status-body {
+      padding: 0.85rem 1.25rem 1.25rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .status-body h3 {
+      font-size: var(--fs-h3);
+      margin-block: 0 0.625rem;
+      font-weight: 700;
+    }
+
+    .status-block {
+      margin-block-start: 1.25rem;
+    }
+
+    .status-list {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: var(--fs-meta);
+    }
+
+    .status-meta {
+      margin-block-start: 1.25rem;
+      color: var(--text-muted);
+      font-size: var(--fs-meta);
+    }
+
+    /* Closure ritual */
+    .closure-footer {
+      margin-block-start: 1.5rem;
+      padding: 1.4rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    .closure-footer h2 {
+      font-size: var(--fs-h2);
+      line-height: 1.3;
+      margin-block: 0 0.5rem;
+    }
+
+    .closure-footer p {
+      color: var(--text-secondary);
+      margin-block: 0 1.15rem;
+    }
+
+    .closure-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .closure-done-panel {
+      margin-block-start: 1rem;
+      padding: 1rem 1.125rem;
+      background-color: var(--accent-slate-bg);
+      border-inline-start: 4px solid var(--accent-slate);
+      border-radius: var(--radius-nested);
+    }
+
+    .closure-done-panel p {
+      margin-block: 0 0.875rem;
+    }
+
+    /* Time Travel navigation */
+    .issue-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+    }
+
+    .issue-nav--header {
+      margin-block-start: 1rem;
+      padding-block-start: 0.9rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .issue-nav--footer {
+      margin-block-start: 1.25rem;
+      padding-block-start: 1.1rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .issue-nav-link,
+    .issue-nav-disabled {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      min-block-size: 44px;
+      padding: 0.4375rem 0.9rem;
+      border-radius: var(--radius-nested);
+      font-size: var(--fs-meta);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .issue-nav-link {
+      color: var(--link);
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .issue-nav-link:hover {
+      background-color: var(--surface-elevated);
+      border-color: var(--border-strong);
+      text-decoration: underline;
+    }
+
+    .issue-nav-link--archive {
+      color: var(--accent-slate);
+      background-color: var(--accent-slate-bg);
+      border-color: var(--border);
+    }
+
+    .issue-nav-disabled {
+      color: var(--text-muted);
+      background-color: transparent;
+      border: 1px dashed var(--border);
+      opacity: 0.72;
+      cursor: default;
+    }
+
+    .issue-nav-date {
+      font-family: var(--font-mono);
+      font-size: var(--fs-micro);
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    [hidden] {
+      display: none;
+    }
+
+    @media (min-width: 720px) {
+      :root {
+        --fs-h1: 1.875rem;
+      }
+
+      .page-shell {
+        padding: 2rem 1.75rem 5rem;
+      }
+
+      .story {
+        padding: 1.6rem 1.75rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .story-columns {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Przejdź do treści przeglądu</a>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead-topbar"><span class="masthead-date">Wydanie 2026-12-30 • 13:03 UTC</span><div class="masthead-controls"><div class="density-switch" role="group" aria-label="Tryb czytania"><button type="button" data-density-choice="full" aria-pressed="true">Pełne wydanie</button><button type="button" data-density-choice="scan" aria-pressed="false">Szybki skan</button></div></div></div><h1>World Digest</h1><p class="masthead-subtitle"><span>Przegląd dnia 2026-12-30</span><span class="meta-dot" aria-hidden="true">•</span><span>Wybrane wątki: 5</span><span class="meta-dot" aria-hidden="true">•</span><span>Więcej ze świata: +30</span><span class="meta-dot" aria-hidden="true">•</span><span>ok. 8 min czytania</span><span class="meta-dot" aria-hidden="true">•</span><span>ostatnie 24 godzin</span></p><!-- WD_NAV_HEADER_START --><nav class="issue-nav issue-nav--header" aria-label="Wydania — góra"><a class="issue-nav-link issue-nav-link--prev" href="digest_2026-12-29.html" rel="prev"><span aria-hidden="true">←</span> Poprzednie <span class="issue-nav-date">(2026-12-29)</span></a><a class="issue-nav-link issue-nav-link--archive" href="index.html">Archiwum</a><span class="issue-nav-disabled issue-nav-link--next">Następne <span aria-hidden="true">→</span></span></nav><!-- WD_NAV_HEADER_END -->
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="topics-section" aria-label="Wybrane wątki"><div class="section-toolbar"><span class="section-label">Najważniejsze wydarzenia</span><button type="button" class="toggle-all-btn" data-action="toggle-all-topics" aria-expanded="false"><span class="label-expand">Rozwiń wszystkie</span><span class="label-collapse">Zwiń wszystkie</span></button></div><section class="audio-bar" id="audio-bar" aria-label="Poranny briefing do słuchania" hidden><span class="audio-label">Poranny briefing do słuchania</span><div class="audio-controls"><button type="button" class="audio-btn" data-action="audio-play">Odtwórz</button><button type="button" class="audio-btn" data-action="audio-pause" aria-pressed="false">Pauza</button><button type="button" class="audio-btn" data-action="audio-stop">Stop</button><label class="audio-rate-label" for="audio-rate">Tempo</label><select id="audio-rate" class="audio-rate-select"><option value="0.9">0.9x</option><option value="1.0" selected>1.0x</option><option value="1.2">1.2x</option></select></div><span class="audio-status" id="audio-status" role="status"></span></section><details class="mute-panel" id="mute-panel"><summary>Filtr tematów <span class="mute-count" id="mute-count"></span></summary><div class="mute-panel-body"><form class="mute-form" id="mute-form"><label class="mute-label" for="mute-keyword-input">Wycisz wątki zawierające słowo lub frazę</label><div class="mute-input-row"><input id="mute-keyword-input" class="mute-input" type="text" autocomplete="off" placeholder="np. wybory, cła"><button type="submit" class="mute-submit-btn">Dodaj</button><button type="button" class="mute-undo-btn" data-action="undo-mute" id="mute-undo-btn" hidden>Cofnij</button></div></form><div class="mute-chips" id="mute-chips" aria-label="Wyciszone słowa-klucze"></div><p class="mute-status" id="mute-status" role="status"></p></div></details><div class="stories-list"><article class="story" id="story-1" data-story-id="story-1"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="story-1">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">01</span><span class="badge-slate">Pełny tekst</span><span class="badge-slate badge-continuation">Kontynuacja</span><span class="story-read-time">ok. 2 min czytania</span><span class="story-sources">BBC News (World) • OKO.press • Jacobin</span></div><h2 class="story-headline">Reakcja Rady Bezpieczeństwa ONZ na amerykański atak na Kubę</h2><p class="story-lead">Podczas nadzwyczajnego posiedzenia Rady Bezpieczeństwa ONZ sekretarz generalny António Guterres oraz przedstawiciele Rosji i Chin potępili amerykańskie ataki na stocznię w Hawanie jako naruszenie prawa międzynarodowego. Stany Zjednoczone znalazły się w dyplomatycznej izolacji, gdy nawet ich europejscy sojusznicy, tacy jak Wielka Brytania i Francja, odmówili poparcia interwencji z braku dowodów na realne zagrożenie.</p><div class="story-whats-new"><span class="story-whats-new-label">Co się zmieniło:</span> <span>Światowi przywódcy potępili amerykański atak na forum Rady Bezpieczeństwa ONZ, a Wielka Brytania i Francja oficjalnie odmówiły poparcia dla działań Waszyngtonu.</span></div><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--fact" style="flex-grow: 1"></span><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 2"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 1</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 2</span></span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-1" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" data-action="copy-markdown" data-story-id="story-1">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (4)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Atak na Kubę stanowi kolejną operację wojskową administracji Donalda Trumpa w Ameryce Łacińskiej po wcześniejszych działaniach w Wenezueli, co budzi obawy o naruszanie suwerenności państw regionu.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>Stany Zjednoczone przeprowadziły precyzyjny atak z powietrza przy użyciu myśliwцев F-35 na obiekty wojskowe i stocznię w porcie w Hawanie, zrzucając 32 bomby.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>W odpowiedzi na amerykańską agresję prezydent Kuby Miguel Díaz-Canel ogłosił zerwanie stosunków dyplomatycznych z Waszyngtonem.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Sekretarz generalny ONZ António Guterres oraz przedstawiciele Rosji i Chin uznali nalot za naruszenie prawa międzynarodowego i niebezpieczną eskalację.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Brytyjska ambasadorka Sarah MacIntosh oraz przedstawiciel Francji oświadczyli w Radzie Bezpieczeństwa ONZ, że ich kraje nie widziały dowodów uzasadniających interwencję i nie mogą jej poprzeć.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/francja-i-wlk-brytania-odmowily-poparcia-usa-w-radzie-bezpieczenstwa" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Krytycy zwracają uwagę, że działania administracji USA wobec Kuby wpisują się w szerszy imperialalny wzorzec traktowania Ameryki Łacińskiej jako strefy wpływu Waszyngtonu, przy jednoczesnym braku twardych dowodów na istnienie zagrożenia dla bezpieczeństwa narodowego.<span class="point-source"><a href="https://jacobin.com/2026/12/imperialism-europe-trump-cuba-attack" target="_blank" rel="noopener noreferrer">Jacobin</a></span></li><li>Komentatorzy lewicowi oraz część europejskich polityków wytykają Unii Europejskiej bezsilność i ambiwalencję w obronie prawa międzynarodowego w obliczu jednostronnych działań militarnych USA.<span class="point-source"><a href="https://jacobin.com/2026/12/imperialism-europe-trump-cuba-attack" target="_blank" rel="noopener noreferrer">Jacobin</a></span></li></ul></div></div><div class="story-quotes"><h3>Kluczowe cytaty</h3><div class="quotes-list"><blockquote class="quote-item"><p>„Nie widzieliśmy dowodów, które uzasadniłoby, zgodnie z prawem międzynarodowym, działania militarne podjęte 28 grudnia. W związku z tym nie możemy ich poprzeć.”</p><footer class="quote-attribution"><span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/francja-i-wlk-brytania-odmowily-poparcia-usa-w-radzie-bezpieczenstwa" target="_blank" rel="noopener noreferrer">OKO.press</a></span></footer></blockquote><blockquote class="quote-item"><p>„Nikt się tutaj nie poddaje, do cholery!”</p><footer class="quote-attribution"><span class="point-source"><a href="https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></footer></blockquote></div></div><div class="story-timeline"><h3>Jak do tego doszło</h3><ol class="timeline-list"><li>Stany Zjednoczone przeprowadziły nocny nalot z użyciem myśliwców F-35 na stocznię w porcie w Hawanie.</li><li>Władze w Hawanie odpowiedziały zerwaniem stosunków dyplomatycznych z USA i zorganizowały wiec protestacyjny przed amerykańską ambasadą.</li><li>Rada Bezpieczeństwa ONZ zwołała nadzwyczajne posiedzenie, na którym potępiono amerykańską interwencję i skrytykowano brak dowodów na poparcie tez o kubańskim zagrożeniu.</li></ol></div><div class="story-expanded-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-1" aria-pressed="false">Przeczytane</button></div></div></details></div></article><article class="story" id="story-2" data-story-id="story-2"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="story-2">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">02</span><span class="badge-slate">Pełny tekst</span><span class="badge-slate badge-continuation">Kontynuacja</span><span class="story-read-time">ok. 2 min czytania</span><span class="story-sources">OKO.press • BBC News (World)</span></div><h2 class="story-headline">Eskalacja konfliktu w Ukrainie i rosyjskie ataki infrastrukturalne</h2><p class="story-lead">Rosja przeprowadziła zmasowane ataki rakietowe i dronowe na ukraińską infrastrukturę energetyczną, pozostawiając setki tysięcy osób bez prądu i wody oraz uwięzieniem ponad dwustu górników w kopalniach w Krzywym Rogu. W tym samym czasie w obwodzie kurskim odnotowano ukraiński uderzenie dronowe, w którym zginęło 10 osób, a obie strony przygotowują się do dwudniowego zawieszenia broni i wymiany 1400 jeńców wojennych. Premier Donald Tusk potwierdził, że obiektem, który naruszył polską przestrzeń powietrzną, był rosyjski dron uderzeniowy.</p><div class="story-whats-new"><span class="story-whats-new-label">Co się zmieniło:</span> <span>Konflikt eskaluje poprzez nowe zmasowane uderzenia w infrastrukturę energetyczną Ukrainy oraz oficjalne potwierdzenie przez polskie służby, że naruszający przestrzeń powietrzną dron był rosyjską maszyną uderzeniową.</span></div><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--fact" style="flex-grow: 1"></span><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 1</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 1</span></span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-2" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" data-action="copy-markdown" data-story-id="story-2">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (3)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Intensyfikacja ataków następuje w obliczu amerykańskich wysiłków dyplomatycznych i zbliżającej się piątej rocznicy rosyjskiej inwazji, podczas gdy większość Ukraińców nie wierzy w trwały pokój w wyniku obecnych negocjacji.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>W wyniku rosyjskiego ataku na ukraińską infrastrukturę energetyczną w dziesięciu regionach przerwano dostawy prądu, a w Krzywym Rogu pod ziemią uwięzionych zostało ponad dwustu górników.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/setki-tysiecy-osob-bez-pradu-gornicy-uwiezieni-w-kopalni-to-skutki-rosyjskiego-ataku-na-ukraine" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>Prezydent Wołodymyr Zełenski poinformował, że Rosja wystrzelili wtorkowej nocy 55 rakiet i prawie 350 dronów, celując głównie w obiekty energetyczne, grzewcze i wodociągowe.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Polskie służby i prokuratura potwierdziły, że obiekt, który 26 grudnia spadł w powiecie hrubieszowskim, to rosyjski dron uderzeniowy Gerań-5 Pelargonia wyposażony w głowicę bojową.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/tusk-do-putina-dron-byl-rosyjski-wyslemy-dowody-na-kreml" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>Władze w Kursku poinformowały, że w wyniku ukraińskiego uderzenia dronowego w mieście Lgov zginęło 10 osób, a 27 zostało rannych.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Ataki na ukraińską sieć energetyczną uderzają bezpośrednio w podstawowe warunki egzystencji ludności cywilnej, odcinając setki tysięcy osób od ogrzewania, wody i transportu publicznego w okresie zimowym oraz stwarzając śmiertelne zagrożenie dla pracowników infrastruktury krytycznej, takich jak górnicy.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/setki-tysiecy-osob-bez-pradu-gornicy-uwiezieni-w-kopalni-to-skutki-rosyjskiego-ataku-na-ukraine" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>Naruszenie polskiej przestrzeni powietrznej przez uzbrojony rosyjski dron i próby zaprzeczania temu faktowi przez władze w Moskwie stanowią bezpośrednie zagrożenie dla bezpieczeństwa obywateli państw sąsiadujących oraz wymagają transparentnego przedstawienia dowodów opinii publicznej.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/tusk-do-putina-dron-byl-rosyjski-wyslemy-dowody-na-kreml" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div></div><div class="story-quotes"><h3>Kluczowe cytaty</h3><div class="quotes-list"><blockquote class="quote-item"><p>„Ten atak – przypominający ten, który poprzedził pierwszą fazę zawieszenia broni – jest skierowany przeciwko Ukrainie, samemu życiu oraz samej intencji społeczności międzynarodowej zakończyć tę wojnę dyplomatycznie.”</p><footer class="quote-attribution"><span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></footer></blockquote><blockquote class="quote-item"><p>„Chcę powiedzieć jednoznacznie i zdecydowanie: nasze służby, a więc SKW, Prokuratura, ci wszyscy, którzy pracują nad tym zdarzeniem, potwierdziły jednoznacznie, że dron, który spadł na nasze terytorium, jest dronem rosyjskim.”</p><footer class="quote-attribution"><span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/tusk-do-putina-dron-byl-rosyjski-wyslemy-dowody-na-kreml" target="_blank" rel="noopener noreferrer">OKO.press</a></span></footer></blockquote></div></div><div class="story-timeline"><h3>Jak do tego doszło</h3><ol class="timeline-list"><li>26 grudnia rosyjski dron uderzeniowy naruszył polską przestrzeń powietrzną w rejonie Hrubieszowa i spadł w powiecie hrubieszowskim.</li><li>W nocy z wtorku na środę Rosja przeprowadziła zmasowany atak rakietowy i dronowy na ukraińską infrastrukturę energetyczną, co wywołało przerwę w dostawach prądu w kilkunastu regionach.</li><li>W środę rano w związku z kontynuacją rosyjskich ostrzałów w Polsce ogłoszono alert informacyjny RCB dla województw lubelskiego i podkarpackiego oraz poderwano samoloty bojowe.</li></ol></div><div class="story-expanded-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-2" aria-pressed="false">Przeczytane</button></div></div></details></div></article><article class="story" id="story-3" data-story-id="story-3"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="story-3">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">03</span><span class="badge-slate">Pełny tekst</span><span class="story-read-time">ok. 2 min czytania</span><span class="story-sources">BBC News (World) • Demagog • OKO.press • Jacobin</span></div><h2 class="story-headline">Kryzys wokół sztucznej inteligencji: kradzież kodu Google, dezinformacja w mediach i kontrowersje literackie</h2><p class="story-lead">Hakerzy ukradli kody zaawansowanych modeli sztucznej inteligencji Google Gemini, co zmusiło firmę do współpracy z FBI. Tymczasem polskie media i serwisy informacyjne bez weryfikacji wykorzystały wygenerowane przez sztuczną inteligencję materiały wizualne dotyczące ataku na Kubę, a w Australii nagradzanego pisarza oskarżono o stosowanie narzędzi AI. Dodatkowo firma Anthropic przyznała, że jej aplikacja Claude Desktop potajemnie gromadziła dane użytkowników.</p><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--fact" style="flex-grow: 2"></span><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 2"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 2</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 2</span></span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-3" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" data-action="copy-markdown" data-story-id="story-3">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (5)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Dynamiczny rozwój technologii generatywnych wywołuje rosnące napięcia wokół bezpieczeństwa danych, rzetelności informacji oraz praw autorskich, stając się uniwersalnym wyzwaniem społeczno-gospodarczym.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>Hakerzy włamali się na platformę testową Google w okresie świątecznym i ukradli kody źródłowe modeli sztucznej inteligencji Gemini 4 Hydrogen oraz Gemini 4 Carbon.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Polskie portale, w tym Fakt, Radio ZET i TVN24, opublikowały jako autentyczny materiał z ataku na Kubę kadr z filmu wygenerowanego przez sztuczną inteligencję.<span class="point-source"><a href="https://demagog.org.pl/fake_news/grafika-ai-z-ataku-na-kube-polskie-media-nie-wyciagnely-wnioskow/" target="_blank" rel="noopener noreferrer">Demagog</a></span></li><li>Australijski wydawca wycofał opowiadania pisarza Kailuma Gravesa po oskarżeniach o wykorzystywanie sztucznej inteligencji przy tworzeniu nagradzanych tekstów literackich.<span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cjy55nv46xzpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></li><li>Firma Anthropic przyznała, że zainstalowany bez wiedzy użytkowników moduł Umber Finch w aplikacji Claude Desktop zbierał szczegółowe informacje o urządzeniach i aktywności.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/claude-po-cichu-zbieral-dane-uzytkownikow-anthropic-reaguje" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Eksperci i krytycy wskazują, że rozwój sztucznej inteligencji w warunkach rynkowych pogłębia zjawisko dominacji korporacji nad pracownikami oraz obywatelami, którzy nie mają wpływu na decyzje technologiczne kształtujące ich codzienne życie.<span class="point-source"><a href="https://jacobin.com/2026/12/capitalism-market-domination-workplace-ai" target="_blank" rel="noopener noreferrer">Jacobin</a></span></li><li>Nieujawnione funkcje zbierania danych przez narzędzia takie jak Umber Finch firmy Anthropic pokazują, że użytkownicy są narażeni na naruszenia prywatności i brak przejrzystości ze strony dostawców oprogramowania.<span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/claude-po-cichu-zbieral-dane-uzytkownikow-anthropic-reaguje" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div></div><div class="story-quotes"><h3>Kluczowe cytaty</h3><div class="quotes-list"><blockquote class="quote-item"><p>„Our products and operations continue to operate normally. We are working with law enforcement to investigate the incident and identify the attacker.”</p><footer class="quote-attribution"><span class="point-source"><a href="https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></span></footer></blockquote><blockquote class="quote-item"><p>„Chociaż naszym zamiarem było jedynie zebranie ograniczonych danych, które pomogłyby nam zapobiegać nadużyciom, kod ten miał szerszy zakres niż wymagał tego test i mógł umożliwić dostęp do danych, których nie gromadziliśmy.”</p><footer class="quote-attribution"><span class="point-source"><a href="https://oko.press/na-zywo/na-zywo-relacja/claude-po-cichu-zbieral-dane-uzytkownikow-anthropic-reaguje" target="_blank" rel="noopener noreferrer">OKO.press</a></span></footer></blockquote></div></div><div class="story-timeline"><h3>Jak do tego doszło</h3><ol class="timeline-list"><li>W okresie świątecznym hakerzy przeprowadzili włamanie do platformy testowej Google i uzyskali kody modeli Gemini.</li><li>W grudniu firma Anthropic wprowadziła po cichu moduł Umber Finch do aplikacji Claude Desktop, co wywołało krytykę po odkryciu praktyk zbierania danych.</li><li>W ostatnich dniach grudnia polskie media opublikowały wygenerowane przez sztuczną inteligencję materiały wizualne dotyczące wydarzeń na Kubie.</li></ol></div><div class="story-expanded-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-3" aria-pressed="false">Przeczytane</button></div></div></details></div></article><article class="story" id="story-4" data-story-id="story-4"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="story-4">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">04</span><span class="badge-slate">Pełny tekst</span><span class="story-read-time">ok. 1 min czytania</span><span class="story-sources">Demagog</span></div><h2 class="story-headline">Prezydent Karol Nawrocki zawetował ustawę sankcyjną 3003</h2><p class="story-lead">Prezydent Karol Nawrocki zawetował ustawę o środkach ograniczających, znaną jako ustawa 3003, która miała uregulować stosowanie sankcji unijnych i krajowych. Wskazał on, że przepisy dające ministrowi spraw wewnętrznych prawo do natychmiastowego wpisania podmiotów na listę sankcyjną stwarzają zagrożenie dla wolności słowa i praw obywatelskich.</p><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--fact" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 1</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 0</span></span><span class="badge-blindspot">Martwe pole: tylko koszyk Fakt (brak źródeł Perspektywa)</span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-4" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" data-action="copy-markdown" data-story-id="story-4">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (1)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Ustawa miała na celu zaimplementowanie unijnej dyrektywy 2024/1226, której termin wdrożenia minął w maju 2025 roku, co w lipcu tego samego roku skłoniło Komisję Europejską do wszczęcia postępowania naruszeniowego wobec Polski.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>Prezydent Karol Nawrocki zawetował ustawę 3003 w dniu 22 grudnia.<span class="point-source"><a href="https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/" target="_blank" rel="noopener noreferrer">Demagog</a></span></li><li>Projekt przygotowany przez Ministerstwo Spraw Zagranicznych zakładał m.in. nakładanie krajowych sankcji oraz kar administracyjnych do 20 mln zł.<span class="point-source"><a href="https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/" target="_blank" rel="noopener noreferrer">Demagog</a></span></li><li>Komisja Europejska wszczęła postępowanie naruszeniowe wobec Polski w lipcu 2025 roku z powodu braku pełnego wdrożenia dyrektywy 2024/1226.<span class="point-source"><a href="https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/" target="_blank" rel="noopener noreferrer">Demagog</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><p class="perspective-empty">Brak źródeł z koszyka Perspektywa dla tego wątku w ostatnich 24 godzinach.</p></div></div><div class="story-quotes"><h3>Kluczowe cytaty</h3><div class="quotes-list"><blockquote class="quote-item"><p>„Walka z dezinformacją nie może być walką z wolnością słowa i prawami obywatelskimi, wprowadzanymi w roku wyborów parlamentarnych.”</p><footer class="quote-attribution"><span class="point-source"><a href="https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/" target="_blank" rel="noopener noreferrer">Demagog</a></span></footer></blockquote><blockquote class="quote-item"><p>„Powiem to zupełnie wprost: dziś to minister Kierwiński miałby decydować, czy dana treść jest właściwa, czy nie, czy jest prawdą, czy jest dezinformacją.”</p><footer class="quote-attribution"><span class="point-source"><a href="https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/" target="_blank" rel="noopener noreferrer">Demagog</a></span></footer></blockquote></div></div><div class="story-timeline"><h3>Jak do tego doszło</h3><ol class="timeline-list"><li>20 maja 2025 roku minął unijny termin implementacji dyrektywy 2024/1226.</li><li>W lipcu 2025 roku Komisja Europejska wszczęła postępowanie naruszeniowe przeciwko Polsce.</li><li>22 grudnia prezydent Karol Nawrocki odmówił podpisania ustawy o środkach ograniczających.</li></ol></div><div class="story-expanded-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-4" aria-pressed="false">Przeczytane</button></div></div></details></div></article><article class="story" id="story-5" data-story-id="story-5"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="story-5">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">05</span><span class="badge-slate">Pełny tekst</span><span class="story-read-time">ok. 1 min czytania</span><span class="story-sources">OKO.press</span></div><h2 class="story-headline">Dymisja wiceszefa MSZ oraz uniewinnienie byłego wiceministra</h2><p class="story-lead">Premier Donald Tusk odwołał Teofila Bartoszewskiego z funkcji wiceszefa MSZ po tym, jak Sąd Apelacyjny w Warszawie wydał niekorzystny, prawomocny wyrok w sprawie przywłaszczenia milionów złotych. Równocześnie stołeczny sąd oczyścił z zarzutów Jacka Kapicę, byłego wiceministra finansów ściganego w poprzednich latach przez Prokuraturę Krajową.</p><div class="story-coverage"><span class="coverage-bar" aria-hidden="true"><span class="coverage-segment coverage-segment--perspective" style="flex-grow: 1"></span></span><span class="coverage-counts"><span class="coverage-label">Pokrycie:</span><span class="coverage-item"><span class="coverage-dot coverage-dot--fact" aria-hidden="true"></span>Fakt: 0</span><span class="coverage-item"><span class="coverage-dot coverage-dot--perspective" aria-hidden="true"></span>Perspektywa: 1</span></span><span class="badge-blindspot">Martwe pole: tylko koszyk Perspektywa (brak źródeł Fakt)</span></div><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-5" aria-pressed="false">Przeczytane</button><span class="copy-control"><button type="button" class="story-action-btn" data-action="copy-markdown" data-story-id="story-5">Kopiuj jako Markdown</button><span class="copy-status" role="status"></span></span></div><details class="topic-card story-details"><summary>Rozwiń fakty i perspektywę (2)</summary><div class="story-expanded"><div class="story-context"><p class="story-context-label">Kontekst</p><p>Sprawy te ilustrują mechanizmy rozliczeń dawnych urzędników państwowych oraz działania prokuratury z poprzedniego okresu politycznego.</p></div><div class="story-columns"><div class="story-col"><h3>Fakty</h3><ul class="point-list"><li>Sąd Apelacyjny w Warszawie wydał niekorzystny, prawomocny wyrok uznający Teofila Bartoszewskiego za winnego przywłaszczenia milionów złotych.<span class="point-source"><a href="https://oko.press/dymisja-wiceszefa-msz-teofila-bartoszewskiego-sad-orzekl-ze-przywlaszczyl-miliony-zlotych" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>Premier Donald Tusk odwołał Teofila Bartoszewskiego z funkcji wiceszefa MSZ 30 grudnia 2026 roku.<span class="point-source"><a href="https://oko.press/dymisja-wiceszefa-msz-teofila-bartoszewskiego-sad-orzekl-ze-przywlaszczyl-miliony-zlotych" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li><li>Stołeczny sąd uniewinnił Jacka Kapicę, urzędnika i byłego wiceministra finansów w rządzie Tuska z lat 2007-15.<span class="point-source"><a href="https://oko.press/porazka-swieczkowskiego-i-ziobry-sad-uniewinnil-sciganego-przez-nich-latami-wiceministra-tuska" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div><div class="story-col story-col--perspective"><h3>Perspektywa progresywna</h3><ul class="point-list"><li>Sprawa Jacka Kapicy oraz Wojciecha Kwaśniaka pokazują, jak prokuratura Zbigniewa Ziobry i Bogdana Święczkowskiego długotrwale obciążała ludzi bezpodstawnymi zarzutami karnymi.<span class="point-source"><a href="https://oko.press/porazka-swieczkowskiego-i-ziobry-sad-uniewinnil-sciganego-przez-nich-latami-wiceministra-tuska" target="_blank" rel="noopener noreferrer">OKO.press</a></span></li></ul></div></div><div class="story-timeline"><h3>Jak do tego doszło</h3><ol class="timeline-list"><li>W listopadzie 2026 roku Teofil Bartoszewski złożył rezygnację z funkcji wiceszefa MSZ po postawieniu mu zarzutów karnych przez Prokuraturę Krajową.</li><li>Sąd Apelacyjny w Warszawie wydał prawomocny wyrok w sprawie Bartoszewskiego.</li><li>30 grudnia 2026 roku premier Donald Tusk oficjalnie odwołał Teofila Bartoszewskiego ze stanowiska.</li></ol></div><div class="story-expanded-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="story-5" aria-pressed="false">Przeczytane</button></div></div></details></div></article></div></section><details class="more-stories-panel" id="more-stories-panel"><summary><span class="more-summary-text"><span>Więcej ze świata</span><span class="more-summary-meta">+30 wątków — krótkie streszczenia i linki źródłowe</span></span></summary><div class="more-stories-body"><div class="stories-list stories-list--secondary"><article class="story story--secondary" id="more-story-1" data-story-id="more-story-1" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-1">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">01</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World)</span></div><h3 class="story-headline story-headline--secondary">Katastrofa budowlana w Niemczech</h3><p class="story-lead">Tragiczne zawalenie się budynku w Niemczech, w którym zginęło kilka osób, w tym dziecko.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-1" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-2" data-story-id="more-story-2" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-2">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">02</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World)</span></div><h3 class="story-headline story-headline--secondary">Koniec zagranicznych adopcji w Korei Południowej</h3><p class="story-lead">Historyczna zmiana demograficzno-społeczna w kraju po siedmiu dekadach międzynarodowych adopcji.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/cqkggzx1818ro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-2" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-3" data-story-id="more-story-3" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-3">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">03</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World)</span></div><h3 class="story-headline story-headline--secondary">Incydenty i zamieszki w Nigerii</h3><p class="story-lead">Problemy z bezpieczeństwem publicznym wokół wydarzeń masowych i kampanii wyborczych w Nigerii.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/cmgee132pp40o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/cq999vg4y8lpo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-3" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-4" data-story-id="more-story-4" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-4">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">04</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World)</span></div><h3 class="story-headline story-headline--secondary">Przestępczość zorganizowana we Francji</h3><p class="story-lead">Zabójstwo znanej postaci ze świata przestępczego na Lazurowym Wybrzeżu.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/c64ggenxepklo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-4" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-5" data-story-id="more-story-5" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-5">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">05</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World) • The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Dziedzictwo Philomeny Lee i prawa adopcyjne</h3><p class="story-lead">Śmierć znanej działaczki na rzecz praw adopcyjnych, której historia zainspirowała znany film.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/cme33450xl04o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/society/2026/dec/30/philomena-lee-whose-search-for-her-son-inspired-oscar-nominated-film-dies-aged-93" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-5" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-6" data-story-id="more-story-6" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-6">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">06</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World)</span></div><h3 class="story-headline story-headline--secondary">Wybór nowego przywódcy duchowego w Mongolii</h3><p class="story-lead">Kontynuacja linii religijnych przywódców w Azji Centralnej i rola dziedzictwa Dalajlamy.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-6" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-7" data-story-id="more-story-7" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-7">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">07</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World)</span></div><h3 class="story-headline story-headline--secondary">Incydent w Singapurze i reakcje społeczne</h3><p class="story-lead">Prokuratorskie zarzuty po pobiciu starszego sprzedawcy, które wywołało debatę o przemocy.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/cmwyyd0j8nndo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-7" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-8" data-story-id="more-story-8" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-8">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">08</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World) • The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Ekstremalne zjawiska pogodowe w Stanach Zjednoczonych</h3><p class="story-lead">Ofiary śmiertelne i poważne zakłócenia infrastrukturalne wywołane przez gwałtowne burze na wschodnim i zachodnim wybrzeżu USA.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/us-news/2026/dec/29/east-coast-severe-storm-weather-deaths" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-8" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-9" data-story-id="more-story-9" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-9">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">09</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World)</span></div><h3 class="story-headline story-headline--secondary">Strzelanina w świątyni sikhijskiej w Kalifornii</h3><p class="story-lead">Incydent z użyciem broni palnej w obiekcie kultu religijnego w USA.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-9" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-10" data-story-id="more-story-10" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-10">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">10</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World)</span></div><h3 class="story-headline story-headline--secondary">Aktywność wulkaniczna na Hawajach</h3><p class="story-lead">Rekordowa liczba erupcji wulkanu Kilauea.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/videos/cjy55nglq72vo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-10" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-11" data-story-id="more-story-11" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-11">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">11</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World)</span></div><h3 class="story-headline story-headline--secondary">Relacje Finlandii z Rosją i incydenty z rakietami</h3><p class="story-lead">Wypowiedzi fińskiego przywódcy na temat rzadkich przeprosin Moskwy za naruszenia przestrzeni powietrznej.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-11" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-12" data-story-id="more-story-12" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-12">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">12</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World) • The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Przygotowania do misji kosmicznej Artemis</h3><p class="story-lead">Postępy w programie lotów załogowych NASA na Księżyc.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/c95yy5vpmmnlo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/science/2026/dec/29/international-space-station-repairs-spacewalk" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-12" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-13" data-story-id="more-story-13" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-13">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">13</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">BBC News (World)</span></div><h3 class="story-headline story-headline--secondary">Konflikty korporacyjne w Indiach</h3><p class="story-lead">Spory zarządcze w największych konglomeratach gospodarczych Indii.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.bbc.co.uk/news/articles/cqdr11k4ge82o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">BBC News (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-13" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-14" data-story-id="more-story-14" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-14">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">14</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">Deutsche Welle (DW)</span></div><h3 class="story-headline story-headline--secondary">Kulturowe więzi ponad granicami Indii i Pakistanu</h3><p class="story-lead">Rola muzyki i internetu w przełamywaniu barier dyplomatycznych między państwami.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.dw.com/en/how-pakistani-music-transcends-political-borders/a-80320484?maca=en-rss-en-world-4025-xml-mrss" target="_blank" rel="noopener noreferrer">Deutsche Welle (DW)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-14" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-15" data-story-id="more-story-15" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-15">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">15</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">Deutsche Welle (DW)</span></div><h3 class="story-headline story-headline--secondary">Dwuulecie członkostwa Bułgarii i Rumunii w Unii Europejskiej</h3><p class="story-lead">Podsumowanie dwóch dekad integracji europejskiej krajów Europy Południowo-Wschodniej.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.dw.com/en/how-has-20-years-in-the-eu-changed-bulgaria-and-romania/a-80264754?maca=en-rss-en-world-4025-xml-mrss" target="_blank" rel="noopener noreferrer">Deutsche Welle (DW)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-15" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-16" data-story-id="more-story-16" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-16">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">16</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">Deutsche Welle (DW)</span></div><h3 class="story-headline story-headline--secondary">Przemiany polityczne i ruchy studenckie w Serbii</h3><p class="story-lead">Wejście młodego ruchu protestu do struktur władzy po wyborach prezydenckich.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.dw.com/en/after-sweeping-victories-serbia-s-student-list-must-now-get-to-work/a-80317128?maca=en-rss-en-world-4025-xml-mrss" target="_blank" rel="noopener noreferrer">Deutsche Welle (DW)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-16" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-17" data-story-id="more-story-17" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-17">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">17</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">Deutsche Welle (DW)</span></div><h3 class="story-headline story-headline--secondary">Działalność ugrupowań paramilitarnych na Bliskim Wschodzie</h3><p class="story-lead">Analiza działań struktur powiązanych z Iranem w Iraku i Libanie oraz ich wpływ na stabilność państwową.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.dw.com/en/can-iraq-s-crackdown-on-kataib-hezbollah-help-lebanon/a-80316366?maca=en-rss-en-world-4025-xml-mrss" target="_blank" rel="noopener noreferrer">Deutsche Welle (DW)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-17" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-18" data-story-id="more-story-18" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-18">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">18</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">Deutsche Welle (DW)</span></div><h3 class="story-headline story-headline--secondary">Wpływ imigracji tureckiej na kulturę Niemiec</h3><p class="story-lead">Rocznica obecności kulinarnej i kulturowej mniejszości tureckiej w Niemczech.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.dw.com/en/more-than-just-doner-65-years-of-turkish-cuisine-in-germany/a-80135254?maca=en-rss-en-world-4025-xml-mrss" target="_blank" rel="noopener noreferrer">Deutsche Welle (DW)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-18" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-19" data-story-id="more-story-19" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-19">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">19</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">Deutsche Welle (DW)</span></div><h3 class="story-headline story-headline--secondary">Sytuacja polityczna w Bangladeszu po próbie powrotu byłej premier</h3><p class="story-lead">Napięcia wokół powrotu Sheikh Hasiny i jej wpływ na lokalną scenę polityczną.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.dw.com/en/what-did-hasina-achieve-by-trying-to-enter-bangladesh/a-80315739?maca=en-rss-en-world-4025-xml-mrss" target="_blank" rel="noopener noreferrer">Deutsche Welle (DW)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-19" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-20" data-story-id="more-story-20" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-20">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">20</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">Deutsche Welle (DW)</span></div><h3 class="story-headline story-headline--secondary">Perspektywa narracji o Afryce w mediach międzynarodowych</h3><p class="story-lead">Debata na temat niezależności twórców z Afryki w przekazywaniu własnych historii globalnym odbiorcom.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://www.dw.com/en/who-decides-which-african-stories-gain-global-visibility/a-80313074?maca=en-rss-en-world-4025-xml-mrss" target="_blank" rel="noopener noreferrer">Deutsche Welle (DW)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-20" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-21" data-story-id="more-story-21" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-21">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">21</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">Demagog</span></div><h3 class="story-headline story-headline--secondary">Statystyki dezinformacji i fake newsów w Polsce</h3><p class="story-lead">Raporty organizacji fact-checkingowych podsumowujące skalę manipulacji w wypowiedziach publicznych.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://demagog.org.pl/analizy_i_raporty/demagog-w-liczbach-ile-razy-politycy-mijali-sie-z-prawda-w-2026-roku/" target="_blank" rel="noopener noreferrer">Demagog</a></li><li><span class="secondary-source-role secondary-source-role--fact">Fakt</span><a href="https://demagog.org.pl/fake_news/byly-minister-nie-oskarzyl-zelenskiego-o-defraudacje-to-podrobiony-material/" target="_blank" rel="noopener noreferrer">Demagog</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-21" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-22" data-story-id="more-story-22" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-22">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">22</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">Krytyka Polityczna</span></div><h3 class="story-headline story-headline--secondary">Problem samotności i ubóstwa seniorów w okresie świątecznym</h3><p class="story-lead">Społeczny wymiar biedy i braku wsparcia dla osób starszych w Polsce.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://krytykapolityczna.pl/kraj/ubostwo-i-samotnosc-seniorow/" target="_blank" rel="noopener noreferrer">Krytyka Polityczna</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-22" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-23" data-story-id="more-story-23" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-23">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">23</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">Krytyka Polityczna</span></div><h3 class="story-headline story-headline--secondary">Historyczno-prawne uwarunkowania prawa do strajku w Polsce</h3><p class="story-lead">Analiza transformacji instytucjonalnej i ograniczeń praw pracowniczych od czasów PRL po współczesność.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://krytykapolityczna.pl/kraj/prawo-do-strajku-prl-transformacja-iii-rp/" target="_blank" rel="noopener noreferrer">Krytyka Polityczna</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-23" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-24" data-story-id="more-story-24" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-24">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">24</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">Krytyka Polityczna</span></div><h3 class="story-headline story-headline--secondary">Trauma i powroty weteranów wojenni z Ukrainy</h3><p class="story-lead">Problemy psychologiczne, poczucie winy ocalałych i wyzwania związane z rehabilitacją żołnierzy.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://krytykapolityczna.pl/swiat/wojna-w-ukrainie-weterani-trauma-ptsd-terapia/" target="_blank" rel="noopener noreferrer">Krytyka Polityczna</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-24" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-25" data-story-id="more-story-25" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-25">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">25</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">OKO.press</span></div><h3 class="story-headline story-headline--secondary">Przemiany polityczne na prawicy i dynamika przedwyborcza w Polsce</h3><p class="story-lead">Komentarze i analizy dotyczące strategii partii opozycyjnych i rządzących w perspektywie kolejnych lat.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://oko.press/na-zywo/na-zywo-relacja/konrad-berkowicz-w-partii-korwina-mikkego-powrot-do-domu" target="_blank" rel="noopener noreferrer">OKO.press</a></li><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://oko.press/na-zywo/na-zywo-relacja/pis-ratuje-sylwestra-z-tv-republika-sypie-milionami-i-handluje-miejscem-w-senacie" target="_blank" rel="noopener noreferrer">OKO.press</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-25" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-26" data-story-id="more-story-26" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-26">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">26</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">OKO.press</span></div><h3 class="story-headline story-headline--secondary">Rosyjska propaganda wewnętrzna a codzienne problemy infrastrukturalne</h3><p class="story-lead">Opis problemów komunalnych w Rosji i reakcji państwowych mediów w warunkach długotrwałego konfliktu.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://oko.press/putinowska-teoria-incydentu-z-rur-sie-leje-a-mroz-trzaska-goworit-moskwa" target="_blank" rel="noopener noreferrer">OKO.press</a></li><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://oko.press/na-zywo/na-zywo-relacja/rosja-ponownie-domaga-sie-wyrzucenia-polski-z-nato" target="_blank" rel="noopener noreferrer">OKO.press</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-26" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-27" data-story-id="more-story-27" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-27">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">27</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">OKO.press</span></div><h3 class="story-headline story-headline--secondary">Propozycje Ministerstwa Edukacji Narodowej dotyczące orzeczeń dla dzieci</h3><p class="story-lead">Reforma systemu diagnozowania specjalnych potrzeb edukacyjnych i krytyka nadmiernej biurokracji.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://oko.press/autyzm-tak-adhd-nie-jak-wyjsc-z-pulapki-orzeczen-propozycja-men" target="_blank" rel="noopener noreferrer">OKO.press</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-27" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-28" data-story-id="more-story-28" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-28">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">28</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">OKO.press</span></div><h3 class="story-headline story-headline--secondary">Kontrowersje wokół funkcjonowania szpitali powiatowych i finansowania ochrony zdrowia</h3><p class="story-lead">Spór o zarobki personelu medycznego i zamykanie oddziałów szpitalnych.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://oko.press/co-sie-stalo-w-szpitalu-w-tomaszowie-lubelskim-to-juz-ten-armagedon-czy-cyniczny-lekarski-szantaz" target="_blank" rel="noopener noreferrer">OKO.press</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-28" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-29" data-story-id="more-story-29" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-29">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">29</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">OKO.press</span></div><h3 class="story-headline story-headline--secondary">Kwestia Tajwanu w wypowiedzach przywódców USA</h3><p class="story-lead">Kontrowersyjne deklaracje Waszyngtonu dotyczące statusu politycznego Tajwanu i reakcje Pekinu.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://oko.press/na-zywo/na-zywo-relacja/trump-tajwan-chiny-tajwan-protestuje" target="_blank" rel="noopener noreferrer">OKO.press</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-29" aria-pressed="false">Przeczytane</button></div></div></article><article class="story story--secondary" id="more-story-30" data-story-id="more-story-30" data-secondary="true"><div class="story-mute-shield" hidden><button type="button" class="story-mute-reveal" data-action="reveal-muted" data-story-id="more-story-30">Wyciszony temat (pasuje: <span class="mute-match-word"></span>) — kliknij, aby pokazać</button></div><div class="story-body"><div class="story-eyebrow"><span class="story-number">30</span><span class="badge-slate">Skrót z selekcji</span><span class="story-sources">The Guardian (World)</span></div><h3 class="story-headline story-headline--secondary">Kluczowe wydarzenia kulturalne i społeczne na świecie</h3><p class="story-lead">Przegląd istotnych informacji z zakresu kinematografii, muzyki oraz rynku dóbr luksusowych i hazardowych.</p><ul class="secondary-sources"><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/world/2026/dec/30/dune-part-three-shows-china-despite-row-dalai-lama-remarks" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/music/2026/dec/30/russ-winstanley-pioneering-northern-soul-dj-wigan-casino-dies" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/business/live/2026/dec/30/uk-house-price-growth-interest-rates-stock-markets-latest-news-updates" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li><li><span class="secondary-source-role secondary-source-role--perspective">Perspektywa</span><a href="https://www.theguardian.com/business/2026/dec/30/bet365-boss-pay-dividends-earnings-denise-coates-gambling" target="_blank" rel="noopener noreferrer">The Guardian (World)</a></li></ul><div class="story-actions"><button type="button" class="story-action-btn" data-action="toggle-read" data-story-id="more-story-30" aria-pressed="false">Przeczytane</button></div></div></article></div></div></details><details class="status-panel notice-amber"><summary><span class="status-summary-text"><span>Status źródeł i walidacji</span><span class="status-summary-meta">Kanały: 8 aktywnych, 0 z błędem | Uwagi walidacji: 1</span></span></summary><div class="status-body"><h3>Kanały RSS</h3><ul class="status-list"><li><strong>BBC News (World)</strong> (Fakt): Tylko skrót RSS, wpisy z okna: 25</li><li><strong>Deutsche Welle (DW)</strong> (Fakt): Tylko skrót RSS, wpisy z okna: 8</li><li><strong>Ośrodek Studiów Wschodnich (OSW)</strong> (Fakt): Tylko skrót RSS, wpisy z okna: 0</li><li><strong>Demagog</strong> (Fakt): Pełny tekst, wpisy z okna: 4</li><li><strong>Krytyka Polityczna</strong> (Perspektywa): Tylko skrót RSS, wpisy z okna: 3</li><li><strong>OKO.press</strong> (Perspektywa): Tylko skrót RSS, wpisy z okna: 18</li><li><strong>The Guardian (World)</strong> (Perspektywa): Tylko skrót RSS, wpisy z okna: 25</li><li><strong>Jacobin</strong> (Perspektywa): Pełny tekst, wpisy z okna: 6</li></ul><div class="status-block"><h3>Uwagi walidacji</h3><ul class="status-list"><li><strong>Uwaga</strong> (<span class="mono">MICROCOPY_EXCLAMATION</span>): Wątek 0: wykryto wykrzyknik w tekście (zasada AuDHD).</li></ul></div><p class="status-meta mono">Artykuły wejściowe: 89 | Klastry: 35 | Etap 1: gemini-3.5-flash-lite | Etap 2: gemini-3.5-flash-lite</p></div></details>
+    </main>
+
+    <footer class="closure-footer" id="closure-ritual" data-digest-date="2026-12-30">
+      <div data-closure-container data-date="2026-12-30"><h2>Koniec dzisiejszego przeglądu</h2><p>Koniec dzisiejszego przeglądu. To wszystkie wybrane wątki z ostatnich 24 godzin.</p><div class="closure-actions"><button type="button" data-action="complete-digest">Zakończ przegląd na dziś</button></div><div class="closure-done-panel" id="closure-done-panel" hidden><p>Przegląd został zamknięty na dziś. Możesz zamknąć tę kartę.</p><button type="button" data-action="undo-complete">Cofnij</button></div></div><details class="shortcuts-panel"><summary>Skróty klawiszowe</summary><ul class="shortcuts-list"><li><kbd>j</kbd> — następny wątek</li><li><kbd>k</kbd> — poprzedni wątek</li><li><kbd>Enter</kbd> — rozwiń lub zwiń szczegóły aktywnego wątku</li><li><kbd>r</kbd> — oznacz aktywny wątek jako przeczytany</li></ul></details><!-- WD_NAV_FOOTER_START --><nav class="issue-nav issue-nav--footer" aria-label="Wydania — dół"><a class="issue-nav-link issue-nav-link--prev" href="digest_2026-12-29.html" rel="prev"><span aria-hidden="true">←</span> Poprzednie <span class="issue-nav-date">(2026-12-29)</span></a><a class="issue-nav-link issue-nav-link--archive" href="index.html">Archiwum</a><span class="issue-nav-disabled issue-nav-link--next">Następne <span aria-hidden="true">→</span></span></nav><!-- WD_NAV_FOOTER_END -->
+    </footer>
+  </div>
+
+  <script id="digest-data" type="application/json">{"schema_version": "1.0", "generated_at_utc": "2026-12-30T13:03:35.108716Z", "window_hours": 24, "stage1_model": "gemini-3.5-flash-lite", "stage2_model": "gemini-3.5-flash-lite", "input_article_count": 89, "selected_cluster_count": 35, "is_valid": true, "issues": [{"severity": "warning", "code": "MICROCOPY_EXCLAMATION", "message": "Wątek 0: wykryto wykrzyknik w tekście (zasada AuDHD).", "topic_index": 0}], "feed_statuses": [{"id": "bbc_world", "name": "BBC News (World)", "role": "FAKT", "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml", "http_status": 200, "total_entries": 34, "last_24h": 25, "avg_chars": 109, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "dw_world", "name": "Deutsche Welle (DW)", "role": "FAKT", "rss_url": "https://rss.dw.com/xml/rss-en-world", "http_status": 200, "total_entries": 12, "last_24h": 8, "avg_chars": 191, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "osw", "name": "Ośrodek Studiów Wschodnich (OSW)", "role": "FAKT", "rss_url": "https://www.osw.waw.pl/rss.xml", "http_status": 200, "total_entries": 10, "last_24h": 0, "avg_chars": 423, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "demagog", "name": "Demagog", "role": "FAKT", "rss_url": "https://demagog.org.pl/feed/", "http_status": 200, "total_entries": 30, "last_24h": 4, "avg_chars": 4486, "coverage_status": "FULL_TEXT", "error": null}, {"id": "krytyka_polityczna", "name": "Krytyka Polityczna", "role": "PERSPEKTYWA", "rss_url": "https://krytykapolityczna.pl/feed/", "http_status": 200, "total_entries": 10, "last_24h": 3, "avg_chars": 366, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "oko_press", "name": "OKO.press", "role": "PERSPEKTYWA", "rss_url": "https://oko.press/feed", "http_status": 200, "total_entries": 109, "last_24h": 18, "avg_chars": 344, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "guardian_world", "name": "The Guardian (World)", "role": "PERSPEKTYWA", "rss_url": "https://www.theguardian.com/world/rss", "http_status": 200, "total_entries": 45, "last_24h": 25, "avg_chars": 669, "coverage_status": "SNIPPET_ONLY", "error": null}, {"id": "jacobin", "name": "Jacobin", "role": "PERSPEKTYWA", "rss_url": "https://jacobin.com/feed", "http_status": 200, "total_entries": 20, "last_24h": 6, "avg_chars": 11196, "coverage_status": "FULL_TEXT", "error": null}], "digest": {"topics": [{"topic_headline_pl": "Reakcja Rady Bezpieczeństwa ONZ na amerykański atak na Kubę", "summary_pl": "Podczas nadzwyczajnego posiedzenia Rady Bezpieczeństwa ONZ sekretarz generalny António Guterres oraz przedstawiciele Rosji i Chin potępili amerykańskie ataki na stocznię w Hawanie jako naruszenie prawa międzynarodowego. Stany Zjednoczone znalazły się w dyplomatycznej izolacji, gdy nawet ich europejscy sojusznicy, tacy jak Wielka Brytania i Francja, odmówili poparcia interwencji z braku dowodów na realne zagrożenie.", "context_pl": "Atak na Kubę stanowi kolejną operację wojskową administracji Donalda Trumpa w Ameryce Łacińskiej po wcześniejszych działaniach w Wenezueli, co budzi obawy o naruszanie suwerenności państw regionu.", "facts": [{"text": "Stany Zjednoczone przeprowadziły precyzyjny atak z powietrza przy użyciu myśliwцев F-35 na obiekty wojskowe i stocznię w porcie w Hawanie, zrzucając 32 bomby.", "source_url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "W odpowiedzi na amerykańską agresję prezydent Kuby Miguel Díaz-Canel ogłosił zerwanie stosunków dyplomatycznych z Waszyngtonem.", "source_url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Sekretarz generalny ONZ António Guterres oraz przedstawiciele Rosji i Chin uznali nalot za naruszenie prawa międzynarodowego i niebezpieczną eskalację.", "source_url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Brytyjska ambasadorka Sarah MacIntosh oraz przedstawiciel Francji oświadczyli w Radzie Bezpieczeństwa ONZ, że ich kraje nie widziały dowodów uzasadniających interwencję i nie mogą jej poprzeć.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/francja-i-wlk-brytania-odmowily-poparcia-usa-w-radzie-bezpieczenstwa", "source_name": "OKO.press"}], "left_perspective": [{"text": "Krytycy zwracają uwagę, że działania administracji USA wobec Kuby wpisują się w szerszy imperialalny wzorzec traktowania Ameryki Łacińskiej jako strefy wpływu Waszyngtonu, przy jednoczesnym braku twardych dowodów na istnienie zagrożenia dla bezpieczeństwa narodowego.", "source_url": "https://jacobin.com/2026/12/imperialism-europe-trump-cuba-attack", "source_name": "Jacobin"}, {"text": "Komentatorzy lewicowi oraz część europejskich polityków wytykają Unii Europejskiej bezsilność i ambiwalencję w obronie prawa międzynarodowego w obliczu jednostronnych działań militarnych USA.", "source_url": "https://jacobin.com/2026/12/imperialism-europe-trump-cuba-attack", "source_name": "Jacobin"}], "quotes": [{"text": "Nie widzieliśmy dowodów, które uzasadniłoby, zgodnie z prawem międzynarodowym, działania militarne podjęte 28 grudnia. W związku z tym nie możemy ich poprzeć.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/francja-i-wlk-brytania-odmowily-poparcia-usa-w-radzie-bezpieczenstwa", "source_name": "OKO.press"}, {"text": "Nikt się tutaj nie poddaje, do cholery!", "source_url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}], "timeline": ["Stany Zjednoczone przeprowadziły nocny nalot z użyciem myśliwców F-35 na stocznię w porcie w Hawanie.", "Władze w Hawanie odpowiedziały zerwaniem stosunków dyplomatycznych z USA i zorganizowały wiec protestacyjny przed amerykańską ambasadą.", "Rada Bezpieczeństwa ONZ zwołała nadzwyczajne posiedzenie, na którym potępiono amerykańską interwencję i skrytykowano brak dowodów na poparcie tez o kubańskim zagrożeniu."], "is_continuation": true, "whats_new_pl": "Światowi przywódcy potępili amerykański atak na forum Rady Bezpieczeństwa ONZ, a Wielka Brytania i Francja oficjalnie odmówiły poparcia dla działań Waszyngtonu.", "coverage_status": "FULL_TEXT"}, {"topic_headline_pl": "Eskalacja konfliktu w Ukrainie i rosyjskie ataki infrastrukturalne", "summary_pl": "Rosja przeprowadziła zmasowane ataki rakietowe i dronowe na ukraińską infrastrukturę energetyczną, pozostawiając setki tysięcy osób bez prądu i wody oraz uwięzieniem ponad dwustu górników w kopalniach w Krzywym Rogu. W tym samym czasie w obwodzie kurskim odnotowano ukraiński uderzenie dronowe, w którym zginęło 10 osób, a obie strony przygotowują się do dwudniowego zawieszenia broni i wymiany 1400 jeńców wojennych. Premier Donald Tusk potwierdził, że obiektem, który naruszył polską przestrzeń powietrzną, był rosyjski dron uderzeniowy.", "context_pl": "Intensyfikacja ataków następuje w obliczu amerykańskich wysiłków dyplomatycznych i zbliżającej się piątej rocznicy rosyjskiej inwazji, podczas gdy większość Ukraińców nie wierzy w trwały pokój w wyniku obecnych negocjacji.", "facts": [{"text": "W wyniku rosyjskiego ataku na ukraińską infrastrukturę energetyczną w dziesięciu regionach przerwano dostawy prądu, a w Krzywym Rogu pod ziemią uwięzionych zostało ponad dwustu górników.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/setki-tysiecy-osob-bez-pradu-gornicy-uwiezieni-w-kopalni-to-skutki-rosyjskiego-ataku-na-ukraine", "source_name": "OKO.press"}, {"text": "Prezydent Wołodymyr Zełenski poinformował, że Rosja wystrzelili wtorkowej nocy 55 rakiet i prawie 350 dronów, celując głównie w obiekty energetyczne, grzewcze i wodociągowe.", "source_url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Polskie służby i prokuratura potwierdziły, że obiekt, który 26 grudnia spadł w powiecie hrubieszowskim, to rosyjski dron uderzeniowy Gerań-5 Pelargonia wyposażony w głowicę bojową.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/tusk-do-putina-dron-byl-rosyjski-wyslemy-dowody-na-kreml", "source_name": "OKO.press"}, {"text": "Władze w Kursku poinformowały, że w wyniku ukraińskiego uderzenia dronowego w mieście Lgov zginęło 10 osób, a 27 zostało rannych.", "source_url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}], "left_perspective": [{"text": "Ataki na ukraińską sieć energetyczną uderzają bezpośrednio w podstawowe warunki egzystencji ludności cywilnej, odcinając setki tysięcy osób od ogrzewania, wody i transportu publicznego w okresie zimowym oraz stwarzając śmiertelne zagrożenie dla pracowników infrastruktury krytycznej, takich jak górnicy.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/setki-tysiecy-osob-bez-pradu-gornicy-uwiezieni-w-kopalni-to-skutki-rosyjskiego-ataku-na-ukraine", "source_name": "OKO.press"}, {"text": "Naruszenie polskiej przestrzeni powietrznej przez uzbrojony rosyjski dron i próby zaprzeczania temu faktowi przez władze w Moskwie stanowią bezpośrednie zagrożenie dla bezpieczeństwa obywateli państw sąsiadujących oraz wymagają transparentnego przedstawienia dowodów opinii publicznej.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/tusk-do-putina-dron-byl-rosyjski-wyslemy-dowody-na-kreml", "source_name": "OKO.press"}], "quotes": [{"text": "Ten atak – przypominający ten, który poprzedził pierwszą fazę zawieszenia broni – jest skierowany przeciwko Ukrainie, samemu życiu oraz samej intencji społeczności międzynarodowej zakończyć tę wojnę dyplomatycznie.", "source_url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Chcę powiedzieć jednoznacznie i zdecydowanie: nasze służby, a więc SKW, Prokuratura, ci wszyscy, którzy pracują nad tym zdarzeniem, potwierdziły jednoznacznie, że dron, który spadł na nasze terytorium, jest dronem rosyjskim.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/tusk-do-putina-dron-byl-rosyjski-wyslemy-dowody-na-kreml", "source_name": "OKO.press"}], "timeline": ["26 grudnia rosyjski dron uderzeniowy naruszył polską przestrzeń powietrzną w rejonie Hrubieszowa i spadł w powiecie hrubieszowskim.", "W nocy z wtorku na środę Rosja przeprowadziła zmasowany atak rakietowy i dronowy na ukraińską infrastrukturę energetyczną, co wywołało przerwę w dostawach prądu w kilkunastu regionach.", "W środę rano w związku z kontynuacją rosyjskich ostrzałów w Polsce ogłoszono alert informacyjny RCB dla województw lubelskiego i podkarpackiego oraz poderwano samoloty bojowe."], "is_continuation": true, "whats_new_pl": "Konflikt eskaluje poprzez nowe zmasowane uderzenia w infrastrukturę energetyczną Ukrainy oraz oficjalne potwierdzenie przez polskie służby, że naruszający przestrzeń powietrzną dron był rosyjską maszyną uderzeniową.", "coverage_status": "FULL_TEXT"}, {"topic_headline_pl": "Kryzys wokół sztucznej inteligencji: kradzież kodu Google, dezinformacja w mediach i kontrowersje literackie", "summary_pl": "Hakerzy ukradli kody zaawansowanych modeli sztucznej inteligencji Google Gemini, co zmusiło firmę do współpracy z FBI. Tymczasem polskie media i serwisy informacyjne bez weryfikacji wykorzystały wygenerowane przez sztuczną inteligencję materiały wizualne dotyczące ataku na Kubę, a w Australii nagradzanego pisarza oskarżono o stosowanie narzędzi AI. Dodatkowo firma Anthropic przyznała, że jej aplikacja Claude Desktop potajemnie gromadziła dane użytkowników.", "context_pl": "Dynamiczny rozwój technologii generatywnych wywołuje rosnące napięcia wokół bezpieczeństwa danych, rzetelności informacji oraz praw autorskich, stając się uniwersalnym wyzwaniem społeczno-gospodarczym.", "facts": [{"text": "Hakerzy włamali się na platformę testową Google w okresie świątecznym i ukradli kody źródłowe modeli sztucznej inteligencji Gemini 4 Hydrogen oraz Gemini 4 Carbon.", "source_url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Polskie portale, w tym Fakt, Radio ZET i TVN24, opublikowały jako autentyczny materiał z ataku na Kubę kadr z filmu wygenerowanego przez sztuczną inteligencję.", "source_url": "https://demagog.org.pl/fake_news/grafika-ai-z-ataku-na-kube-polskie-media-nie-wyciagnely-wnioskow/", "source_name": "Demagog"}, {"text": "Australijski wydawca wycofał opowiadania pisarza Kailuma Gravesa po oskarżeniach o wykorzystywanie sztucznej inteligencji przy tworzeniu nagradzanych tekstów literackich.", "source_url": "https://www.bbc.co.uk/news/articles/cjy55nv46xzpo?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Firma Anthropic przyznała, że zainstalowany bez wiedzy użytkowników moduł Umber Finch w aplikacji Claude Desktop zbierał szczegółowe informacje o urządzeniach i aktywności.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/claude-po-cichu-zbieral-dane-uzytkownikow-anthropic-reaguje", "source_name": "OKO.press"}], "left_perspective": [{"text": "Eksperci i krytycy wskazują, że rozwój sztucznej inteligencji w warunkach rynkowych pogłębia zjawisko dominacji korporacji nad pracownikami oraz obywatelami, którzy nie mają wpływu na decyzje technologiczne kształtujące ich codzienne życie.", "source_url": "https://jacobin.com/2026/12/capitalism-market-domination-workplace-ai", "source_name": "Jacobin"}, {"text": "Nieujawnione funkcje zbierania danych przez narzędzia takie jak Umber Finch firmy Anthropic pokazują, że użytkownicy są narażeni na naruszenia prywatności i brak przejrzystości ze strony dostawców oprogramowania.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/claude-po-cichu-zbieral-dane-uzytkownikow-anthropic-reaguje", "source_name": "OKO.press"}], "quotes": [{"text": "Our products and operations continue to operate normally. We are working with law enforcement to investigate the incident and identify the attacker.", "source_url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss", "source_name": "BBC News (World)"}, {"text": "Chociaż naszym zamiarem było jedynie zebranie ograniczonych danych, które pomogłyby nam zapobiegać nadużyciom, kod ten miał szerszy zakres niż wymagał tego test i mógł umożliwić dostęp do danych, których nie gromadziliśmy.", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/claude-po-cichu-zbieral-dane-uzytkownikow-anthropic-reaguje", "source_name": "OKO.press"}], "timeline": ["W okresie świątecznym hakerzy przeprowadzili włamanie do platformy testowej Google i uzyskali kody modeli Gemini.", "W grudniu firma Anthropic wprowadziła po cichu moduł Umber Finch do aplikacji Claude Desktop, co wywołało krytykę po odkryciu praktyk zbierania danych.", "W ostatnich dniach grudnia polskie media opublikowały wygenerowane przez sztuczną inteligencję materiały wizualne dotyczące wydarzeń na Kubie."], "is_continuation": false, "whats_new_pl": null, "coverage_status": "FULL_TEXT"}, {"topic_headline_pl": "Prezydent Karol Nawrocki zawetował ustawę sankcyjną 3003", "summary_pl": "Prezydent Karol Nawrocki zawetował ustawę o środkach ograniczających, znaną jako ustawa 3003, która miała uregulować stosowanie sankcji unijnych i krajowych. Wskazał on, że przepisy dające ministrowi spraw wewnętrznych prawo do natychmiastowego wpisania podmiotów na listę sankcyjną stwarzają zagrożenie dla wolności słowa i praw obywatelskich.", "context_pl": "Ustawa miała na celu zaimplementowanie unijnej dyrektywy 2024/1226, której termin wdrożenia minął w maju 2025 roku, co w lipcu tego samego roku skłoniło Komisję Europejską do wszczęcia postępowania naruszeniowego wobec Polski.", "facts": [{"text": "Prezydent Karol Nawrocki zawetował ustawę 3003 w dniu 22 grudnia.", "source_url": "https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/", "source_name": "Demagog"}, {"text": "Projekt przygotowany przez Ministerstwo Spraw Zagranicznych zakładał m.in. nakładanie krajowych sankcji oraz kar administracyjnych do 20 mln zł.", "source_url": "https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/", "source_name": "Demagog"}, {"text": "Komisja Europejska wszczęła postępowanie naruszeniowe wobec Polski w lipcu 2025 roku z powodu braku pełnego wdrożenia dyrektywy 2024/1226.", "source_url": "https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/", "source_name": "Demagog"}], "left_perspective": null, "quotes": [{"text": "Walka z dezinformacją nie może być walką z wolnością słowa i prawami obywatelskimi, wprowadzanymi w roku wyborów parlamentarnych.", "source_url": "https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/", "source_name": "Demagog"}, {"text": "Powiem to zupełnie wprost: dziś to minister Kierwiński miałby decydować, czy dana treść jest właściwa, czy nie, czy jest prawdą, czy jest dezinformacją.", "source_url": "https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/", "source_name": "Demagog"}], "timeline": ["20 maja 2025 roku minął unijny termin implementacji dyrektywy 2024/1226.", "W lipcu 2025 roku Komisja Europejska wszczęła postępowanie naruszeniowe przeciwko Polsce.", "22 grudnia prezydent Karol Nawrocki odmówił podpisania ustawy o środkach ograniczających."], "is_continuation": false, "whats_new_pl": null, "coverage_status": "FULL_TEXT"}, {"topic_headline_pl": "Dymisja wiceszefa MSZ oraz uniewinnienie byłego wiceministra", "summary_pl": "Premier Donald Tusk odwołał Teofila Bartoszewskiego z funkcji wiceszefa MSZ po tym, jak Sąd Apelacyjny w Warszawie wydał niekorzystny, prawomocny wyrok w sprawie przywłaszczenia milionów złotych. Równocześnie stołeczny sąd oczyścił z zarzutów Jacka Kapicę, byłego wiceministra finansów ściganego w poprzednich latach przez Prokuraturę Krajową.", "context_pl": "Sprawy te ilustrują mechanizmy rozliczeń dawnych urzędników państwowych oraz działania prokuratury z poprzedniego okresu politycznego.", "facts": [{"text": "Sąd Apelacyjny w Warszawie wydał niekorzystny, prawomocny wyrok uznający Teofila Bartoszewskiego za winnego przywłaszczenia milionów złotych.", "source_url": "https://oko.press/dymisja-wiceszefa-msz-teofila-bartoszewskiego-sad-orzekl-ze-przywlaszczyl-miliony-zlotych", "source_name": "OKO.press"}, {"text": "Premier Donald Tusk odwołał Teofila Bartoszewskiego z funkcji wiceszefa MSZ 30 grudnia 2026 roku.", "source_url": "https://oko.press/dymisja-wiceszefa-msz-teofila-bartoszewskiego-sad-orzekl-ze-przywlaszczyl-miliony-zlotych", "source_name": "OKO.press"}, {"text": "Stołeczny sąd uniewinnił Jacka Kapicę, urzędnika i byłego wiceministra finansów w rządzie Tuska z lat 2007-15.", "source_url": "https://oko.press/porazka-swieczkowskiego-i-ziobry-sad-uniewinnil-sciganego-przez-nich-latami-wiceministra-tuska", "source_name": "OKO.press"}], "left_perspective": [{"text": "Sprawa Jacka Kapicy oraz Wojciecha Kwaśniaka pokazują, jak prokuratura Zbigniewa Ziobry i Bogdana Święczkowskiego długotrwale obciążała ludzi bezpodstawnymi zarzutami karnymi.", "source_url": "https://oko.press/porazka-swieczkowskiego-i-ziobry-sad-uniewinnil-sciganego-przez-nich-latami-wiceministra-tuska", "source_name": "OKO.press"}], "quotes": [], "timeline": ["W listopadzie 2026 roku Teofil Bartoszewski złożył rezygnację z funkcji wiceszefa MSZ po postawieniu mu zarzutów karnych przez Prokuraturę Krajową.", "Sąd Apelacyjny w Warszawie wydał prawomocny wyrok w sprawie Bartoszewskiego.", "30 grudnia 2026 roku premier Donald Tusk oficjalnie odwołał Teofila Bartoszewskiego ze stanowiska."], "is_continuation": false, "whats_new_pl": null, "coverage_status": "FULL_TEXT"}], "secondary_topics": [{"topic_headline_pl": "Katastrofa budowlana w Niemczech", "summary_pl": "Tragiczne zawalenie się budynku w Niemczech, w którym zginęło kilka osób, w tym dziecko.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss", "role": "FAKT"}]}, {"topic_headline_pl": "Koniec zagranicznych adopcji w Korei Południowej", "summary_pl": "Historyczna zmiana demograficzno-społeczna w kraju po siedmiu dekadach międzynarodowych adopcji.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/cqkggzx1818ro?at_medium=RSS&at_campaign=rss", "role": "FAKT"}]}, {"topic_headline_pl": "Incydenty i zamieszki w Nigerii", "summary_pl": "Problemy z bezpieczeństwem publicznym wokół wydarzeń masowych i kampanii wyborczych w Nigerii.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&at_campaign=rss", "role": "FAKT"}, {"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/cmgee132pp40o?at_medium=RSS&at_campaign=rss", "role": "FAKT"}, {"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/cq999vg4y8lpo?at_medium=RSS&at_campaign=rss", "role": "FAKT"}]}, {"topic_headline_pl": "Przestępczość zorganizowana we Francji", "summary_pl": "Zabójstwo znanej postaci ze świata przestępczego na Lazurowym Wybrzeżu.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/c64ggenxepklo?at_medium=RSS&at_campaign=rss", "role": "FAKT"}]}, {"topic_headline_pl": "Dziedzictwo Philomeny Lee i prawa adopcyjne", "summary_pl": "Śmierć znanej działaczki na rzecz praw adopcyjnych, której historia zainspirowała znany film.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/cme33450xl04o?at_medium=RSS&at_campaign=rss", "role": "FAKT"}, {"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/society/2026/dec/30/philomena-lee-whose-search-for-her-son-inspired-oscar-nominated-film-dies-aged-93", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Wybór nowego przywódcy duchowego w Mongolii", "summary_pl": "Kontynuacja linii religijnych przywódców w Azji Centralnej i rola dziedzictwa Dalajlamy.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss", "role": "FAKT"}]}, {"topic_headline_pl": "Incydent w Singapurze i reakcje społeczne", "summary_pl": "Prokuratorskie zarzuty po pobiciu starszego sprzedawcy, które wywołało debatę o przemocy.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/cmwyyd0j8nndo?at_medium=RSS&at_campaign=rss", "role": "FAKT"}]}, {"topic_headline_pl": "Ekstremalne zjawiska pogodowe w Stanach Zjednoczonych", "summary_pl": "Ofiary śmiertelne i poważne zakłócenia infrastrukturalne wywołane przez gwałtowne burze na wschodnim i zachodnim wybrzeżu USA.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss", "role": "FAKT"}, {"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/us-news/2026/dec/29/east-coast-severe-storm-weather-deaths", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Strzelanina w świątyni sikhijskiej w Kalifornii", "summary_pl": "Incydent z użyciem broni palnej w obiekcie kultu religijnego w USA.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&at_campaign=rss", "role": "FAKT"}]}, {"topic_headline_pl": "Aktywność wulkaniczna na Hawajach", "summary_pl": "Rekordowa liczba erupcji wulkanu Kilauea.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/videos/cjy55nglq72vo?at_medium=RSS&at_campaign=rss", "role": "FAKT"}]}, {"topic_headline_pl": "Relacje Finlandii z Rosją i incydenty z rakietami", "summary_pl": "Wypowiedzi fińskiego przywódcy na temat rzadkich przeprosin Moskwy za naruszenia przestrzeni powietrznej.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&at_campaign=rss", "role": "FAKT"}]}, {"topic_headline_pl": "Przygotowania do misji kosmicznej Artemis", "summary_pl": "Postępy w programie lotów załogowych NASA na Księżyc.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/c95yy5vpmmnlo?at_medium=RSS&at_campaign=rss", "role": "FAKT"}, {"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/science/2026/dec/29/international-space-station-repairs-spacewalk", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Konflikty korporacyjne w Indiach", "summary_pl": "Spory zarządcze w największych konglomeratach gospodarczych Indii.", "sources": [{"source_name": "BBC News (World)", "source_url": "https://www.bbc.co.uk/news/articles/cqdr11k4ge82o?at_medium=RSS&at_campaign=rss", "role": "FAKT"}]}, {"topic_headline_pl": "Kulturowe więzi ponad granicami Indii i Pakistanu", "summary_pl": "Rola muzyki i internetu w przełamywaniu barier dyplomatycznych między państwami.", "sources": [{"source_name": "Deutsche Welle (DW)", "source_url": "https://www.dw.com/en/how-pakistani-music-transcends-political-borders/a-80320484?maca=en-rss-en-world-4025-xml-mrss", "role": "FAKT"}]}, {"topic_headline_pl": "Dwuulecie członkostwa Bułgarii i Rumunii w Unii Europejskiej", "summary_pl": "Podsumowanie dwóch dekad integracji europejskiej krajów Europy Południowo-Wschodniej.", "sources": [{"source_name": "Deutsche Welle (DW)", "source_url": "https://www.dw.com/en/how-has-20-years-in-the-eu-changed-bulgaria-and-romania/a-80264754?maca=en-rss-en-world-4025-xml-mrss", "role": "FAKT"}]}, {"topic_headline_pl": "Przemiany polityczne i ruchy studenckie w Serbii", "summary_pl": "Wejście młodego ruchu protestu do struktur władzy po wyborach prezydenckich.", "sources": [{"source_name": "Deutsche Welle (DW)", "source_url": "https://www.dw.com/en/after-sweeping-victories-serbia-s-student-list-must-now-get-to-work/a-80317128?maca=en-rss-en-world-4025-xml-mrss", "role": "FAKT"}]}, {"topic_headline_pl": "Działalność ugrupowań paramilitarnych na Bliskim Wschodzie", "summary_pl": "Analiza działań struktur powiązanych z Iranem w Iraku i Libanie oraz ich wpływ na stabilność państwową.", "sources": [{"source_name": "Deutsche Welle (DW)", "source_url": "https://www.dw.com/en/can-iraq-s-crackdown-on-kataib-hezbollah-help-lebanon/a-80316366?maca=en-rss-en-world-4025-xml-mrss", "role": "FAKT"}]}, {"topic_headline_pl": "Wpływ imigracji tureckiej na kulturę Niemiec", "summary_pl": "Rocznica obecności kulinarnej i kulturowej mniejszości tureckiej w Niemczech.", "sources": [{"source_name": "Deutsche Welle (DW)", "source_url": "https://www.dw.com/en/more-than-just-doner-65-years-of-turkish-cuisine-in-germany/a-80135254?maca=en-rss-en-world-4025-xml-mrss", "role": "FAKT"}]}, {"topic_headline_pl": "Sytuacja polityczna w Bangladeszu po próbie powrotu byłej premier", "summary_pl": "Napięcia wokół powrotu Sheikh Hasiny i jej wpływ na lokalną scenę polityczną.", "sources": [{"source_name": "Deutsche Welle (DW)", "source_url": "https://www.dw.com/en/what-did-hasina-achieve-by-trying-to-enter-bangladesh/a-80315739?maca=en-rss-en-world-4025-xml-mrss", "role": "FAKT"}]}, {"topic_headline_pl": "Perspektywa narracji o Afryce w mediach międzynarodowych", "summary_pl": "Debata na temat niezależności twórców z Afryki w przekazywaniu własnych historii globalnym odbiorcom.", "sources": [{"source_name": "Deutsche Welle (DW)", "source_url": "https://www.dw.com/en/who-decides-which-african-stories-gain-global-visibility/a-80313074?maca=en-rss-en-world-4025-xml-mrss", "role": "FAKT"}]}, {"topic_headline_pl": "Statystyki dezinformacji i fake newsów w Polsce", "summary_pl": "Raporty organizacji fact-checkingowych podsumowujące skalę manipulacji w wypowiedziach publicznych.", "sources": [{"source_name": "Demagog", "source_url": "https://demagog.org.pl/analizy_i_raporty/demagog-w-liczbach-ile-razy-politycy-mijali-sie-z-prawda-w-2026-roku/", "role": "FAKT"}, {"source_name": "Demagog", "source_url": "https://demagog.org.pl/fake_news/byly-minister-nie-oskarzyl-zelenskiego-o-defraudacje-to-podrobiony-material/", "role": "FAKT"}]}, {"topic_headline_pl": "Problem samotności i ubóstwa seniorów w okresie świątecznym", "summary_pl": "Społeczny wymiar biedy i braku wsparcia dla osób starszych w Polsce.", "sources": [{"source_name": "Krytyka Polityczna", "source_url": "https://krytykapolityczna.pl/kraj/ubostwo-i-samotnosc-seniorow/", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Historyczno-prawne uwarunkowania prawa do strajku w Polsce", "summary_pl": "Analiza transformacji instytucjonalnej i ograniczeń praw pracowniczych od czasów PRL po współczesność.", "sources": [{"source_name": "Krytyka Polityczna", "source_url": "https://krytykapolityczna.pl/kraj/prawo-do-strajku-prl-transformacja-iii-rp/", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Trauma i powroty weteranów wojenni z Ukrainy", "summary_pl": "Problemy psychologiczne, poczucie winy ocalałych i wyzwania związane z rehabilitacją żołnierzy.", "sources": [{"source_name": "Krytyka Polityczna", "source_url": "https://krytykapolityczna.pl/swiat/wojna-w-ukrainie-weterani-trauma-ptsd-terapia/", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Przemiany polityczne na prawicy i dynamika przedwyborcza w Polsce", "summary_pl": "Komentarze i analizy dotyczące strategii partii opozycyjnych i rządzących w perspektywie kolejnych lat.", "sources": [{"source_name": "OKO.press", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/konrad-berkowicz-w-partii-korwina-mikkego-powrot-do-domu", "role": "PERSPEKTYWA"}, {"source_name": "OKO.press", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/pis-ratuje-sylwestra-z-tv-republika-sypie-milionami-i-handluje-miejscem-w-senacie", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Rosyjska propaganda wewnętrzna a codzienne problemy infrastrukturalne", "summary_pl": "Opis problemów komunalnych w Rosji i reakcji państwowych mediów w warunkach długotrwałego konfliktu.", "sources": [{"source_name": "OKO.press", "source_url": "https://oko.press/putinowska-teoria-incydentu-z-rur-sie-leje-a-mroz-trzaska-goworit-moskwa", "role": "PERSPEKTYWA"}, {"source_name": "OKO.press", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-ponownie-domaga-sie-wyrzucenia-polski-z-nato", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Propozycje Ministerstwa Edukacji Narodowej dotyczące orzeczeń dla dzieci", "summary_pl": "Reforma systemu diagnozowania specjalnych potrzeb edukacyjnych i krytyka nadmiernej biurokracji.", "sources": [{"source_name": "OKO.press", "source_url": "https://oko.press/autyzm-tak-adhd-nie-jak-wyjsc-z-pulapki-orzeczen-propozycja-men", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Kontrowersje wokół funkcjonowania szpitali powiatowych i finansowania ochrony zdrowia", "summary_pl": "Spór o zarobki personelu medycznego i zamykanie oddziałów szpitalnych.", "sources": [{"source_name": "OKO.press", "source_url": "https://oko.press/co-sie-stalo-w-szpitalu-w-tomaszowie-lubelskim-to-juz-ten-armagedon-czy-cyniczny-lekarski-szantaz", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Kwestia Tajwanu w wypowiedzach przywódców USA", "summary_pl": "Kontrowersyjne deklaracje Waszyngtonu dotyczące statusu politycznego Tajwanu i reakcje Pekinu.", "sources": [{"source_name": "OKO.press", "source_url": "https://oko.press/na-zywo/na-zywo-relacja/trump-tajwan-chiny-tajwan-protestuje", "role": "PERSPEKTYWA"}]}, {"topic_headline_pl": "Kluczowe wydarzenia kulturalne i społeczne na świecie", "summary_pl": "Przegląd istotnych informacji z zakresu kinematografii, muzyki oraz rynku dóbr luksusowych i hazardowych.", "sources": [{"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/world/2026/dec/30/dune-part-three-shows-china-despite-row-dalai-lama-remarks", "role": "PERSPEKTYWA"}, {"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/music/2026/dec/30/russ-winstanley-pioneering-northern-soul-dj-wigan-casino-dies", "role": "PERSPEKTYWA"}, {"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/business/live/2026/dec/30/uk-house-price-growth-interest-rates-stock-markets-latest-news-updates", "role": "PERSPEKTYWA"}, {"source_name": "The Guardian (World)", "source_url": "https://www.theguardian.com/business/2026/dec/30/bet365-boss-pay-dividends-earnings-denise-coates-gambling", "role": "PERSPEKTYWA"}]}]}}</script>
+  <script id="digest-markdown" type="application/json">{"story-1": "## Reakcja Rady Bezpieczeństwa ONZ na amerykański atak na Kubę\n\nPodczas nadzwyczajnego posiedzenia Rady Bezpieczeństwa ONZ sekretarz generalny António Guterres oraz przedstawiciele Rosji i Chin potępili amerykańskie ataki na stocznię w Hawanie jako naruszenie prawa międzynarodowego. Stany Zjednoczone znalazły się w dyplomatycznej izolacji, gdy nawet ich europejscy sojusznicy, tacy jak Wielka Brytania i Francja, odmówili poparcia interwencji z braku dowodów na realne zagrożenie.\n\n**Kontynuacja — co się zmieniło:** Światowi przywódcy potępili amerykański atak na forum Rady Bezpieczeństwa ONZ, a Wielka Brytania i Francja oficjalnie odmówiły poparcia dla działań Waszyngtonu.\n\n### Kontekst\nAtak na Kubę stanowi kolejną operację wojskową administracji Donalda Trumpa w Ameryce Łacińskiej po wcześniejszych działaniach w Wenezueli, co budzi obawy o naruszanie suwerenności państw regionu.\n\n### Fakty\n- Stany Zjednoczone przeprowadziły precyzyjny atak z powietrza przy użyciu myśliwцев F-35 na obiekty wojskowe i stocznię w porcie w Hawanie, zrzucając 32 bomby. ([BBC News (World)](https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss))\n- W odpowiedzi na amerykańską agresję prezydent Kuby Miguel Díaz-Canel ogłosił zerwanie stosunków dyplomatycznych z Waszyngtonem. ([BBC News (World)](https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss))\n- Sekretarz generalny ONZ António Guterres oraz przedstawiciele Rosji i Chin uznali nalot za naruszenie prawa międzynarodowego i niebezpieczną eskalację. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss))\n- Brytyjska ambasadorka Sarah MacIntosh oraz przedstawiciel Francji oświadczyli w Radzie Bezpieczeństwa ONZ, że ich kraje nie widziały dowodów uzasadniających interwencję i nie mogą jej poprzeć. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/francja-i-wlk-brytania-odmowily-poparcia-usa-w-radzie-bezpieczenstwa))\n\n### Perspektywa progresywna\n- Krytycy zwracają uwagę, że działania administracji USA wobec Kuby wpisują się w szerszy imperialalny wzorzec traktowania Ameryki Łacińskiej jako strefy wpływu Waszyngtonu, przy jednoczesnym braku twardych dowodów na istnienie zagrożenia dla bezpieczeństwa narodowego. ([Jacobin](https://jacobin.com/2026/12/imperialism-europe-trump-cuba-attack))\n- Komentatorzy lewicowi oraz część europejskich polityków wytykają Unii Europejskiej bezsilność i ambiwalencję w obronie prawa międzynarodowego w obliczu jednostronnych działań militarnych USA. ([Jacobin](https://jacobin.com/2026/12/imperialism-europe-trump-cuba-attack))\n\n### Kluczowe cytaty\n- Nie widzieliśmy dowodów, które uzasadniłoby, zgodnie z prawem międzynarodowym, działania militarne podjęte 28 grudnia. W związku z tym nie możemy ich poprzeć. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/francja-i-wlk-brytania-odmowily-poparcia-usa-w-radzie-bezpieczenstwa))\n- Nikt się tutaj nie poddaje, do cholery! ([BBC News (World)](https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss))\n\n### Jak do tego doszło\n1. Stany Zjednoczone przeprowadziły nocny nalot z użyciem myśliwców F-35 na stocznię w porcie w Hawanie.\n2. Władze w Hawanie odpowiedziały zerwaniem stosunków dyplomatycznych z USA i zorganizowały wiec protestacyjny przed amerykańską ambasadą.\n3. Rada Bezpieczeństwa ONZ zwołała nadzwyczajne posiedzenie, na którym potępiono amerykańską interwencję i skrytykowano brak dowodów na poparcie tez o kubańskim zagrożeniu.", "story-2": "## Eskalacja konfliktu w Ukrainie i rosyjskie ataki infrastrukturalne\n\nRosja przeprowadziła zmasowane ataki rakietowe i dronowe na ukraińską infrastrukturę energetyczną, pozostawiając setki tysięcy osób bez prądu i wody oraz uwięzieniem ponad dwustu górników w kopalniach w Krzywym Rogu. W tym samym czasie w obwodzie kurskim odnotowano ukraiński uderzenie dronowe, w którym zginęło 10 osób, a obie strony przygotowują się do dwudniowego zawieszenia broni i wymiany 1400 jeńców wojennych. Premier Donald Tusk potwierdził, że obiektem, który naruszył polską przestrzeń powietrzną, był rosyjski dron uderzeniowy.\n\n**Kontynuacja — co się zmieniło:** Konflikt eskaluje poprzez nowe zmasowane uderzenia w infrastrukturę energetyczną Ukrainy oraz oficjalne potwierdzenie przez polskie służby, że naruszający przestrzeń powietrzną dron był rosyjską maszyną uderzeniową.\n\n### Kontekst\nIntensyfikacja ataków następuje w obliczu amerykańskich wysiłków dyplomatycznych i zbliżającej się piątej rocznicy rosyjskiej inwazji, podczas gdy większość Ukraińców nie wierzy w trwały pokój w wyniku obecnych negocjacji.\n\n### Fakty\n- W wyniku rosyjskiego ataku na ukraińską infrastrukturę energetyczną w dziesięciu regionach przerwano dostawy prądu, a w Krzywym Rogu pod ziemią uwięzionych zostało ponad dwustu górników. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/setki-tysiecy-osob-bez-pradu-gornicy-uwiezieni-w-kopalni-to-skutki-rosyjskiego-ataku-na-ukraine))\n- Prezydent Wołodymyr Zełenski poinformował, że Rosja wystrzelili wtorkowej nocy 55 rakiet i prawie 350 dronów, celując głównie w obiekty energetyczne, grzewcze i wodociągowe. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss))\n- Polskie służby i prokuratura potwierdziły, że obiekt, który 26 grudnia spadł w powiecie hrubieszowskim, to rosyjski dron uderzeniowy Gerań-5 Pelargonia wyposażony w głowicę bojową. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/tusk-do-putina-dron-byl-rosyjski-wyslemy-dowody-na-kreml))\n- Władze w Kursku poinformowały, że w wyniku ukraińskiego uderzenia dronowego w mieście Lgov zginęło 10 osób, a 27 zostało rannych. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss))\n\n### Perspektywa progresywna\n- Ataki na ukraińską sieć energetyczną uderzają bezpośrednio w podstawowe warunki egzystencji ludności cywilnej, odcinając setki tysięcy osób od ogrzewania, wody i transportu publicznego w okresie zimowym oraz stwarzając śmiertelne zagrożenie dla pracowników infrastruktury krytycznej, takich jak górnicy. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/setki-tysiecy-osob-bez-pradu-gornicy-uwiezieni-w-kopalni-to-skutki-rosyjskiego-ataku-na-ukraine))\n- Naruszenie polskiej przestrzeni powietrznej przez uzbrojony rosyjski dron i próby zaprzeczania temu faktowi przez władze w Moskwie stanowią bezpośrednie zagrożenie dla bezpieczeństwa obywateli państw sąsiadujących oraz wymagają transparentnego przedstawienia dowodów opinii publicznej. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/tusk-do-putina-dron-byl-rosyjski-wyslemy-dowody-na-kreml))\n\n### Kluczowe cytaty\n- Ten atak – przypominający ten, który poprzedził pierwszą fazę zawieszenia broni – jest skierowany przeciwko Ukrainie, samemu życiu oraz samej intencji społeczności międzynarodowej zakończyć tę wojnę dyplomatycznie. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss))\n- Chcę powiedzieć jednoznacznie i zdecydowanie: nasze służby, a więc SKW, Prokuratura, ci wszyscy, którzy pracują nad tym zdarzeniem, potwierdziły jednoznacznie, że dron, który spadł na nasze terytorium, jest dronem rosyjskim. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/tusk-do-putina-dron-byl-rosyjski-wyslemy-dowody-na-kreml))\n\n### Jak do tego doszło\n1. 26 grudnia rosyjski dron uderzeniowy naruszył polską przestrzeń powietrzną w rejonie Hrubieszowa i spadł w powiecie hrubieszowskim.\n2. W nocy z wtorku na środę Rosja przeprowadziła zmasowany atak rakietowy i dronowy na ukraińską infrastrukturę energetyczną, co wywołało przerwę w dostawach prądu w kilkunastu regionach.\n3. W środę rano w związku z kontynuacją rosyjskich ostrzałów w Polsce ogłoszono alert informacyjny RCB dla województw lubelskiego i podkarpackiego oraz poderwano samoloty bojowe.", "story-3": "## Kryzys wokół sztucznej inteligencji: kradzież kodu Google, dezinformacja w mediach i kontrowersje literackie\n\nHakerzy ukradli kody zaawansowanych modeli sztucznej inteligencji Google Gemini, co zmusiło firmę do współpracy z FBI. Tymczasem polskie media i serwisy informacyjne bez weryfikacji wykorzystały wygenerowane przez sztuczną inteligencję materiały wizualne dotyczące ataku na Kubę, a w Australii nagradzanego pisarza oskarżono o stosowanie narzędzi AI. Dodatkowo firma Anthropic przyznała, że jej aplikacja Claude Desktop potajemnie gromadziła dane użytkowników.\n\n### Kontekst\nDynamiczny rozwój technologii generatywnych wywołuje rosnące napięcia wokół bezpieczeństwa danych, rzetelności informacji oraz praw autorskich, stając się uniwersalnym wyzwaniem społeczno-gospodarczym.\n\n### Fakty\n- Hakerzy włamali się na platformę testową Google w okresie świątecznym i ukradli kody źródłowe modeli sztucznej inteligencji Gemini 4 Hydrogen oraz Gemini 4 Carbon. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss))\n- Polskie portale, w tym Fakt, Radio ZET i TVN24, opublikowały jako autentyczny materiał z ataku na Kubę kadr z filmu wygenerowanego przez sztuczną inteligencję. ([Demagog](https://demagog.org.pl/fake_news/grafika-ai-z-ataku-na-kube-polskie-media-nie-wyciagnely-wnioskow/))\n- Australijski wydawca wycofał opowiadania pisarza Kailuma Gravesa po oskarżeniach o wykorzystywanie sztucznej inteligencji przy tworzeniu nagradzanych tekstów literackich. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cjy55nv46xzpo?at_medium=RSS&at_campaign=rss))\n- Firma Anthropic przyznała, że zainstalowany bez wiedzy użytkowników moduł Umber Finch w aplikacji Claude Desktop zbierał szczegółowe informacje o urządzeniach i aktywności. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/claude-po-cichu-zbieral-dane-uzytkownikow-anthropic-reaguje))\n\n### Perspektywa progresywna\n- Eksperci i krytycy wskazują, że rozwój sztucznej inteligencji w warunkach rynkowych pogłębia zjawisko dominacji korporacji nad pracownikami oraz obywatelami, którzy nie mają wpływu na decyzje technologiczne kształtujące ich codzienne życie. ([Jacobin](https://jacobin.com/2026/12/capitalism-market-domination-workplace-ai))\n- Nieujawnione funkcje zbierania danych przez narzędzia takie jak Umber Finch firmy Anthropic pokazują, że użytkownicy są narażeni na naruszenia prywatności i brak przejrzystości ze strony dostawców oprogramowania. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/claude-po-cichu-zbieral-dane-uzytkownikow-anthropic-reaguje))\n\n### Kluczowe cytaty\n- Our products and operations continue to operate normally. We are working with law enforcement to investigate the incident and identify the attacker. ([BBC News (World)](https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss))\n- Chociaż naszym zamiarem było jedynie zebranie ograniczonych danych, które pomogłyby nam zapobiegać nadużyciom, kod ten miał szerszy zakres niż wymagał tego test i mógł umożliwić dostęp do danych, których nie gromadziliśmy. ([OKO.press](https://oko.press/na-zywo/na-zywo-relacja/claude-po-cichu-zbieral-dane-uzytkownikow-anthropic-reaguje))\n\n### Jak do tego doszło\n1. W okresie świątecznym hakerzy przeprowadzili włamanie do platformy testowej Google i uzyskali kody modeli Gemini.\n2. W grudniu firma Anthropic wprowadziła po cichu moduł Umber Finch do aplikacji Claude Desktop, co wywołało krytykę po odkryciu praktyk zbierania danych.\n3. W ostatnich dniach grudnia polskie media opublikowały wygenerowane przez sztuczną inteligencję materiały wizualne dotyczące wydarzeń na Kubie.", "story-4": "## Prezydent Karol Nawrocki zawetował ustawę sankcyjną 3003\n\nPrezydent Karol Nawrocki zawetował ustawę o środkach ograniczających, znaną jako ustawa 3003, która miała uregulować stosowanie sankcji unijnych i krajowych. Wskazał on, że przepisy dające ministrowi spraw wewnętrznych prawo do natychmiastowego wpisania podmiotów na listę sankcyjną stwarzają zagrożenie dla wolności słowa i praw obywatelskich.\n\n### Kontekst\nUstawa miała na celu zaimplementowanie unijnej dyrektywy 2024/1226, której termin wdrożenia minął w maju 2025 roku, co w lipcu tego samego roku skłoniło Komisję Europejską do wszczęcia postępowania naruszeniowego wobec Polski.\n\n### Fakty\n- Prezydent Karol Nawrocki zawetował ustawę 3003 w dniu 22 grudnia. ([Demagog](https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/))\n- Projekt przygotowany przez Ministerstwo Spraw Zagranicznych zakładał m.in. nakładanie krajowych sankcji oraz kar administracyjnych do 20 mln zł. ([Demagog](https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/))\n- Komisja Europejska wszczęła postępowanie naruszeniowe wobec Polski w lipcu 2025 roku z powodu braku pełnego wdrożenia dyrektywy 2024/1226. ([Demagog](https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/))\n\n### Perspektywa progresywna\nBrak źródeł z koszyka Perspektywa dla tego wątku w ostatnich 24 godzinach.\n\n### Kluczowe cytaty\n- Walka z dezinformacją nie może być walką z wolnością słowa i prawami obywatelskimi, wprowadzanymi w roku wyborów parlamentarnych. ([Demagog](https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/))\n- Powiem to zupełnie wprost: dziś to minister Kierwiński miałby decydować, czy dana treść jest właściwa, czy nie, czy jest prawdą, czy jest dezinformacją. ([Demagog](https://demagog.org.pl/analizy_i_raporty/ustawa-3003-miedzy-ochrona-praw-obywateli-a-walka-z-rosyjskimi-wplywami/))\n\n### Jak do tego doszło\n1. 20 maja 2025 roku minął unijny termin implementacji dyrektywy 2024/1226.\n2. W lipcu 2025 roku Komisja Europejska wszczęła postępowanie naruszeniowe przeciwko Polsce.\n3. 22 grudnia prezydent Karol Nawrocki odmówił podpisania ustawy o środkach ograniczających.", "story-5": "## Dymisja wiceszefa MSZ oraz uniewinnienie byłego wiceministra\n\nPremier Donald Tusk odwołał Teofila Bartoszewskiego z funkcji wiceszefa MSZ po tym, jak Sąd Apelacyjny w Warszawie wydał niekorzystny, prawomocny wyrok w sprawie przywłaszczenia milionów złotych. Równocześnie stołeczny sąd oczyścił z zarzutów Jacka Kapicę, byłego wiceministra finansów ściganego w poprzednich latach przez Prokuraturę Krajową.\n\n### Kontekst\nSprawy te ilustrują mechanizmy rozliczeń dawnych urzędników państwowych oraz działania prokuratury z poprzedniego okresu politycznego.\n\n### Fakty\n- Sąd Apelacyjny w Warszawie wydał niekorzystny, prawomocny wyrok uznający Teofila Bartoszewskiego za winnego przywłaszczenia milionów złotych. ([OKO.press](https://oko.press/dymisja-wiceszefa-msz-teofila-bartoszewskiego-sad-orzekl-ze-przywlaszczyl-miliony-zlotych))\n- Premier Donald Tusk odwołał Teofila Bartoszewskiego z funkcji wiceszefa MSZ 30 grudnia 2026 roku. ([OKO.press](https://oko.press/dymisja-wiceszefa-msz-teofila-bartoszewskiego-sad-orzekl-ze-przywlaszczyl-miliony-zlotych))\n- Stołeczny sąd uniewinnił Jacka Kapicę, urzędnika i byłego wiceministra finansów w rządzie Tuska z lat 2007-15. ([OKO.press](https://oko.press/porazka-swieczkowskiego-i-ziobry-sad-uniewinnil-sciganego-przez-nich-latami-wiceministra-tuska))\n\n### Perspektywa progresywna\n- Sprawa Jacka Kapicy oraz Wojciecha Kwaśniaka pokazują, jak prokuratura Zbigniewa Ziobry i Bogdana Święczkowskiego długotrwale obciążała ludzi bezpodstawnymi zarzutami karnymi. ([OKO.press](https://oko.press/porazka-swieczkowskiego-i-ziobry-sad-uniewinnil-sciganego-przez-nich-latami-wiceministra-tuska))\n\n### Jak do tego doszło\n1. W listopadzie 2026 roku Teofil Bartoszewski złożył rezygnację z funkcji wiceszefa MSZ po postawieniu mu zarzutów karnych przez Prokuraturę Krajową.\n2. Sąd Apelacyjny w Warszawie wydał prawomocny wyrok w sprawie Bartoszewskiego.\n3. 30 grudnia 2026 roku premier Donald Tusk oficjalnie odwołał Teofila Bartoszewskiego ze stanowiska."}</script>
+  <script>
+    (function () {
+      window.addEventListener("storage", function (event) {
+        if (event.key === "wd_density" && event.newValue) {
+          applyDensity(event.newValue, false);
+        }
+        if (readStorageKey && event.key === readStorageKey) {
+          syncReadFromStorage();
+        }
+        if (event.key === "wd_muted_keywords") {
+          applyMuteFilter(loadMutedKeywords(), false);
+        }
+      });
+
+      var VALID_DENSITIES = ["full", "scan"];
+      function applyDensity(density, persist) {
+        if (VALID_DENSITIES.indexOf(density) === -1) return;
+        document.documentElement.dataset.density = density;
+        var buttons = document.querySelectorAll("[data-density-choice]");
+        for (var d = 0; d < buttons.length; d++) {
+          buttons[d].setAttribute(
+            "aria-pressed",
+            buttons[d].getAttribute("data-density-choice") === density ? "true" : "false"
+          );
+        }
+        if (persist) {
+          try {
+            localStorage.setItem("wd_density", density);
+          } catch (e) {}
+        }
+      }
+
+      var initialDensity = document.documentElement.dataset.density || "full";
+      applyDensity(initialDensity, false);
+
+      var densityButtons = document.querySelectorAll("[data-density-choice]");
+      for (var d = 0; d < densityButtons.length; d++) {
+        densityButtons[d].addEventListener("click", function () {
+          applyDensity(this.getAttribute("data-density-choice"), true);
+        });
+      }
+
+      var toggleAllBtn = document.querySelector('[data-action="toggle-all-topics"]');
+      function syncToggleAllState() {
+        if (!toggleAllBtn) return;
+        var cards = document.querySelectorAll(".topic-card");
+        if (!cards.length) return;
+        var allOpen = true;
+        for (var j = 0; j < cards.length; j++) {
+          if (!cards[j].open) {
+            allOpen = false;
+            break;
+          }
+        }
+        toggleAllBtn.setAttribute("aria-expanded", allOpen ? "true" : "false");
+      }
+
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener("click", function () {
+          var expand = toggleAllBtn.getAttribute("aria-expanded") !== "true";
+          var cards = document.querySelectorAll(".topic-card");
+          for (var j = 0; j < cards.length; j++) {
+            cards[j].open = expand;
+          }
+          syncToggleAllState();
+        });
+      }
+
+      document.addEventListener(
+        "toggle",
+        function (event) {
+          if (event.target && event.target.classList && event.target.classList.contains("topic-card")) {
+            syncToggleAllState();
+          }
+        },
+        true
+      );
+
+      var footer = document.getElementById("closure-ritual");
+      var completeBtn = document.querySelector('[data-action="complete-digest"]');
+      var undoBtn = document.querySelector('[data-action="undo-complete"]');
+      var donePanel = document.getElementById("closure-done-panel");
+      var digestDate = footer ? footer.getAttribute("data-digest-date") : "";
+      var storageKey = digestDate ? "wd_closed_" + digestDate : "";
+      var readStorageKey = digestDate ? "wd_read_" + digestDate : "";
+
+      function loadReadSet() {
+        var set = {};
+        if (!readStorageKey) return set;
+        try {
+          var raw = localStorage.getItem(readStorageKey);
+          if (!raw) return set;
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            for (var r = 0; r < parsed.length; r++) {
+              if (typeof parsed[r] === "string") set[parsed[r]] = true;
+            }
+          }
+        } catch (e) {}
+        return set;
+      }
+
+      function saveReadSet(set) {
+        if (!readStorageKey) return;
+        try {
+          localStorage.setItem(readStorageKey, JSON.stringify(Object.keys(set)));
+        } catch (e) {}
+      }
+
+      function setStoryRead(storyId, isRead, persist) {
+        if (!storyId) return;
+        var article = document.getElementById(storyId);
+        if (article) {
+          if (isRead) {
+            article.setAttribute("data-read", "true");
+          } else {
+            article.removeAttribute("data-read");
+          }
+        }
+        var btns = document.querySelectorAll('[data-action="toggle-read"][data-story-id="' + storyId + '"]');
+        for (var b = 0; b < btns.length; b++) {
+          btns[b].setAttribute("aria-pressed", isRead ? "true" : "false");
+        }
+        if (persist) {
+          var readSet = loadReadSet();
+          if (isRead) {
+            readSet[storyId] = true;
+          } else {
+            delete readSet[storyId];
+          }
+          saveReadSet(readSet);
+        }
+      }
+
+      function syncReadFromStorage() {
+        var readSet = loadReadSet();
+        var buttons = document.querySelectorAll('[data-action="toggle-read"]');
+        for (var r = 0; r < buttons.length; r++) {
+          var sid = buttons[r].getAttribute("data-story-id");
+          setStoryRead(sid, Boolean(sid && readSet[sid]), false);
+        }
+      }
+
+      syncReadFromStorage();
+
+      var readButtons = document.querySelectorAll('[data-action="toggle-read"]');
+      for (var r = 0; r < readButtons.length; r++) {
+        readButtons[r].addEventListener("click", function () {
+          var sid = this.getAttribute("data-story-id");
+          var nextState = this.getAttribute("aria-pressed") !== "true";
+          setStoryRead(sid, nextState, true);
+        });
+      }
+
+      var markdownMap = {};
+      var markdownEl = document.getElementById("digest-markdown");
+      if (markdownEl && markdownEl.textContent) {
+        try {
+          markdownMap = JSON.parse(markdownEl.textContent);
+        } catch (e) {
+          markdownMap = {};
+        }
+      }
+
+      var copyTimers = new WeakMap();
+      var lastCopyMessage = "";
+
+      function legacyCopy(text) {
+        var previousFocus = document.activeElement;
+        var field = document.createElement("textarea");
+        field.value = text;
+        field.setAttribute("readonly", "");
+        field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+        document.body.appendChild(field);
+        field.select();
+        try {
+          return document.execCommand("copy");
+        } finally {
+          field.remove();
+          if (previousFocus && typeof previousFocus.focus === "function") {
+            previousFocus.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      function reportCopy(button, ok) {
+        var statusEl = button.nextElementSibling;
+        if (!statusEl) return;
+        clearTimeout(copyTimers.get(button));
+        button.removeAttribute("data-copied");
+        button.removeAttribute("data-failed");
+        var message = ok ? "Skopiowano jako Markdown" : "Nie udało się skopiować";
+        if (message === lastCopyMessage) {
+          message += "\u00A0";
+        }
+        lastCopyMessage = message;
+        statusEl.textContent = "";
+        button.setAttribute(ok ? "data-copied" : "data-failed", "");
+        requestAnimationFrame(function () {
+          statusEl.textContent = message;
+        });
+        copyTimers.set(
+          button,
+          setTimeout(function () {
+            button.removeAttribute("data-copied");
+            button.removeAttribute("data-failed");
+            statusEl.textContent = "";
+          }, 2500)
+        );
+      }
+
+      function copyMarkdown(button, storyId) {
+        var text = storyId && markdownMap[storyId] ? markdownMap[storyId] : "";
+        if (!text) {
+          reportCopy(button, false);
+          return;
+        }
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(
+            function () {
+              reportCopy(button, true);
+            },
+            function () {
+              reportCopy(button, legacyCopy(text));
+            }
+          );
+          return;
+        }
+        reportCopy(button, legacyCopy(text));
+      }
+
+      document.addEventListener("click", function (event) {
+        if (event.defaultPrevented) return;
+        var btn = event.target.closest('[data-action="copy-markdown"]');
+        if (!btn) return;
+        var sid = btn.getAttribute("data-story-id") || "";
+        copyMarkdown(btn, sid);
+      });
+
+      function setClosedState(isClosed, persist) {
+        if (completeBtn) completeBtn.hidden = isClosed;
+        if (donePanel) donePanel.hidden = !isClosed;
+        if (isClosed) {
+          var cards = document.querySelectorAll(".topic-card");
+          for (var k = 0; k < cards.length; k++) {
+            cards[k].open = false;
+          }
+          var morePanel = document.getElementById("more-stories-panel");
+          if (morePanel) {
+            morePanel.open = false;
+          }
+          syncToggleAllState();
+        }
+        if (persist && storageKey) {
+          try {
+            if (isClosed) {
+              localStorage.setItem(storageKey, "1");
+            } else {
+              localStorage.removeItem(storageKey);
+            }
+          } catch (e) {}
+        }
+      }
+
+      if (storageKey) {
+        try {
+          if (localStorage.getItem(storageKey) === "1") {
+            setClosedState(true, false);
+          }
+        } catch (e) {}
+      }
+
+      if (completeBtn) {
+        completeBtn.addEventListener("click", function () {
+          setClosedState(true, true);
+        });
+      }
+
+      if (undoBtn) {
+        undoBtn.addEventListener("click", function () {
+          setClosedState(false, true);
+        });
+      }
+
+      /* Content muting filter (B3) */
+      var MUTE_STORAGE_KEY = "wd_muted_keywords";
+      var muteForm = document.getElementById("mute-form");
+      var muteInput = document.getElementById("mute-keyword-input");
+      var muteChips = document.getElementById("mute-chips");
+      var muteCount = document.getElementById("mute-count");
+      var muteStatus = document.getElementById("mute-status");
+      var muteUndoBtn = document.getElementById("mute-undo-btn");
+      var previousMutedKeywords = null;
+      var revealedMutedStories = {};
+
+      function loadMutedKeywords() {
+        try {
+          var raw = localStorage.getItem(MUTE_STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          var clean = [];
+          for (var m = 0; m < parsed.length; m++) {
+            if (typeof parsed[m] === "string") {
+              var kw = parsed[m].trim().toLowerCase();
+              if (kw && clean.indexOf(kw) === -1) clean.push(kw);
+            }
+          }
+          return clean;
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveMutedKeywords(keywords) {
+        try {
+          localStorage.setItem(MUTE_STORAGE_KEY, JSON.stringify(keywords));
+        } catch (e) {}
+      }
+
+      function renderMuteChips(keywords) {
+        if (!muteChips) return;
+        muteChips.innerHTML = "";
+        for (var m = 0; m < keywords.length; m++) {
+          (function (kw) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "mute-chip";
+            btn.setAttribute("data-mute-remove", kw);
+            btn.setAttribute("aria-label", "Usuń wyciszone słowo: " + kw);
+            btn.textContent = kw + " ×";
+            btn.addEventListener("click", function () {
+              var current = loadMutedKeywords();
+              previousMutedKeywords = current.slice();
+              var next = current.filter(function (item) { return item !== kw; });
+              applyMuteFilter(next, true);
+              if (muteStatus) muteStatus.textContent = "Usunięto filtr: " + kw;
+              if (muteUndoBtn) muteUndoBtn.hidden = false;
+            });
+            muteChips.appendChild(btn);
+          })(keywords[m]);
+        }
+        if (muteCount) {
+          muteCount.textContent = keywords.length ? "(" + keywords.length + ")" : "";
+        }
+      }
+
+      function applyMuteFilter(keywords, persist) {
+        if (persist) saveMutedKeywords(keywords);
+        renderMuteChips(keywords);
+
+        var stories = document.querySelectorAll(".story");
+        for (var s = 0; s < stories.length; s++) {
+          var article = stories[s];
+          var sid = article.getAttribute("data-story-id") || article.id;
+          var body = article.querySelector(".story-body");
+          var shield = article.querySelector(".story-mute-shield");
+          var matchSpan = article.querySelector(".mute-match-word");
+          if (!body || !shield) continue;
+
+          var haystack = (body.textContent || "").toLowerCase();
+          var matched = "";
+          for (var k = 0; k < keywords.length; k++) {
+            if (keywords[k] && haystack.indexOf(keywords[k]) !== -1) {
+              matched = keywords[k];
+              break;
+            }
+          }
+
+          if (matched && !revealedMutedStories[sid]) {
+            article.setAttribute("data-muted", "true");
+            shield.hidden = false;
+            if (matchSpan) matchSpan.textContent = matched;
+          } else {
+            article.removeAttribute("data-muted");
+            shield.hidden = true;
+          }
+        }
+      }
+
+      var revealButtons = document.querySelectorAll('[data-action="reveal-muted"]');
+      for (var rv = 0; rv < revealButtons.length; rv++) {
+        revealButtons[rv].addEventListener("click", function () {
+          var sid = this.getAttribute("data-story-id");
+          if (sid) {
+            revealedMutedStories[sid] = true;
+            applyMuteFilter(loadMutedKeywords(), false);
+          }
+        });
+      }
+
+      if (muteForm && muteInput) {
+        muteForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var rawVal = muteInput.value.trim().toLowerCase();
+          if (!rawVal) return;
+          var parts = rawVal.split(",");
+          var current = loadMutedKeywords();
+          var next = current.slice();
+          var added = [];
+          for (var p = 0; p < parts.length; p++) {
+            var kw = parts[p].trim();
+            if (kw && next.indexOf(kw) === -1) {
+              next.push(kw);
+              added.push(kw);
+            }
+          }
+          muteInput.value = "";
+          if (!added.length) {
+            if (muteStatus) muteStatus.textContent = "To słowo jest już na liście.";
+            return;
+          }
+          previousMutedKeywords = current.slice();
+          applyMuteFilter(next, true);
+          if (muteStatus) muteStatus.textContent = "Wyciszono: " + added.join(", ");
+          if (muteUndoBtn) muteUndoBtn.hidden = false;
+        });
+      }
+
+      if (muteUndoBtn) {
+        muteUndoBtn.addEventListener("click", function () {
+          if (previousMutedKeywords === null) return;
+          var restored = previousMutedKeywords.slice();
+          previousMutedKeywords = null;
+          applyMuteFilter(restored, true);
+          muteUndoBtn.hidden = true;
+          if (muteStatus) muteStatus.textContent = "Przywrócono poprzednią listę filtrów.";
+        });
+      }
+
+      applyMuteFilter(loadMutedKeywords(), false);
+
+      /* Keyboard navigation (B4) */
+      var activeStoryIndex = -1;
+      var prefersReducedMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function isStoryInsideClosedDetails(el) {
+        return Boolean(el && typeof el.closest === "function" && el.closest("details:not([open])"));
+      }
+
+      function getAllStories() {
+        var nodes = document.querySelectorAll(".story");
+        var visible = [];
+        for (var i = 0; i < nodes.length; i++) {
+          if (!isStoryInsideClosedDetails(nodes[i])) {
+            visible.push(nodes[i]);
+          }
+        }
+        return visible;
+      }
+
+      var moreStoriesPanel = document.getElementById("more-stories-panel");
+      if (moreStoriesPanel) {
+        moreStoriesPanel.addEventListener("toggle", function () {
+          if (!moreStoriesPanel.open) {
+            var activeEls = moreStoriesPanel.querySelectorAll('.story[data-active="true"]');
+            for (var a = 0; a < activeEls.length; a++) {
+              activeEls[a].removeAttribute("data-active");
+            }
+            if (activeEls.length) {
+              activeStoryIndex = -1;
+            }
+          }
+        });
+      }
+
+      function setActiveStory(index) {
+        var stories = getAllStories();
+        if (!stories.length) return;
+        var clamped = Math.max(0, Math.min(stories.length - 1, index));
+        for (var i = 0; i < stories.length; i++) {
+          if (i === clamped) {
+            stories[i].setAttribute("data-active", "true");
+          } else {
+            stories[i].removeAttribute("data-active");
+          }
+        }
+        activeStoryIndex = clamped;
+        if (typeof stories[clamped].scrollIntoView === "function") {
+          stories[clamped].scrollIntoView({
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+            block: "center"
+          });
+        }
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.isComposing) return;
+        var target = event.target;
+        if (target && target.tagName) {
+          var tag = target.tagName.toUpperCase();
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable) {
+            return;
+          }
+        }
+
+        var stories = getAllStories();
+        if (!stories.length) return;
+        var key = event.key;
+
+        if (key === "j" || key === "J") {
+          event.preventDefault();
+          setActiveStory(activeStoryIndex < 0 ? 0 : activeStoryIndex + 1);
+          return;
+        }
+        if (key === "k" || key === "K") {
+          event.preventDefault();
+          setActiveStory(activeStoryIndex < 0 ? 0 : activeStoryIndex - 1);
+          return;
+        }
+        if (key === "r" || key === "R") {
+          if (activeStoryIndex < 0 || !stories[activeStoryIndex]) return;
+          event.preventDefault();
+          var activeEl = stories[activeStoryIndex];
+          var sid = activeEl.getAttribute("data-story-id") || activeEl.id;
+          var isRead = activeEl.getAttribute("data-read") === "true";
+          setStoryRead(sid, !isRead, true);
+          return;
+        }
+        if (key === "Enter") {
+          if (activeStoryIndex < 0 || !stories[activeStoryIndex]) return;
+          if (target && typeof target.closest === "function" && target.closest("a, button, summary, input, select, textarea")) {
+            return;
+          }
+          event.preventDefault();
+          var currentStory = stories[activeStoryIndex];
+          if (currentStory.getAttribute("data-muted") === "true") {
+            var currentId = currentStory.getAttribute("data-story-id") || currentStory.id;
+            revealedMutedStories[currentId] = true;
+            applyMuteFilter(loadMutedKeywords(), false);
+            return;
+          }
+          var details = currentStory.querySelector(".topic-card");
+          if (details) {
+            details.open = !details.open;
+            syncToggleAllState();
+          }
+        }
+      });
+
+      /* Audio briefing via Web Speech API (B5) */
+      var audioBar = document.getElementById("audio-bar");
+      var speechSupported =
+        "speechSynthesis" in window &&
+        window.speechSynthesis &&
+        typeof window.SpeechSynthesisUtterance === "function";
+
+      if (audioBar && speechSupported) {
+        audioBar.hidden = false;
+        var synth = window.speechSynthesis;
+        var playBtn = audioBar.querySelector('[data-action="audio-play"]');
+        var pauseBtn = audioBar.querySelector('[data-action="audio-pause"]');
+        var stopBtn = audioBar.querySelector('[data-action="audio-stop"]');
+        var rateSelect = document.getElementById("audio-rate");
+        var audioStatus = document.getElementById("audio-status");
+        var speechQueue = [];
+        var speechIndex = 0;
+        var isPaused = false;
+        var isPlaying = false;
+
+        function setAudioStatus(text) {
+          if (audioStatus) audioStatus.textContent = text;
+        }
+
+        function buildSpeechQueue() {
+          var queue = [];
+          var stories = document.querySelectorAll(".story");
+          for (var i = 0; i < stories.length; i++) {
+            var article = stories[i];
+            if (article.getAttribute("data-muted") === "true") continue;
+            if (isStoryInsideClosedDetails(article)) continue;
+            var headlineEl = article.querySelector(".story-headline");
+            var whatsNewEl = article.querySelector(".story-whats-new");
+            var leadEl = article.querySelector(".story-lead");
+            var parts = [];
+            if (headlineEl && headlineEl.textContent) parts.push(headlineEl.textContent.trim());
+            if (whatsNewEl && whatsNewEl.textContent) parts.push(whatsNewEl.textContent.trim());
+            if (leadEl && leadEl.textContent) parts.push(leadEl.textContent.trim());
+            if (parts.length) {
+              queue.push(parts.join(". "));
+            }
+          }
+          return queue;
+        }
+
+        function resetAudioState(message) {
+          isPlaying = false;
+          isPaused = false;
+          speechQueue = [];
+          speechIndex = 0;
+          if (pauseBtn) pauseBtn.setAttribute("aria-pressed", "false");
+          setAudioStatus(message || "");
+        }
+
+        function speakNext() {
+          if (!isPlaying) return;
+          if (speechIndex >= speechQueue.length) {
+            resetAudioState("Zakończono odsłuch.");
+            return;
+          }
+          var utter = new window.SpeechSynthesisUtterance(speechQueue[speechIndex]);
+          utter.lang = "pl-PL";
+          var parsedRate = rateSelect ? parseFloat(rateSelect.value) : 1.0;
+          utter.rate = isNaN(parsedRate) ? 1.0 : parsedRate;
+          setAudioStatus("Czytanie wątku " + (speechIndex + 1) + " z " + speechQueue.length);
+          utter.onend = function () {
+            if (!isPlaying || isPaused) return;
+            speechIndex += 1;
+            speakNext();
+          };
+          utter.onerror = function () {
+            resetAudioState("Nie udało się odtworzyć dźwięku.");
+          };
+          synth.speak(utter);
+        }
+
+        if (playBtn) {
+          playBtn.addEventListener("click", function () {
+            if (isPaused) {
+              synth.resume();
+              isPaused = false;
+              if (pauseBtn) pauseBtn.setAttribute("aria-pressed", "false");
+              setAudioStatus("Czytanie wątku " + (speechIndex + 1) + " z " + speechQueue.length);
+              return;
+            }
+            synth.cancel();
+            speechQueue = buildSpeechQueue();
+            if (!speechQueue.length) {
+              resetAudioState("Brak widocznych wątków do odsłuchu.");
+              return;
+            }
+            speechIndex = 0;
+            isPlaying = true;
+            isPaused = false;
+            if (pauseBtn) pauseBtn.setAttribute("aria-pressed", "false");
+            speakNext();
+          });
+        }
+
+        if (pauseBtn) {
+          pauseBtn.addEventListener("click", function () {
+            if (!isPlaying) return;
+            if (!isPaused) {
+              synth.pause();
+              isPaused = true;
+              pauseBtn.setAttribute("aria-pressed", "true");
+              setAudioStatus("Wstrzymano.");
+            } else {
+              synth.resume();
+              isPaused = false;
+              pauseBtn.setAttribute("aria-pressed", "false");
+              setAudioStatus("Czytanie wątku " + (speechIndex + 1) + " z " + speechQueue.length);
+            }
+          });
+        }
+
+        if (stopBtn) {
+          stopBtn.addEventListener("click", function () {
+            synth.cancel();
+            resetAudioState("Zatrzymano.");
+          });
+        }
+
+        window.addEventListener("beforeunload", function () {
+          try {
+            synth.cancel();
+          } catch (e) {}
+        });
+      }
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      }
+    })();
+  </script>
+</body>
+</html>
