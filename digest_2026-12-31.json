@@ -1,0 +1,658 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-31T13:23:44.595853Z",
+  "window_hours": 24,
+  "stage1_model": "gemini-3.5-flash-lite",
+  "stage2_model": "gemini-3.5-flash-lite",
+  "input_article_count": 97,
+  "selected_cluster_count": 30,
+  "is_valid": false,
+  "issues": [
+    {
+      "severity": "error",
+      "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE",
+      "message": "Wątek 2: źródło https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.",
+      "topic_index": 2
+    },
+    {
+      "severity": "error",
+      "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE",
+      "message": "Wątek 4: źródło https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.",
+      "topic_index": 4
+    },
+    {
+      "severity": "error",
+      "code": "LEFT_PERSPECTIVE_MUST_BE_NULL",
+      "message": "Wątek 4: brak poprawnych źródeł PERSPEKTYWA — nadpisano left_perspective na null.",
+      "topic_index": 4
+    }
+  ],
+  "feed_statuses": [
+    {
+      "id": "bbc_world",
+      "name": "BBC News (World)",
+      "role": "FAKT",
+      "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "http_status": 200,
+      "total_entries": 33,
+      "last_24h": 23,
+      "avg_chars": 111,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "dw_world",
+      "name": "Deutsche Welle (DW)",
+      "role": "FAKT",
+      "rss_url": "https://rss.dw.com/xml/rss-en-world",
+      "http_status": 200,
+      "total_entries": 11,
+      "last_24h": 5,
+      "avg_chars": 192,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "osw",
+      "name": "Ośrodek Studiów Wschodnich (OSW)",
+      "role": "FAKT",
+      "rss_url": "https://www.osw.waw.pl/rss.xml",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 0,
+      "avg_chars": 346,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "demagog",
+      "name": "Demagog",
+      "role": "FAKT",
+      "rss_url": "https://demagog.org.pl/feed/",
+      "http_status": 200,
+      "total_entries": 30,
+      "last_24h": 1,
+      "avg_chars": 4696,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "krytyka_polityczna",
+      "name": "Krytyka Polityczna",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://krytykapolityczna.pl/feed/",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 9,
+      "avg_chars": 306,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "oko_press",
+      "name": "OKO.press",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://oko.press/feed",
+      "http_status": 200,
+      "total_entries": 113,
+      "last_24h": 19,
+      "avg_chars": 342,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "guardian_world",
+      "name": "The Guardian (World)",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://www.theguardian.com/world/rss",
+      "http_status": 200,
+      "total_entries": 45,
+      "last_24h": 35,
+      "avg_chars": 607,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "jacobin",
+      "name": "Jacobin",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://jacobin.com/feed",
+      "http_status": 200,
+      "total_entries": 20,
+      "last_24h": 5,
+      "avg_chars": 11417,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    }
+  ],
+  "digest": {
+    "topics": [
+      {
+        "topic_headline_pl": "Międzynarodowe echa amerykańskiego ataku na Kubę i spór o dowody",
+        "summary_pl": "Stany Zjednoczone przeprowadziły ataki z powietrza na stocznię w Hawanie, co wywołało kryzys dyplomatyczny oraz sprzeciw na forum Rady Bezpieczeństwa ONZ. Prezydent Donald Trump uzasadniał operację rzekomym zagrożeniem ze strony tajnego programu zbrojeniowego Kuby, czemu władze w Hawanie oraz ustalenia wywiadowcze i niezależni eksperci zaprzeczają. Prezydent Miguel Díaz-Canel zapowiedział, że Kuba nie ugnie się przed presją USA, podczas gdy społeczność międzynarodowa apeluje o konstruktywny dialog.",
+        "context_pl": "Napięcia wokół Kuby narastają w cieniu trwających konfliktów międzynarodowych, a amerykańska interwencja spotkała się z potępieniem ze strony tradycyjnych sojuszników Hawany, takich jak Rosja i Chiny, oraz krytyką części państw zachodnich.",
+        "facts": [
+          {
+            "text": "Źródła w amerykańskich agencjach wywiadu wskazują, że brak jest dowodów potwierdzających istnienie tajnego kubańskiego programu rozwoju dronów i rakiet mogących zagrozić USA.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/ustalenia-reutersa-podwazaja-wersje-trumpa-o-pociskach-na-kubie",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Sekretarz generalny ONZ António Guterres oraz przedstawiciele państw takich jak Niemcy zakwestionowali legalność i zgodność amerykańskich nalotów z prawem międzynarodowym.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Prezydent Kuby Miguel Díaz-Canel oświadczył, że atak dotknął obiektów produkujących artykuły cywilne, takie jak naczynia kuchenne, i odrzucił amerykańskie oskarżenia.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Komentatorzy lewicowi oraz niezależne analizy zwracają uwagę, że unilateralne działania administracji USA i eskalacja militarna uderzają przede wszystkim w zmęczoną kryzysem i ubóstwem ludność cywilną Kuby, a także pogłębiają międzynarodową izolację Waszyngtonu.",
+            "source_url": "https://jacobin.com/2026/12/2026-socialist-left-elections-trumpism",
+            "source_name": "Jacobin"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "Cuba will not kneel before the empire",
+            "source_url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "Przeprowadzenie przez amerykańskie myśliwce F-35 ataków z powietrza na obiekty w porcie w Hawanie.",
+          "Zwołanie nadzwyczajnego posiedzenia Rady Bezpieczeństwa ONZ, na którym potępiono działania USA.",
+          "Odrzucenie przez prezydenta Miguela Díaza-Canela amerykańskich oskarżeń i zerwanie relacji przez Hawanę."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Ustalenia wywiadowcze oraz analizy niezależnych ekspertów podważyły oficjalną wersję Waszyngtonu o istnieniu zagrożenia rakietowego ze strony Kuby.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Napięcia na linii USA-Iran i groźba militarnej konfrontacji",
+        "summary_pl": "Administracja USA rozważa przeprowadzenie nowych uderzeń militarnych na Iran w celu zmuszenia Teheranu do powrotu do stołu negocjacyjnego. Minister spraw zagranicznych Iranu Abbas Araghchi oświadczył, że siły zbrojne są w pełnej gotowości bojowej, a doniesienia o planowanym ataku spowodowały ponad 6-procentowy wzrost cen ropy naftowej.",
+        "context_pl": "Eskalacja napięć następuje w sytuacji załamania się wcześniejszych porozumień mających na celu zakończenie konfliktu i ponowne otwarcie Cieśniny Ormuz dla żeglugi handlowej.",
+        "facts": [
+          {
+            "text": "Prezydent Donald Trump spotkał się z doradcami ds. bezpieczeństwa narodowego w swojej rezydencji Mar-a-Lago, aby omówić potencjalne nowe uderzenia na Iran.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Globalna ropa Brent zdrożała o ponad 6 procent, osiągając poziom 89,46 dolarów za baryłkę.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Iran odrzucił wcześniejsze propozycje podjęcia bezpośrednich rozmów ze względu na brak zniesienia amerykańskiej blokady morskiej oraz sankcji gospodarczych.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Komentatorzy zwracają uwagę na długofalowe, ponad pięćdziesięcioletnie podłoże amerykańsko-irańskich napięć, w których kluczową rolę odgrywają interesy wokół surowców energetycznych.",
+            "source_url": "https://www.theguardian.com/world/2026/dec/31/trump-iran-us-president-timeline",
+            "source_name": "The Guardian (World)"
+          },
+          {
+            "text": "Wskazuje się, że ewentualna kolejna eskalacja militarna grozi pogłębieniem kryzysu humanitarnego w całym regionie Bliskiego Wschodu.",
+            "source_url": "https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "Our powerful armed forces are locked and loaded to confront any new aggression.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "The president is weighing whether to launch new strikes in order to try and get the Iranians back to the negotiating table.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "W czerwcu USA i Iran osiągnęły wstępne porozumienie pokojowe, które wkrótce potem załamało się w wyniku wznowienia ataków na statki handlowe i blokady morskiej.",
+          "W środę prezydent USA spotkał się z doradcami wojskowymi, aby omówić możliwość przeprowadzenia nowych uderzeń na Iran.",
+          "W czwartek irański minister spraw zagranicznych ogłosił pełną gotowość bojową sił zbrojnych w odpowiedzi na doniesienia o planowanej operacji."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Wymiana jeńców wojennych i sytuacja humanitarna w Ukrainie",
+        "summary_pl": "Rosja i Ukraina przeprowadziły wymianę setek jeńców wojennych na granicy z Białorusią w ramach trwających 48-godzinnych rozejmów świątecznych. Mimo krótkich przerw w walkach sytuacja energetyczna w Ukrainie pozostaje bardzo trudna, a miliony mieszkańców zmagają się z przerwami w dostawach prądu.",
+        "context_pl": "Konflikt zbliża się do piątej rocznicy rosyjskiej inwazji pełnowymiarowej, a międzynarodowe rozmowy pokojowe z udziałem Stanów Zjednoczonych nie przynoszą trwałego rozwiązania.",
+        "facts": [
+          {
+            "text": "Kolejnych 700 jeńców wojennych zostało zwolnionych w ramach największej wymiany między Rosją a Ukrainą.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Wymiana jeńców odbyła się na przejściu granicznym w Nowej Hucie pomiędzy Białorusią a Ukrainą.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/wielka-wymiana-jencow-pomiedzy-rosja-a-ukraina",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Noworoczny rozejm wszedł w życie o godzinie 23:00 czasu lokalnego w środę i zaplanowano go do wieczora 1 stycznia.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Eksperci zwracają uwagę, że nowa fala rosyjskich dronów atakujących Ukrainę jest napędzana silnikami i technologiami podwójnego zastosowania sprowadzanymi z Chin.",
+            "source_url": "https://www.theguardian.com/world/2026/dec/31/russia-drones-engines-made-china-ukraine",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "Dzisiaj odbył się trzeci etap dużej wymiany jeńców; do domu wraca 350 Ukraińców",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/wielka-wymiana-jencow-pomiedzy-rosja-a-ukraina",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "We were in peace for Christmas, but as soon as the ceasefire finished, they started the bombing again.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "Wprowadzenie pierwszego 48-godzinnego rozejmu świątecznego w dniach 24-25 grudnia.",
+          "Przeprowadzenie wymiany 1400 jeńców wojennych w ciągu dwóch dni na granicy białorusko-ukraińskiej na przełomie roku.",
+          "Zakończenie noworocznego rozejmu 1 stycznia i zapowiedź trzeciego truni na obchody prawosławnego Bożego Narodzenia."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Wprowadzono kolejną turę rozejmów świątecznych oraz sfinalizowano wymianę setek jeńców wojennych.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Zakaz sprzedaży chińskich samochodów na rynku w USA do 2042 roku",
+        "summary_pl": "Prezydent USA Donald Trump podpisał ustawę Connected Vehicle Security Act, która zakazuje sprzedaży chińskich samochodów oraz powiązanych technologii w Stanach Zjednoczonych co najmniej do 2042 roku. Decyzja ta, poparta przez Demokratów i Republikanów, ma na celu ochronę krajowego rynku motoryzacyjnego oraz zażegnanie obaw dotyczących bezpieczeństwa narodowego. Rząd w Pekinie ostro skrytykował te działania jako protekcjonistyczne i naruszające zasady gospodarki rynkowej.",
+        "context_pl": "Ustawa wpisuje się w szerszą politykę celną i handlową administracji USA, mającą na celu ograniczenie dominacji chińskich technologii oraz wspieranie krajowej produkcji, co wywołuje napięcia dyplomatyczne między dwoma największymi gospodarkami świata.",
+        "facts": [
+          {
+            "text": "Prezydent Donald Trump podpisał ustawę zakazującą sprzedaży chińskich samochodów w USA do co najmniej 2042 roku.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Przepisy znane jako Connected Vehicle Security Act zakazują importu, produkcji oraz sprzedaży pojazdów oraz technologii z Chin, a zakaz dotyczący ciężarówek i autobusów przedłużono do 2032 roku.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "W tym samym dniu Donald Trump podpisał proklamację nakładającą od 1 stycznia taryfy na import miedzi w wysokości 15%, które rok później wzrosną do 30%.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Krytycy i obserwatorzy rynku wskazują, że restrykcje mają chronić amerykański sektor motoryzacyjny przed napływem tańszych pojazdów elektrycznych, przy jednoczesnym uzasadnianiu decyzji kwestiami bezpieczeństwa narodowego i miejsc pracy.",
+            "source_url": "https://www.theguardian.com/world/2026/dec/31/us-bans-chinese-car-sales-until-at-least-2042-trump-signs-bill",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "Chiny wyrażają silne niezadowolenie i zdecydowanie sprzeciwiają się tym protekcjonistycznym środkom... Chiny będą zdecydowanie bronić swoich praw i interesów.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "17 grudnia amerykański Kongres przyjął ustawę Connected Vehicle Security Act popieraną przez obie partie.",
+          "W środę Donald Trump podpisał ustawę zakazującą sprzedaży chińskich aut oraz proklamację o taryfach na miedź.",
+          "W czwartek chińskie Ministerstwo Spraw Zagranicznych potępiło amerykańskie sankcje jako protekcjonistyczne."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Tragiczna lawina w Kaszmirze",
+        "summary_pl": "Potężna lawina śnieżna nawiedziła odległą dolinę w kontrolowanym przez Indie Kaszmirze, grzebiąc domy w miejscowości Gund Gul Sheikh. W wyniku katastrofy zginęło co najmniej 28 osób, a około 60 uznaje się za zaginione.",
+        "context_pl": "Tragedia nastąpiła w regionie zmagającym się z najsilniejszymi opadami śniegu od dziesięcioleci, które wcześniej przez tydzień odcinały wieś od świata i utrudniały akcję ratunkową.",
+        "facts": [
+          {
+            "text": "Ratownicy odnalezęli dotychczas 28 ciał ofiar śmiertelnych lawiny w wiosce Gund Gul Sheikh.",
+            "source_url": "https://www.theguardian.com/world/2026/dec/31/people-dead-in-kashmir-avalanche-gg-sheikh-heaviest-snowfall-in-decades",
+            "source_name": "The Guardian (World)"
+          },
+          {
+            "text": "Około 60 osób uznaje się za zaginione po tym, jak lawina pogrzebała domy w odległej himalajskiej dolinie Gurez.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Premier Narendra Modi zapowiedział pomoc finansową dla rodzin poszkodowanych przez katastrofę.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": null,
+        "quotes": [
+          {
+            "text": "Terrible news coming in from Gurez",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "The entire village has come under an avalanche - there is no information if anyone is alive",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "Wioska Gund Gul Sheikh została odcięta od świata przez trwające od tygodnia obfite opady śniegu.",
+          "Potężna lawina uderzyła w zabudowania w dolinie Gurez, grzebiąc domy i mieszkańców.",
+          "Służby ratunkowe dotarły na miejsce i rozpoczęły poszukiwania ocalałych oraz wydobywanie ciał."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      }
+    ],
+    "secondary_topics": [
+      {
+        "topic_headline_pl": "Katastrofa autokaru turystycznego w Turcji",
+        "summary_pl": "Wypadek pojazdu zmierzającego na obchody Nowego Roku w Turcji spowodował śmierć 23 osób i liczne obrażenia u pasażerów.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cxg55q0zp831o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/food/2026/dec/31/turkey-bus-crash-tourists-killed",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Śledztwo w sprawie rancho Jeffreya Epsteina w Nowym Meksyku",
+        "summary_pl": "Raport stanowej komisji ujawnia nowe zaniedbania organów ścigania oraz zarzuty dotyczące handlu ludźmi i nadużyć.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/c39ww88kpjpro?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/31/epstein-allegedly-trafficked-woman-from-uk-to-new-mexico-ranch-report-says",
+            "role": "PERSPEKTYWA"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/30/jeffrey-epstein-report-new-mexico-ranch",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Ogromna kara dla właściciela Snapchata za naruszenie bezpieczeństwa dzieci",
+        "summary_pl": "Ugoda w USA wymusza na platformie społecznościowej wprowadzenie nowych rygorystycznych limitów czasu ekranowego dla nastolatków.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Atak hakerski na australijski supermarket Woolworths",
+        "summary_pl": "Incydent cyberbezpieczeństwa ujawnia podatność gigantów handlowych na ataki i generuje ogromne straty finansowe.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Skandal z udziałem szefa działu AI w Meta w wyciekłym nagraniu",
+        "summary_pl": "Krytyka ludzkiej inteligencji i użycie obraźliwego języka przez wysokiej rangą menedżera AI wywołują publiczną debatę.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Ekstremalne zjawiska pogodowe w Kalifornii i odwołanie Parady Róż",
+        "summary_pl": "Bezprecedensowe ulewy i burze zmusiły organizatorów do przełożenia słynnej noworocznej parady po raz pierwszy w jej wieloletniej historii.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Manipulacje informacyjne wokół rosnących cen energii",
+        "summary_pl": "Analiza popularnych w mediach społecznościowych fałszywych grafik i mechanizmów kryzysu energetycznego w Polsce.",
+        "sources": [
+          {
+            "source_name": "Demagog",
+            "source_url": "https://demagog.org.pl/fake_news/energia-drozeje-ale-dlaczego-zmanipulowane-dane-na-grafice/",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Krytyka stanowiska wobec pomocy dla Ukrainy",
+        "summary_pl": "Refleksja publicystyczna nad europejską solidarnością oraz konsekwencjami politycznymi braku wsparcia dla walczącej Ukrainy.",
+        "sources": [
+          {
+            "source_name": "Krytyka Polityczna",
+            "source_url": "https://krytykapolityczna.pl/swiat/rownie-niebezpieczni-co-rosyjscy-agresorzy/",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Zaostrzanie prawa antyaborcyjnego w Rosji",
+        "summary_pl": "Działania państwa, szpitali i Cerkwi mające na celu ograniczenie dostępu do aborcji w kontekście polityki demograficznej.",
+        "sources": [
+          {
+            "source_name": "Krytyka Polityczna",
+            "source_url": "https://krytykapolityczna.pl/swiat/aborcja-w-rosji-ograniczenia/",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Chaos w polskim prawie narkotykowym",
+        "summary_pl": "Analiza arbitralności decyzji sądów i organów ścigania w sprawach o posiadanie niewielkich ilości narkotyków w Polsce.",
+        "sources": [
+          {
+            "source_name": "Krytyka Polityczna",
+            "source_url": "https://krytykapolityczna.pl/kraj/art-62a-posiadanie-narkotykow-umorzenie-sprawy/",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kontrowersje wokół weta prezydenta do ustawy o platformach cyfrowych",
+        "summary_pl": "Ocena skutków decyzji o zawetowaniu przepisów ograniczających samowolę wielkich korporacji technologicznych w sieci.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/to-wolna-amerykanka-weto-nawrockiego-na-reke-oligarchom-usa",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Spór prawny o status prezes Sądu Najwyższego",
+        "summary_pl": "Wniosek Rzecznika Praw Obywatelskich do Trybunału Konstytucyjnego dotyczący legalności powołania Małgorzaty Manowskiej.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/rpo-podwaza-legalnosc-neosedzi-sn-manowskiej-chce-by-jej-status-ocenil-trybunal-konstytucyjny",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Debata nad zakazem fajerwerków w Polsce",
+        "summary_pl": "Problem hałasu podczas sylwestra powraca w kontekście utknąwszy w parlamencie projektów ustaw zakazujących pirotechniki.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/kolejny-sylwester-z-hukiem-petard-zakaz-fajerwerkow-utknal-w-sejmowej-zamrazarce",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Umorzenie śledztwa w sprawie parafialnych farm fotowoltaicznych",
+        "summary_pl": "Prokuratura zakończyła postępowanie dotyczące kontrowersyjnych dotacji unijnych dla spółek powiązanych z kościołem.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/parafialne-farmy-fotowoltaiczne-i-40-mln-zl-dotacji-sledztwo-umorzone",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rosyjski dyrygent i bojkot transmisji Koncertu Noworocznego",
+        "summary_pl": "Decyzja o zaangażowaniu Tugana Sochijewa do prowadzenia filharmoników wiedeńskich wywołała protesty ukraińskiej dyplomacji.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/wieden-pod-rosyjska-batuta-koncert-noworoczny",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kryzys polityczny i spadki poparcia dla ANC w RPA",
+        "summary_pl": "Trwające od dekad rządy Afrykańskiego Kongresu Narodowego słabną z powodu korupcji i braku poprawy jakości życia obywateli.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/31/30-years-anc-domination-south-african-politics-fading",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Masowa ucieczka mniejszości arabskiej z Nigeru",
+        "summary_pl": "Decyzja o wydaleniu nomadów Mahamid z obaw o poparcie dla dżihadystów grozi pozbawieniem ich obywatelstwa.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/31/minority-arabs-flee-niger-ahead-of-expulsion-order",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wpływ zjawiska El Niño na globalny klimat i region Pacyfiku",
+        "summary_pl": "Rekordowe anomalie temperaturowe wywołują powodzie i susze, pogłębiając kryzys klimatyczny na świecie.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/environment/2026/dec/30/temperatures-rise-again-el-nino-wreaks-havoc-pacific",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Ataki Houthich na infrastrukturę w Arabii Saudyjskiej",
+        "summary_pl": "Sojusznicy Iranu w Jemenie przeprowadzili serię uderzeń na porty, lotniska i obiekty energetyczne w Królestwie.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/30/yemens-houthis-attack-saudi-ports-airport-and-power-station",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Skandal z oskarżeniami o rasizm w izraelskim futbolu",
+        "summary_pl": "Arabscy parlamentarzyści składają skargę do FIFA po incydentach z udziałem kibiców Beitaru Jerusalem.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/30/israel-beitar-jerusalem-chants-fifa-complaint",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Ograniczenia dla greckich ministrów w procesie ws. oprogramowania szpiegującego",
+        "summary_pl": "Decyzja rządu o uniemożliwieniu ministrom składania zeznań w aferze Predator wywołuje kontrowersje wokół praworządności.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/31/greece-cabinet-ministers-barred-trial-predator-spyware-surveillance",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Zabójstwo dziewczynki w Węgrzech i kwestia uprzedzeń na tle rasowym",
+        "summary_pl": "Zatrzymanie podejrzanego o mord na romskim dziecku wstrząsnęło lokalną społecznością i odbiło się echem w kraju.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2026/dec/31/hungarian-police-arrest-man-roma-girl-shot-killed",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Sąd odrzuca wniosek gigantów technologicznych ws. kalifornijskiego prawa",
+        "summary_pl": "Decizja sądu otwiera drogę do wdrożenia przepisów ograniczających uzależniające funkcje platform społecznościowych dla nieletnich.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/technology/2026/dec/30/california-social-media-law-meta-google-tiktok",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kryzys w niemieckim modelu współzarządzania w zakładach pracy",
+        "summary_pl": "Jednostronne wypowiedzenie umów zbiorowych przez Volkswagen oznacza poważny wstrząs dla relacji pracowniczych w Niemczech.",
+        "sources": [
+          {
+            "source_name": "Jacobin",
+            "source_url": "https://jacobin.com/2026/12/a-seat-without-power",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Klimatyczne przesiedlenia i kryzys powodziowy w Kenii",
+        "summary_pl": "Trwająca stagnacja i brak reakcji rządowych na powodzie w regionie jeziora Naivasha uderzają w najuboższych mieszkańców.",
+        "sources": [
+          {
+            "source_name": "Jacobin",
+            "source_url": "https://jacobin.com/2026/12/kihoto-kenya-floods-climate-displacement",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      }
+    ]
+  }
+}
