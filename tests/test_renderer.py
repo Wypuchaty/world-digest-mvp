@@ -1012,3 +1012,24 @@ def test_render_more_stories_section_audhd_and_newsletter() -> None:
     assert 'href="https://dw.test/rail"' in newsletter
     assert 'href="javascript:' not in newsletter
     assert "!" not in _extract_visible_body_text(newsletter)
+
+
+def test_mobile_typography_scale_present_in_digest_and_index(tmp_path: Path) -> None:
+    artifact = _sample_artifact()
+    digest_css = _extract_style_block(render_digest_html(artifact))
+    index_path = sync_archive_and_navigation(tmp_path)
+    index_css = _extract_style_block(index_path.read_text(encoding="utf-8"))
+
+    for css in (digest_css, index_css):
+        mobile_block = re.search(
+            r"@media\s*\(max-width:\s*899px\)\s*\{(.*?)\n\s*\}",
+            css,
+            flags=re.DOTALL,
+        )
+        assert mobile_block is not None, "Brak reguły mobilnej @media (max-width: 899px)."
+        block = mobile_block.group(1)
+        assert "--fs-h1: 2.125rem;" in block
+        assert "--fs-h2: 1.75rem;" in block
+        assert "--fs-body: 1.5rem;" in block
+        assert "--fs-meta: 1.375rem;" in block
+        assert "--fs-micro: 1.25rem;" in block
