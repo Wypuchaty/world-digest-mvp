@@ -1,0 +1,698 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2027-01-01T13:53:42.797287Z",
+  "window_hours": 24,
+  "stage1_model": "gemini-3.5-flash-lite",
+  "stage2_model": "gemini-3.5-flash-lite",
+  "input_article_count": 73,
+  "selected_cluster_count": 28,
+  "is_valid": false,
+  "issues": [
+    {
+      "severity": "error",
+      "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE",
+      "message": "Wątek 0: źródło https://www.dw.com/en/after-us-airstrikes-an-uneasy-calm-in-havana/a-80325266?maca=en-rss-en-world-4025-xml-mrss ma rolę FAKT, a nie PERSPEKTYWA.",
+      "topic_index": 0
+    },
+    {
+      "severity": "error",
+      "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE",
+      "message": "Wątek 2: źródło https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.",
+      "topic_index": 2
+    },
+    {
+      "severity": "error",
+      "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE",
+      "message": "Wątek 2: źródło https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.",
+      "topic_index": 2
+    },
+    {
+      "severity": "error",
+      "code": "LEFT_PERSPECTIVE_MUST_BE_NULL",
+      "message": "Wątek 2: brak poprawnych źródeł PERSPEKTYWA — nadpisano left_perspective na null.",
+      "topic_index": 2
+    },
+    {
+      "severity": "error",
+      "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE",
+      "message": "Wątek 3: źródło https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.",
+      "topic_index": 3
+    },
+    {
+      "severity": "error",
+      "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE",
+      "message": "Wątek 4: źródło https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.",
+      "topic_index": 4
+    },
+    {
+      "severity": "error",
+      "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE",
+      "message": "Wątek 4: źródło https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.",
+      "topic_index": 4
+    },
+    {
+      "severity": "error",
+      "code": "LEFT_PERSPECTIVE_MUST_BE_NULL",
+      "message": "Wątek 4: brak poprawnych źródeł PERSPEKTYWA — nadpisano left_perspective na null.",
+      "topic_index": 4
+    },
+    {
+      "severity": "warning",
+      "code": "MICROCOPY_ALL_CAPS",
+      "message": "Wątek 4: wykryto słowo ALL CAPS (CUSMA) w tekście (zasada AuDHD).",
+      "topic_index": 4
+    },
+    {
+      "severity": "warning",
+      "code": "MICROCOPY_ALL_CAPS",
+      "message": "Wątek dodatkowy 7: wykryto słowo ALL CAPS (LGBTQ) w tekście (zasada AuDHD).",
+      "topic_index": null
+    },
+    {
+      "severity": "warning",
+      "code": "MICROCOPY_ALL_CAPS",
+      "message": "Wątek dodatkowy 10: wykryto słowo ALL CAPS (COVID) w tekście (zasada AuDHD).",
+      "topic_index": null
+    }
+  ],
+  "feed_statuses": [
+    {
+      "id": "bbc_world",
+      "name": "BBC News (World)",
+      "role": "FAKT",
+      "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "http_status": 200,
+      "total_entries": 39,
+      "last_24h": 18,
+      "avg_chars": 110,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "dw_world",
+      "name": "Deutsche Welle (DW)",
+      "role": "FAKT",
+      "rss_url": "https://rss.dw.com/xml/rss-en-world",
+      "http_status": 200,
+      "total_entries": 12,
+      "last_24h": 5,
+      "avg_chars": 182,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "osw",
+      "name": "Ośrodek Studiów Wschodnich (OSW)",
+      "role": "FAKT",
+      "rss_url": "https://www.osw.waw.pl/rss.xml",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 0,
+      "avg_chars": 318,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "demagog",
+      "name": "Demagog",
+      "role": "FAKT",
+      "rss_url": "https://demagog.org.pl/feed/",
+      "http_status": 200,
+      "total_entries": 30,
+      "last_24h": 1,
+      "avg_chars": 4824,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "krytyka_polityczna",
+      "name": "Krytyka Polityczna",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://krytykapolityczna.pl/feed/",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 0,
+      "avg_chars": 306,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "oko_press",
+      "name": "OKO.press",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://oko.press/feed",
+      "http_status": 200,
+      "total_entries": 114,
+      "last_24h": 12,
+      "avg_chars": 339,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "guardian_world",
+      "name": "The Guardian (World)",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://www.theguardian.com/world/rss",
+      "http_status": 200,
+      "total_entries": 45,
+      "last_24h": 31,
+      "avg_chars": 580,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "jacobin",
+      "name": "Jacobin",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://jacobin.com/feed",
+      "http_status": 200,
+      "total_entries": 20,
+      "last_24h": 6,
+      "avg_chars": 14082,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    }
+  ],
+  "digest": {
+    "topics": [
+      {
+        "topic_headline_pl": "Napięcia dyplomatyczne i sytuacja na Kubie po amerykańskich uderzeniach",
+        "summary_pl": "Stany Zjednoczone przeprowadziły uderzenie militarne na stocznię marynarki wojennej w Hawanie, co wywołało kryzys dyplomatyczny i reakcje przywódców. Prezydent Donald Trump uzasadnił atak zagrożeniem ze strony dronów, podczas gdy władze w Hawanie oraz niezależni eksperti odrzucili te oskarżenia jako bezpodstawne.",
+        "context_pl": "Sześcio dekadowa wrogość między USA a Kubą uległa eskalacji po wprowadzeniu przez Waszyngton surowych sankcji gospodarczych i dążeniu do zmiany reżimu na wyspie.",
+        "facts": [
+          {
+            "text": "Były prezydent Kuby Raúl Castro w swoim noworocznym przesłaniu oświadczył, że kraj pokona wszelkie przeszkody po poniedziałkowym ataku.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Prezydent USA Donald Trump stwierdził, że administracja pracuje nad ewakuacją obywateli amerykańskich utknęłych na Kubie po wstrzymaniu lotów komercyjnych.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Rząd niemiecki uznał, że amerykański atak wojskowy nie został przeprowadzony zgodnie z prawem międzynarodowym.",
+            "source_url": "https://www.dw.com/en/after-us-airstrikes-an-uneasy-calm-in-havana/a-80325266?maca=en-rss-en-world-4025-xml-mrss",
+            "source_name": "Deutsche Welle (DW)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Krytycy zwracają uwagę, że powołanie się przez administrację USA na ustawę o kontroli komunistów z lat 50. w celu ścigania osób wspierających Kubę stanowi jawną niekonstytucyjność i naruszenie wolności słowa.",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-communist-law",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "It's not dangerous as long as we know about it. We have great defence. If we didn't know about it, it would have been dangerous. But we knew about it.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "It is illogical to assume that a small country like ours — whose economic capabilities are severely limited by the blockade — could have any intention of attacking the world's most powerful nation, both militarily and technologically",
+            "source_url": "https://www.dw.com/en/after-us-airstrikes-an-uneasy-calm-in-havana/a-80325266?maca=en-rss-en-world-4025-xml-mrss",
+            "source_name": "Deutsche Welle (DW)"
+          }
+        ],
+        "timeline": [
+          "Siły zbrojne USA przeprowadziły uderzenie z powietrza na stocznię marynarki wojennej w Hawanie.",
+          "Władze w Hawanie oraz prezydent Miguel Díaz-Canel potrząsnęły oskarżeniami USA i odrzuciły tezy o zagrożeniu dronowym.",
+          "Prezydent Donald Trump zapowiedział dalsze opcje oraz działania przeciwko wspierającym kubańskie władze."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Wprowadzono nowe wątki dotyczące politycznych reakcji wewnątrz USA na czele z wykorzystaniem antykomunistycznych ustaw oraz głosy mieszkańców i lokalnych dysydentów po atakach.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Eskalacja napięć wokół Iranu i wzrost cen ropy naftowej",
+        "summary_pl": "Prezydent USA Donald Trump odbył naradę ze swoim zespołem ds. bezpieczeństwa narodowego w sprawie potencjalnych uderzeń na Iran, jednak oświadczył, że na razie nie zapadły ostateczne decyzje. W odpowiedzi minister spraw zagranicznych Iranu Abbas Araghchi ostrzegł, że irańskie siły zbrojne są w pełnej gotowości do odparcia agresji. Doniesienia o możliwym konflikcie spowodowały wzrost światowych cen ropy Brent o ponad 6 procent do około 90 dolarów za baryłkę.",
+        "context_pl": "Napięcia między USA a Iranem utrzymują się pomimo wcześniejszych prób dyplomatycznego zakończenia konfliktu i sporadycznych starć w regionie Zatoki Perskiej.",
+        "facts": [
+          {
+            "text": "Prezydent USA Donald Trump oświadczył, że nie ma planów natychmiastowych uderzeń na Iran po doniesieniach o rozważaniu nowych operacji militarnych.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Minister spraw zagranicznych Iranu Abbas Araghchi oznajmił, że siły zbrojne kraju są przygotowane na każdą nową agresję.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Cena ropy Brent wzrosła w czwartek o ponad 6 procent do poziomu około 90 dolarów za baryłkę w reakcji na doniesienia o możliwych amerykańskich atakach w rejonie cieśniny Ormuz.",
+            "source_url": "https://www.theguardian.com/business/2026/dec/31/oil-price-donald-trump-weighing-up-fresh-strikes-iran",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Rynkowe spekulacje wokół planów militarnych Stanów Zjednoczonych doprowadziły do gwałtownego skoku cen ropy naftowej, co bezpośrednio uderza w globalną stabilizację ekonomiczną i koszty życia konsumentów.",
+            "source_url": "https://www.theguardian.com/business/2026/dec/31/oil-price-donald-trump-weighing-up-fresh-strikes-iran",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "Nothing imminent planned against Iran",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "We are ready for war, more ready than any time before",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "Prezydent Donald Trump spotkał się w środę z zespołem ds. bezpieczeństwa narodowego w celu omówienia sytuacji wokół Iranu.",
+          "W czwartek minister spraw zagranicznych Iranu Abbas Araghchi ostrzegł przed konsekwencjami ewentualnej agresji.",
+          "W czwartek po południu ceny ropy Brent wzrosły o ponad 6 procent w reakcji na doniesienia medialne."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Wzrosły obawy rynkowe przed nowymi starciami, co bezpośrednio przełożyło się na skok cen ropy naftowej do poziomu około 90 dolarów za baryłkę.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Trwający noworoczny rozejm w Ukrainie a bilans naruszeń i wymiana jeńców",
+        "summary_pl": "Mimo ogłoszonego noworocznego rozejmu ukraiński Sztab Generalny odnotował tysiące naruszeń zawieszenia broni ze strony Rosji oraz śmierć cywilów, w tym dziecka w Charkowie. Równocześnie w ramach amerykańskich negocjacji przeprowadzono największą dotychczas wymianę 700 jeńców wojennych.",
+        "context_pl": "Trwające przerwy w walkach przed zbliżającą się piątą rocznicą pełnoskalowej inwazji wywołują sceptycyzm wśród Ukraińców, z których większość nie wierzy w trwały pokój w wyniku obecnych negocjacji.",
+        "facts": [
+          {
+            "text": "Do poranka 1 stycznia ukraiński Sztab Generalny odnotował 5726 naruszeń rozejmu przez siły rosyjskie.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-zlamala-noworoczny-rozejm",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "W wyniku rosyjskich ataków podczas rozejmu zginęło co najmniej sześć osób, w tym 16-letni chłopiec w Charkowie.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "W ramach negocjacji prowadzonych przy udziale USA uwolniono kolejnych 700 jeńców wojennych.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": null,
+        "quotes": [
+          {
+            "text": "All he actually wants is to inflict pain on Ukraine and Ukrainians",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "We enter 2027 without illusions.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "W środę o godzinie 23:00 czasu lokalnego rozpoczął się drugi, 48-godzinny noworoczny rozejm.",
+          "W czwartek przeprowadzono wymianę 700 jeńców wojennych.",
+          "Do poranka 1 stycznia odnotowano tysiące naruszeń zawieszenia broni oraz ofiary śmiertelne wśród cywilów."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Wprowadzono kolejny 48-godzinny rozejm noworoczny połączony z wymianą 700 jeńców wojennych, któremu towarzyszą jednak tysiące naruszeń i ofiary cywilne.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Tragiczna lawina w Kaszmirze i trudna akcja ratunkowa",
+        "summary_pl": "Potężne opady śniegu doprowadziły do gigantycznej lawiny w dolinie Gurez w Kaszmirze, która zniszczyła wioskę Gund Gul Sheikh. W wyniku katastrofy zginęło co najmniej 65 osób, a akcja ratunkowa była opóźniona z powodu odcięcia łączności i zablokowanych dróg.",
+        "context_pl": "Region Kaszmiru zmaga się z najsilniejszymi od dziesięcioleci opadami śniegu oraz ekstremalnymi zjawiskami pogodowymi, które zdaniem ekspertów mogą być powiązane ze zmianami klimatycznymi.",
+        "facts": [
+          {
+            "text": "Lawina w indyjskiej części Kaszmiru uderzyła 27 grudnia, jednak z powodu braku łączności i zablokowanych dróg informacja dotarła na zewnątrz dopiero po kilku dniach.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Oficjalny bilans ofiar śmiertelnych wynosi co najmniej 65 osób, a ponad 100 osób zostało ewakuowanych przez wojsko i siły ratunkowe.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/najsilniejsze-opady-sniegu-od-lat-lawina-w-kaszmirze-zabila-co-najmniej-65-osob",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Mieszkańcy odciętych wiosek przez cztery dni prowadzili poszukiwania gołymi rękami i za pomocą prostych łopat, zanim dotarły zorganizowane służby ratunkowe.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Eksperci wskazują, że ekstremalne opady śniegu w regionie Himalajów mogą wynikać z powiązania zmian klimatycznych oraz zjawiska El Niño, które wpływa na cyrkulację atmosferyczną.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/najsilniejsze-opady-sniegu-od-lat-lawina-w-kaszmirze-zabila-co-najmniej-65-osob",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "Since mobile phones weren't working, we couldn't inform the administration. We decided to start the rescue ourselves",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Na zasypanych śniegiem terenach zeszło wiele lawin; na razie nie wiadomo, ile osób zostało uwięzionych",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/najsilniejsze-opady-sniegu-od-lat-lawina-w-kaszmirze-zabila-co-najmniej-65-osob",
+            "source_name": "OKO.press"
+          }
+        ],
+        "timeline": [
+          "27 grudnia potężna lawina uderza w wioskę Gund Gul Sheikh w dolinie Gurez, odcinając region od świata.",
+          "Przez cztery dni mieszkańcy prowadzą poszukiwania o własnych siłach ze względu na brak łączności i zablokowane drogi.",
+          "W czwartek ocalałym udaje się dotrzeć do miejsca z zasięgiem i powiadomić władze, co uruchamia masową operację ratunkową z udziałem armii."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Oficjalny bilans ofiar śmiertelnych wzrosł do co najmniej 65 osób, a władze i wojsko dotarły na miejsce z szeroką akcją ratunkową.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Eskalacja sporu handlowego: USA podnoszą cła na kanadyjskie samochody i części",
+        "summary_pl": "Prezydent USA Donald Trump podpisał proklamację podnoszącą cła na kanadyjskie pojazdy osobowe oraz podstawowe części samochodowe z 25% do 35%. Decyzja ta wejdzie w życie za tydzień, a Biały Dom uzasadnia ją koniecznością odpowiedzi na kanadyjskie działania odwetowe. Kanadyjski premier Mark Carney określił te taryfy jako całkowicie nieuzasadnione i naruszające postanowienia umowy CUSMA.",
+        "context_pl": "Sektor motoryzacyjny Ameryki Północnej jest głębicie zintegrowany między USA, Kanadą i Meksykiem, zatrudniając miliony pracowników. Przedłużający się spór handlowy oraz nakładane cła wywołują zakłócenia w produkcji, presję inflacyjną oraz zmuszają koncerny, takie jak Stellantis, do wstrzymywania pracy w fabrykach.",
+        "facts": [
+          {
+            "text": "Prezydent Donald Trump podpisał proklamację podwyższającą cła na kanadyjskie pojazdy osobowe i podstawowe części samochodowe z 25% do 35%.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Nowe taryfy wejdą w życie po upływie tygodnia od podpisania dokumentu przez Biały Dom.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Kanadyjski przemysł motoryzacyjny zatrudnia bezpośrednio 125 tysięcy pracowników, meksykański 800 tysięcy, a amerykański milion pracowników.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Kanadyjska produkcja motoryzacyjna spadła o 5,4% po pierwszym roku obowiązywania ceł w 2025 roku, a sprzedaż samochodów w USA była w tym roku niższa o 2%.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": null,
+        "quotes": [
+          {
+            "text": "If implemented, these new tariffs will harm the entire North American automotive industry, which directly employs 125,000 workers in Canada, 800,000 workers in Mexico, and 1 million workers in the United States",
+            "source_url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "President Trump is taking action to protect our national security and address Canada's retaliatory tariffs targeting the American automotive industry",
+            "source_url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "Załamanie rozmów handlowych między Kanadą a USA w sierpniu, po którym Trump groził podniesieniem ceł do 50%.",
+          "Wprowadzenie przez Stany Zjednoczone wcześniejszych ceł na poziomie 25% oraz działania odwetowe ze strony Kanady.",
+          "Podpisanie przez prezydenta USA proklamacji podnoszącej taryfy na kanadyjskie samochody i części do 35%."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      }
+    ],
+    "secondary_topics": [
+      {
+        "topic_headline_pl": "Ekstremalne zjawiska pogodowe w Kalifornii",
+        "summary_pl": "Gwałtowne burze, ulewne deszcze i tornada nawiedziły południową Kalifornię, doprowadzając do odwołania tradycyjnych imprez, powodzi oraz zagrożenia życia mieszkańców.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2027/jan/01/california-storm-rain",
+            "role": "PERSPEKTYWA"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2026/dec/31/southern-california-storm-new-year",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Konflikt w Pakistanie i starcia w Beludżystanie",
+        "summary_pl": "Działania zbrojne i ataki separatystów z Beludżystanu na posterunki wojskowe w Pakistanie przyniosły liczne ofiary śmiertelne po obu stronach.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/pakistan-dozens-killed-as-baloch-rebels-target-army-post/a-80327640?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Unijne sankcje i zakaz importu rosyjskiego LNG",
+        "summary_pl": "Wejście w życie unijnego zakazu importu skroplonego gazu ziemnego z Rosji stanowi kolejny element strategii odcinania Kremla od dochodów surowcowych.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/koniec-z-rosyjskim-lng-w-ue-europa-odcina-kolejne-zrodlo-finansowania-wojny-putina",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wzrost płacy minimalnej w Polsce od stycznia",
+        "summary_pl": "Wprowadzenie nowej stawki płacy minimalnej wpływa na sytuację finansową pracowników najniżej wynagradzanych na krajowym rynku pracy.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/pensja-minimalna-w-gore-od-stycznia-wynosi-4950-zlotych-brutto",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Przekręt wizowy i nielegalny kapitał na polskich uczelniach",
+        "summary_pl": "Dziennikarskie śledztwo ujawnia proceder związany z praniem brudnych pieniędzy z Rosji oraz fałszowaniem dokumentów wizowych na polskich uczelniach prywatnych.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/brudne-rosyjskie-pieniadze-przestepczy-uklad-na-uczelniach-tylko-w-oko-press-2",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rozmowy przywódców Polski i Finlandii o bezpieczeństwie regionu",
+        "summary_pl": "Spotkania i konsultacje polityczne na najwyższym szczeblu dotyczą koordynacji działań wobec bieżących wyzwań geopolitycznych w Europie Północnej i Wschodniej.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/tusk-i-nawrocki-rozmawiali-z-prezydentem-finlandii-alexandrem-stubbem",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Humanitarne zawieszenie broni we wschodniej Demokratycznej Republice Konga",
+        "summary_pl": "Porozumienie o miesięcznym rozejmie ma ułatwić walkę z niebezpiecznym ogniskiem wirusa Ebola na terenach objętych konfliktem zbrojnym.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Sytuacja mniejszości seksualnych w Turcji",
+        "summary_pl": "Rosnąca presja polityczna i społeczna na społeczność LGBTQ+ w Turcji budzi obawy aktywistów przed dalszym pogorszeniem sytuacji w nowym roku.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/turkey-lgbtq-community-under-pressure-expects-worse-in-2027/a-80066324?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rozwój japońskiego łańcucha dostaw metali ziem rzadkich",
+        "summary_pl": "Japonia podejmuje kroki w celu uniezależnienia się od chińskich dostaw surowców strategicznych w obliczu napięć handlowych i geopolitycznych.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/can-japan-break-china-s-grip-on-rare-earths/a-80330758?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wyzwania indyjskiego sektora start-upów kosmicznych",
+        "summary_pl": "Mimo rosnących inwestycji prywatnych, indyjskie podmioty kosmiczne napotykają bariery w komercjalizacji swojej działalności na rynku globalnym.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/india-s-space-start-ups-struggle-to-lift-off-commercially/a-80325929?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kontrowersje wokół wyroku sądu w sprawie szczepień przeciw COVID-19",
+        "summary_pl": "Analiza prawna nieprawomocnego orzeczenia polskiego sądu dotyczącego odszkodowania za powikłania poszczepienne i pojawiających się w nim tez medycznych.",
+        "sources": [
+          {
+            "source_name": "Demagog",
+            "source_url": "https://demagog.org.pl/analizy_i_raporty/wyrok-w-sprawie-szczepien-przeciw-covid-19-sprawdzamy-argumenty-sedzi/",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wykorzystanie dronów w walce z przestępczością w RPA",
+        "summary_pl": "Prywatne firmy ochroniarskie w RPA wdrażają systemy bezzałogowe w celu przeciwdziałania jednemu z najwyższych wskaźników przestępczości na świecie.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwj33n44y14zo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Polityka USA wobec chińskiego sektora motoryzacyjnego",
+        "summary_pl": "Ograniczenia i zakazy nakładane na chińskie pojazdy w Stanach Zjednoczonych wynikają z obaw o bezpieczeństwo narodowe oraz subsydia rynkowe.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rocznica tragicznego pożaru w kurorcie Crans-Montana",
+        "summary_pl": "Upamiętnienie ofiar pożaru w szwajcarskim kurorcie narciarskim wiąże się z apelem o sprawiedliwość i trwającym postępowaniem karnym.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/videos/cmlyygv2xp23o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2027/jan/01/crans-montana-fire-anniversary-switzerland",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kryzys rolniczy w Indiach wywołany zjawiskiem El Niño",
+        "summary_pl": "Ekstremalne anomalie pogodowe niszczą uprawy rolnicze w Indiach, prowadząc do głębokiego kryzysu ekonomicznego i społecznego wśród rolników.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/environment/2026/dec/31/indian-farmers-el-nino-ruins-crops",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rozwój edukacji opartej na sztucznej inteligencji",
+        "summary_pl": "Ekspansja prywatnych placówek edukacyjnych zastępujących tradycyjnych nauczycieli systemami AI wzbudza dyskusję o przyszłości systemu oświaty.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/education/2027/jan/01/us-alpha-school-group-ai-london",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Prawa pracowników platformowych a wyroki sądów w Wielkiej Brytanii",
+        "summary_pl": "Decyzje brytyjskiego Sądu Najwyższego dotyczące statusu pracowników w firmach usługowych rzucają światło na kwestie świadczeń pracowniczych i unikania odpowiedzialności prawnej przez pracodawców.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/law/2027/jan/01/pimlico-plumbers-mischief-avoid-classing-engineers-as-workers-supreme-court-rules",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rozwój energetyki słonecznej w Hiszpanii",
+        "summary_pl": "Wprowadzenie innowacyjnych ulg podatkowych na instalacje fotowoltaiczne pozwala Hiszpanii skutecznie obniżać ceny energii dla gospodarstw domowych w obliczu kryzysów surowcowych.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/environment/2026/dec/31/spain-goes-all-out-for-solar-as-it-keeps-electricity-prices-low",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Cyberatak i kradzież danych w sieci Chemist Warehouse",
+        "summary_pl": "Incydent bezpieczeństwa cyfrowego w Australii i Nowej Zelandii doprowadził do wycieku danych tysięcy klientów i czasowego wyłączenia platformy handlowej.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/technology/2027/jan/01/chemist-warehouse-says-customer-data-stolen-in-cyber-attack-as-it-shuts-down-website",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Plany budowy mikrozawodowej elektrowni jądrowej w Walii",
+        "summary_pl": "Wykorzystanie nienadzorowanych dotąd przepisów dotyczących decentralizacji planowania przestrzennego w Walii rodzi debatę na temat nadzoru nad bezpieczeństwem energetycznym.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/environment/2027/jan/01/nuclear-plant-could-be-built-in-south-wales-without-uk-government-signoff",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Przegląd prognoz gospodarczych dla rynków globalnych na 2027 rok",
+        "summary_pl": "Analitycy finansowi z Wall Street i City of London oceniają perspektywy stabilnego wzrostu gospodarczego, uwzględniając ryzyka geopolityczne i regulacje wokół technologii AI.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/business/2027/jan/01/city-of-london-wall-street-analysts-predictions-2027-markets-global-economy",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Zarzuty kryminalne wobec aktorów w Hollywood",
+        "summary_pl": "Sprawy karne dotyczące incydentów z udziałem znanych aktorów, takich jak Kiefer Sutherland, trafiają pod osąd lokalnych organów ścigania.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmwyynz2qyvlo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/culture/2027/jan/01/kiefer-sutherland-charged-alleged-assault-uber-driver",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Spory prawne o wizerunek w grach wideo",
+        "summary_pl": "Pozwy składane przez osoby publiczne przeciwko twórcom gier komputerowych dotykają kwestii ochrony praw do wizerunku i własności intelektualnej.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cj3vv9nvnk5go?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      }
+    ]
+  }
+}
