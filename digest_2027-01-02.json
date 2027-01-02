@@ -1,0 +1,689 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2027-01-02T12:33:42.875019Z",
+  "window_hours": 24,
+  "stage1_model": "gemini-3.5-flash-lite",
+  "stage2_model": "gemini-3.5-flash-lite",
+  "input_article_count": 65,
+  "selected_cluster_count": 33,
+  "is_valid": false,
+  "issues": [
+    {
+      "severity": "error",
+      "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE",
+      "message": "Wątek 0: źródło https://www.bbc.co.uk/news/articles/cmkggry0lkxgo?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.",
+      "topic_index": 0
+    },
+    {
+      "severity": "error",
+      "code": "NON_PERSPECTIVE_SOURCE_IN_LEFT_PERSPECTIVE",
+      "message": "Wątek 0: źródło https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&at_campaign=rss ma rolę FAKT, a nie PERSPEKTYWA.",
+      "topic_index": 0
+    },
+    {
+      "severity": "error",
+      "code": "LEFT_PERSPECTIVE_MUST_BE_NULL",
+      "message": "Wątek 0: brak poprawnych źródeł PERSPEKTYWA — nadpisano left_perspective na null.",
+      "topic_index": 0
+    }
+  ],
+  "feed_statuses": [
+    {
+      "id": "bbc_world",
+      "name": "BBC News (World)",
+      "role": "FAKT",
+      "rss_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "http_status": 200,
+      "total_entries": 42,
+      "last_24h": 19,
+      "avg_chars": 114,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "dw_world",
+      "name": "Deutsche Welle (DW)",
+      "role": "FAKT",
+      "rss_url": "https://rss.dw.com/xml/rss-en-world",
+      "http_status": 200,
+      "total_entries": 11,
+      "last_24h": 3,
+      "avg_chars": 166,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "osw",
+      "name": "Ośrodek Studiów Wschodnich (OSW)",
+      "role": "FAKT",
+      "rss_url": "https://www.osw.waw.pl/rss.xml",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 0,
+      "avg_chars": 318,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "demagog",
+      "name": "Demagog",
+      "role": "FAKT",
+      "rss_url": "https://demagog.org.pl/feed/",
+      "http_status": 200,
+      "total_entries": 30,
+      "last_24h": 0,
+      "avg_chars": 4824,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    },
+    {
+      "id": "krytyka_polityczna",
+      "name": "Krytyka Polityczna",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://krytykapolityczna.pl/feed/",
+      "http_status": 200,
+      "total_entries": 10,
+      "last_24h": 0,
+      "avg_chars": 301,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "oko_press",
+      "name": "OKO.press",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://oko.press/feed",
+      "http_status": 200,
+      "total_entries": 112,
+      "last_24h": 13,
+      "avg_chars": 339,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "guardian_world",
+      "name": "The Guardian (World)",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://www.theguardian.com/world/rss",
+      "http_status": 200,
+      "total_entries": 45,
+      "last_24h": 26,
+      "avg_chars": 586,
+      "coverage_status": "SNIPPET_ONLY",
+      "error": null
+    },
+    {
+      "id": "jacobin",
+      "name": "Jacobin",
+      "role": "PERSPEKTYWA",
+      "rss_url": "https://jacobin.com/feed",
+      "http_status": 200,
+      "total_entries": 20,
+      "last_24h": 4,
+      "avg_chars": 14082,
+      "coverage_status": "FULL_TEXT",
+      "error": null
+    }
+  ],
+  "digest": {
+    "topics": [
+      {
+        "topic_headline_pl": "Wznowienie amerykańsko-izraelskich ataków na Iran oraz operacje militarne przeciwko Kubie",
+        "summary_pl": "Stany Zjednoczone i Izrael przeprowadziły serię potężnych uderzeń rakietowych i dronowych na Iran, co doprowadziło do śmierci co najmniej 97 osób i zranienia blisko 400 innych. Prezydent Donald Trump uzasadnił decyzję o wznowieniu działań wojennych eskalacją zagrożeń ze strony Teheranu, podczas gdy Iran odpowiedział atakiem na amerykańskie bazy i sojuszników w regionie Zatoki Perskiej. Równocześnie administracja USA podjęła działania militarne przeciwko celom na Kubie, co wywołało ostry sprzeciw społeczności międzynarodowej i zapowiedź konfrontacji politycznej z nowo wybranym Kongresem.",
+        "context_pl": "Zwaśnione strony powróciły do otwartego konfliktu po miesiącach impasu dyplomatycznego, co zbiega się w czasie z przejęciem kontroli nad amerykańskim Kongresem przez Partię Demokratyczną zapowiadającą zablokowanie finansowania operacji.",
+        "facts": [
+          {
+            "text": "Stany Zjednoczone i Izrael przeprowadziły zmasowane ataki rakietowe i dronowe na Iran, w wyniku których zginęło co najmniej 97 osób, a blisko 400 zostało rannych.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Prezydent Donald Trump uzasadnił ataki m.in. planami zamachów na amerykańskich urzędników, projektami rozwoju broni oraz zagrożeniem dla stabilności w regionie.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Iran odpowiedział uderzeniami balistycznymi i dronowymi wymierzonymi w bazy wojskowe w krajach regionu, m.in. w Kuwejcie, Arabii Saudyjskiej, Katarze i Zjednoczonych Emiratach Arabskich.",
+            "source_url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Władze w Hawanie oraz kapitan Lazaro Hernandez Gomez obroniły program dronowy, wskazując, że jednostki zlokalizowane w zbombardowanym przez USA kompleksie miały wyłącznie charakter defensywny.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "left_perspective": null,
+        "quotes": [
+          {
+            "text": "The new Senate Democratic majority will use every constitutional tool at our disposal to rein him in.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmkggry0lkxgo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "House Democrats will advance binding legislation to end the reckless and costly war of choice in Iran.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmkggry0lkxgo?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "W grudniu 2026 roku amerykańskie siły przeprowadziły precyzyjny atak na stocznię w Hawanie na Kubie, co wywołało kryzys dyplomatyczny.",
+          "W nocy z piątku na sobotę 1-2 stycznia 2027 roku Stany Zjednoczone i Izrael wznowiły zmasowane uderzenia powietrzne na cele w Iranie.",
+          "W odpowiedzi na ataki siły irańskie wystrzeliły pociski balistyczne i drony w kierunku amerykańskich baz i obiektów sojuszniczych w Zatoce Perskiej."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Konflikt z Iranem oraz napięcia wokół Kuby przerodziły się w bezpośrednią eskalację militarną obejmującą zmasowane uderzenia rakietowe i ofiary śmiertelne.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Wzrost liczby ofiar i trudne akcje ratunkowe po lawinach w Kaszmirze",
+        "summary_pl": "Lawiny w indyjskim Kaszmirze spowodowały śmierć co najmniej 72 osób, a 10 kolejnych uznaje się za zaginione. Akcję ratowniczą utrudniały trudne warunki meteorologiczne, gruba warstwa śniegu oraz przerwana łączność telefoniczna, co sprawiło, że informacje o katastrofie dotarły do władz dopiero po kilku dniach.",
+        "context_pl": "Mieszkańcy odciętej przez śnieg wioski Gund Gul Sheikh wcześniej domagali się budowy zabezpieczeń lawinowych, a lokalna społeczność i turyści musieli polegać na wzajemnej pomocy wobec opóźnionej interwencji państwowej.",
+        "facts": [
+          {
+            "text": "Policja poinformowała, że w wyniku lawin w dolinie Gurez zginęły co najmniej 72 osoby, a 10 uznaje się za zaginione.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Mieszkańcy przez cztery dni prowadzili poszukiwania zaginionych własnymi siłami z powodu braku łączności i zablokowanych dróg.",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "W regionie Sonamarg lokalni mieszkańcy i wolontariusze udzielili schronienia oraz pomocy żywnościowej tysiącom turystów odciętych przez opady śniegu.",
+            "source_url": "https://www.bbc.co.uk/news/articles/c5x220xz21k4o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          },
+          {
+            "text": "Zasypana miejscowość Gund Gul Sheikh położona jest w dolinie Gurez na wysokości około 2400 metrów.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/wzrosla-liczba-ofiar-w-kaszmirze",
+            "source_name": "OKO.press"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Mieszkańcy poszkodowanej wioski Gund Gul Sheikh już miesiąc przed katastrofą protestowali, domagając się budowy specjalnych zabezpieczeń chroniących domy przed lawinami.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/wzrosla-liczba-ofiar-w-kaszmirze",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Zimą znaczna część ludności opuszcza wieś w poszukiwaniu pracy, dlatego w osadzie pozostają głównie osoby starsze, kobiety oraz dzieci.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/wzrosla-liczba-ofiar-w-kaszmirze",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "Since mobile phones weren't working, we couldn't inform the administration. We decided to start the rescue ourselves",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
+            "source_name": "BBC News (World)"
+          }
+        ],
+        "timeline": [
+          "27 grudnia lawina schodzi na miejscowość Gund Gul Sheikh w dolinie Gurez, odcinając łączność i drogi.",
+          "Przez kolejne dni mieszkańcy prowadzą poszukiwania ocalałych własnymi siłami, niemogąc skontaktować się z administracją.",
+          "W czwartek informacja dociera na zewnątrz, co uruchamia oficjalne działania indyjskiej armii, policji oraz służb ratunkowych."
+        ],
+        "is_continuation": true,
+        "whats_new_pl": "Oficjalny bilans ofiar śmiertelnych wzrosnął do co najmniej 72 osób, a służby ratunkowe kontynuują poszukiwania zaginionych.",
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Wzrost liczby osób zatrudnionych na umowach zlecenia w Polsce",
+        "summary_pl": "Według danych Głównego Urzędu Statystycznego liczba osób pracujących w Polsce na umowach zlecenia i umowach pokrewnych przekroczyła 1,5 miliona. W czerwcu 2026 roku odnotowano 1 546,6 tys. takich zatrudnionych, co oznacza wzrost o 95,3 tys. w porównaniu do analogicznego okresu roku poprzedniego. Zjawisko to dotyczy w rosnącym stopniu obywateli polskich, a nie tylko pracowników z zagranicy.",
+        "context_pl": "Umowy cywilnoprawne nie są objęte przepisami Kodeksu pracy, co pozbawia zatrudnionych na tej podstawie podstawowych uprawnień pracowniczych, takich jak płatne urlopy czy ochrona przed zwolnieniem w okresie choroby.",
+        "facts": [
+          {
+            "text": "W czerwcu 2026 roku w Polsce na umowach zlecenia i pokrewnych pracowało 1 546,6 tys. osób.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-naruszyla-noworoczne-zawieszenie-broni-ponad-9-tysiecy-razy-zabila-16-osob",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Liczba takich umów wzrosła o 95,3 tys. (6,6 proc.) w porównaniu do końca czerwca 2025 roku.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-naruszyla-noworoczne-zawieszenie-broni-ponad-9-tysiecy-razy-zabila-16-osob",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Liczba Polaków pracujących na umowach zleceniach wzrosła z 937 tys. do 1,091 mln osób.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-naruszyla-noworoczne-zawieszenie-broni-ponad-9-tysiecy-razy-zabila-16-osob",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Od 8 lipca 2026 roku inspektorzy Państwowej Inspekcji Pracy zyskali nowe narzędzia pozwalające na przekształcanie nieprawidłowo zawartych umów cywilnoprawnych w umowy o pracę.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-naruszyla-noworoczne-zawieszenie-broni-ponad-9-tysiecy-razy-zabila-16-osob",
+            "source_name": "OKO.press"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Osoby zatrudnione na umowach zleceniach są pozbawione kluczowych praw pracowniczych, w tym prawa do płatnego urlopu, dodatków za pracę w godzinach nocnych, okresu wypowiedzenia oraz ochrony przed zwolnieniem w czasie choroby.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-naruszyla-noworoczne-zawieszenie-broni-ponad-9-tysiecy-razy-zabila-16-osob",
+            "source_name": "OKO.press"
+          },
+          {
+            "text": "Wielu pracodawców oferuje umowy cywilnoprawne niezgodnie z prawem w sytuacjach, gdy praca faktycznie wypełnia znamiona stosunku pracy, co przynosi korzyści finansowe firmom kosztem bezpieczeństwa socjalnego pracowników.",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/rosja-naruszyla-noworoczne-zawieszenie-broni-ponad-9-tysiecy-razy-zabila-16-osob",
+            "source_name": "OKO.press"
+          }
+        ],
+        "quotes": [],
+        "timeline": [
+          "W czerwcu 2025 roku odnotowano bazowy poziom zatrudnienia na umowach cywilnoprawnych, który w kolejnym roku wzrosł o 6,6 proc.",
+          "Pod koniec 2026 roku GUS opublikował dane wskazujące na przekroczenie progu 1,5 miliona osób pracujących na zleceniach i umowach pokrewnych."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "FULL_TEXT"
+      },
+      {
+        "topic_headline_pl": "Rozejm w Demokratycznej Republice Konga a walka z Ebolą",
+        "summary_pl": "Rząd Demokratycznej Republiki Konga oraz ugrupowania rebeliantów zawarły jednomiesięczne porozumienie o zawieszeniu broni na wschodzie kraju. Decyzja ta ma na celu ułatwienie walki z epidemią wirusa Ebola w prowincjach Kivu Północne i Kivu Południowe.",
+        "context_pl": "Konflikt zbrojny we wschodniej części Demokratycznej Republiki Konga znacząco utrudnia prowadzenie działań medycznych i humanitarnych, co sprzyja rozprzestrzenianiu się niebezpiecznych epidemii, takich jak Ebola.",
+        "facts": [
+          {
+            "text": "Rząd DRK i sojusz rebeliantów Front for the Refoundation of the Nation uzgodniły jednomiesięczny rozejm.",
+            "source_url": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
+            "source_name": "The Guardian (World)"
+          },
+          {
+            "text": "Porozumienie weszło w życie w czwartek i obejmuje prowincje Kivu Północne oraz Kivu Południowe.",
+            "source_url": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Zawieszenie broni nazwano przerwą humanitarną, co ma kluczowe znaczenie dla organizacji praw człowieka i pracowników medycznych starających się opanować epidemię w strefie objętej walkami.",
+            "source_url": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "humanitarian pause",
+            "source_url": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "timeline": [
+          "Rząd DRK i ugrupowania rebeliantów prowadziły rozmowy w sprawie sytuacji na wschodzie kraju.",
+          "Strony uzgodniły jednomiesięczne zawieszenie broni, które weszło w życie w czwartek."
+        ],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "SNIPPET_ONLY"
+      },
+      {
+        "topic_headline_pl": "Noworoczne obchody w Londynie i przesłanie jedności",
+        "summary_pl": "Coroczny pokaz sztucznych rogni w Londynie miał na celu przekazanie silnego przesłania jedności oraz otwartości miasta. Biuro burmistrza Sadiqa Khana przeznacza siedem milionów funtów na kampanię mającą na celu przeciwdziałanie dezinformacji ze strony krytyków.",
+        "context_pl": "Wydarzenie stanowi odpowiedź na krytykę i dezinformację na temat brytyjskiej stolicy promowaną między innymi przez prezydenta USA Donalda Trumpa.",
+        "facts": [
+          {
+            "text": "Biuro burmistrza Sadiqa Khana przeznacza siedem milionów funtów na kampanię przeciwdziałającą dezinformacji na temat Londynu.",
+            "source_url": "https://www.theguardian.com/lifeandstyle/2027/jan/01/new-year-london-message-of-togetherness-david-attenborough-pope-leo-uae-fireworks",
+            "source_name": "The Guardian (World)"
+          },
+          {
+            "text": "Pokaz sztucznych ogni zawierał również krytyczne ostrzeżenie od Davida Attenborough.",
+            "source_url": "https://www.theguardian.com/lifeandstyle/2027/jan/01/new-year-london-message-of-togetherness-david-attenborough-pope-leo-uae-fireworks",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "left_perspective": [
+          {
+            "text": "Działania biura burmistrza Londynu pokazują próbę obrony społecznej spójności oraz otwartości miasta przed atakami zewnętrznymi i kampaniami dezinformacyjnymi.",
+            "source_url": "https://www.theguardian.com/lifeandstyle/2027/jan/01/new-year-london-message-of-togetherness-david-attenborough-pope-leo-uae-fireworks",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "quotes": [
+          {
+            "text": "London is for everyone. Come and see for yourself",
+            "source_url": "https://www.theguardian.com/lifeandstyle/2027/jan/01/new-year-london-message-of-togetherness-david-attenborough-pope-leo-uae-fireworks",
+            "source_name": "The Guardian (World)"
+          }
+        ],
+        "timeline": [],
+        "is_continuation": false,
+        "whats_new_pl": null,
+        "coverage_status": "SNIPPET_ONLY"
+      }
+    ],
+    "secondary_topics": [
+      {
+        "topic_headline_pl": "Ekstremalne fale upałów i pożary w Australii",
+        "summary_pl": "Rekordowe temperatury przekraczające 44°C w Perth i ostrzeżenia przed powodziami błyskawicznymi ilustrują narastający kryzys klimatyczny.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/australia-news/2027/jan/02/perth-in-line-for-hottest-day-of-summer-as-extreme-heatwave-grips-wa-and-northern-australia",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Rocznica tragicznego pożaru w szwajcarskim kurorcie Crans-Montana",
+        "summary_pl": "Upamiętnienie ofiar ubiegłorocznego pożaru wiąże się z żądaniami sprawiedliwości dla poszkodowanych i reformami bezpieczeństwa.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cmy44k8v3pk1o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/world/2027/jan/01/crans-montana-fire-anniversary-switzerland",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Zarzuty dla lekarzy w sprawie śmierci ciężarnej w Nowym Targu",
+        "summary_pl": "Sprawa śmierci 33-letniej Doroty wywołała debatę na temat standardów opieki medycznej oraz skutków przepisów antyaborcyjnych w Polsce.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/lekarze-z-zarzutami-w-zwiazku-ze-smiercia-ciezarnej-doroty-z-nowego-targu",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wichury i zniszczenia na południu Polski",
+        "summary_pl": "Silny wiatr w południowej Polsce spowodował przerwy w dostawach prądu oraz zamknięcie szlaków turystycznych.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/wichura-na-poludniu-poludniu-polski-sa-zniszczenia-tysiace-odbiorcow-bez-pradu",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Etyka i ryzyko związane z użyciem sztucznej inteligencji w medycynie",
+        "summary_pl": "Analiza potencjalnych zagrożeń wynikających z nadmiernego zaufania pacjentów do doradztwa systemów AI w kwestiach zdrowotnych.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/czy-si-moze-usmiercic-przez-uprzejmosc",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Sytuacja pracowników na umowach cywilnoprawnych w Polsce",
+        "summary_pl": "Wzrost liczby osób zatrudnionych wyłącznie na umowach zleceniach rodzi pytania o stabilność na krajowym rynku pracy.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/coraz-wiecej-polakow-pracuje-na-umowach-zleceniach-ponad-15-mln-osob-bez-etatu",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wielka Brytania wprowadza zakaz sprzedaży papierosów kolejnym pokoleniom",
+        "summary_pl": "Innowacyjne regulacje zdrowotne w UK mają na celu całkowite wyeliminowanie palenia tytoniu wśród najmłodszych roczników.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/wielka-brytania-zamyka-droge-do-papierosow-kolejnym-pokoleniom",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wpływ Brexitu na migrację i status obywatelski w Wielkiej Brytanii",
+        "summary_pl": "Zmiany w przepisach migracyjnych skłoniły wielu obywateli UE do ubiegania się o brytyjskie obywatelstwo lub powrotu do kraju pochodzenia.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/brexit-sklonil-europejczykow-do-wyjazdu-lub-do-zostania-brytyjczykami",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Ogólnopolska inicjatywa ochrony dzikich zwierząt w okresie sylwestrowym",
+        "summary_pl": "Zbiórka danych na temat wpływów fajerwerków na faunę ma na celu podniesienie świadomości ekologicznej i zmianę przepisów.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/ile-dzikich-zwierzat-ginie-po-sylwestrze-ruszyla-ogolnopolska-zbiorka-zgloszen",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Unia Europejska wprowadza zakaz importu rosyjskiego LNG",
+        "summary_pl": "Kolejny krok sankcyjny UE zmierzający do odcięcia Rosji od dochodów ze sprzedaży surowców energetycznych.",
+        "sources": [
+          {
+            "source_name": "OKO.press",
+            "source_url": "https://oko.press/na-zywo/na-zywo-relacja/koniec-z-rosyjskim-lng-w-ue-europa-odcina-kolejne-zrodlo-finansowania-wojny-putina",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Zabójstwo 9-letniej dziewczynki w Węgrzech budzi obawy o ksenofobię",
+        "summary_pl": "Zbrodnia na tle narodowościowym wywołała szok w społeczeństwie węgierskim i zmusiła władze do reakcji na problem antycyganizmu.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/murder-of-9-year-old-roma-girl-shocks-hungary/a-80332706?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Zmiany w unijnej polityce azylowej i migracyjnej",
+        "summary_pl": "Krajowe i unijne reformy przepisów dotyczących obywatelstwa oraz procedur azylowych zmieniają krajobraz migracyjny w Europie.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/from-asylum-rules-to-citizenship-how-europe-has-changed-for-migrants/a-80218212?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wzrost popularności partii skrajnie prawicowych przed wyborami w Europie",
+        "summary_pl": "Nadchodzące kluczowe wybory w państwach europejskich mogą przynieść znaczący wzrost wpływów ugrupowań prawicowych.",
+        "sources": [
+          {
+            "source_name": "Deutsche Welle (DW)",
+            "source_url": "https://www.dw.com/en/europe-s-crucial-elections-what-to-expect-in-2027/a-80282488?maca=en-rss-en-world-4025-xml-mrss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Wypadek ciężarówki w Nowym Jorku i jego konsekwencje",
+        "summary_pl": "Eksplozja i pożar pojazdu w nowojorskiej dzielnicy East Village doprowadziły do obrażeń u kilku osób, przy czym wykluczono zamach.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/ck3008qlzrg3o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Ekstremalne zjawiska pogodowe sparaliżowały Los Angeles",
+        "summary_pl": "Niezwykłe anomalie pogodowe, w tym zagrożenie tornadem i powodzie, zmusiły do odwołania tradycyjnego meczu Rose Bowl.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Strzelaniny i ofiary powitalnego ognia w Teksasie",
+        "summary_pl": "Tradycja strzelania w powietrze podczas sylwestra doprowadziła do ofiar śmiertelnych i rannych, w tym dzieci.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cre339210x1ko?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kryzys marki Pepsi w obliczu zmian rynkowych",
+        "summary_pl": "Trudności finansowe i zmiany w nawykach konsumenckich uderzają w pozycję globalnego giganta napojowego.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/cwzr5gk76vj6o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Nowi członkowie amerykańskiego Kongresu i ich nietypowe kariery",
+        "summary_pl": "Zaprzysiężenie nowych parlamentarzystów zróżnicowanych zawodowo rzuca światło na ewolucję amerykańskiej sceny politycznej.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/c6g77g90g8r5o?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Występ K-popowy w Mjanmie wywołuje kontrowersje międzynarodowe",
+        "summary_pl": "Koncert znanej gwiazdy K-pop w izolowanym kraju łamie wieloletni bojkot dyplomatyczny reżimu wojskowego.",
+        "sources": [
+          {
+            "source_name": "BBC News (World)",
+            "source_url": "https://www.bbc.co.uk/news/articles/ck9ddqyqg8gwo?at_medium=RSS&at_campaign=rss",
+            "role": "FAKT"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Aresztowanie podejrzewanego o morderstwo w Australii Zachodniej",
+        "summary_pl": "Skuteczna obława policyjna przy wsparciu społeczeństwa po brutalnym ataku na kobiety w Australii.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/australia-news/2027/jan/02/man-in-custody-after-woman-dies-and-another-hospitalised-after-alleged-attack-in-wa-ntwnfb",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Dyskusja wokół globalnego opodatkowania zysków paliwowych",
+        "summary_pl": "Spory między państwami na forum ONZ opóźniają przyjęcie traktatu nakładającego podatki na koncerny paliwowe za szkody klimatyczne.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/global-development/2027/jan/02/rich-countries-holding-up-global-treaty-to-tax-oil-and-gas-profits-greenpeace-says",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Kontrowersje wokół działań policji wobec osób uznanych za ekstremistów",
+        "summary_pl": "Wypowiedzi wysokich rangą oficerów brytyjskiej policji o konieczności dialogu z grupami radykalnymi wywołały debatę o bezpieczeństwie.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/uk-news/2027/jan/02/west-midlands-police-must-talk-to-extremists-scott-green",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Reform UK zwiększa wydatki na reklamy po rekordowej donacji",
+        "summary_pl": "Zastrzyk finansowy od inwestorów kryptowalutowych pozwala brytyjskiej partii na intensyfikację kampanii politycznej w Internecie.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/politics/2027/jan/01/reform-uk-rapidly-increases-online-ads-and-goes-on-hiring-spree-after-72m-donation",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Sytuacja w Kongresie USA a wyzwania administracji Trumpa",
+        "summary_pl": "Krytyka skuteczności legislacyjnej oraz podziały polityczne w amerykańskim parlamencie na koniec kadencji.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2027/jan/02/trump-republicans-leadership",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Innowacyjny projekt budowy żywego serca w laboratoriach medycznych",
+        "summary_pl": "Przełomowe badania nad tworzeniem ludzkich tkanek sercowych mają na celu pomoc dzieciom urodzonym z wadami wrodzonymi.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/science/2027/jan/02/project-living-heart-laboratory-cardiac-defects-children",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Awaria podwozia i incydent lotniczy na Florydzie",
+        "summary_pl": "Ewakuacja pasażerów samolotu linii JetBlue po zsunięciu się maszyny z pasa startowego z powodu awarii przedniego podwozia.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2027/jan/01/jetblue-plane-florida-nose-gear-failure",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Decyzje o złagodzeniu wyroków więzienia w amerykańskim wymiarze sprawiedliwości",
+        "summary_pl": "Kontrowersje wokół decyzji gubernatorów o zamianie wyroków dożywocia i blokada masowych ułaskawień przez sąd w Kalifornii.",
+        "sources": [
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2027/jan/01/brendan-dassey-commutation-making-a-murderer-wisconsin",
+            "role": "PERSPEKTYWA"
+          },
+          {
+            "source_name": "The Guardian (World)",
+            "source_url": "https://www.theguardian.com/us-news/2027/jan/01/california-supreme-court-gavin-newsom-mass-commutations-death-row",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      },
+      {
+        "topic_headline_pl": "Dziedzictwo polityczne i walka o prawa socjalne w ujęciu historycznym",
+        "summary_pl": "Refleksja nad tradycjami ruchów społecznych i socjalistycznych w kontekście współczesnych wyzwań ekonomicznych na świecie.",
+        "sources": [
+          {
+            "source_name": "Jacobin",
+            "source_url": "https://jacobin.com/2027/01/anti-racism-garvey-randolph-democratic-socialism",
+            "role": "PERSPEKTYWA"
+          },
+          {
+            "source_name": "Jacobin",
+            "source_url": "https://jacobin.com/2027/01/literature-soysal-turkey-politics-feminism",
+            "role": "PERSPEKTYWA"
+          },
+          {
+            "source_name": "Jacobin",
+            "source_url": "https://jacobin.com/2027/01/mamdani-nyc-pro-worker-economic-development",
+            "role": "PERSPEKTYWA"
+          },
+          {
+            "source_name": "Jacobin",
+            "source_url": "https://jacobin.com/2027/01/the-world-upon-lulas-shoulders",
+            "role": "PERSPEKTYWA"
+          }
+        ]
+      }
+    ]
+  }
+}
